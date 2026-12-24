@@ -19,8 +19,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
-import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
+import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
 
 @SuppressWarnings("unused")
 @Mixin(EntityLivingBase.class)
@@ -57,7 +56,7 @@ public abstract class EntityLivingBaseMixin extends Entity {
         int by = MathHelper.floor_double(eyeY);
         int bz = MathHelper.floor_double(this.posZ);
         Block block = this.worldObj.getBlock(bx, by, bz);
-        return block == OceanBlocks.bubbleColumn || block instanceof BlockBubbleColumn;
+        return block instanceof IWaterCellBlock cell && cell.isRealWater();
     }
 
     @Unique

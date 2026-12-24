@@ -10,8 +10,10 @@ import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+
 /** Stem of the big dripleaf; the low two bits are the facing, like those of the leaf. */
-public class BlockDripleafStem extends BlockCaveModel implements IGrowable {
+public class BlockDripleafStem extends BlockPlacedModel implements IGrowable {
 
     public BlockDripleafStem() {
         super(CaveMaterial.WATER_PLANT, "big_dripleaf_stem", null);

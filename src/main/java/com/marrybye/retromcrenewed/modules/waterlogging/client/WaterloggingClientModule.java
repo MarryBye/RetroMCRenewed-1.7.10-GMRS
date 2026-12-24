@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.modules.waterlogging.client;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.world.World;
+
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -16,5 +19,10 @@ public class WaterloggingClientModule extends WaterloggingModule {
         super.preInit(event);
         MbUiRegistry.register(
             new OptionScreen(WaterloggingConfig.FILE, UiIcons.BUCKET_WATER).onSave(FluidlogManager::resetExtras));
+    }
+
+    @Override
+    public World getClientWorld() {
+        return Minecraft.getMinecraft().theWorld;
     }
 }

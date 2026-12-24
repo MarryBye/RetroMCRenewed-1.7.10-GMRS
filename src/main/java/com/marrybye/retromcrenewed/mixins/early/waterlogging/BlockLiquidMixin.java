@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 
 @Mixin(BlockLiquid.class)
@@ -20,12 +19,6 @@ public abstract class BlockLiquidMixin extends Block {
 
     public BlockLiquidMixin(Material p_i45394_1_) {
         super(p_i45394_1_);
-    }
-
-    @Override
-    public int getLightOpacity(IBlockAccess world, int x, int y, int z) {
-        if (OceanConfig.brighterWater && this.getMaterial() == Material.water) return 1;
-        else return super.getLightOpacity(world, x, y, z);
     }
 
     /**

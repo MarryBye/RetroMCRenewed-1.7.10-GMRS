@@ -28,7 +28,7 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
@@ -986,6 +986,6 @@ public class EntityGuardian extends EntityWaterMob implements IMob, SwimSync.Swi
 
     @Override
     public net.minecraft.item.ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 }

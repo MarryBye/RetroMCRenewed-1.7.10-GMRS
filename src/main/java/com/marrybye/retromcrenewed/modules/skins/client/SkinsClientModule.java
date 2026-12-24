@@ -4,6 +4,7 @@ import java.net.Proxy;
 
 import net.minecraft.client.Minecraft;
 
+import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 
@@ -14,6 +15,7 @@ public class SkinsClientModule extends SkinsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        BipedAnimations.register(BipedAnimations.Order.MODEL, new ModernPoseAnimation());
         MbUiRegistry.register(new SkinsConfigProvider());
     }
 

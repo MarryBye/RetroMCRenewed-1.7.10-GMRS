@@ -20,7 +20,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 public class MixinEntityMinecart {
 
     @ModifyVariable(method = "killMinecart", at = @At("STORE"), ordinal = 0)
-    private ItemStack easyTweaks$dropChestMinecart(ItemStack original) {
+    private ItemStack tweaks$dropChestMinecart(ItemStack original) {
         if (TweaksConfig.isEnabled() && TweaksConfig.isMinecartChestNoExtraChest()
             && (Object) this instanceof EntityMinecartChest) {
             return new ItemStack(Items.chest_minecart, original.stackSize);

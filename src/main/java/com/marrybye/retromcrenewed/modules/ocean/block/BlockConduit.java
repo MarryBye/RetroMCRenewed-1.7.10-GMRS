@@ -7,6 +7,8 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -14,7 +16,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Conduit block. All activation, range, effect, attack and animation logic lives in {@link TileEntityConduit}; the
  * block is waterloggable through {@code FluidlogManager} and can be harvested by hand.
  */
-public class BlockConduit extends Block {
+public class BlockConduit extends Block implements IWaterloggable {
 
     @SideOnly(Side.CLIENT)
     private IIcon icon;

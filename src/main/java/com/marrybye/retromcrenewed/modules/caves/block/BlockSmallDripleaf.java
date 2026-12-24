@@ -13,13 +13,14 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 
 /**
  * Small dripleaf, two blocks high. The low two bits of the metadata are the facing, bit 2 marks the upper half. Only
  * shears drop it.
  */
-public class BlockSmallDripleaf extends BlockCaveModel implements IGrowable, IShearable {
+public class BlockSmallDripleaf extends BlockPlacedModel implements IGrowable, IShearable {
 
     public static final int UPPER = 4;
 

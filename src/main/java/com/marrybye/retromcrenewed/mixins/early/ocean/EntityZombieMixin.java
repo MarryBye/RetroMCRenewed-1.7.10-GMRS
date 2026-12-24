@@ -15,8 +15,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.retromcrenewed.modules.mobs.entity.BiomeZombie;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityDrowned;
+import com.marrybye.retromcrenewed.modules.ocean.entity.IDrowningZombie;
 
 /**
  * 26.4 {@code Zombie} drowning tracker: a regular zombie whose eyes stay in water for 600 ticks (30 s) starts
@@ -51,7 +51,7 @@ public abstract class EntityZombieMixin extends EntityMob {
         EntityZombie zombie = (EntityZombie) (Object) this;
         if (zombie instanceof net.minecraft.entity.monster.EntityPigZombie) return;
         if (zombie.isVillager()) return;
-        if (zombie instanceof BiomeZombie biome && !biome.convertsInWater()) return;
+        if (zombie instanceof IDrowningZombie biome && !biome.convertsInWater()) return;
         if (this.isInsideOfMaterial(Material.water)) {
             if (this.aqua$convertingDrowned) {
                 --this.aqua$drownedConversionTime;
@@ -72,7 +72,7 @@ public abstract class EntityZombieMixin extends EntityMob {
     }
 
     @Unique
-    private EntityMob aqua$drownedForm(BiomeZombie biome, boolean child) {
+    private EntityMob aqua$drownedForm(IDrowningZombie biome, boolean child) {
         if (biome == null) {
             EntityDrowned drowned = new EntityDrowned(this.worldObj);
             drowned.setChild(child);
@@ -86,7 +86,7 @@ public abstract class EntityZombieMixin extends EntityMob {
     @Unique
     private void aqua$convertToDrowned(EntityZombie zombie) {
         EntityLiving living = zombie;
-        BiomeZombie biome = zombie instanceof BiomeZombie own ? own : null;
+        IDrowningZombie biome = zombie instanceof IDrowningZombie own ? own : null;
         EntityMob drowned = aqua$drownedForm(biome, zombie.isChild());
         drowned.copyLocationAndAnglesFrom(zombie);
         for (int slot = 0; slot < 5; ++slot) {

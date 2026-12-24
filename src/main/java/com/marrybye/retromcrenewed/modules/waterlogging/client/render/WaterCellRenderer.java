@@ -9,10 +9,6 @@ import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 
-import com.marrybye.retromcrenewed.modules.caves.client.SulfurWater;
-import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
 
@@ -138,8 +134,8 @@ public final class WaterCellRenderer {
         if (selfLevel < 0) return false;
 
         Block self = access.getBlock(x, y, z);
-        if (self.getMaterial() == Material.water && self instanceof IWaterCellBlock
-            && !(self instanceof BlockBubbleColumn)
+        if (self.getMaterial() == Material.water && self instanceof IWaterCellBlock cell
+            && !cell.isRealWater()
             && !hasRealWaterNeighbour(access, x, y, z)) {
             return false;
         }
@@ -160,9 +156,7 @@ public final class WaterCellRenderer {
         double height10 = getWaterHeight(access, x + 1, y, z) - FACE_EPSILON;
         if (Math.max(Math.max(height00, height01), Math.max(height11, height10)) <= FACE_EPSILON) return false;
 
-        int color = OceanConfig.newWaterColors
-            ? SulfurWater.tint(BiomeWaterFogColors.getBlendedWaterColor(access, x, y, z), x, y, z)
-            : Blocks.water.colorMultiplier(access, x, y, z);
+        int color = Blocks.water.colorMultiplier(access, x, y, z);
         float red = ((color >> 16) & 255) / 255.0F;
         float green = ((color >> 8) & 255) / 255.0F;
         float blue = (color & 255) / 255.0F;

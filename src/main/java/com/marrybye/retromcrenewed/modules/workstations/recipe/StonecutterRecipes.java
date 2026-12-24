@@ -9,20 +9,14 @@ import java.util.Map;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
-import com.marrybye.retromcrenewed.modules.village.trade.TradeItems;
-
-/**
- * Stonecutter recipes for the blocks of 1.7.10 and those of newer versions that are present.
- */
+/** Stonecutter recipes. The ones for the blocks of 1.7.10 are here. */
 public final class StonecutterRecipes {
 
     private static final Map<String, List<ItemStack>> RECIPES = new HashMap<String, List<ItemStack>>();
-    private static boolean initialized = false;
 
     private StonecutterRecipes() {}
 
-    public static synchronized void init() {
-        RECIPES.clear();
+    public static void init() {
         add(new ItemStack(Blocks.stone), new ItemStack(Blocks.stonebrick, 1, 0));
         add(new ItemStack(Blocks.stone), new ItemStack(Blocks.stone_slab, 2, 0));
         add(new ItemStack(Blocks.stone), new ItemStack(Blocks.stone_slab, 2, 5));
@@ -52,36 +46,10 @@ public final class StonecutterRecipes {
         add(new ItemStack(Blocks.quartz_block, 1, 0), new ItemStack(Blocks.quartz_stairs));
         add(new ItemStack(Blocks.quartz_block, 1, 0), new ItemStack(Blocks.quartz_block, 1, 2));
         add(new ItemStack(Blocks.quartz_block, 1, 0), new ItemStack(Blocks.quartz_block, 1, 1));
-
-        for (String stone : new String[] { "granite", "diorite", "andesite" }) {
-            String polished = "polished_" + stone;
-            ItemStack base = getModern(stone, 1);
-            add(base, getModern(stone + "_slab", 2));
-            add(base, getModern(stone + "_stairs", 1));
-            add(base, getModern(stone + "_wall", 1));
-            add(base, getModern(polished, 1));
-            for (ItemStack input : new ItemStack[] { base, getModern(polished, 1) }) {
-                add(input, getModern(polished + "_slab", 2));
-                add(input, getModern(polished + "_stairs", 1));
-            }
-        }
-        add(new ItemStack(Blocks.sandstone), getModern("sandstone_wall", 1));
-        ItemStack smoothSandstone = getModern("smooth_sandstone", 1);
-        add(smoothSandstone, getModern("smooth_sandstone_slab", 2));
-        add(smoothSandstone, getModern("smooth_sandstone_stairs", 1));
-        add(getModern("smooth_stone", 1), new ItemStack(Blocks.stone_slab, 2, 0));
-        ItemStack mossy = new ItemStack(Blocks.mossy_cobblestone);
-        add(mossy, getModern("mossy_cobblestone_slab", 2));
-        add(mossy, getModern("mossy_cobblestone_stairs", 1));
-        add(mossy, new ItemStack(Blocks.cobblestone_wall, 1, 1));
-        initialized = true;
     }
 
-    private static ItemStack getModern(String name, int count) {
-        return TradeItems.getModern(name, count, null);
-    }
-
-    private static void add(ItemStack input, ItemStack output) {
+    /** Modules add the recipes of their own blocks. Does nothing when one of the stacks is null. */
+    public static void add(ItemStack input, ItemStack output) {
         if (input == null || output == null) {
             return;
         }
@@ -114,9 +82,6 @@ public final class StonecutterRecipes {
     }
 
     public static List<ItemStack> getRecipes(ItemStack input) {
-        if (!initialized) {
-            init();
-        }
         if (input == null) {
             return Collections.emptyList();
         }

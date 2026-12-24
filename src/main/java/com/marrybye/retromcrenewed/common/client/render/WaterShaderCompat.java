@@ -12,7 +12,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 /**
  * Assigns the vanilla water shader material id to water geometry emitted for waterlogged blocks and underwater plants
  * during chunk meshing so Angelica/Iris shaders render their surface, waves and reflections identically to normal
- * water blocks. Uses cached reflection so Oceans And Caves has no hard compile dependency on Angelica internals.
+ * water blocks. Uses cached reflection so this mod has no hard compile dependency on Angelica internals.
  */
 @SideOnly(Side.CLIENT)
 public final class WaterShaderCompat {

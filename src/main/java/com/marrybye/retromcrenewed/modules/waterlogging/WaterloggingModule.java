@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.waterlogging;
 
+import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
@@ -15,8 +16,15 @@ public class WaterloggingModule extends Module {
 
     public static final ModuleLogger LOG = new ModuleLogger("waterlogging", () -> WaterloggingConfig.debugLogging);
 
+    private static WaterloggingModule instance;
+
     public WaterloggingModule() {
         super("waterlogging");
+        instance = this;
+    }
+
+    public static WaterloggingModule get() {
+        return instance;
     }
 
     @Override
@@ -33,5 +41,10 @@ public class WaterloggingModule extends Module {
     @Override
     public void serverStopping(FMLServerStoppingEvent event) {
         FluidlogManager.clearServerState();
+    }
+
+    /** Client only, null on a dedicated server. Safe to call from the threads that build chunks. */
+    public World getClientWorld() {
+        return null;
     }
 }

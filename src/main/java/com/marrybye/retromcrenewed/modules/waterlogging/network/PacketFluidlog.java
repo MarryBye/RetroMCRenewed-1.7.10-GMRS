@@ -1,7 +1,7 @@
 package com.marrybye.retromcrenewed.modules.waterlogging.network;
 
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
-import com.marrybye.retromcrenewed.modules.waterlogging.client.FluidlogClientAccess;
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingModule;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -67,7 +67,8 @@ public class PacketFluidlog implements IMessage {
         public IMessage onMessage(PacketFluidlog message, MessageContext ctx) {
             if (ctx.side.isClient()) {
                 FluidlogManager.applyClientUpdate(
-                    FluidlogClientAccess.getWorld(),
+                    WaterloggingModule.get()
+                        .getClientWorld(),
                     message.dimensionId,
                     message.chunkX,
                     message.chunkZ,

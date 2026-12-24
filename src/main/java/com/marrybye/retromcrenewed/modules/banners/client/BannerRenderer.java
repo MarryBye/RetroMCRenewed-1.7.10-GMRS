@@ -13,6 +13,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.BannerPattern;
 
@@ -97,7 +98,7 @@ public final class BannerRenderer {
     }
 
     private static void renderLayer(TextureManager textures, ResourceLocation texture, int color) {
-        int rgb = BannerData.getColor(color);
+        int rgb = DyeColors.getTint(color);
         GL11.glColor4f((rgb >> 16 & 255) / 255.0F, (rgb >> 8 & 255) / 255.0F, (rgb & 255) / 255.0F, 1.0F);
         textures.bindTexture(texture);
         FLAG.render(PIXEL);

@@ -12,6 +12,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.combat.compat.TwoHandedCompat;
 
 public class ItemShield extends Item {
@@ -64,9 +65,7 @@ public class ItemShield extends Item {
 
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List list, boolean advanced) {
-        if (stack != null && stack.hasTagCompound()
-            && stack.getTagCompound()
-                .hasKey("BlockEntityTag")) {
+        if (stack != null && BannerData.isDecorated(stack)) {
             list.add(StatCollector.translateToLocal("tooltip.retromcrenewed.shield_pattern"));
         }
     }

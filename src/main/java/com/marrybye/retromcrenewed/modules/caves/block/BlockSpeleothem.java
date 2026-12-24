@@ -12,15 +12,17 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.modules.caves.entity.EntityFallingStalactite;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityThrownTrident;
+import com.marrybye.retromcrenewed.modules.ocean.world.IStructureShaped;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 
 /**
  * 26.4 {@code SpeleothemBlock}: stalactites and stalagmites of pointed dripstone and icicles. Bit 3 of the metadata is
  * set when the tip points up, the low bits hold the thickness.
  */
-public abstract class BlockSpeleothem extends BlockCaveModel {
+public abstract class BlockSpeleothem extends BlockPlacedModel implements IStructureShaped {
 
     public static final int UP = 8;
     public static final int TIP = 0;
@@ -77,6 +79,12 @@ public abstract class BlockSpeleothem extends BlockCaveModel {
         return world.getBlock(x, behind, z)
             .isSideSolid(world, x, behind, z, up ? ForgeDirection.UP : ForgeDirection.DOWN)
             || isPointing(world, x, behind, z, up);
+    }
+
+    /** The structure files only hold tips. */
+    @Override
+    public void shapeInStructure(World world, int x, int y, int z) {
+        world.setBlockMetadataWithNotify(x, y, z, calculateMeta(world, x, y, z, true, false), 2);
     }
 
     public final int calculateMeta(World world, int x, int y, int z, boolean up, boolean merge) {

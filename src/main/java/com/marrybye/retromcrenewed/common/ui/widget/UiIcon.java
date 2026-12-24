@@ -4,7 +4,7 @@ import net.minecraft.util.ResourceLocation;
 
 /**
  * A texture region that can be drawn as an icon. Icons can point at vanilla
- * textures or at the monochrome white silhouette pack shipped by MBUI.
+ * textures or at the monochrome white silhouette pack shipped by this library.
  */
 public final class UiIcon {
 

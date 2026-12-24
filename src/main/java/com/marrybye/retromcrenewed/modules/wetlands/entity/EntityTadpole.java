@@ -10,7 +10,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.mobs.entity.EntityLooks;
+import com.marrybye.retromcrenewed.common.entity.EntityLook;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAmphibian;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemFishBucket;
 import com.marrybye.retromcrenewed.modules.wetlands.item.ItemTadpoleBucket;
@@ -108,14 +108,14 @@ public class EntityTadpole extends EntityAmphibian {
     public void writeBucketData(NBTTagCompound tag) {
         tag.setInteger("Age", getGrowingAge());
         tag.setFloat("Health", getHealth());
-        tag.setByte("Look", (byte) EntityLooks.get(this));
+        tag.setByte("Look", (byte) EntityLook.get(this));
         if (hasCustomNameTag()) tag.setString("CustomName", getCustomNameTag());
     }
 
     public void readBucketData(NBTTagCompound tag) {
         setGrowingAge(tag.getInteger("Age"));
         setHealth(tag.getFloat("Health"));
-        EntityLooks.set(this, tag.getByte("Look"));
+        EntityLook.set(this, tag.getByte("Look"));
         if (tag.hasKey("CustomName")) setCustomNameTag(tag.getString("CustomName"));
     }
 

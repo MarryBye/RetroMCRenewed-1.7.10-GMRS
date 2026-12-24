@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.entity.IBubbleColumnInteractable;
 import com.marrybye.retromcrenewed.modules.ocean.entity.IRockableBoat;
+import com.marrybye.retromcrenewed.modules.waterlogging.IBubbleColumnInteractable;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

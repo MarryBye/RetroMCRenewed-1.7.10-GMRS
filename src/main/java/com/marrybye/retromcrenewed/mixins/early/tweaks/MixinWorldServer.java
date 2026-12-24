@@ -37,7 +37,7 @@ public abstract class MixinWorldServer {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/SpawnerAnimals;findChunksForSpawning(Lnet/minecraft/world/WorldServer;ZZZ)I"))
-    private int easyTweaks$repeatSpawning(SpawnerAnimals spawner, WorldServer world, boolean hostile, boolean peaceful,
+    private int tweaks$repeatSpawning(SpawnerAnimals spawner, WorldServer world, boolean hostile, boolean peaceful,
         boolean animals, Operation<Integer> original) {
         int result = original.call(spawner, world, hostile, peaceful, animals);
         int factor = DebugSpeed.getSpawns();
@@ -49,7 +49,7 @@ public abstract class MixinWorldServer {
     }
 
     @Inject(method = "updateAllPlayersSleepingFlag", at = @At("RETURN"))
-    private void easyTweaks$countSleepers(CallbackInfo ci) {
+    private void tweaks$countSleepers(CallbackInfo ci) {
         World world = (World) (Object) this;
         if (!TweaksConfig.isEnabled() || world.playerEntities.isEmpty()) return;
         int percentage = SleepPercentage.get(world);
@@ -58,7 +58,7 @@ public abstract class MixinWorldServer {
     }
 
     @Inject(method = "areAllPlayersAsleep", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$enoughAsleep(CallbackInfoReturnable<Boolean> cir) {
+    private void tweaks$enoughAsleep(CallbackInfoReturnable<Boolean> cir) {
         if (!this.allPlayersSleeping || !TweaksConfig.isEnabled()) return;
         World world = (World) (Object) this;
         int percentage = SleepPercentage.get(world);

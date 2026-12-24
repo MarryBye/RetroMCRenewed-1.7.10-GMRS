@@ -28,7 +28,7 @@ public class CommandTweaksDebug extends CommandBase {
         return "retromc";
     }
 
-    /** The name of the command in EasyTweaks. */
+    /** The name of the command before the mods were merged. */
     @Override
     public List<String> getCommandAliases() {
         return Collections.singletonList("easytweaks");

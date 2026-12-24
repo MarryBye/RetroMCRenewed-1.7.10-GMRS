@@ -11,7 +11,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 
 /** The spiders of the biomes: a vanilla spider with a bite of its own. */
 public abstract class BiomeSpider extends EntitySpider {
@@ -49,7 +49,7 @@ public abstract class BiomeSpider extends EntitySpider {
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     /** Desert: sand in the eyes. */

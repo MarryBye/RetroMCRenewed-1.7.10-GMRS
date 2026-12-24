@@ -14,6 +14,7 @@ import net.minecraftforge.event.world.ChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
+import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -23,7 +24,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * the water decides instead of the cave biome. Chunk builders of other mods see no further than two blocks beyond their
  * section; therefore every chunk with sulfur gets a map in advance, which any thread can read.
  */
-public final class SulfurWater {
+public final class SulfurWater implements WaterTints.Tint {
 
     /** Water colours of the 26.4 biome {@code sulfur_caves}. */
     private static final int COLOR = 0x34BF89;
@@ -41,15 +42,18 @@ public final class SulfurWater {
 
     // --- colour ------------------------------------------------------------------------------------------------------
 
-    public static int tint(int color, int x, int y, int z) {
+    @Override
+    public int tint(int color, int x, int y, int z) {
         return mix(color, COLOR, share(x, y, z));
     }
 
-    public static int tintFog(int color, int x, int y, int z) {
+    @Override
+    public int tintFog(int color, int x, int y, int z) {
         return mix(color, FOG_COLOR, share(x, y, z));
     }
 
-    public static boolean isTinted(int x, int y, int z) {
+    @Override
+    public boolean isTinted(int x, int y, int z) {
         return share(x, y, z) > 0.0D;
     }
 

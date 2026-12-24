@@ -15,8 +15,8 @@ import net.minecraft.potion.Potion;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.mixins.early.mobs.EntitySkeletonAccessor;
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
 
 /** The skeletons of the biomes. Their arrows carry the effect that 26.4 gives by tipped arrows. */
 public abstract class BiomeSkeleton extends EntitySkeleton {
@@ -90,7 +90,7 @@ public abstract class BiomeSkeleton extends EntitySkeleton {
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     /** 26.4 {@code Parched}. */

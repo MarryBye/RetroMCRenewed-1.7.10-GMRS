@@ -34,7 +34,7 @@ public final class WorldGenSeagrass {
 
             Block below = OceanBlockPlacer.getBlockLoaded(world, x, floor, z);
             if (below == null || !below.isOpaqueCube()
-                || OceanBlockPlacer.isSulfurFloor(below)
+                || OceanBlockPlacer.isBareFloor(below)
                 || BlockBubbleColumn.isBubbleDownSource(below)
                 || below == Blocks.ice) {
                 continue;
@@ -66,7 +66,7 @@ public final class WorldGenSeagrass {
 
             Block below = OceanBlockPlacer.getBlockLoaded(world, x, floor, z);
             if (below == null || !below.isOpaqueCube()
-                || OceanBlockPlacer.isSulfurFloor(below)
+                || OceanBlockPlacer.isBareFloor(below)
                 || BlockBubbleColumn.isBubbleDownSource(below)
                 || below == Blocks.ice) {
                 continue;

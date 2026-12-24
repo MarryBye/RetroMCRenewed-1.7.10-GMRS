@@ -9,17 +9,15 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
-import com.marrybye.retromcrenewed.common.client.render.GlowLayer;
-import com.marrybye.retromcrenewed.common.client.render.HurtLayer;
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
 
 /** Zombies and skeletons of the biomes: a body, clothes over it and glowing spots. */
 public class RenderBiomeBiped extends RenderBiped {
 
     private final BiomeTexture texture;
+    private final TextureLayers<EntityLivingBase> layers = new TextureLayers<>();
     private ModelBiped clothes;
-    private BiomeTexture clothesTexture;
-    private BiomeTexture clothesGlow;
-    private BiomeTexture glow;
     private boolean bareChildren;
     private float size = 1.0F;
 
@@ -30,13 +28,19 @@ public class RenderBiomeBiped extends RenderBiped {
 
     public RenderBiomeBiped clothes(ModelBiped model, String texture) {
         this.clothes = model;
-        this.clothesTexture = new BiomeTexture(texture);
+        this.layers.add(clothesLayer(texture));
         return this;
     }
 
     public RenderBiomeBiped clothesGlow(String texture) {
-        this.clothesGlow = new BiomeTexture(texture);
+        this.layers.add(clothesLayer(texture).glowing());
         return this;
+    }
+
+    private TextureLayer<EntityLivingBase> clothesLayer(String texture) {
+        return TextureLayer.<EntityLivingBase>of(new BiomeTexture(texture)::of)
+            .model(this.clothes)
+            .when(entity -> !this.bareChildren || !entity.isChild());
     }
 
     /** The clothes are drawn for grown mobs only. */
@@ -45,8 +49,11 @@ public class RenderBiomeBiped extends RenderBiped {
         return this;
     }
 
+    /** Glowing spots of the body. Has to come before the clothes that cover them. */
     public RenderBiomeBiped glow(String texture) {
-        this.glow = new BiomeTexture(texture);
+        this.layers.add(
+            TextureLayer.<EntityLivingBase>of(new BiomeTexture(texture)::of)
+                .glowing());
         return this;
     }
 
@@ -76,38 +83,7 @@ public class RenderBiomeBiped extends RenderBiped {
     protected void renderModel(EntityLivingBase entity, float limbSwing, float limbAmount, float age, float headYaw,
         float headPitch, float scale) {
         super.renderModel(entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
-        if (this.glow != null) {
-            GlowLayer.render(
-                this.glow.of(entity),
-                this.mainModel,
-                entity,
-                limbSwing,
-                limbAmount,
-                age,
-                headYaw,
-                headPitch,
-                scale);
-        }
-        if (this.clothes == null || entity.isInvisible() || this.bareChildren && entity.isChild()) return;
-        this.clothes.onGround = this.mainModel.onGround;
-        this.clothes.isRiding = this.mainModel.isRiding;
-        this.clothes.isChild = this.mainModel.isChild;
-        this.clothes.heldItemRight = this.modelBipedMain.heldItemRight;
-        bindTexture(this.clothesTexture.of(entity));
-        this.clothes.render(entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
-        if (this.clothesGlow != null) {
-            GlowLayer.render(
-                this.clothesGlow.of(entity),
-                this.clothes,
-                entity,
-                limbSwing,
-                limbAmount,
-                age,
-                headYaw,
-                headPitch,
-                scale);
-        }
-        HurtLayer.render(this.clothes, entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
+        this.layers.render(this.mainModel, entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
     }
 
     /** Skeletons hold the bow a little lower, as in {@code RenderSkeleton}. */

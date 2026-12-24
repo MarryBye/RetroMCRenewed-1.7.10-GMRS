@@ -7,6 +7,7 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
+import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
@@ -48,6 +49,7 @@ public class CombatClientModule extends CombatModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new ShieldAnimation());
         MinecraftForge.EVENT_BUS.register(AttackIndicatorRenderer.INSTANCE);
         MinecraftForge.EVENT_BUS.register(TooltipHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(ShieldCooldownOverlay.INSTANCE);

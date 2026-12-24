@@ -22,27 +22,27 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 @Mixin(EntityBoat.class)
 public class MixinEntityBoat {
 
-    private static boolean easyTweaks$active() {
+    private static boolean tweaks$active() {
         return TweaksConfig.isEnabled() && TweaksConfig.isBoatsDontCrash();
     }
 
     @ModifyConstant(method = "onUpdate", constant = @Constant(doubleValue = 0.2D))
-    private double easyTweaks$noCrash(double original) {
-        return easyTweaks$active() ? Double.MAX_VALUE : original;
+    private double tweaks$noCrash(double original) {
+        return tweaks$active() ? Double.MAX_VALUE : original;
     }
 
     @WrapWithCondition(
         method = "updateFallState",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/item/EntityBoat;fall(F)V"))
-    private boolean easyTweaks$skipFallDamage(EntityBoat boat, float distance) {
-        return !easyTweaks$active();
+    private boolean tweaks$skipFallDamage(EntityBoat boat, float distance) {
+        return !tweaks$active();
     }
 
     @WrapWithCondition(
         method = "updateFallState",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/item/EntityBoat;setDead()V"))
-    private boolean easyTweaks$skipFallDeath(EntityBoat boat) {
-        return !easyTweaks$active();
+    private boolean tweaks$skipFallDeath(EntityBoat boat) {
+        return !tweaks$active();
     }
 
     @WrapWithCondition(
@@ -50,13 +50,13 @@ public class MixinEntityBoat {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/entity/item/EntityBoat;func_145778_a(Lnet/minecraft/item/Item;IF)Lnet/minecraft/entity/item/EntityItem;"))
-    private boolean easyTweaks$skipFallDrops(EntityBoat boat, Item item, int size, float offset) {
-        return !easyTweaks$active();
+    private boolean tweaks$skipFallDrops(EntityBoat boat, Item item, int size, float offset) {
+        return !tweaks$active();
     }
 
     @Inject(method = "updateFallState", at = @At("RETURN"))
-    private void easyTweaks$resetFallDistance(double distanceFallenThisTick, boolean isOnGround, CallbackInfo ci) {
-        if (isOnGround && easyTweaks$active()) {
+    private void tweaks$resetFallDistance(double distanceFallenThisTick, boolean isOnGround, CallbackInfo ci) {
+        if (isOnGround && tweaks$active()) {
             ((EntityBoat) (Object) this).fallDistance = 0.0F;
         }
     }

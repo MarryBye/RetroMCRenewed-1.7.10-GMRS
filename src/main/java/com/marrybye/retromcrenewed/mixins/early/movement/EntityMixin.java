@@ -20,8 +20,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
-import com.marrybye.retromcrenewed.modules.ocean.entity.IBubbleColumnInteractable;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
+import com.marrybye.retromcrenewed.modules.waterlogging.IBubbleColumnInteractable;
 
 @SuppressWarnings("unused")
 @Mixin(Entity.class)

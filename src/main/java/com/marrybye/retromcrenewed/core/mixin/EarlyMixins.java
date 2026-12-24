@@ -15,14 +15,15 @@ public final class EarlyMixins {
         "com.creativemd.itemphysic.ItemPatchingLoader" };
 
     private static final List<MixinSet> SETS = Arrays.asList(
-        new MixinSet("common.client", "MinecraftAccessor").clientOnly(),
+        new MixinSet("common", "EntityLivingBaseAccessor"),
+        new MixinSet("common.client", "MinecraftAccessor ModelBipedMixin").clientOnly(),
         new MixinSet(
             "movement",
             "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin " + "EntityThrowableMixin"),
         new MixinSet(
             "movement.client",
             "EntityClientPlayerMPMixin EntityOtherPlayerMPMixin EntityPlayerSPMixin "
-                + "EntityRendererMixin ItemRendererMixin ModelBipedMixin PlayerControllerMPMixin "
+                + "EntityRendererMixin ModelBipedMixin PlayerControllerMPMixin "
                 + "RenderPlayerMixin").clientOnly(),
         new MixinSet(
             "waterlogging",
@@ -33,14 +34,18 @@ public final class EarlyMixins {
             "ActiveRenderInfoMixin BlockFluidlogRenderMixin RenderBlocksMixin TessellatorMixin").clientOnly(),
         new MixinSet(
             "ocean",
-            "BiomeMixin BlockSpongeMixin ChunkMixin EntityBoatMixin EntityFishHookMixin "
+            "BiomeMixin BlockLiquidMixin BlockSpongeMixin ChunkMixin EntityBoatMixin EntityFishHookMixin "
                 + "EntitySquidMixin EntityZombieMixin MapDataMixin SpawnerAnimalsMixin "
                 + "WorldChunkManagerMixin WorldGenLiquidsMixin"),
         new MixinSet("ocean", "BlockGrassMixin BlockMyceliumMixin").without(HODGEPODGE),
         new MixinSet("ocean", "EntityItemMixin").without(ITEM_PHYSIC),
         new MixinSet("ocean.client", "BiomeVertexBlenderMixin").clientOnly()
             .with(ANGELICA),
-        new MixinSet("ocean.client", "BlockLiquidClientMixin ChunkClientMixin FluidMixin RenderBoatMixin").clientOnly(),
+        new MixinSet(
+            "ocean.client",
+            "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlocksMixin RenderBoatMixin")
+                .clientOnly(),
+        new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet("mobs", "EntitySkeletonAccessor WorldServerMixin"),
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),
@@ -54,22 +59,19 @@ public final class EarlyMixins {
             "MixinBlock MixinEnchantmentDamage MixinEnchantmentHelper MixinEnchantmentProtection "
                 + "MixinEntityArrow MixinEntityLivingBase MixinEntityPlayer MixinEntityXPOrb "
                 + "MixinExplosion MixinFoodStats MixinItemStack MixinItemSword MixinNetHandlerPlayServer"),
-        new MixinSet(
-            "combat.client",
-            "AccessorGuiIngame MixinItemRenderer MixinMinecraft MixinModelBiped " + "MixinPlayerControllerMP")
-                .clientOnly(),
+        new MixinSet("combat.client", "AccessorGuiIngame MixinItemRenderer MixinMinecraft MixinPlayerControllerMP")
+            .clientOnly(),
         new MixinSet(
             "village",
             "AccessorEntityLiving AccessorEntityVillager AccessorMerchantRecipe "
                 + "MixinChunkProviderServer MixinEntityPlayerMP MixinEntityVillager MixinEntityWitch "
                 + "MixinEntityZombie MixinMapGenVillage MixinMerchantRecipe MixinMerchantRecipeList "
                 + "MixinSlotMerchantResult"),
-        new MixinSet("village.client", "AccessorGuiMerchant MixinModelBiped MixinNetHandlerPlayClient MixinPotion")
-            .clientOnly(),
-        new MixinSet("foliage", "AccessorEntityLivingBase MixinBlock MixinBlockSnow"),
+        new MixinSet("village.client", "AccessorGuiMerchant MixinNetHandlerPlayClient MixinPotion").clientOnly(),
+        new MixinSet("foliage", "MixinBlock MixinBlockSnow"),
         new MixinSet(
             "weather",
-            "AccessorEntityLivingBase MixinBiomeRain MixinBlockCollision MixinBlockMushroom "
+            "MixinBiomeRain MixinBlockCollision MixinBlockMushroom "
                 + "MixinBlockSnow MixinItemInWorldManager MixinWorld"),
         new MixinSet("weather.client", "MixinAngelicaBlender MixinAngelicaWeather").clientOnly()
             .with(ANGELICA),
@@ -81,7 +83,7 @@ public final class EarlyMixins {
                 + "MixinItemBlockPlacement MixinPlayerControllerMP MixinRenderBlocks "
                 + "MixinRenderBlocksSnow MixinWorldChunkManager").clientOnly(),
         new MixinSet("skins", "AccessorEntityTracker MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
-        new MixinSet("skins.client", "MixinModelBiped MixinRenderPlayer MixinSkinManager").clientOnly(),
+        new MixinSet("skins.client", "MixinRenderPlayer MixinSkinManager").clientOnly(),
         new MixinSet("ores", "MixinBlock MixinChunkProviderServer MixinWorld"),
         new MixinSet(
             "tweaks",

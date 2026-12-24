@@ -19,7 +19,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 public class MixinBlockReed {
 
     @Inject(method = "canPlaceBlockAt", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$allowSoils(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+    private void tweaks$allowSoils(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isSugarCaneAnySoil()) {
             return;
         }

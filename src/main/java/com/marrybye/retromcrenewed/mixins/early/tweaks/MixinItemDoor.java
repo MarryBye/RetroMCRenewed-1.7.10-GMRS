@@ -30,8 +30,8 @@ public class MixinItemDoor {
     private Material doorMaterial;
 
     @Inject(method = "onItemUse", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$placeFromSide(ItemStack stack, EntityPlayer player, World world, int x, int y, int z,
-        int side, float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
+    private void tweaks$placeFromSide(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
+        float hitX, float hitY, float hitZ, CallbackInfoReturnable<Boolean> cir) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isDoorsFromSide()) {
             return;
         }

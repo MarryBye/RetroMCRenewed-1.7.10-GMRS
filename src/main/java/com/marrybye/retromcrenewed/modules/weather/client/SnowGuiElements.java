@@ -23,8 +23,8 @@ import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
 import com.marrybye.retromcrenewed.common.ui.screen.MbConfigScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
-import com.marrybye.retromcrenewed.modules.weather.compat.NeiSnowBridge;
-import com.marrybye.retromcrenewed.modules.weather.compat.XaeroSnowBridge;
+import com.marrybye.retromcrenewed.modules.weather.client.compat.NeiSnowBridge;
+import com.marrybye.retromcrenewed.modules.weather.client.compat.XaeroSnowBridge;
 
 import cpw.mods.fml.common.Loader;
 

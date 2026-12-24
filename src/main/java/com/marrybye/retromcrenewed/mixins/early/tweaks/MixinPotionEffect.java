@@ -18,7 +18,7 @@ public abstract class MixinPotionEffect {
     private int duration;
 
     @Inject(method = "deincrementDuration", at = @At("HEAD"))
-    private void easyTweaks$keepInfinite(CallbackInfoReturnable<Integer> cir) {
+    private void tweaks$keepInfinite(CallbackInfoReturnable<Integer> cir) {
         this.duration = InfinitePotions.beforeCountdown(this.duration);
     }
 }

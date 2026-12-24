@@ -11,6 +11,7 @@ import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 import com.marrybye.retromcrenewed.modules.workstations.network.WorkstationsNetwork;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
 
+import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
@@ -39,9 +40,13 @@ public class WorkstationsModule extends Module {
     }
 
     @Override
+    public void init(FMLInitializationEvent event) {
+        StonecutterRecipes.init();
+    }
+
+    @Override
     public void postInit(FMLPostInitializationEvent event) {
         TileEntityMachineFurnace.initRecipeCache();
-        StonecutterRecipes.init();
     }
 
     /** Client only: outlines entities, which a rung bell does with raiders. */

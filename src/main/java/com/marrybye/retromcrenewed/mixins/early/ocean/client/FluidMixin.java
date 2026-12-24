@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
+import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 
 /** The water texture is grey, so tanks and other fluid displays need a tint to show blue water. */
 @Mixin(value = Fluid.class, remap = false)

@@ -17,18 +17,19 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParseException;
 import com.google.gson.JsonParser;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.modules.village.VillageModule;
+import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Reads the block models of 26.4 from assets/villagertradesbackport/models/block. Blocks load their models together
+ * Reads the block models of 26.4 from assets/retromcrenewed/models/block. Blocks load their models together
  * with their icons, so resource packs can replace both.
  */
 @SideOnly(Side.CLIENT)
 public final class BlockModels {
 
+    private static final ModuleLogger LOG = new ModuleLogger("models", () -> false);
     private static final Map<String, BlockModel> MODELS = new HashMap<String, BlockModel>();
 
     private BlockModels() {}
@@ -68,7 +69,7 @@ public final class BlockModels {
             MODELS.put(name, new BlockModel(elements, textures, register));
         } catch (IOException | JsonParseException | IllegalStateException e) {
             MODELS.remove(name);
-            VillageModule.LOG.error("Cannot read the block model " + name, e);
+            LOG.error("Cannot read the block model " + name, e);
         }
     }
 

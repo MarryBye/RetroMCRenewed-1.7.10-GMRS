@@ -16,7 +16,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 
 /**
  * An animal at home both in water and on land: axolotls, turtles, frogs and tadpoles. 1.7.10 has no path finder for
@@ -172,7 +172,7 @@ public abstract class EntityAmphibian extends EntityAnimal implements SwimSync.S
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     @Override

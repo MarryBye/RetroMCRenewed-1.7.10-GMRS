@@ -1,5 +1,9 @@
 package com.marrybye.retromcrenewed.core;
 
+import net.minecraftforge.common.MinecraftForge;
+
+import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
@@ -19,6 +23,13 @@ import com.marrybye.retromcrenewed.modules.workstations.client.WorkstationsClien
 
 /** The client classes of the modules. */
 public class ClientModuleManager extends ModuleManager {
+
+    @Override
+    public void create() {
+        PlacedModels.init();
+        MinecraftForge.EVENT_BUS.register(new ParticleSprites());
+        super.create();
+    }
 
     @Override
     protected Module movement() {

@@ -15,6 +15,7 @@ import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.ui.widget.UiText;
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.BannerPattern;
 import com.marrybye.retromcrenewed.modules.banners.client.BannerRenderer;
@@ -84,7 +85,7 @@ public class GuiLoom extends GuiContainer {
                     I18n.format(
                         "item.retromcrenewed.banner." + hovered.getAssetName()
                             + "."
-                            + BannerData.getColorName(ContainerLoom.getDyeColor(dye)))),
+                            + DyeColors.getName(ContainerLoom.getDyeColor(dye)))),
                 mouseX,
                 mouseY,
                 this.fontRendererObj);
@@ -139,7 +140,7 @@ public class GuiLoom extends GuiContainer {
     }
 
     private void drawPreview(ResourceLocation texture, int color) {
-        int rgb = BannerData.getColor(color);
+        int rgb = DyeColors.getTint(color);
         GL11.glColor4f((rgb >> 16 & 255) / 255.0F, (rgb >> 8 & 255) / 255.0F, (rgb & 255) / 255.0F, 1.0F);
         UiPatternGrid.drawFlag(this.mc, texture, this.guiLeft + 141, this.guiTop + 8, 20, 40);
     }

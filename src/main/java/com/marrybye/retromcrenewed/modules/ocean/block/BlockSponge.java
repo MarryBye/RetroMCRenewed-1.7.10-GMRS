@@ -63,7 +63,7 @@ public class BlockSponge extends Block {
         handleSpongeNeighborChange(world, x, y, z);
     }
 
-    /** Shared by Oceans And Caves' sponge block and the vanilla sponge block mixin. */
+    /** Shared by this mod's sponge block and the vanilla sponge block mixin. */
     public static void handleSpongeAdded(World world, int x, int y, int z) {
         if (world.isRemote) return;
         int meta = world.getBlockMetadata(x, y, z);
@@ -74,7 +74,7 @@ public class BlockSponge extends Block {
         }
     }
 
-    /** Shared by Oceans And Caves' sponge block and the vanilla sponge block mixin. */
+    /** Shared by this mod's sponge block and the vanilla sponge block mixin. */
     public static void handleSpongeNeighborChange(World world, int x, int y, int z) {
         if (world.isRemote) return;
         int meta = world.getBlockMetadata(x, y, z);

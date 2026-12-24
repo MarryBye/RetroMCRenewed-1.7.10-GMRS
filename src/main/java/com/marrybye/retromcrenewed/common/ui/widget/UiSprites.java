@@ -9,7 +9,7 @@ import org.lwjgl.opengl.GL11;
 
 /**
  * Low level texture drawing shared by the components. Component chrome uses
- * vanilla Minecraft textures; explicit icon pack assets live under MBUI's own
+ * vanilla Minecraft textures; explicit icon pack assets live under this library's own
  * namespace.
  */
 public final class UiSprites {

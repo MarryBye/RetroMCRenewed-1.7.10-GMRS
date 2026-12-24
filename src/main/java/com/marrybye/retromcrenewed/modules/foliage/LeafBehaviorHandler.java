@@ -13,7 +13,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.living.LivingEvent.LivingUpdateEvent;
 
 import com.marrybye.retromcrenewed.common.enchantment.EnchantmentTrailblazer;
-import com.marrybye.retromcrenewed.mixins.early.foliage.AccessorEntityLivingBase;
+import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingBaseAccessor;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -78,7 +78,7 @@ public class LeafBehaviorHandler {
 
         // Leather boots climb through leaves while the jump key is held.
         if (entity.motionY < CLIMB_SPEED && LeafWalking.canWalkOnLeaves(entity)
-            && ((AccessorEntityLivingBase) entity).foliage$isJumping()) {
+            && ((EntityLivingBaseAccessor) entity).retro$isJumping()) {
             entity.motionY = CLIMB_SPEED;
         }
     }

@@ -13,10 +13,9 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeManager;
 
+import com.marrybye.retromcrenewed.common.world.BiomeIds;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandsConfig;
-import com.marrybye.retromcrenewed.modules.wetlands.world.BiomeGenMangroveSwamp;
 
 /**
  * Registers the modern ocean and river biomes.
@@ -40,11 +39,10 @@ public final class AquaBiomes {
     public static BiomeGenBase deepOceanBiome;
     public static BiomeGenBase river;
     public static BiomeGenBase frozenRiver;
-    public static BiomeGenBase mangroveSwamp;
 
+    /** Set by the module that adds the swamp. Its shallow water has the plants and the fish of the sea. */
+    private static BiomeGenBase mangroveSwamp;
     private static boolean initialised;
-    /** Half the weight of the vanilla warm biomes: the modern mangrove swamp is rarer than the plain one. */
-    private static BiomeManager.BiomeEntry mangroveEntry;
 
     private AquaBiomes() {}
 
@@ -54,8 +52,8 @@ public final class AquaBiomes {
         int[] requested = { OceanConfig.warmOceanId, OceanConfig.lukewarmOceanId, OceanConfig.coldOceanId,
             OceanConfig.frozenOceanId, OceanConfig.deepWarmOceanId, OceanConfig.deepLukewarmOceanId,
             OceanConfig.deepColdOceanId, OceanConfig.deepFrozenOceanId, OceanConfig.oceanId, OceanConfig.deepOceanId,
-            OceanConfig.riverId, OceanConfig.frozenRiverId, WetlandsConfig.mangroveSwampId };
-        int[] ids = allocateIds(requested);
+            OceanConfig.riverId, OceanConfig.frozenRiverId };
+        int[] ids = BiomeIds.allocate(OceanModule.LOG, requested);
         if (ids == null) {
             OceanModule.LOG
                 .error("Not enough free biome ids for the modern ocean biomes; ocean generation is disabled.");
@@ -75,7 +73,6 @@ public final class AquaBiomes {
         OceanConfig.deepOceanId = ids[9];
         OceanConfig.riverId = ids[10];
         OceanConfig.frozenRiverId = ids[11];
-        WetlandsConfig.mangroveSwampId = ids[12];
         OceanConfig.save();
 
         warmOcean = register(ids[0], "Warm Ocean", 1.0F, false, false);
@@ -90,7 +87,6 @@ public final class AquaBiomes {
         deepOceanBiome = register(ids[9], "Deep Ocean", 0.5F, true, false);
         river = new BiomeGenAquaRiver(ids[10], "River", 0.5F, false);
         frozenRiver = new BiomeGenAquaRiver(ids[11], "Frozen River", 0.0F, true);
-        mangroveSwamp = new BiomeGenMangroveSwamp(ids[12]);
 
         registerOcean(warmOcean, BiomeDictionary.Type.HOT);
         registerOcean(lukewarmOcean, BiomeDictionary.Type.WET);
@@ -104,12 +100,6 @@ public final class AquaBiomes {
         registerOcean(deepOceanBiome);
         registerRiver(river);
         registerRiver(frozenRiver, BiomeDictionary.Type.COLD, BiomeDictionary.Type.SNOWY);
-        BiomeDictionary.registerBiomeType(
-            mangroveSwamp,
-            BiomeDictionary.Type.SWAMP,
-            BiomeDictionary.Type.WET,
-            BiomeDictionary.Type.HOT);
-        mangroveEntry = new BiomeManager.BiomeEntry(mangroveSwamp, 5);
         updateForgeLists();
         OceanModule.LOG.debug("Registered {} modern ocean biomes", ids.length);
     }
@@ -120,10 +110,6 @@ public final class AquaBiomes {
      */
     public static void updateForgeLists() {
         if (!initialised) return;
-        BiomeManager.removeBiome(BiomeManager.BiomeType.WARM, mangroveEntry);
-        if (WetlandsConfig.generateMangroveSwamps) {
-            BiomeManager.addBiome(BiomeManager.BiomeType.WARM, mangroveEntry);
-        }
         for (BiomeGenBase ocean : oceans()) {
             BiomeManager.oceanBiomes.remove(ocean);
             if (OceanConfig.generateOceans) BiomeManager.oceanBiomes.add(ocean);
@@ -146,17 +132,7 @@ public final class AquaBiomes {
         List<BiomeGenBase> own = new ArrayList<>(oceans());
         own.add(river);
         own.add(frozenRiver);
-        own.add(mangroveSwamp);
-        for (BiomeGenBase biome : own) {
-            BiomeGenBase actual = BiomeGenBase.getBiome(biome.biomeID);
-            if (actual != biome) {
-                OceanModule.LOG.error(
-                    "Biome id {} of \"{}\" was taken by \"{}\". Set another id in the Oceans And Caves config.",
-                    biome.biomeID,
-                    biome.biomeName,
-                    actual == null ? null : actual.biomeName);
-            }
-        }
+        for (BiomeGenBase biome : own) BiomeIds.check(OceanModule.LOG, biome);
     }
 
     /**
@@ -235,50 +211,6 @@ public final class AquaBiomes {
         return new BiomeGenAquaOcean(id, name, temperature, deep, frozen);
     }
 
-    private static int[] allocateIds(int[] requested) {
-        int count = requested.length;
-        int[] ids = new int[count];
-        boolean[] used = new boolean[256];
-        for (int i = 0; i < count; i++) {
-            ids[i] = -1;
-            int candidate = requested[i];
-            if (candidate >= 0) {
-                if (candidate < 255 && BiomeGenBase.getBiome(candidate) == null && !used[candidate]) {
-                    ids[i] = candidate;
-                    used[candidate] = true;
-                } else {
-                    OceanModule.LOG.warn(
-                        "Configured biome id {} is invalid or already used; allocating a free id instead.",
-                        candidate);
-                }
-            }
-        }
-        int found = 0;
-        for (int i = 0; i < count; i++) {
-            if (ids[i] >= 0) {
-                found++;
-                continue;
-            }
-            int free = findFreeId(used);
-            if (free < 0) return null;
-            ids[i] = free;
-            used[free] = true;
-            found++;
-        }
-        return found == count ? ids : null;
-    }
-
-    private static int findFreeId(boolean[] used) {
-        // 255 is reserved as a sentinel by 1.7.10 and 128..167 hold the vanilla mutated biomes.
-        int[][] ranges = { { 200, 255 }, { 40, 128 }, { 168, 200 } };
-        for (int[] range : ranges) {
-            for (int id = range[0]; id < range[1]; id++) {
-                if (id < 255 && !used[id] && BiomeGenBase.getBiome(id) == null) return id;
-            }
-        }
-        return -1;
-    }
-
     /** The modern ocean for a value of the {@link GenLayerAquaOceans} climate belt. */
     static BiomeGenBase oceanFor(double climate, boolean deep) {
         if (climate > 0.45D) return deep ? deepWarmOcean : warmOcean;
@@ -316,6 +248,10 @@ public final class AquaBiomes {
 
     public static boolean isAquaRiver(BiomeGenBase biome) {
         return biome != null && (biome == river || biome == frozenRiver);
+    }
+
+    public static void setMangroveSwamp(BiomeGenBase biome) {
+        mangroveSwamp = biome;
     }
 
     public static boolean isMangroveSwamp(BiomeGenBase biome) {

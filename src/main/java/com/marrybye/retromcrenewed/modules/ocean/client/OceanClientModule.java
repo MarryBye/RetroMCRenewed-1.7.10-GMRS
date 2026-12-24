@@ -9,7 +9,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
-import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
+import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
+import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.compat.OptifineHelper;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
@@ -19,9 +20,9 @@ import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
+import com.marrybye.retromcrenewed.modules.ocean.block.BlockTurtleEgg;
 import com.marrybye.retromcrenewed.modules.ocean.block.OceanRenderTypes;
 import com.marrybye.retromcrenewed.modules.ocean.block.TileEntityConduit;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.RenderAquaFish;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.RenderBubbleColumn;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.RenderConduit;
@@ -42,6 +43,7 @@ import com.marrybye.retromcrenewed.modules.ocean.entity.EntityTurtle;
 import com.marrybye.retromcrenewed.modules.ocean.entity.SwimSync;
 import com.marrybye.retromcrenewed.modules.ocean.network.PacketSwimSync;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
+import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -59,11 +61,12 @@ public class OceanClientModule extends OceanModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        BipedAnimations.register(BipedAnimations.Order.USE_ITEM, new TridentAnimation());
         OptifineHelper.init();
         MbUiRegistry
             .register(new OptionScreen(OceanConfig.FILE, UiIcons.WATER_DROP).onSave(OceanClientModule::applyConfig));
         registerRenderers();
-        MinecraftForge.EVENT_BUS.register(new ParticleSprites());
+        for (int meta = 0; meta < 12; meta++) PlacedModels.add(BlockTurtleEgg.modelName(meta));
         MinecraftForge.EVENT_BUS.register(new AirMeterHandler());
         MinecraftForge.EVENT_BUS.register(new FogHandler());
         MinecraftForge.EVENT_BUS.register(new ElderGuardianEffectHandler());

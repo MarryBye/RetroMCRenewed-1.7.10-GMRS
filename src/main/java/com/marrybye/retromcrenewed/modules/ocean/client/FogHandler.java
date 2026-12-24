@@ -19,10 +19,10 @@ import net.minecraftforge.common.BiomeDictionary;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
-import com.marrybye.retromcrenewed.modules.caves.client.SulfurWater;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
+import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
+import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -89,7 +89,7 @@ public class FogHandler {
             int playerX = MathHelper.floor_double(playerEntity.posX);
             int playerZ = MathHelper.floor_double(playerEntity.posZ);
             int eyeY = MathHelper.floor_double(playerEntity.boundingBox.minY + playerEntity.getEyeHeight());
-            int j = SulfurWater.tintFog(
+            int j = WaterTints.tintFog(
                 BiomeWaterFogColors
                     .getWaterFogColorForBiome(playerEntity.worldObj.getBiomeGenForCoords(playerX, playerZ)),
                 playerX,

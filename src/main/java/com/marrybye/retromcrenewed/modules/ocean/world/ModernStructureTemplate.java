@@ -20,8 +20,6 @@ import net.minecraft.nbt.NBTTagList;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.modules.caves.block.BlockSpeleothem;
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
@@ -30,7 +28,7 @@ import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
- * Loads official Minecraft 26.4 GZIP structure {@code .nbt} templates from {@code assets/oceansandcaves/structures/}
+ * Loads official Minecraft 26.4 GZIP structure {@code .nbt} templates from {@code assets/retromcrenewed/structures/}
  * and places them into 1.7.10 chunks with full blockstate rotation, waterlogging, chunk clipping and marker callbacks.
  */
 public final class ModernStructureTemplate {
@@ -268,7 +266,7 @@ public final class ModernStructureTemplate {
         List<String> markerNames = null;
         List<int[]> chestPositions = null;
         List<int[]> magmaPositions = null;
-        List<int[]> spikePositions = null;
+        List<int[]> shapedPositions = null;
 
         // Pass 1: place all solid/structure blocks first so marker callbacks always see the completed blocks beneath.
         for (Entry entry : entries) {
@@ -326,13 +324,12 @@ public final class ModernStructureTemplate {
 
             if (OceanBlockPlacer.setBlockFast(world, wx, wy, wz, mapped.block, mapped.meta)) {
                 touched = true;
-                if (mapped.block == CaveBlocks.sulfurSpike) {
-                    if (spikePositions == null) spikePositions = new ArrayList<>();
-                    spikePositions.add(new int[] { wx, wy, wz });
-                }
-                if ("minecraft:sulfur_spike".equals(state.name) && "true".equals(state.prop("waterlogged", "false"))
-                    && FluidlogManager.enabled()) {
-                    FluidlogManager.setWaterloggedWorldgen(world, wx, wy, wz);
+                if (mapped.block instanceof IStructureShaped) {
+                    if (shapedPositions == null) shapedPositions = new ArrayList<>();
+                    shapedPositions.add(new int[] { wx, wy, wz });
+                    if ("true".equals(state.prop("waterlogged", "false")) && FluidlogManager.enabled()) {
+                        FluidlogManager.setWaterloggedWorldgen(world, wx, wy, wz);
+                    }
                 }
                 if (underwater && wy < seaLevel && FluidlogManager.isFluidloggable(mapped.block)) {
                     FluidlogManager.setWaterloggedWorldgen(world, wx, wy, wz);
@@ -348,7 +345,7 @@ public final class ModernStructureTemplate {
             }
         }
 
-        if (spikePositions != null) shapeSpikes(world, spikePositions);
+        if (shapedPositions != null) shape(world, shapedPositions);
 
         // Pass 1b: populate bubble columns only after all template blocks are placed, so an overwritten magma
         // cell never leaves a stale column behind. Magma creates a downward (drag down) column in 26.4.
@@ -405,8 +402,17 @@ public final class ModernStructureTemplate {
         }
     }
 
+    private static final Map<String, MappedBlock> EXTRA_BLOCKS = new HashMap<>();
+
+    /** Lets another module fill in a block of newer versions, before any structure is placed. */
+    public static void addBlock(String modernName, Block block, int meta) {
+        EXTRA_BLOCKS.put("minecraft:" + modernName, new MappedBlock(block, meta));
+    }
+
     private static MappedBlock mapState(PaletteState st, int rot) {
         String name = st.name;
+        MappedBlock extra = EXTRA_BLOCKS.get(name);
+        if (extra != null) return extra;
         switch (name) {
             // Planks
             case "minecraft:oak_planks":
@@ -503,18 +509,6 @@ public final class ModernStructureTemplate {
                 Block stones = GameRegistry.findBlock(RetroMCRenewed.MODID, "stone");
                 return stones != null ? new MappedBlock(stones, 0) : new MappedBlock(Blocks.hardened_clay, 0);
             }
-            case "minecraft:tuff":
-                return new MappedBlock(CaveBlocks.tuff, 0);
-            case "minecraft:sulfur":
-                return new MappedBlock(CaveBlocks.sulfur, 0);
-            case "minecraft:cinnabar":
-                return new MappedBlock(CaveBlocks.cinnabar, 0);
-            case "minecraft:potent_sulfur":
-                return new MappedBlock(CaveBlocks.potentSulfur, 0);
-            case "minecraft:sulfur_spike":
-                return new MappedBlock(CaveBlocks.sulfurSpike, BlockSpeleothem.UP);
-
-            // Stone / Ruin / Ocean blocks
             case "minecraft:stone_bricks":
                 return new MappedBlock(Blocks.stonebrick, 0);
             case "minecraft:mossy_stone_bricks":
@@ -647,17 +641,12 @@ public final class ModernStructureTemplate {
         return 5; // east
     }
 
-    /**
-     * The templates only hold tips. Modern versions fit the shape of every placed block to its neighbours, from the tip
-     * downwards.
-     */
-    private static void shapeSpikes(World world, List<int[]> spikes) {
-        spikes.sort((a, b) -> b[1] - a[1]);
-        BlockSpeleothem spike = (BlockSpeleothem) CaveBlocks.sulfurSpike;
-        for (int[] pos : spikes) {
-            if (world.getBlock(pos[0], pos[1], pos[2]) != spike) continue;
-            int meta = spike.calculateMeta(world, pos[0], pos[1], pos[2], true, false);
-            world.setBlockMetadataWithNotify(pos[0], pos[1], pos[2], meta, 2);
+    private static void shape(World world, List<int[]> positions) {
+        positions.sort((a, b) -> b[1] - a[1]);
+        for (int[] pos : positions) {
+            if (world.getBlock(pos[0], pos[1], pos[2]) instanceof IStructureShaped block) {
+                block.shapeInStructure(world, pos[0], pos[1], pos[2]);
+            }
         }
     }
 }

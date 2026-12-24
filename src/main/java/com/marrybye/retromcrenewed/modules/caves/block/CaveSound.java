@@ -1,54 +1,33 @@
 package com.marrybye.retromcrenewed.modules.caves.block;
 
-import net.minecraft.block.Block;
+import com.marrybye.retromcrenewed.common.block.ModernSound;
 
-/** 26.4 block sounds: separate events for breaking, stepping and placing. */
-public final class CaveSound extends Block.SoundType {
+/** Sounds of the blocks of the caves. */
+final class CaveSound {
 
-    public static final CaveSound FROGSPAWN = new CaveSound("frogspawn");
-    static final CaveSound AZALEA = new CaveSound("azalea");
-    static final CaveSound FLOWERING_AZALEA = new CaveSound("flowering_azalea");
-    static final CaveSound AZALEA_LEAVES = new CaveSound("azalea_leaves");
-    static final CaveSound BIG_DRIPLEAF = new CaveSound("big_dripleaf");
-    static final CaveSound SMALL_DRIPLEAF = new CaveSound("small_dripleaf");
-    static final CaveSound CAVE_VINES = new CaveSound("cave_vines");
-    static final CaveSound DRIPSTONE_BLOCK = new CaveSound("dripstone_block");
-    static final CaveSound POINTED_DRIPSTONE = new CaveSound("pointed_dripstone");
-    static final CaveSound CALCITE = new CaveSound("calcite");
-    static final CaveSound MOSS = new CaveSound("moss");
-    static final CaveSound MOSS_CARPET = new CaveSound("moss_carpet");
-    static final CaveSound HANGING_ROOTS = new CaveSound("hanging_roots");
-    static final CaveSound ROOTED_DIRT = new CaveSound("rooted_dirt");
-    static final CaveSound SPORE_BLOSSOM = new CaveSound("spore_blossom");
-    static final CaveSound ICICLE = new CaveSound("icicle");
-    static final CaveSound ICE_CRYSTAL = new CaveSound("ice_crystal");
-    static final CaveSound BRITTLE_ICE = new CaveSound("brittle_ice");
-    static final CaveSound SULFUR = new CaveSound("sulfur");
-    static final CaveSound POTENT_SULFUR = new CaveSound("potent_sulfur");
-    static final CaveSound SULFUR_SPIKE = new CaveSound("sulfur_spike");
-    static final CaveSound CINNABAR = new CaveSound("cinnabar");
-    static final CaveSound TUFF = new CaveSound("tuff");
-    static final CaveSound PACKED_ICE = new CaveSound("packed_ice");
+    static final ModernSound AZALEA = new ModernSound("azalea");
+    static final ModernSound FLOWERING_AZALEA = new ModernSound("flowering_azalea");
+    static final ModernSound AZALEA_LEAVES = new ModernSound("azalea_leaves");
+    static final ModernSound BIG_DRIPLEAF = new ModernSound("big_dripleaf");
+    static final ModernSound SMALL_DRIPLEAF = new ModernSound("small_dripleaf");
+    static final ModernSound CAVE_VINES = new ModernSound("cave_vines");
+    static final ModernSound DRIPSTONE_BLOCK = new ModernSound("dripstone_block");
+    static final ModernSound POINTED_DRIPSTONE = new ModernSound("pointed_dripstone");
+    static final ModernSound CALCITE = new ModernSound("calcite");
+    static final ModernSound MOSS = new ModernSound("moss");
+    static final ModernSound MOSS_CARPET = new ModernSound("moss_carpet");
+    static final ModernSound HANGING_ROOTS = new ModernSound("hanging_roots");
+    static final ModernSound ROOTED_DIRT = new ModernSound("rooted_dirt");
+    static final ModernSound SPORE_BLOSSOM = new ModernSound("spore_blossom");
+    static final ModernSound ICICLE = new ModernSound("icicle");
+    static final ModernSound ICE_CRYSTAL = new ModernSound("ice_crystal");
+    static final ModernSound BRITTLE_ICE = new ModernSound("brittle_ice");
+    static final ModernSound SULFUR = new ModernSound("sulfur");
+    static final ModernSound POTENT_SULFUR = new ModernSound("potent_sulfur");
+    static final ModernSound SULFUR_SPIKE = new ModernSound("sulfur_spike");
+    static final ModernSound CINNABAR = new ModernSound("cinnabar");
+    static final ModernSound TUFF = new ModernSound("tuff");
+    static final ModernSound PACKED_ICE = new ModernSound("packed_ice");
 
-    private final String prefix;
-
-    private CaveSound(String name) {
-        super(name, 1.0F, 1.0F);
-        this.prefix = "retromcrenewed:block." + name;
-    }
-
-    @Override
-    public String getBreakSound() {
-        return prefix + ".break";
-    }
-
-    @Override
-    public String getStepResourcePath() {
-        return prefix + ".step";
-    }
-
-    @Override
-    public String func_150496_b() {
-        return prefix + ".place";
-    }
+    private CaveSound() {}
 }

@@ -10,5 +10,5 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 public interface BlockBoundsAccessor {
 
     @Invoker("setBlockBounds")
-    void easyTweaks$setBlockBounds(float minX, float minY, float minZ, float maxX, float maxY, float maxZ);
+    void tweaks$setBlockBounds(float minX, float minY, float minZ, float maxX, float maxY, float maxZ);
 }

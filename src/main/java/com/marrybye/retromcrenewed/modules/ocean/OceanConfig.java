@@ -134,7 +134,7 @@ public final class OceanConfig {
 
     @Option(
         category = "gameplay",
-        comment = "Register Oceans And Caves' magma block (requires a Minecraft restart).",
+        comment = "Register this mod's magma block (requires a Minecraft restart).",
         legacy = "ocean.enableMagmaBlock")
     public static boolean enableMagmaBlock = true;
 

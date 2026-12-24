@@ -36,7 +36,7 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiToggle;
 import com.marrybye.retromcrenewed.common.ui.widget.UiTooltip;
 
 /**
- * Composes the shared configuration screen from dumb MBUI components. The
+ * Composes the shared configuration screen from dumb components. The
  * category list is an accordion tree (parent text buttons expand their
  * indented children), while the right panel shows the selected leaf's options.
  */

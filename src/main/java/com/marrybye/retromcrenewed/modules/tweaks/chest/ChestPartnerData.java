@@ -7,7 +7,7 @@ package com.marrybye.retromcrenewed.modules.tweaks.chest;
  */
 public interface ChestPartnerData {
 
-    int easyTweaks$getPendingPartnerSide();
+    int tweaks$getPendingPartnerSide();
 
-    void easyTweaks$setPendingPartnerSide(int side);
+    void tweaks$setPendingPartnerSide(int side);
 }

@@ -17,7 +17,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 /**
  * Explicit large chest pairing for 1.7.10. Vanilla pairs a chest with every adjacent chest of the same block, which is
- * why the game refuses to place two single chests side by side. EasyTweaks keeps the pairing explicitly in the tile
+ * why the game refuses to place two single chests side by side. This module keeps the pairing explicitly in the tile
  * entity: two chests merge only when they face the same way, sit on the left/right axis and the neighbour is still a
  * single chest. The partner side is saved in NBT and sent to clients through the tile entity description packet, so
  * pairs and adjacent large chests survive chunk reloads and stay in sync.
@@ -388,12 +388,12 @@ public final class ChestRules {
     }
 
     private static int getPendingSide(TileEntityChest chest) {
-        return ((ChestPartnerData) (Object) chest).easyTweaks$getPendingPartnerSide();
+        return ((ChestPartnerData) (Object) chest).tweaks$getPendingPartnerSide();
     }
 
     private static void clearPending(TileEntityChest chest) {
         if (getPendingSide(chest) != SIDE_NONE) {
-            ((ChestPartnerData) (Object) chest).easyTweaks$setPendingPartnerSide(SIDE_NONE);
+            ((ChestPartnerData) (Object) chest).tweaks$setPendingPartnerSide(SIDE_NONE);
         }
     }
 

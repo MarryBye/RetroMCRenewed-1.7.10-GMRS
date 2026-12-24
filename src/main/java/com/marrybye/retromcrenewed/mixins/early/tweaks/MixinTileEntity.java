@@ -18,14 +18,14 @@ import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestPartnerData;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 
 /**
- * Provides the description-packet sync for EasyTweaks chest partners. TileEntityChest does not override the vanilla
+ * Provides the description-packet sync for chest partners. TileEntityChest does not override the vanilla
  * methods, so injecting at the base class keeps the method names correctly remapped in production.
  */
 @Mixin(TileEntity.class)
 public class MixinTileEntity {
 
     @Inject(method = "getDescriptionPacket", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$chestDescription(CallbackInfoReturnable<Packet> cir) {
+    private void tweaks$chestDescription(CallbackInfoReturnable<Packet> cir) {
         if (!((Object) this instanceof TileEntityChest) || !TweaksConfig.isEnabled()
             || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
@@ -40,7 +40,7 @@ public class MixinTileEntity {
     }
 
     @Inject(method = "onDataPacket", at = @At("HEAD"), cancellable = true, remap = false)
-    private void easyTweaks$chestData(NetworkManager net, S35PacketUpdateTileEntity pkt, CallbackInfo ci) {
+    private void tweaks$chestData(NetworkManager net, S35PacketUpdateTileEntity pkt, CallbackInfo ci) {
         if (!((Object) this instanceof TileEntityChest) || !TweaksConfig.isEnabled()
             || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
@@ -52,7 +52,7 @@ public class MixinTileEntity {
         chest.adjacentChestXPos = null;
         chest.adjacentChestZNeg = null;
         chest.adjacentChestZPos = null;
-        ((ChestPartnerData) (Object) chest).easyTweaks$setPendingPartnerSide(side);
+        ((ChestPartnerData) (Object) chest).tweaks$setPendingPartnerSide(side);
         chest.adjacentChestChecked = false;
         if (chest.getWorldObj() != null) {
             ChestRules.refresh(chest);

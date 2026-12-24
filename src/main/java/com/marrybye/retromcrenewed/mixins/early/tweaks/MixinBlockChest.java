@@ -30,11 +30,11 @@ import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 public class MixinBlockChest {
 
     private void applyBounds(float minX, float minY, float minZ, float maxX, float maxY, float maxZ) {
-        ((BlockBoundsAccessor) (Object) this).easyTweaks$setBlockBounds(minX, minY, minZ, maxX, maxY, maxZ);
+        ((BlockBoundsAccessor) (Object) this).tweaks$setBlockBounds(minX, minY, minZ, maxX, maxY, maxZ);
     }
 
     @Inject(method = "canPlaceBlockAt", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$canPlaceBlockAt(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
+    private void tweaks$canPlaceBlockAt(World world, int x, int y, int z, CallbackInfoReturnable<Boolean> cir) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }
@@ -44,7 +44,7 @@ public class MixinBlockChest {
     }
 
     @Inject(method = "onBlockPlacedBy", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn,
+    private void tweaks$onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack itemIn,
         CallbackInfo ci) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
@@ -82,11 +82,11 @@ public class MixinBlockChest {
     }
 
     /**
-     * Vanilla rewrites the metadata of every chest around a newly added one. EasyTweaks keeps valid facings untouched;
+     * Vanilla rewrites the metadata of every chest around a newly added one. This module keeps valid facings untouched;
      * invalid metadata is only oriented when the chest really has no facing yet (world generation and the renderer).
      */
     @Inject(method = "func_149954_e", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$orientChest(World world, int x, int y, int z, CallbackInfo ci) {
+    private void tweaks$orientChest(World world, int x, int y, int z, CallbackInfo ci) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }
@@ -134,7 +134,7 @@ public class MixinBlockChest {
     }
 
     @Inject(method = "setBlockBoundsBasedOnState", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$setBlockBounds(IBlockAccess world, int x, int y, int z, CallbackInfo ci) {
+    private void tweaks$setBlockBounds(IBlockAccess world, int x, int y, int z, CallbackInfo ci) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }
@@ -167,7 +167,7 @@ public class MixinBlockChest {
     }
 
     @Inject(method = "func_149951_m", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$getInventory(World world, int x, int y, int z, CallbackInfoReturnable<IInventory> cir) {
+    private void tweaks$getInventory(World world, int x, int y, int z, CallbackInfoReturnable<IInventory> cir) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }

@@ -17,6 +17,8 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -108,7 +110,7 @@ public class ItemBanner extends ItemBlock {
 
     @Override
     public String getUnlocalizedName(ItemStack stack) {
-        return "item.retromcrenewed.banner." + BannerData.getColorName(BannerData.getBaseColor(stack));
+        return "item.retromcrenewed.banner." + DyeColors.getName(BannerData.getBaseColor(stack));
     }
 
     @Override
@@ -138,7 +140,7 @@ public class ItemBanner extends ItemBlock {
                 EnumChatFormatting.GRAY + StatCollector.translateToLocal(
                     "item.retromcrenewed.banner." + layer.pattern.getAssetName()
                         + "."
-                        + BannerData.getColorName(layer.color)));
+                        + DyeColors.getName(layer.color)));
         }
     }
 

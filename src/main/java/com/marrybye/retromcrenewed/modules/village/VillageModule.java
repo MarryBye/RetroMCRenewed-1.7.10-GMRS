@@ -15,11 +15,13 @@ import com.marrybye.retromcrenewed.modules.village.network.PacketSyncVillagerDat
 import com.marrybye.retromcrenewed.modules.village.network.PacketTotemUsed;
 import com.marrybye.retromcrenewed.modules.village.network.VillageNetwork;
 import com.marrybye.retromcrenewed.modules.village.potion.VillagePotions;
+import com.marrybye.retromcrenewed.modules.village.raid.VillageBell;
 import com.marrybye.retromcrenewed.modules.village.trade.LegacyVillagers;
 import com.marrybye.retromcrenewed.modules.village.trade.ProfessionTrades;
 import com.marrybye.retromcrenewed.modules.village.trade.WorkstationRegistry;
 import com.marrybye.retromcrenewed.modules.village.world.IllagerStructures;
 import com.marrybye.retromcrenewed.modules.village.world.ModernVillage;
+import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityBell;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -53,6 +55,7 @@ public class VillageModule extends Module {
         CrossbowEnchantments.init();
         IllagerStructures.init();
         ModernVillage.init();
+        TileEntityBell.setListener(new VillageBell());
     }
 
     @Override

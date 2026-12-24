@@ -11,8 +11,8 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.caves.block.BlockSpeleothem;
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
 
 /**
  * The endermen of the biomes. Health, damage and temper are those of the vanilla enderman; a hit has an effect, and an
@@ -64,7 +64,7 @@ public abstract class BiomeEnderman extends EntityEnderman {
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     /** Desert: a cloud of sand that blinds. */

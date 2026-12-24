@@ -5,4 +5,9 @@ package com.marrybye.retromcrenewed.modules.waterlogging;
  * volume for it through {@code WaterCellRenderer}.
  */
 public interface IWaterCellBlock {
+
+    /** Whether the cell counts as water itself, like a bubble column. Plants only stand in the water around them. */
+    default boolean isRealWater() {
+        return false;
+    }
 }

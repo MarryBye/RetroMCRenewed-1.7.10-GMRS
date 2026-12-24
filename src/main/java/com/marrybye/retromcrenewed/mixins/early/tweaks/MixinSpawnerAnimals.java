@@ -27,7 +27,7 @@ import cpw.mods.fml.common.eventhandler.Event;
 public class MixinSpawnerAnimals {
 
     @Inject(method = "findChunksForSpawning", at = @At("HEAD"))
-    private void easyTweaks$beginPass(WorldServer world, boolean hostile, boolean peaceful, boolean animals,
+    private void tweaks$beginPass(WorldServer world, boolean hostile, boolean peaceful, boolean animals,
         CallbackInfoReturnable<Integer> cir) {
         if (TweaksConfig.isModernMobCap()) MobCap.beginPass(world);
     }
@@ -39,7 +39,7 @@ public class MixinSpawnerAnimals {
             value = "INVOKE",
             target = "Lnet/minecraft/world/WorldServer;countEntities(Lnet/minecraft/entity/EnumCreatureType;Z)I",
             remap = false))
-    private int easyTweaks$countMobs(WorldServer world, EnumCreatureType type, boolean forSpawnCount,
+    private int tweaks$countMobs(WorldServer world, EnumCreatureType type, boolean forSpawnCount,
         Operation<Integer> original) {
         return TweaksConfig.isModernMobCap() ? MobCap.countInWorld(world, type)
             : original.call(world, type, forSpawnCount);
@@ -50,7 +50,7 @@ public class MixinSpawnerAnimals {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/SpawnerAnimals;canCreatureTypeSpawnAtLocation(Lnet/minecraft/entity/EnumCreatureType;Lnet/minecraft/world/World;III)Z"))
-    private boolean easyTweaks$checkMobCap(EnumCreatureType type, World world, int x, int y, int z,
+    private boolean tweaks$checkMobCap(EnumCreatureType type, World world, int x, int y, int z,
         Operation<Boolean> original) {
         if (TweaksConfig.isModernMobCap()) {
             if (!MobCap.canSpawn(world, type, x + 0.5D, z + 0.5D)) return false;
@@ -66,7 +66,7 @@ public class MixinSpawnerAnimals {
             value = "INVOKE",
             target = "Lnet/minecraftforge/event/ForgeEventFactory;canEntitySpawn(Lnet/minecraft/entity/EntityLiving;Lnet/minecraft/world/World;FFF)Lcpw/mods/fml/common/eventhandler/Event$Result;",
             remap = false))
-    private Event.Result easyTweaks$checkHostileMob(EntityLiving mob, World world, float x, float y, float z,
+    private Event.Result tweaks$checkHostileMob(EntityLiving mob, World world, float x, float y, float z,
         Operation<Event.Result> original) {
         if (TweaksConfig.isModernMobCap() && !MobCap.canSpawn(world, mob, x, z)
             || TweaksConfig.isFairMobShare() && !MobCap.hasFairShare(world, mob, x, y, z)) return Event.Result.DENY;

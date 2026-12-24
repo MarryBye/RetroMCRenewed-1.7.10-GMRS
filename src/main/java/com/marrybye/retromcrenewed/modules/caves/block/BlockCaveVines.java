@@ -13,13 +13,14 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.modules.caves.CaveItems;
 
 /**
  * Cave vines with glow berries. Bit 0 of the metadata is the berries. The other three bits are the age of the tip:
  * 26.4 counts 25 steps, eight fit here, so a new tip only sometimes gets older and the vines grow equally long.
  */
-public class BlockCaveVines extends BlockCaveModel implements IGrowable {
+public class BlockCaveVines extends BlockPlacedModel implements IGrowable {
 
     public static final int BERRIES = 1;
     private static final int MAX_AGE = 7;

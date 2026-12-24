@@ -24,7 +24,7 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.enchantment.EnchantmentTrailblazer;
-import com.marrybye.retromcrenewed.mixins.early.weather.AccessorEntityLivingBase;
+import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingBaseAccessor;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 import com.marrybye.retromcrenewed.modules.weather.item.SnowItems;
 
@@ -152,7 +152,7 @@ public class BlockPowderSnow extends Block {
             living.motionZ *= horizontal;
             living.motionY *= movesEasily ? 0.9D : 0.6D;
             if (living.motionY < CLIMB_SPEED && canWalkOnPowderSnow(living)
-                && ((AccessorEntityLivingBase) living).weather$isJumping()) {
+                && ((EntityLivingBaseAccessor) living).retro$isJumping()) {
                 living.motionY = CLIMB_SPEED;
             }
         }

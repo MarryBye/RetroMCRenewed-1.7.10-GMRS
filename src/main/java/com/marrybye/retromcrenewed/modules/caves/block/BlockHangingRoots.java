@@ -9,8 +9,10 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+
 /** Hanging roots: dropped only by shears. */
-public class BlockHangingRoots extends BlockCaveModel implements IShearable {
+public class BlockHangingRoots extends BlockPlacedModel implements IShearable {
 
     public BlockHangingRoots() {
         super(CaveMaterial.WATER_PLANT, "hanging_roots", "hanging_roots");

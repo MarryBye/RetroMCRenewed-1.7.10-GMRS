@@ -15,7 +15,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.SoilRules;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 /**
- * Extends {@link Block#canSustainPlant} for the two modern plant tags EasyTweaks supports, using the real soil
+ * Extends {@link Block#canSustainPlant} for the two supported modern plant tags, using the real soil
  * metadata at the queried position. Plains plants (flowers, saplings, tall grass, double plants) accept mycelium and
  * OreDictionary dirt/grass soils; Beach plants (sugar cane) also accept them when adjacent water is present. Other
  * plant types keep vanilla rules.
@@ -24,7 +24,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 public class MixinBlock {
 
     @Inject(method = "canSustainPlant", at = @At("RETURN"), cancellable = true, remap = false)
-    private void easyTweaks$allowSoils(IBlockAccess world, int x, int y, int z, ForgeDirection direction,
+    private void tweaks$allowSoils(IBlockAccess world, int x, int y, int z, ForgeDirection direction,
         IPlantable plantable, CallbackInfoReturnable<Boolean> cir) {
         if (cir.getReturnValue() || !TweaksConfig.isEnabled()) {
             return;

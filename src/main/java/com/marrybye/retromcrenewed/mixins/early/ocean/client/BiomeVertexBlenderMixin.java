@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.Coerce;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.caves.client.SulfurWater;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
+import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
 
 /**
  * Angelica answers {@code colorMultiplier} of water from its own biome blend and colours every vertex again later. Only
@@ -29,7 +29,7 @@ public class BiomeVertexBlenderMixin {
     private static void aqua$keepOwnWaterColor(IBlockAccess world, @Coerce Object type, int x, int y, int z,
         CallbackInfoReturnable<Long> cir) {
         if (!"WATER".equals(((Enum<?>) type).name())) return;
-        if (!OceanConfig.newWaterColors || SulfurWater.isTinted(x, y, z)) {
+        if (!OceanConfig.newWaterColors || WaterTints.isTinted(x, y, z)) {
             cir.setReturnValue(aqua$NOT_BLENDED);
         }
     }

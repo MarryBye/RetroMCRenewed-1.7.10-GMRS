@@ -3,9 +3,11 @@ package com.marrybye.retromcrenewed.modules.ocean.world;
 import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.BitSet;
+import java.util.Collections;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
@@ -20,7 +22,6 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.chunk.storage.ExtendedBlockStorage;
 
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
@@ -39,6 +40,8 @@ import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
  * in plain static collections.
  */
 public final class OceanBlockPlacer {
+
+    private static final Set<Block> BARE_FLOOR = Collections.newSetFromMap(new IdentityHashMap<>());
 
     private static final Map<Chunk, BitSet> TOUCHED_COLUMNS = new IdentityHashMap<>();
     private static final List<int[]> EMITTERS = new ArrayList<>();
@@ -102,9 +105,13 @@ public final class OceanBlockPlacer {
         return -1;
     }
 
-    /** Nothing grows on the sulfur around the vents of the sea floor. */
-    public static boolean isSulfurFloor(Block block) {
-        return block == CaveBlocks.sulfur || block == CaveBlocks.cinnabar || block == CaveBlocks.potentSulfur;
+    /** Nothing grows on these blocks of the sea floor, such as the sulfur around its vents. */
+    public static void addBareFloor(Block... blocks) {
+        Collections.addAll(BARE_FLOOR, blocks);
+    }
+
+    public static boolean isBareFloor(Block block) {
+        return BARE_FLOOR.contains(block);
     }
 
     /**

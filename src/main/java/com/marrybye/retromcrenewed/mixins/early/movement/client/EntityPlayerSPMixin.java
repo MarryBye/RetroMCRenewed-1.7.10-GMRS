@@ -29,9 +29,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.Pose;
-import com.marrybye.retromcrenewed.modules.movement.client.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.util.AxisAlignedBBSpliterator;
 import com.marrybye.retromcrenewed.modules.movement.util.MovementInputStorage;
 import com.mojang.authlib.GameProfile;

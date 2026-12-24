@@ -9,8 +9,6 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.marrybye.retromcrenewed.modules.village.entity.RaiderData;
-import com.marrybye.retromcrenewed.modules.village.raid.VillageRaids;
 import com.marrybye.retromcrenewed.modules.workstations.network.WorkstationsNetwork;
 
 /** 26.4 BellBlockEntity: a ringing bell makes nearby raiders glow and warns the villagers. */
@@ -25,6 +23,8 @@ public class TileEntityBell extends TileEntity {
     private static final double HIGHLIGHT_RADIUS = 48.0D;
     private static final int PARTICLE_COLOR = 16700985;
 
+    private static BellListener listener;
+
     private boolean powered;
     private long lastRing = -1L;
     private int ticks;
@@ -33,6 +33,10 @@ public class TileEntityBell extends TileEntity {
     private boolean resonating;
     private int resonationTicks;
     private List<EntityLivingBase> nearby = new ArrayList<EntityLivingBase>();
+
+    public static void setListener(BellListener bellListener) {
+        listener = bellListener;
+    }
 
     /** @return whether a redstone signal has just arrived */
     boolean updatePower(boolean signal) {
@@ -70,7 +74,9 @@ public class TileEntityBell extends TileEntity {
             return super.receiveClientEvent(id, value);
         }
         this.findNearbyEntities();
-        VillageRaids.alarm(this.worldObj, this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D);
+        if (listener != null) {
+            listener.onRing(this.worldObj, this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D);
+        }
         this.resonationTicks = 0;
         this.swing = ForgeDirection.getOrientation(value);
         this.ticks = 0;
@@ -130,7 +136,7 @@ public class TileEntityBell extends TileEntity {
     }
 
     private boolean isRaiderWithin(EntityLivingBase entity, double radius) {
-        return entity.isEntityAlive() && RaiderData.isRaider(entity) && this.isWithin(entity, radius);
+        return listener != null && entity.isEntityAlive() && listener.isRaider(entity) && this.isWithin(entity, radius);
     }
 
     private boolean areRaidersNearby() {

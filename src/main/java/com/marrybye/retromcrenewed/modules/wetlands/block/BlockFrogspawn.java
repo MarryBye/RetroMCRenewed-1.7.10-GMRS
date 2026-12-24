@@ -8,12 +8,12 @@ import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.caves.block.BlockCaveModel;
-import com.marrybye.retromcrenewed.modules.caves.block.CaveSound;
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityTadpole;
 
 /** 26.4 {@code FrogspawnBlock}: lies on still water until the tadpoles hatch. */
-public class BlockFrogspawn extends BlockCaveModel {
+public class BlockFrogspawn extends BlockPlacedModel {
 
     private static final int MIN_HATCH_TICKS = 3600;
     private static final int MAX_HATCH_TICKS = 12000;
@@ -21,7 +21,7 @@ public class BlockFrogspawn extends BlockCaveModel {
     public BlockFrogspawn() {
         super(Material.plants, "frogspawn", "frogspawn");
         setHardness(0.0F);
-        setStepSound(CaveSound.FROGSPAWN);
+        setStepSound(new ModernSound("frogspawn"));
         setPixelBounds(16.0D, 0.0D, 1.5D);
     }
 

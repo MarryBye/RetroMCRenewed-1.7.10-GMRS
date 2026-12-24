@@ -65,7 +65,7 @@ public class WorldGenMangroveTree extends WorldGenAbstractTree {
 
     /** Generates mangrove trees, hanging decorators, seagrass and lily pads inside one loaded chunk. */
     public static void generateChunk(World world, Random random, int chunkX, int chunkZ) {
-        if (AquaBiomes.mangroveSwamp == null) return;
+        if (WetlandBiomes.mangroveSwamp == null) return;
         // Roots and branches reach about eight blocks, so trees start in the middle of the four loaded chunks.
         int baseX = (chunkX << 4) + 8;
         int baseZ = (chunkZ << 4) + 8;

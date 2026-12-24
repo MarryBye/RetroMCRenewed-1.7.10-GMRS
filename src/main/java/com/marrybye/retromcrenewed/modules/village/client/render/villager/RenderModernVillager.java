@@ -1,13 +1,18 @@
 package com.marrybye.retromcrenewed.modules.village.client.render.villager;
 
+import java.util.function.Function;
+
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderVillager;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.util.ResourceLocation;
 
+import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
-import com.marrybye.retromcrenewed.modules.village.trade.VillagerDataIEEP;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
 
 import cpw.mods.fml.relauncher.Side;
@@ -23,11 +28,25 @@ public class RenderModernVillager extends RenderVillager {
 
     private final Render previousRenderer;
     private final ModelVillagerOutfit outfitModel = new ModelVillagerOutfit();
+    private final TextureLayers<EntityVillager> layers = new TextureLayers<EntityVillager>()
+        .add(
+            outfit(villager -> VillagerTextureResolver.getBiomeTexture(getBiome(villager))).prepare(
+                villager -> this.outfitModel.setHatVisible(
+                    VillagerTextureResolver.isBiomeHatVisible(getBiome(villager), getProfession(villager)))))
+        .add(
+            outfit(
+                villager -> getProfession(villager) == VillagerProfession.NONE ? null
+                    : VillagerTextureResolver.getProfessionTexture(getProfession(villager))))
+        .add(
+            outfit(
+                villager -> getProfession(villager).isRealProfession() ? VillagerTextureResolver.getLevelTexture(
+                    VillagerTradeManager.getData(villager)
+                        .getLevel())
+                    : null));
 
     public RenderModernVillager(Render previousRenderer) {
         super();
         this.previousRenderer = previousRenderer;
-        this.setRenderPassModel(this.outfitModel);
     }
 
     private static boolean usesModernRenderer(EntityVillager villager) {
@@ -62,36 +81,29 @@ public class RenderModernVillager extends RenderVillager {
     }
 
     @Override
-    protected int shouldRenderPass(EntityVillager villager, int pass, float partialTicks) {
-        if (!usesModernRenderer(villager)) {
-            return -1;
-        }
-        VillagerDataIEEP data = VillagerTradeManager.getData(villager);
-        VillagerProfession profession = villager.isChild() ? VillagerProfession.NONE : data.getProfession();
-        this.outfitModel
-            .setHatVisible(pass != 0 || VillagerTextureResolver.isBiomeHatVisible(data.getBiomeType(), profession));
-        if (pass == 0) {
-            this.bindTexture(VillagerTextureResolver.getBiomeTexture(data.getBiomeType()));
-            return 1;
-        }
-        if (pass == 1) {
-            if (profession == VillagerProfession.NONE) {
-                return -1;
-            }
-            ResourceLocation texture = VillagerTextureResolver.getProfessionTexture(profession);
-            if (texture == null) {
-                return -1;
-            }
-            this.bindTexture(texture);
-            return 1;
-        }
-        if (pass == 2) {
-            if (!profession.isRealProfession()) {
-                return -1;
-            }
-            this.bindTexture(VillagerTextureResolver.getLevelTexture(data.getLevel()));
-            return 1;
-        }
-        return -1;
+    protected void renderModel(EntityLivingBase entity, float limbSwing, float limbAmount, float age, float headYaw,
+        float headPitch, float scale) {
+        super.renderModel(entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
+        EntityVillager villager = (EntityVillager) entity;
+        if (!usesModernRenderer(villager)) return;
+        this.layers.render(this.mainModel, villager, limbSwing, limbAmount, age, headYaw, headPitch, scale);
+    }
+
+    private TextureLayer<EntityVillager> outfit(Function<EntityVillager, ResourceLocation> texture) {
+        return TextureLayer.of(texture)
+            .model(this.outfitModel)
+            .prepare(villager -> this.outfitModel.setHatVisible(true));
+    }
+
+    private static VillagerBiomeType getBiome(EntityVillager villager) {
+        return VillagerTradeManager.getData(villager)
+            .getBiomeType();
+    }
+
+    /** Children wear no work clothes. */
+    private static VillagerProfession getProfession(EntityVillager villager) {
+        return villager.isChild() ? VillagerProfession.NONE
+            : VillagerTradeManager.getData(villager)
+                .getProfession();
     }
 }

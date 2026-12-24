@@ -16,7 +16,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * 26.4 natural spawn places of squid: only oceans and rivers, at most 13 blocks below sea level. Mob spawner blocks and
- * spawn eggs are not affected. How many squid may gather is up to the mob cap, which EasyTweaks repairs for all mobs.
+ * spawn eggs are not affected. How many squid may gather is up to the mob cap, which the tweaks module repairs for all
+ * mobs.
  */
 public final class SquidSpawnRules {
 

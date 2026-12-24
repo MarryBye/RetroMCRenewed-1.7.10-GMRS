@@ -5,8 +5,6 @@ import net.minecraft.block.material.Material;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
-
 /**
  * Small helpers shared by the ocean content and the fluid logging system.
  */
@@ -23,7 +21,7 @@ public final class WaterHelper {
     public static boolean isRealWater(IBlockAccess world, int x, int y, int z) {
         Block block = world.getBlock(x, y, z);
         if (block.getMaterial() == Material.water) {
-            return !(block instanceof IWaterCellBlock) || block instanceof BlockBubbleColumn;
+            return !(block instanceof IWaterCellBlock cell) || cell.isRealWater();
         }
         return world instanceof World && FluidlogManager.isWaterlogged((World) world, x, y, z);
     }

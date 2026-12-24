@@ -13,10 +13,10 @@ import net.minecraft.world.Explosion;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.caves.block.BlockSpeleothem;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.caves.world.CaveVegetation;
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
 
 /** The creepers of the biomes: their explosion leaves something behind. */
 public abstract class BiomeCreeper extends EntityCreeper {
@@ -36,7 +36,7 @@ public abstract class BiomeCreeper extends EntityCreeper {
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     /** Desert: a cloud of sand. */

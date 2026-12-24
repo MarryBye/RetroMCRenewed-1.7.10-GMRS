@@ -35,7 +35,7 @@ public final class WorldGenKelp {
 
             Block below = OceanBlockPlacer.getBlockLoaded(world, x, floor, z);
             if (below == null || !below.isOpaqueCube()
-                || OceanBlockPlacer.isSulfurFloor(below)
+                || OceanBlockPlacer.isBareFloor(below)
                 || BlockBubbleColumn.isBubbleDownSource(below)
                 || below == Blocks.ice) {
                 continue;

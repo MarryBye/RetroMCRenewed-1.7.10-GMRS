@@ -5,10 +5,10 @@ import java.util.Arrays;
 import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.ShapelessRecipes;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.combat.item.ItemShield;
@@ -19,7 +19,6 @@ import com.marrybye.retromcrenewed.modules.combat.item.ItemShield;
  */
 public class RecipeShieldDecorate extends ShapelessRecipes {
 
-    private static final String TAG = "BlockEntityTag";
     private static final int EXAMPLE_COLOR = 14;
 
     public RecipeShieldDecorate() {
@@ -32,9 +31,7 @@ public class RecipeShieldDecorate extends ShapelessRecipes {
 
     private static ItemStack example() {
         ItemStack shield = new ItemStack(CombatModule.shield);
-        NBTTagCompound pattern = new NBTTagCompound();
-        pattern.setInteger("Base", EXAMPLE_COLOR);
-        shield.setTagInfo(TAG, pattern);
+        BannerData.decorate(shield, new ItemStack(Banners.getItem(), 1, EXAMPLE_COLOR));
         return shield;
     }
 
@@ -54,12 +51,11 @@ public class RecipeShieldDecorate extends ShapelessRecipes {
                     return false;
                 }
                 // Shield can only be decorated if it doesn't already have a pattern
-                if (stack.hasTagCompound() && stack.getTagCompound()
-                    .hasKey(TAG)) {
+                if (BannerData.isDecorated(stack)) {
                     return false;
                 }
                 shield = stack;
-            } else if (isBanner(stack)) {
+            } else if (BannerData.isBanner(stack)) {
                 if (banner != null) {
                     return false;
                 }
@@ -70,10 +66,6 @@ public class RecipeShieldDecorate extends ShapelessRecipes {
         }
 
         return shield != null && banner != null;
-    }
-
-    private static boolean isBanner(ItemStack stack) {
-        return stack.getItem() == Banners.getItem();
     }
 
     @Override
@@ -88,7 +80,7 @@ public class RecipeShieldDecorate extends ShapelessRecipes {
             }
             if (stack.getItem() instanceof ItemShield) {
                 shield = stack;
-            } else if (isBanner(stack)) {
+            } else if (BannerData.isBanner(stack)) {
                 banner = stack;
             }
         }
@@ -100,27 +92,7 @@ public class RecipeShieldDecorate extends ShapelessRecipes {
         ItemStack result = shield.copy();
         result.stackSize = 1;
 
-        NBTTagCompound tag = result.getTagCompound();
-        if (tag == null) {
-            tag = new NBTTagCompound();
-            result.setTagCompound(tag);
-        }
-
-        if (banner.hasTagCompound() && banner.getTagCompound()
-            .hasKey(TAG)) {
-            NBTTagCompound blockEntityTag = (NBTTagCompound) banner.getTagCompound()
-                .getCompoundTag(TAG)
-                .copy();
-            if (!blockEntityTag.hasKey("Base")) {
-                blockEntityTag.setInteger("Base", banner.getItemDamage() & 15);
-            }
-            tag.setTag(TAG, blockEntityTag);
-        } else {
-            NBTTagCompound blockEntityTag = new NBTTagCompound();
-            blockEntityTag.setInteger("Base", banner.getItemDamage() & 15);
-            tag.setTag(TAG, blockEntityTag);
-        }
-
+        BannerData.decorate(result, banner);
         return result;
     }
 

@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
+import com.marrybye.retromcrenewed.modules.waterlogging.BlockChangeListener;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogData;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
@@ -56,13 +55,7 @@ public class WorldMixin {
         // air (broken), substitute water BEFORE Blocks.air is ever written to the chunk on either client or server.
         // This eliminates the 1-tick air flicker completely, preserves breakBlock() cleanup, and lets bubble columns
         // reform seamlessly when soul sand or magma sits below.
-        int previousWaterCellLevel = previous != null
-            ? (previous == OceanBlocks.bubbleColumn ? 0
-                : (previous.getMaterial() == Material.water
-                    ? (previous instanceof IWaterCellBlock ? 0
-                        : (previous instanceof net.minecraft.block.BlockLiquid ? previousMeta & 15 : 0))
-                    : -1))
-            : -1;
+        int previousWaterCellLevel = previous != null ? aqua$waterCellLevel(previous, previousMeta) : -1;
         if (block != null && block.getMaterial() == Material.air
             && previous != null
             && previous != block
@@ -138,13 +131,7 @@ public class WorldMixin {
             return;
         }
         if (block == null) return;
-        int previousWaterCellLevel = previous != null
-            ? (previous == OceanBlocks.bubbleColumn ? 0
-                : (previous.getMaterial() == Material.water
-                    ? (previous instanceof IWaterCellBlock ? 0
-                        : (previous instanceof net.minecraft.block.BlockLiquid ? previousMeta & 15 : 0))
-                    : -1))
-            : -1;
+        int previousWaterCellLevel = previous != null ? aqua$waterCellLevel(previous, previousMeta) : -1;
 
         if (previous != null && previous != block) {
             if (wasWaterlogged) {
@@ -167,24 +154,15 @@ public class WorldMixin {
         }
         if (world.isRemote) return;
 
-        if (!BlockBubbleColumn.isEnabled()) return;
-        if (block == OceanBlocks.bubbleColumn) return;
+        BlockChangeListener listener = FluidlogManager.getBlockChangeListener();
+        if (listener != null) listener.onBlockChanged(world, x, y, z, previous, block, meta);
+    }
 
-        boolean sourceChanged = BlockBubbleColumn.isBubbleUpSource(block) || BlockBubbleColumn.isBubbleDownSource(block)
-            || BlockBubbleColumn.isBubbleUpSource(previous)
-            || BlockBubbleColumn.isBubbleDownSource(previous);
-        if (sourceChanged) {
-            BlockBubbleColumn.updateColumn(world, x, y + 1, z);
-        } else if ((block == Blocks.water || block == Blocks.flowing_water) && meta == 0 && y > 0) {
-            Block below = world.getBlock(x, y - 1, z);
-            if (below == OceanBlocks.bubbleColumn || BlockBubbleColumn.isBubbleUpSource(below)
-                || BlockBubbleColumn.isBubbleDownSource(below)) {
-                BlockBubbleColumn.updateColumn(world, x, y, z);
-            }
-        } else if (previous == OceanBlocks.bubbleColumn) {
-            // Column was interrupted (e.g. solid block placed inside it); update the cells above it.
-            BlockBubbleColumn.updateColumn(world, x, y + 1, z);
-        }
+    /** Level of the water that fills the cell of a block by itself, or -1. */
+    @Unique
+    private static int aqua$waterCellLevel(Block block, int meta) {
+        if (block.getMaterial() != Material.water) return -1;
+        return block instanceof net.minecraft.block.BlockLiquid ? meta & 15 : 0;
     }
 
     private static boolean aqua$hasWaterNeighbour(World world, int x, int y, int z) {

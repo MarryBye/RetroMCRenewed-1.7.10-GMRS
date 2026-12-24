@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.entity.Entity;
 
-import com.marrybye.retromcrenewed.modules.caves.client.render.RenderSulfurSlime;
 import com.marrybye.retromcrenewed.modules.mobs.MobItems;
 import com.marrybye.retromcrenewed.modules.mobs.client.model.ModelBogged;
 import com.marrybye.retromcrenewed.modules.mobs.client.model.ModelFrostbite;

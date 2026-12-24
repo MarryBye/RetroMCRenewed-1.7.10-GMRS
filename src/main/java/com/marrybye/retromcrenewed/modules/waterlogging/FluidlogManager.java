@@ -64,8 +64,6 @@ import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.MapStorage;
 
 import com.marrybye.retromcrenewed.mixins.early.waterlogging.ChunkCacheAccessor;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockConduit;
-import com.marrybye.retromcrenewed.modules.waterlogging.client.FluidlogClientAccess;
 import com.marrybye.retromcrenewed.modules.waterlogging.network.PacketFluidlog;
 import com.marrybye.retromcrenewed.modules.waterlogging.network.WaterloggingNetwork;
 
@@ -87,7 +85,18 @@ public final class FluidlogManager {
     private static volatile DataRef lastClient;
     private static volatile boolean extrasParsed;
 
+    private static BlockChangeListener blockChangeListener;
+
     private FluidlogManager() {}
+
+    /** Bubble columns depend on the blocks below them, see {@code BlockBubbleColumn}. */
+    public static void setBlockChangeListener(BlockChangeListener listener) {
+        blockChangeListener = listener;
+    }
+
+    public static BlockChangeListener getBlockChangeListener() {
+        return blockChangeListener;
+    }
 
     public static void resetExtras() {
         extrasParsed = false;
@@ -169,7 +178,12 @@ public final class FluidlogManager {
             || !fml.getEffectiveSide()
                 .isClient())
             return -1;
-        return getWaterLevel(FluidlogClientAccess.getWorld(), x, y, z);
+        return getWaterLevel(
+            WaterloggingModule.get()
+                .getClientWorld(),
+            x,
+            y,
+            z);
     }
 
     private static World worldFrom(IBlockAccess access) {
@@ -538,7 +552,7 @@ public final class FluidlogManager {
             || block instanceof BlockPistonBase
             || block instanceof BlockPistonExtension
             || block instanceof BlockPistonMoving
-            || block instanceof BlockConduit) return true;
+            || block instanceof IWaterloggable) return true;
         if (block == Blocks.iron_bars || block == Blocks.chest
             || block == Blocks.trapped_chest
             || block == Blocks.enchanting_table

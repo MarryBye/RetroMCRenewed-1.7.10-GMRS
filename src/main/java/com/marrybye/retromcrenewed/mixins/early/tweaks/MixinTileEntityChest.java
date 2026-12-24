@@ -15,27 +15,27 @@ import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestPartnerData;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 
 /**
- * Keeps the explicit EasyTweaks chest pair in tile entity state: persists the partner side in NBT, sends it to clients
+ * Keeps the explicit chest pair in tile entity state: persists the partner side in NBT, sends it to clients
  * through the tile entity description packet and replaces the vanilla "pair with every adjacent chest" check.
  */
 @Mixin(TileEntityChest.class)
 public class MixinTileEntityChest implements ChestPartnerData {
 
     @Unique
-    private int easyTweaks$pendingPartnerSide;
+    private int tweaks$pendingPartnerSide;
 
     @Override
-    public int easyTweaks$getPendingPartnerSide() {
-        return easyTweaks$pendingPartnerSide;
+    public int tweaks$getPendingPartnerSide() {
+        return tweaks$pendingPartnerSide;
     }
 
     @Override
-    public void easyTweaks$setPendingPartnerSide(int side) {
-        easyTweaks$pendingPartnerSide = side;
+    public void tweaks$setPendingPartnerSide(int side) {
+        tweaks$pendingPartnerSide = side;
     }
 
     @Inject(method = "checkForAdjacentChests", at = @At("HEAD"), cancellable = true)
-    private void easyTweaks$refresh(CallbackInfo ci) {
+    private void tweaks$refresh(CallbackInfo ci) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }
@@ -55,7 +55,7 @@ public class MixinTileEntityChest implements ChestPartnerData {
     }
 
     @Inject(method = "writeToNBT", at = @At("TAIL"))
-    private void easyTweaks$writePartner(NBTTagCompound tag, CallbackInfo ci) {
+    private void tweaks$writePartner(NBTTagCompound tag, CallbackInfo ci) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }
@@ -67,7 +67,7 @@ public class MixinTileEntityChest implements ChestPartnerData {
     }
 
     @Inject(method = "readFromNBT", at = @At("TAIL"))
-    private void easyTweaks$readPartner(NBTTagCompound tag, CallbackInfo ci) {
+    private void tweaks$readPartner(NBTTagCompound tag, CallbackInfo ci) {
         if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
             return;
         }
@@ -76,8 +76,7 @@ public class MixinTileEntityChest implements ChestPartnerData {
         chest.adjacentChestXPos = null;
         chest.adjacentChestZNeg = null;
         chest.adjacentChestZPos = null;
-        easyTweaks$pendingPartnerSide = tag.hasKey("EasyTweaksPartnerSide") ? tag.getInteger("EasyTweaksPartnerSide")
-            : 0;
+        tweaks$pendingPartnerSide = tag.hasKey("EasyTweaksPartnerSide") ? tag.getInteger("EasyTweaksPartnerSide") : 0;
         chest.adjacentChestChecked = false;
     }
 }

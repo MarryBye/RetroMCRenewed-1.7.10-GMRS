@@ -14,7 +14,7 @@ import org.lwjgl.opengl.GL11;
 /**
  * Expandable category tree: clicking a parent text button expands or collapses
  * its children indented underneath it. This is the shared replacement for
- * dropdown and select controls in MBUI menus.
+ * dropdown and select controls in this library menus.
  */
 public final class UiAccordion extends UiComponent {
 

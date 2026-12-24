@@ -4,7 +4,7 @@ package com.marrybye.retromcrenewed.common.ui.widget;
  * Ready-made monochrome white icon pack for buttons and category menus. Every
  * icon is a 16x16 silhouette derived from Google's Material Icons (Apache
  * License 2.0); resource packs can override every file under
- * {@code assets/mbui/textures/gui/icons/}.
+ * {@code assets/retromcrenewed/textures/gui/icons/}.
  */
 public final class UiIcons {
 

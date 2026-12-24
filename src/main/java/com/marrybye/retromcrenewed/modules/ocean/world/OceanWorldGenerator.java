@@ -4,14 +4,9 @@ import java.util.Random;
 
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.chunk.IChunkProvider;
 
-import com.marrybye.retromcrenewed.modules.caves.world.CaveFeatures;
+import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandsConfig;
-import com.marrybye.retromcrenewed.modules.wetlands.world.WorldGenMangroveTree;
-
-import cpw.mods.fml.common.IWorldGenerator;
 
 /**
  * Dispatches Minecraft 26.4 ocean features and structures strictly per-biome without cascading chunk generation:
@@ -24,31 +19,26 @@ import cpw.mods.fml.common.IWorldGenerator;
  * the ice peaks belong to the terrain, see {@link FrozenOceanSurface}</li>
  * </ul>
  */
-public class OceanWorldGenerator implements IWorldGenerator {
+public final class OceanWorldGenerator {
+
+    private OceanWorldGenerator() {}
 
     public static void init() {
-        cpw.mods.fml.common.registry.GameRegistry.registerWorldGenerator(new OceanWorldGenerator(), 0);
+        WorldFeatures.add(
+            WorldFeatures.Stage.BIOMES,
+            (world, random, chunkX, chunkZ) -> OceanBiomeEvents.replaceVanillaBiomes(world, chunkX, chunkZ));
+        WorldFeatures.add(WorldFeatures.Stage.OCEAN, OceanWorldGenerator::generate);
+        WorldFeatures.add(WorldFeatures.Stage.FINISH, (world, random, chunkX, chunkZ) -> {
+            OceanBlockPlacer.startFlowIntoCaves(world, chunkX, chunkZ);
+            OceanBlockPlacer.flushLight(world);
+        });
     }
 
-    @Override
-    public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider chunkGenerator,
-        IChunkProvider chunkProvider) {
-        if (world.provider.dimensionId != 0) return;
-        OceanBiomeEvents.replaceVanillaBiomes(world, chunkX, chunkZ);
-        CaveFeatures.generate(world, random, chunkX, chunkZ);
-        generateFeatures(random, chunkX, chunkZ, world);
-        OceanBlockPlacer.startFlowIntoCaves(world, chunkX, chunkZ);
-        OceanBlockPlacer.flushLight(world);
-    }
-
-    private static void generateFeatures(Random random, int chunkX, int chunkZ, World world) {
+    private static void generate(World world, Random random, int chunkX, int chunkZ) {
         int centerX = chunkX * 16 + 8;
         int centerZ = chunkZ * 16 + 8;
         long seed = world.getSeed();
         BiomeGenBase biome = world.getBiomeGenForCoords(centerX, centerZ);
-        if (WetlandsConfig.generateMangroveSwamps) {
-            WorldGenMangroveTree.generateChunk(world, random, chunkX, chunkZ);
-        }
         if (!OceanConfig.generateOceans) return;
         boolean isOcean = AquaBiomes.isOcean(biome);
         boolean deepOcean = AquaBiomes.isDeep(biome);

@@ -14,11 +14,13 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+
 /**
  * Big dripleaf: carries an entity for a moment, tilts and drops it. The low two bits of the metadata are the facing in
  * the order south, west, north, east, the next two the tilt.
  */
-public class BlockBigDripleaf extends BlockCaveModel implements IGrowable {
+public class BlockBigDripleaf extends BlockPlacedModel implements IGrowable {
 
     private static final int NONE = 0;
     private static final int UNSTABLE = 1;

@@ -20,7 +20,7 @@ public class MixinBlockTrapDoor {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/block/BlockTrapDoor;func_150119_a(Lnet/minecraft/block/Block;)Z"))
-    private boolean easyTweaks$keepTrapdoor(boolean original) {
+    private boolean tweaks$keepTrapdoor(boolean original) {
         if (TweaksConfig.isEnabled() && TweaksConfig.isTrapdoorsStayWithoutSupport()) {
             return true;
         }

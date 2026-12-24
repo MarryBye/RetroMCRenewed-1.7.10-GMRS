@@ -9,8 +9,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
+import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.ocean.world.FrozenOceanSurface;
 
 @Mixin(BiomeGenBase.class)

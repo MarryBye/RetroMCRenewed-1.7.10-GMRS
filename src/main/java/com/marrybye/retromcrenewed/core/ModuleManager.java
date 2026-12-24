@@ -28,15 +28,15 @@ public class ModuleManager {
 
     /** A module comes after the ones whose content it uses. */
     public void create() {
-        add(movement());
         add(waterlogging());
+        add(movement());
         add(ocean());
         add(wetlands());
         add(caves());
         add(mobs());
         add(banners());
-        add(building());
         add(workstations());
+        add(building());
         add(combat());
         add(village());
         add(foliage());

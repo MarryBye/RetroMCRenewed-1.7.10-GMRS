@@ -17,7 +17,7 @@ import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
  * <p>
  * Places natural magma clusters embedded into underwater cave/ravine floors and deep ocean floor basins (only where all
  * 4 horizontal sides and the block below are solid opaque blocks, and water sits directly above), and immediately
- * populates the downward bubble column above each placed magma block. Works with Oceans And Caves' magma block or any
+ * populates the downward bubble column above each placed magma block. Works with this mod's magma block or any
  * installed modded magma block (e.g. Et Futurum Requiem) when our magma block is disabled in config.
  */
 public final class WorldGenUnderwaterMagma {

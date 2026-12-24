@@ -2,10 +2,12 @@ package com.marrybye.retromcrenewed.modules.mobs;
 
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.mobs.entity.BiomeMobEvents;
 import com.marrybye.retromcrenewed.modules.mobs.entity.EntityLooks;
+import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
 import com.marrybye.retromcrenewed.modules.mobs.network.MobsNetwork;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -31,6 +33,7 @@ public class MobsModule extends Module {
         MobsConfig.FILE.load(event.getModConfigurationDirectory());
         MobsNetwork.register();
         MobItems.register();
+        SpawnEggs.setSource(ItemSpawnEgg::of);
         MobEntities.register();
         MinecraftForge.EVENT_BUS.register(new BiomeMobEvents());
         MinecraftForge.EVENT_BUS.register(new EntityLooks());

@@ -260,7 +260,7 @@ public class CombatConfig {
             sweepingEdgeEnchantmentId,
             0,
             maxEnchantId,
-            "Enchantment ID for Sweeping Edge. If this ID is already occupied by another mod or invalid, Combat Backport will automatically reassign it to the next available free ID and notify in the in-game chat.");
+            "Enchantment ID for Sweeping Edge. If this ID is already occupied by another mod or invalid, the mod will automatically reassign it to the next available free ID and notify in the in-game chat.");
 
         enableMendingEnchantment = configuration.getBoolean(
             "enableMendingEnchantment",
@@ -274,7 +274,7 @@ public class CombatConfig {
             mendingEnchantmentId,
             0,
             maxEnchantId,
-            "Enchantment ID for Mending. If this ID is already occupied by another mod or invalid, Combat Backport will automatically reassign it to the next available free ID and notify in the in-game chat.");
+            "Enchantment ID for Mending. If this ID is already occupied by another mod or invalid, the mod will automatically reassign it to the next available free ID and notify in the in-game chat.");
 
         enableShield = configuration.getBoolean(
             "enableShield",

@@ -6,11 +6,13 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+
 /**
  * Ice crystal and its glowing kind of the hot caves. The metadata is the side it grows out of, numbered like the sides
  * of a block.
  */
-public class BlockIceCrystal extends BlockCaveModel {
+public class BlockIceCrystal extends BlockPlacedModel {
 
     /** Quarter turns around X and Y for each side, from the 26.4 blockstate. */
     private static final int[] ROTATION = { 2, 0, 1, 1 | 2 << 2, 1 | 3 << 2, 1 | 1 << 2 };

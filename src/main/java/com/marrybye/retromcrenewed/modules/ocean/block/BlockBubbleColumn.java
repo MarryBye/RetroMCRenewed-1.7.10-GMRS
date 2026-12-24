@@ -17,8 +17,8 @@ import net.minecraft.world.World;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.client.particle.BubbleColumnParticles;
-import com.marrybye.retromcrenewed.modules.ocean.entity.IBubbleColumnInteractable;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
+import com.marrybye.retromcrenewed.modules.waterlogging.IBubbleColumnInteractable;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
 
 import cpw.mods.fml.common.registry.GameData;
@@ -57,8 +57,31 @@ public class BlockBubbleColumn extends Block implements IWaterCellBlock {
         setTickRandomly(false);
     }
 
+    @Override
+    public boolean isRealWater() {
+        return true;
+    }
+
     public static boolean isEnabled() {
         return OceanConfig.bubbleColumns;
+    }
+
+    /** Keeps the columns in step with the blocks around them. */
+    public static void onBlockChanged(World world, int x, int y, int z, Block previous, Block block, int meta) {
+        if (!isEnabled() || block == OceanBlocks.bubbleColumn) return;
+        if (isBubbleUpSource(block) || isBubbleDownSource(block)
+            || isBubbleUpSource(previous)
+            || isBubbleDownSource(previous)) {
+            updateColumn(world, x, y + 1, z);
+        } else if ((block == Blocks.water || block == Blocks.flowing_water) && meta == 0 && y > 0) {
+            Block below = world.getBlock(x, y - 1, z);
+            if (below == OceanBlocks.bubbleColumn || isBubbleUpSource(below) || isBubbleDownSource(below)) {
+                updateColumn(world, x, y, z);
+            }
+        } else if (previous == OceanBlocks.bubbleColumn) {
+            // Column was interrupted (e.g. solid block placed inside it); update the cells above it.
+            updateColumn(world, x, y + 1, z);
+        }
     }
 
     /** Matches vanilla Soul Sand and any modded soul-sand variant. */
@@ -72,7 +95,7 @@ public class BlockBubbleColumn extends Block implements IWaterCellBlock {
         return match;
     }
 
-    /** Matches Oceans And Caves' magma block as well as magma blocks from other mods (e.g. Et Futurum Requiem). */
+    /** Matches this mod's magma block as well as magma blocks from other mods (e.g. Et Futurum Requiem). */
     public static boolean isBubbleDownSource(Block block) {
         if (block == null || block == Blocks.air) return false;
         if (OceanBlocks.magmaBlock != null && block == OceanBlocks.magmaBlock) return true;
@@ -94,7 +117,7 @@ public class BlockBubbleColumn extends Block implements IWaterCellBlock {
     }
 
     /**
-     * Returns Oceans And Caves' magma block if enabled, or falls back to any installed modded magma block (such as Et
+     * Returns this mod's magma block if enabled, or falls back to any installed modded magma block (such as Et
      * Futurum Requiem's magma) so ocean magma generation still works when our magma block is disabled.
      */
     public static Block getPreferredMagmaBlock() {

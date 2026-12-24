@@ -7,7 +7,8 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
-import com.marrybye.retromcrenewed.modules.caves.block.ICaveModel;
+import com.marrybye.retromcrenewed.common.block.IPlacedModel;
+import com.marrybye.retromcrenewed.common.client.model.PlacedModelRenderer;
 import com.marrybye.retromcrenewed.modules.caves.entity.EntityFallingStalactite;
 
 import cpw.mods.fml.relauncher.Side;
@@ -23,12 +24,12 @@ public class RenderFallingStalactite extends Render {
     @Override
     public void doRender(Entity entity, double x, double y, double z, float yaw, float partialTicks) {
         EntityFallingStalactite piece = (EntityFallingStalactite) entity;
-        if (!(piece.getBlock() instanceof ICaveModel model)) return;
+        if (!(piece.getBlock() instanceof IPlacedModel model)) return;
         bindEntityTexture(entity);
         GL11.glPushMatrix();
         GL11.glTranslated(x, y, z);
         GL11.glDisable(GL11.GL_LIGHTING);
-        RenderCaveModel
+        PlacedModelRenderer
             .drawAlone(model.getModel(null, 0, 0, 0, piece.getMeta()), model.getModelRotation(piece.getMeta()), null);
         GL11.glEnable(GL11.GL_LIGHTING);
         GL11.glPopMatrix();

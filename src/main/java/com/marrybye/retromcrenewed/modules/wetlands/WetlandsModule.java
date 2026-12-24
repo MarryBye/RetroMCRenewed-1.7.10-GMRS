@@ -7,8 +7,12 @@ import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityFrog;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityTadpole;
+import com.marrybye.retromcrenewed.modules.wetlands.entity.FrogSpawner;
+import com.marrybye.retromcrenewed.modules.wetlands.world.WetlandBiomes;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 /** Mangrove swamps, mud and frogs. */
@@ -27,11 +31,20 @@ public class WetlandsModule extends Module {
         WetlandItems.register();
         ModEntityRegistry.registerMob(EntityFrog.class, "frog");
         ModEntityRegistry.registerMob(EntityTadpole.class, "tadpole");
+        WetlandBiomes.init();
         MinecraftForge.EVENT_BUS.register(new MudConversionHandler());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new FrogSpawner());
     }
 
     @Override
     public void init(FMLInitializationEvent event) {
         WetlandRecipes.register();
+    }
+
+    @Override
+    public void postInit(FMLPostInitializationEvent event) {
+        WetlandBiomes.checkId();
     }
 }

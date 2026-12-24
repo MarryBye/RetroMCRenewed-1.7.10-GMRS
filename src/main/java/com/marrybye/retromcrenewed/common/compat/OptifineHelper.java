@@ -3,9 +3,11 @@ package com.marrybye.retromcrenewed.common.compat;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 
-import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
+import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 
 public class OptifineHelper {
+
+    private static final ModuleLogger LOG = new ModuleLogger("optifine", () -> false);
 
     public static boolean isOFPresent;
 
@@ -16,7 +18,7 @@ public class OptifineHelper {
         } catch (ClassNotFoundException e) {
             return;
         }
-        OceanModule.LOG.info("OptiFine detected. Performing highly invasive tweaks to fix water issues.");
+        LOG.info("OptiFine detected. Performing highly invasive tweaks to fix water issues.");
         try {
             Class<?> reflectorMethod = Class.forName("optifine.ReflectorMethod");
             Class<?> reflectorClass = Class.forName("optifine.ReflectorClass");
@@ -29,7 +31,7 @@ public class OptifineHelper {
             biomeMethodField.setAccessible(true);
             biomeMethodField.set(null, newReflectorMethod);
         } catch (ReflectiveOperationException e) {
-            OceanModule.LOG.error("An error occured while patching OptiFine", e);
+            LOG.error("An error occured while patching OptiFine", e);
             return;
         }
 
@@ -48,7 +50,7 @@ public class OptifineHelper {
                 .getDeclaredMethod("update", Class.forName("shadersmod.client.IShaderPack"));
             updateMethod.invoke(null, getShaderPackMethod.invoke(null));
         } catch (Exception e) {
-            OceanModule.LOG.error("Error reloading OptiFine block aliases", e);
+            LOG.error("Error reloading OptiFine block aliases", e);
         }
     }
 

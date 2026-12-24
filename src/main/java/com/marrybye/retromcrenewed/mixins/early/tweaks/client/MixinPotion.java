@@ -15,7 +15,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.InfinitePotions;
 public abstract class MixinPotion {
 
     @Inject(method = "getDurationString", at = @At("HEAD"), cancellable = true)
-    private static void easyTweaks$infinitySign(PotionEffect effect, CallbackInfoReturnable<String> cir) {
+    private static void tweaks$infinitySign(PotionEffect effect, CallbackInfoReturnable<String> cir) {
         if (InfinitePotions.isInfinite(effect.getDuration())) cir.setReturnValue(InfinitePotions.SIGN);
     }
 }

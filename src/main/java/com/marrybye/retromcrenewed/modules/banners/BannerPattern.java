@@ -5,8 +5,8 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
 /**
- * Banner patterns in loom order. The ids are the short names of Minecraft 1.8, which Et Futurum Requiem and Combat
- * Backport store as well. Flow, Guster and Snout are left out because nothing in 1.7.10 could provide their items.
+ * Banner patterns in loom order. The ids are the short names of Minecraft 1.8. Flow, Guster and Snout are left out
+ * because nothing in 1.7.10 could provide their items.
  */
 public enum BannerPattern {
 
@@ -63,9 +63,11 @@ public enum BannerPattern {
         this.item = item;
     }
 
+    /** By the short name of 1.8 or the one of newer versions. */
     public static BannerPattern byId(String id) {
         for (BannerPattern pattern : values()) {
-            if (pattern.id.equals(id)) {
+            if (pattern.id.equals(id) || pattern.getAssetName()
+                .equals(id)) {
                 return pattern;
             }
         }

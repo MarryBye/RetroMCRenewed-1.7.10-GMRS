@@ -84,9 +84,9 @@ public final class ClientSkins {
                 && PlayerModelSwitcher.supports(((RenderPlayer) render).modelBipedMain);
             if (!ownRenderer) {
                 SkinsModule.LOG.warn(
-                    "Another mod has replaced the player model ({}). SkinRestorerRetro will only find skins and will not"
+                    "Another mod has replaced the player model ({}). RetroMCRenewed will only find skins and will not"
                         + " draw them. Remove Ears, and turn off enablePlayerSkinOverlay in Et Futurum Requiem and"
-                        + " mc18SkinSupport in FoamFix, to use the player model of SkinRestorerRetro.",
+                        + " mc18SkinSupport in FoamFix, to use the player model of RetroMCRenewed.",
                     render == null ? "none"
                         : render.getClass()
                             .getName());

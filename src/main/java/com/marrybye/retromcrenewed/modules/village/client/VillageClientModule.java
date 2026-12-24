@@ -12,6 +12,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
+import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
@@ -52,6 +53,7 @@ public class VillageClientModule extends VillageModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new CrossbowAnimation());
         MbUiRegistry.register(new VillageConfigProvider());
     }
 

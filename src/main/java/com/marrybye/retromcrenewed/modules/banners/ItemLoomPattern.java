@@ -13,7 +13,7 @@ import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 /**
  * Banner pattern item; the loom does not use it up. Neither the class nor the unlocalized name contains "banner",
- * because Combat Backport takes any such item for a banner when it decorates shields.
+ * because shields take any such item for a banner when it decorates shields.
  */
 public class ItemLoomPattern extends Item {
 

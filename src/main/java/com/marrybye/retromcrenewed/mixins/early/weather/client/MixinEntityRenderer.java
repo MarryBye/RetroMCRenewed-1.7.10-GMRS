@@ -17,7 +17,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
 
-/** Makes the drawn weather agree with the biomes where Snowfall lets snow settle. */
+/** Makes the drawn weather agree with the biomes where this module lets snow settle. */
 @Mixin(EntityRenderer.class)
 public class MixinEntityRenderer {
 
@@ -33,7 +33,7 @@ public class MixinEntityRenderer {
         return SnowSupport.weatherTemperature(Minecraft.getMinecraft().theWorld, x, z, original.call(biome, x, y, z));
     }
 
-    /** Biomes excluded from Snowfall keep their own rain during absolute winter. */
+    /** Biomes excluded in the options keep their own rain during absolute winter. */
     @ModifyExpressionValue(
         method = "renderRainSnow",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/world/biome/WorldChunkManager;getTemperatureAtHeight(FI)F"),

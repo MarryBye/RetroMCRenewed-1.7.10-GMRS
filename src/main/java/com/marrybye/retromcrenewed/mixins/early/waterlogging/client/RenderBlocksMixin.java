@@ -1,7 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.waterlogging.client;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockCauldron;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
@@ -16,8 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.common.client.render.TessellatorAccess;
 import com.marrybye.retromcrenewed.common.client.render.WaterShaderCompat;
-import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.render.FluidlogRenderState;
@@ -82,20 +79,6 @@ public abstract class RenderBlocksMixin {
             }
             cir.setReturnValue(rendered);
         }
-    }
-
-    /** Vanilla draws the water of a cauldron untinted, which would show the grey texture. */
-    @Inject(
-        method = "renderBlockCauldron",
-        at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/block/BlockLiquid;getLiquidIcon(Ljava/lang/String;)Lnet/minecraft/util/IIcon;"))
-    private void aqua$tintCauldronWater(BlockCauldron cauldron, int x, int y, int z,
-        CallbackInfoReturnable<Boolean> cir) {
-        TessellatorAccess.current()
-            .setColorOpaque_I(
-                OceanConfig.newWaterColors ? BiomeWaterFogColors.getBlendedWaterColor(this.blockAccess, x, y, z)
-                    : BiomeWaterFogColors.LEGACY_WATER_COLOR);
     }
 
     /**

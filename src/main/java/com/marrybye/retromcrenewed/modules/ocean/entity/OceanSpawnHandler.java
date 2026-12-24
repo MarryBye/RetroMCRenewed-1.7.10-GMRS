@@ -14,7 +14,6 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EnumCreatureType;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.EnumDifficulty;
@@ -22,25 +21,13 @@ import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
-import net.minecraftforge.common.BiomeDictionary;
-import net.minecraftforge.event.ForgeEventFactory;
 
-import com.marrybye.retromcrenewed.modules.caves.CavesConfig;
-import com.marrybye.retromcrenewed.modules.caves.entity.EntityAxolotl;
-import com.marrybye.retromcrenewed.modules.caves.world.CaveBiomes;
+import com.marrybye.retromcrenewed.common.entity.PlayerAreaSpawner;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanBlockPlacer;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanMonumentPieces;
 import com.marrybye.retromcrenewed.modules.ocean.world.WorldGenMonument;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandsConfig;
-import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityFrog;
-import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityTadpole;
-
-import cpw.mods.fml.common.eventhandler.Event;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Lightweight 26.4-faithful underwater spawner for Drowned, Fish, and Monument Guardians.
@@ -54,19 +41,13 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  * loaded
  * chunks, per-player caps and the Forge spawn event.
  */
-public final class OceanSpawnHandler {
+public final class OceanSpawnHandler extends PlayerAreaSpawner {
 
-    private static final int SPAWN_INTERVAL_TICKS = 100;
     private static final double MONSTER_CAP_RANGE = 128.0D;
     private static final int MAX_DROWNED_NEAR_PLAYER = 10;
     private static final int FISH_INTERVAL_TICKS = 20;
     /** Columns tried per player and pass, enough to hit a river that covers a few percent of the area. */
     private static final int FISH_ATTEMPTS = 48;
-    private static final int MAX_AXOLOTLS_NEAR_PLAYER = 5;
-    private static final int MAX_TURTLES_NEAR_PLAYER = 5;
-    private static final int MAX_FROGS_NEAR_PLAYER = 7;
-    /** One of this many passes looks for a place, so the shores do not refill at once. */
-    private static final int SHORE_RARITY = 6;
     private static final int MAX_GUARDIANS_PER_MONUMENT = 12;
     /** Guardians that may live in open deep water outside a monument (deviation from 26.4, which is monument only). */
     private static final int MAX_WILD_GUARDIANS_NEAR_PLAYER = 6;
@@ -112,30 +93,14 @@ public final class OceanSpawnHandler {
         return Math.max(skyLight, blockLight);
     }
 
-    @SuppressWarnings("unchecked")
-    @SubscribeEvent
-    public void onWorldTick(TickEvent.WorldTickEvent event) {
-        if (event.phase != TickEvent.Phase.END) return;
-        World world = event.world;
-        if (world == null || world.isRemote || world.provider.dimensionId != 0) return;
-        if (!world.getGameRules()
-            .getGameRuleBooleanValue("doMobSpawning")) return;
-
-        List<EntityPlayer> players = world.playerEntities;
-        if (players.isEmpty()) return;
-
-        long time = world.getTotalWorldTime();
-        int phase = (int) (time % SPAWN_INTERVAL_TICKS);
+    @Override
+    protected void spawn(World world, List<EntityPlayer> players, int phase) {
         int seaLevel = OceanBlockPlacer.seaLevel(world);
-        // Spread the spawners over distinct ticks of each 100-tick cycle.
+
+        // Spread the spawners over distinct ticks of each cycle.
         if (phase % FISH_INTERVAL_TICKS == 0 && OceanConfig.spawnFish) {
             trySpawnFish(world, players, seaLevel);
         }
-
-        if (phase == 10 && CavesConfig.spawnAxolotls) trySpawnAxolotls(world, players);
-        if (phase == 30 && OceanConfig.spawnTurtles) trySpawnShoreAnimals(world, players, true);
-        if (phase == 70 && WetlandsConfig.spawnFrogs) trySpawnShoreAnimals(world, players, false);
-
         if (world.difficultySetting == EnumDifficulty.PEACEFUL) return;
 
         if (OceanConfig.spawnGuardians) {
@@ -337,16 +302,6 @@ public final class OceanSpawnHandler {
         return false;
     }
 
-    /** Collision check plus Forge's spawn event, so mods that restrict spawning also control ours. */
-    private static boolean canPlace(World world, EntityLiving entity) {
-        return world.checkNoEntityCollision(entity.boundingBox)
-            && world.getCollidingBoundingBoxes(entity, entity.boundingBox)
-                .isEmpty()
-            && ForgeEventFactory
-                .canEntitySpawn(entity, world, (float) entity.posX, (float) entity.posY, (float) entity.posZ)
-                != Event.Result.DENY;
-    }
-
     /**
      * Keeps fish around every player. 26.4 tries every chunk on every tick, so its water refills within seconds; here
      * a pass tries many columns and stops at the first school.
@@ -378,149 +333,6 @@ public final class OceanSpawnHandler {
                 if (spawnSchool(world, biome, sx, sy, sz, rand)) break;
             }
         }
-    }
-
-    /**
-     * Axolotls of the lush caves: 26.4 spawns groups of four to six in water above clay and allows five around a
-     * player.
-     */
-    private static void trySpawnAxolotls(World world, List<EntityPlayer> players) {
-        Random rand = world.rand;
-        for (EntityPlayer player : players) {
-            if (world.getEntitiesWithinAABB(EntityAxolotl.class, player.boundingBox.expand(96.0D, 64.0D, 96.0D))
-                .size() >= MAX_AXOLOTLS_NEAR_PLAYER) continue;
-            int px = MathHelper.floor_double(player.posX);
-            int pz = MathHelper.floor_double(player.posZ);
-            for (int attempt = 0; attempt < FISH_ATTEMPTS; attempt++) {
-                double angle = rand.nextDouble() * Math.PI * 2.0D;
-                double dist = 24.0D + rand.nextDouble() * 40.0D;
-                int sx = px + MathHelper.floor_double(Math.cos(angle) * dist);
-                int sz = pz + MathHelper.floor_double(Math.sin(angle) * dist);
-                if (!world.blockExists(sx, 64, sz)) continue;
-                int sy = findCavePool(world, sx, sz, rand);
-                if (sy > 0 && world.getClosestPlayer(sx + 0.5D, sy, sz + 0.5D, 24.0D) == null
-                    && spawnAxolotls(world, sx, sy, sz, rand)) break;
-            }
-        }
-    }
-
-    /**
-     * Turtles on the sand of beaches and frogs in swamps. Both spawn in daylight or bright light only and in groups of
-     * two to five, as in 26.4.
-     */
-    private static void trySpawnShoreAnimals(World world, List<EntityPlayer> players, boolean turtles) {
-        Random rand = world.rand;
-        Class<? extends EntityAmphibian> kind = turtles ? EntityTurtle.class : EntityFrog.class;
-        for (EntityPlayer player : players) {
-            if (rand.nextInt(SHORE_RARITY) != 0) continue;
-            int wild = 0;
-            for (Object animal : world.getEntitiesWithinAABB(kind, player.boundingBox.expand(96.0D, 64.0D, 96.0D))) {
-                if (!((EntityLiving) animal).isNoDespawnRequired()) wild++;
-            }
-            int left = (turtles ? MAX_TURTLES_NEAR_PLAYER : MAX_FROGS_NEAR_PLAYER) - wild;
-            if (left <= 0) continue;
-            int px = MathHelper.floor_double(player.posX);
-            int pz = MathHelper.floor_double(player.posZ);
-            for (int attempt = 0; attempt < FISH_ATTEMPTS; attempt++) {
-                double angle = rand.nextDouble() * Math.PI * 2.0D;
-                double dist = 24.0D + rand.nextDouble() * 40.0D;
-                int sx = px + MathHelper.floor_double(Math.cos(angle) * dist);
-                int sz = pz + MathHelper.floor_double(Math.sin(angle) * dist);
-                if (!world.blockExists(sx, 64, sz)) continue;
-                int sy = world.getTopSolidOrLiquidBlock(sx, sz);
-                if (!isShore(world, sx, sy, sz, turtles)
-                    || world.getClosestPlayer(sx + 0.5D, sy, sz + 0.5D, 24.0D) != null) continue;
-                if (spawnShoreAnimals(world, sx, sz, turtles, left, rand)) break;
-            }
-        }
-    }
-
-    private static boolean isShore(World world, int x, int y, int z, boolean turtles) {
-        if (y <= 0 || world.getFullBlockLightValue(x, y, z) <= 8) return false;
-        BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
-        if (turtles) {
-            return world.isAirBlock(x, y, z) && Math.abs(y - OceanBlockPlacer.seaLevel(world)) <= 4
-                && EntityTurtle.isSand(world, x, y - 1, z)
-                && (AquaBiomes.isBeach(biome) || AquaBiomes.isOcean(biome) && AquaBiomes.isOpenWater(biome));
-        }
-        // Swamps are full of grass and flowers, frogs sit between them.
-        Material place = world.getBlock(x, y, z)
-            .getMaterial();
-        if (place.blocksMovement() || place.isLiquid()) return false;
-        if (!AquaBiomes.isMangroveSwamp(biome) && !BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SWAMP)) {
-            return false;
-        }
-        Block ground = world.getBlock(x, y - 1, z);
-        return ground == Blocks.grass || ground == biome.topBlock
-            || ground == WetlandBlocks.mud
-            || ground == WetlandBlocks.mangroveRoots
-            || ground == WetlandBlocks.muddyMangroveRoots;
-    }
-
-    private static boolean spawnShoreAnimals(World world, int sx, int sz, boolean turtles, int left, Random rand) {
-        int wanted = Math.min(left, 2 + rand.nextInt(4));
-        boolean spawned = false;
-        for (int i = 0; i < wanted; i++) {
-            int x = sx + rand.nextInt(6) - rand.nextInt(6);
-            int z = sz + rand.nextInt(6) - rand.nextInt(6);
-            if (!world.blockExists(x, 64, z)) continue;
-            int y = world.getTopSolidOrLiquidBlock(x, z);
-            if (!isShore(world, x, y, z, turtles)) continue;
-            spawned |= place(world, turtles ? new EntityTurtle(world) : new EntityFrog(world), x, y, z, rand);
-        }
-        if (spawned && !turtles && rand.nextInt(3) == 0) spawnTadpoles(world, sx, sz, rand);
-        return spawned;
-    }
-
-    /** 26.4 has tadpoles only from frogspawn. A few in the water next to the frogs make the swamp livelier. */
-    private static void spawnTadpoles(World world, int sx, int sz, Random rand) {
-        int left = 2 + rand.nextInt(3);
-        for (int attempt = 0; attempt < 24 && left > 0; attempt++) {
-            int x = sx + rand.nextInt(17) - 8;
-            int z = sz + rand.nextInt(17) - 8;
-            int y = OceanBlockPlacer.seaLevel(world) - 1;
-            if (!world.blockExists(x, y, z) || world.getBlock(x, y, z)
-                .getMaterial() != Material.water) continue;
-            if (place(world, new EntityTadpole(world), x, y, z, rand)) left--;
-        }
-    }
-
-    private static boolean place(World world, EntityLiving mob, int x, int y, int z, Random rand) {
-        mob.setLocationAndAngles(x + 0.5D, y, z + 0.5D, rand.nextFloat() * 360.0F, 0.0F);
-        return canPlace(world, mob) && world.spawnEntityInWorld(mob);
-    }
-
-    private static boolean isAxolotlWater(World world, int x, int y, int z) {
-        return world.blockExists(x, y, z) && world.getBlock(x, y, z) == Blocks.water
-            && world.getBlock(x, y - 1, z) == Blocks.clay;
-    }
-
-    private static int findCavePool(World world, int x, int z, Random rand) {
-        int found = 0;
-        int picked = -1;
-        for (int y = Math.min(world.getHeightValue(x, z), 200); y > 4; y--) {
-            if (isAxolotlWater(world, x, y, z) && CaveBiomes.get(world, x, y, z) == CaveBiomes.Kind.LUSH
-                && rand.nextInt(++found) == 0) picked = y;
-        }
-        return picked;
-    }
-
-    private static boolean spawnAxolotls(World world, int sx, int sy, int sz, Random rand) {
-        int[] variants = { EntityAxolotl.randomCommonVariant(rand), EntityAxolotl.randomCommonVariant(rand) };
-        int wanted = 4 + rand.nextInt(3);
-        int spawned = 0;
-        for (int i = 0; i < wanted; i++) {
-            int x = sx + rand.nextInt(6) - rand.nextInt(6);
-            int z = sz + rand.nextInt(6) - rand.nextInt(6);
-            if (!isAxolotlWater(world, x, sy, z)) continue;
-            EntityAxolotl axolotl = new EntityAxolotl(world);
-            axolotl.setVariant(variants[rand.nextInt(2)]);
-            // The first two of a group are grown up.
-            if (spawned >= 2) axolotl.setGrowingAge(-24000);
-            axolotl.setLocationAndAngles(x + 0.5D, sy + 0.1D, z + 0.5D, rand.nextFloat() * 360.0F, 0.0F);
-            if (canPlace(world, axolotl) && world.spawnEntityInWorld(axolotl)) spawned++;
-        }
-        return spawned > 0;
     }
 
     private static int countFishAround(World world, EntityPlayer player) {

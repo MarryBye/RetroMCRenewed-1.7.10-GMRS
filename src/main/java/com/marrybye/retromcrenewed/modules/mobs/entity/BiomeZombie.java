@@ -15,12 +15,13 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.mobs.MobItems;
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
+import com.marrybye.retromcrenewed.modules.ocean.entity.IDrowningZombie;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 /** The zombies of the biomes. */
-public abstract class BiomeZombie extends EntityZombie {
+public abstract class BiomeZombie extends EntityZombie implements IDrowningZombie {
 
     private boolean updating;
 
@@ -41,10 +42,12 @@ public abstract class BiomeZombie extends EntityZombie {
     }
 
     /** Whether it turns into a zombie when it drowns. */
+    @Override
     public boolean convertsInWater() {
         return true;
     }
 
+    @Override
     public String getConversionSound() {
         return "retromcrenewed:entity.husk.converted_to_zombie";
     }
@@ -104,7 +107,7 @@ public abstract class BiomeZombie extends EntityZombie {
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     /** 26.4 {@code Husk}. */

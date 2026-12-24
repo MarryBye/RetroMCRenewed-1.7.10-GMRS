@@ -1,7 +1,6 @@
 package com.marrybye.retromcrenewed.modules.banners;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
@@ -9,25 +8,22 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
+
 /**
- * Reads and writes banner stacks. The layout is the one of Et Futurum Requiem, which Combat Backport shields read too:
- * the base colour is the item damage (0 white to 15 black), layers are in {@code BlockEntityTag.Patterns}.
+ * Reads and writes the patterns of banners and of the items that show one, such as shields. The base colour of a banner
+ * is its item damage, that of other items is {@code BlockEntityTag.Base}. Layers are in {@code BlockEntityTag.Patterns}
+ * with the short names of Minecraft 1.8.
  */
 public final class BannerData {
 
     public static final int MAX_LAYERS = 6;
+    private static final String TAG = "BlockEntityTag";
     private static final int WHITE = 0;
     private static final int GRAY = 7;
     private static final int LIGHT_GRAY = 8;
     private static final int CYAN = 9;
     private static final int BLACK = 15;
-
-    /** Names of the colours in wool order. */
-    private static final String[] COLOR_NAMES = { "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink",
-        "gray", "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black" };
-    /** Texture tints of 26.4 DyeColor in wool order. */
-    private static final int[] COLORS = { 0xF9FFFE, 0xF9801D, 0xC74EBD, 0x3AB3DA, 0xFED83D, 0x80C71F, 0xF38BAA,
-        0x474F52, 0x9D9D97, 0x169C9C, 0x8932B8, 0x3C44AA, 0x835432, 0x5E7C16, 0xB02E26, 0x1D1D21 };
 
     /** One coloured pattern on a banner. */
     public static final class Layer {
@@ -69,20 +65,6 @@ public final class BannerData {
         return Collections.unmodifiableList(layers);
     }
 
-    public static String getColorName(int color) {
-        return COLOR_NAMES[color & 15];
-    }
-
-    /** Colour in wool order by its 26.4 name, or -1. */
-    public static int getColorByName(String name) {
-        return Arrays.asList(COLOR_NAMES)
-            .indexOf(name);
-    }
-
-    public static int getColor(int color) {
-        return COLORS[color & 15];
-    }
-
     public static boolean isBanner(ItemStack stack) {
         return stack != null && stack.getItem() == Banners.getItem();
     }
@@ -97,7 +79,7 @@ public final class BannerData {
         }
         return readLayers(
             stack.getTagCompound()
-                .getCompoundTag("BlockEntityTag")
+                .getCompoundTag(TAG)
                 .getTagList("Patterns", 10));
     }
 
@@ -126,7 +108,7 @@ public final class BannerData {
             String color = tag.getString("color");
             for (BannerPattern pattern : BannerPattern.values()) {
                 if (name.equals("minecraft:" + pattern.getAssetName())) {
-                    layers.add(new Layer(pattern, getColorByName(color)));
+                    layers.add(new Layer(pattern, DyeColors.byName(color)));
                 }
             }
         }
@@ -155,7 +137,7 @@ public final class BannerData {
         if (layers.isEmpty()) {
             if (stack.hasTagCompound()) {
                 stack.getTagCompound()
-                    .removeTag("BlockEntityTag");
+                    .removeTag(TAG);
                 if (stack.getTagCompound()
                     .hasNoTags()) {
                     stack.setTagCompound(null);
@@ -170,7 +152,28 @@ public final class BannerData {
         blockTag.setInteger("Base", getBaseColor(stack));
         blockTag.setTag("Patterns", writeLayers(layers));
         stack.getTagCompound()
-            .setTag("BlockEntityTag", blockTag);
+            .setTag(TAG, blockTag);
+    }
+
+    /** Whether an item that is not a banner shows the pattern of one. */
+    public static boolean isDecorated(ItemStack stack) {
+        return stack.hasTagCompound() && stack.getTagCompound()
+            .hasKey(TAG, 10);
+    }
+
+    public static int getDecorationColor(ItemStack stack) {
+        return stack.getTagCompound()
+            .getCompoundTag(TAG)
+            .getInteger("Base") & 15;
+    }
+
+    /** Puts the pattern of a banner on another item. */
+    public static void decorate(ItemStack stack, ItemStack banner) {
+        NBTTagCompound pattern = new NBTTagCompound();
+        pattern.setInteger("Base", getBaseColor(banner));
+        List<Layer> layers = getLayers(banner);
+        if (!layers.isEmpty()) pattern.setTag("Patterns", writeLayers(layers));
+        stack.setTagInfo(TAG, pattern);
     }
 
     public static ItemStack createOminousBanner() {

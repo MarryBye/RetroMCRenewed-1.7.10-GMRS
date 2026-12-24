@@ -19,7 +19,7 @@ public class MixinBlockCactus {
     @ModifyExpressionValue(
         method = "canBlockStay",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/block/material/Material;isSolid()Z"))
-    private boolean easyTweaks$ignoreNeighbours(boolean original) {
+    private boolean tweaks$ignoreNeighbours(boolean original) {
         if (TweaksConfig.isEnabled() && TweaksConfig.isCactusIgnoresNeighbors()) {
             return false;
         }

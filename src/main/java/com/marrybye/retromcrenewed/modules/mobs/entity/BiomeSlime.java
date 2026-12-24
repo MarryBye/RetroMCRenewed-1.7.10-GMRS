@@ -14,8 +14,9 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.marrybye.retromcrenewed.common.entity.EntityLook;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -46,7 +47,7 @@ public abstract class BiomeSlime extends EntitySlime {
     protected abstract BiomeSlime createInstance();
 
     final BiomeSlime sameLook(BiomeSlime part) {
-        EntityLooks.set(part, EntityLooks.get(this));
+        EntityLook.set(part, EntityLook.get(this));
         return part;
     }
 
@@ -89,7 +90,7 @@ public abstract class BiomeSlime extends EntitySlime {
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 
     /** Desert: sand in the eyes. */

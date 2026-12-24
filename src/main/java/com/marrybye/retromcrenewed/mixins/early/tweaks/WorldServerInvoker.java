@@ -10,5 +10,5 @@ public interface WorldServerInvoker {
 
     /** Random block ticks, snow, ice and lightning in the chunks around the players. */
     @Invoker("func_147456_g")
-    void easyTweaks$tickBlocks();
+    void tweaks$tickBlocks();
 }

@@ -39,7 +39,7 @@ public final class WorldGenCoral {
             if (!isReef(world, x, z)) continue;
             int floor = OceanBlockPlacer.findFloorLoaded(world, x, z);
             if (floor < 5 || floor > seaLevel - 5) continue;
-            if (OceanBlockPlacer.isSulfurFloor(OceanBlockPlacer.getBlockLoaded(world, x, floor, z))) continue;
+            if (OceanBlockPlacer.isBareFloor(OceanBlockPlacer.getBlockLoaded(world, x, floor, z))) continue;
             int originY = floor + 1;
             if (!OceanBlockPlacer.isWaterLoaded(world, x, originY, z)) continue;
 
@@ -70,7 +70,7 @@ public final class WorldGenCoral {
                 int py = floor + 1;
                 if (OceanBlockPlacer.isWaterLoaded(world, px, py, pz)) {
                     Block below = OceanBlockPlacer.getBlockLoaded(world, px, floor, pz);
-                    if (below != null && below.isOpaqueCube() && !OceanBlockPlacer.isSulfurFloor(below)) {
+                    if (below != null && below.isOpaqueCube() && !OceanBlockPlacer.isBareFloor(below)) {
                         OceanBlockPlacer.setBlockFast(world, px, py, pz, OceanBlocks.seaPickle, random.nextInt(4));
                     }
                 }

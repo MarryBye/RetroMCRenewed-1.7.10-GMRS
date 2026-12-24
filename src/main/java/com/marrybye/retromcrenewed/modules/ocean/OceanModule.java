@@ -8,8 +8,8 @@ import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
 import com.marrybye.retromcrenewed.modules.ocean.block.TileEntityConduit;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentEnchantments;
 import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentHandler;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAquaFish;
@@ -20,14 +20,17 @@ import com.marrybye.retromcrenewed.modules.ocean.entity.EntityTurtle;
 import com.marrybye.retromcrenewed.modules.ocean.entity.IRockableBoat;
 import com.marrybye.retromcrenewed.modules.ocean.entity.OceanSpawnHandler;
 import com.marrybye.retromcrenewed.modules.ocean.entity.SquidSpawnRules;
+import com.marrybye.retromcrenewed.modules.ocean.entity.TurtleSpawner;
 import com.marrybye.retromcrenewed.modules.ocean.fishing.ModernFishing;
 import com.marrybye.retromcrenewed.modules.ocean.network.OceanNetwork;
 import com.marrybye.retromcrenewed.modules.ocean.network.PacketSwimSync;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
+import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanBiomeEvents;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanStructureEvents;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanWorldGenerator;
 import com.marrybye.retromcrenewed.modules.ocean.world.VanillaSpongeReplacer;
+import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -69,6 +72,7 @@ public class OceanModule extends Module {
         ModEntityRegistry.registerMob(EntityTurtle.class, "turtle");
         AquaBiomes.init();
         OceanWorldGenerator.init();
+        FluidlogManager.setBlockChangeListener(BlockBubbleColumn::onBlockChanged);
         VanillaSpongeReplacer.init();
 
         OceanBiomeEvents biomeEvents = new OceanBiomeEvents();
@@ -82,6 +86,9 @@ public class OceanModule extends Module {
         FMLCommonHandler.instance()
             .bus()
             .register(new OceanSpawnHandler());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new TurtleSpawner());
     }
 
     @Override

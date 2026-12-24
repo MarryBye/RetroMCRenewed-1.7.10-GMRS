@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.movement.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.util.ChatComponentTranslation;
 
+import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -26,6 +27,9 @@ public class MovementClientModule extends MovementModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        BipedAnimations.register(BipedAnimations.Order.USE_ITEM, new EatingAnimation());
+        BipedAnimations.register(BipedAnimations.Order.MOVE, new SwimAnimation());
+        BipedAnimations.register(BipedAnimations.Order.MOVE, new CrouchAnimation());
         MbUiRegistry.register(new OptionScreen(MovementConfig.FILE, UiIcons.EXPLORE));
         FMLCommonHandler.instance()
             .bus()

@@ -8,7 +8,8 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
-import com.marrybye.retromcrenewed.common.client.render.HurtLayer;
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
 import com.marrybye.retromcrenewed.modules.ocean.client.model.ModelDrowned;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityDrowned;
 
@@ -23,7 +24,9 @@ public class RenderDrowned extends RenderBiped {
     private static final ResourceLocation OUTER_TEXTURE = new ResourceLocation(
         "retromcrenewed:textures/entity/zombie/drowned_outer_layer.png");
 
-    private final ModelDrowned outerModel = new ModelDrowned(0.25F);
+    private final TextureLayers<EntityLivingBase> layers = new TextureLayers<>().add(
+        TextureLayer.of(OUTER_TEXTURE)
+            .model(new ModelDrowned(0.25F)));
 
     public RenderDrowned() {
         super(new ModelDrowned(), 0.5F);
@@ -44,15 +47,8 @@ public class RenderDrowned extends RenderBiped {
     protected void renderModel(EntityLivingBase entity, float limbSwing, float limbSwingAmount, float ageInTicks,
         float netHeadYaw, float headPitch, float scale) {
         super.renderModel(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-        if (!entity.isInvisible()) {
-            this.bindTexture(OUTER_TEXTURE);
-            this.outerModel.onGround = this.mainModel.onGround;
-            this.outerModel.isRiding = this.mainModel.isRiding;
-            this.outerModel.isChild = this.mainModel.isChild;
-            this.outerModel.render(entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-            HurtLayer
-                .render(this.outerModel, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
-        }
+        this.layers
+            .render(this.mainModel, entity, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch, scale);
     }
 
     @Override

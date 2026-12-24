@@ -15,11 +15,11 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.caves.block.BlockCaveModel;
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityTurtle;
 
 /** 26.4 {@code TurtleEggBlock}. Metadata: the number of eggs less one, plus four for every crack in the shell. */
-public class BlockTurtleEgg extends BlockCaveModel {
+public class BlockTurtleEgg extends BlockPlacedModel {
 
     public static final int MAX_EGGS = 4;
     private static final int LAST_STAGE = 2;
@@ -44,6 +44,10 @@ public class BlockTurtleEgg extends BlockCaveModel {
 
     @Override
     public String getModel(IBlockAccess world, int x, int y, int z, int meta) {
+        return modelName(meta);
+    }
+
+    public static String modelName(int meta) {
         int eggs = eggs(meta);
         return COUNTS[eggs - 1] + CRACKS[stage(meta)] + (eggs > 1 ? "turtle_eggs" : "turtle_egg");
     }

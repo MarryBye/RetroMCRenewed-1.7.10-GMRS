@@ -33,13 +33,12 @@ import com.google.common.collect.ImmutableMap;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
 import com.marrybye.retromcrenewed.modules.movement.EntitySize;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.Pose;
-import com.marrybye.retromcrenewed.modules.movement.client.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.compat.MorphIntegration;
 import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
 import com.marrybye.retromcrenewed.modules.movement.network.PacketSpinAttack;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
 
@@ -715,8 +714,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
     @Unique
     private boolean aqua$isWaterAt(int x, int y, int z) {
         Block block = this.worldObj.getBlock(x, y, z);
-        return block.getMaterial() == Material.water || block instanceof BlockBubbleColumn
-            || block instanceof IWaterCellBlock
+        return block.getMaterial() == Material.water || block instanceof IWaterCellBlock
             || FluidlogManager.isWaterlogged(this.worldObj, x, y, z);
     }
 

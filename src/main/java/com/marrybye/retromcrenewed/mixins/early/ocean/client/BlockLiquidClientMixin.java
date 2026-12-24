@@ -11,9 +11,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.caves.client.SulfurWater;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
+import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
+import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingConfig;
 
@@ -47,7 +47,7 @@ public abstract class BlockLiquidClientMixin extends Block {
     private void aqua$blendedWaterColor(IBlockAccess world, int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
         if (!OceanConfig.newWaterColors) return;
         if (((BlockLiquid) (Object) this).getMaterial() != Material.water) return;
-        cir.setReturnValue(SulfurWater.tint(BiomeWaterFogColors.getBlendedWaterColor(world, x, y, z), x, y, z));
+        cir.setReturnValue(WaterTints.tint(BiomeWaterFogColors.getBlendedWaterColor(world, x, y, z), x, y, z));
     }
 
     @Inject(method = "colorMultiplier", at = @At("RETURN"), cancellable = true)

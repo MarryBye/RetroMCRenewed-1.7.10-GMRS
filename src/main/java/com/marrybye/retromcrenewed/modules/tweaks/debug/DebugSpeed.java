@@ -68,7 +68,7 @@ public final class DebugSpeed {
     public static void tickBlocks(World world) {
         if (blocks > 1 && !world.playerEntities.isEmpty()) {
             repeat(blocks - 1, () -> {
-                ((WorldServerInvoker) world).easyTweaks$tickBlocks();
+                ((WorldServerInvoker) world).tweaks$tickBlocks();
                 updateTileEntities(world, false);
             });
         }

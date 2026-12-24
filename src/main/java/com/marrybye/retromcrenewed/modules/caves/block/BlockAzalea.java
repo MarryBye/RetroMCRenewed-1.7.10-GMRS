@@ -14,10 +14,11 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.modules.caves.world.WorldGenAzaleaTree;
 
 /** Azalea (meta 0) and flowering azalea (meta 1). Bone meal grows the azalea tree. */
-public class BlockAzalea extends BlockCaveModel implements IGrowable {
+public class BlockAzalea extends BlockPlacedModel implements IGrowable {
 
     public static final int FLOWERING = 1;
 

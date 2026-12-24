@@ -16,6 +16,7 @@ import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
@@ -266,7 +267,7 @@ final class TemplateBlock {
             return;
         }
         if (this.name.endsWith("_wall_banner")) {
-            int color = BannerData.getColorByName(this.name.substring(0, this.name.length() - "_wall_banner".length()));
+            int color = DyeColors.byName(this.name.substring(0, this.name.length() - "_wall_banner".length()));
             Banners.place(
                 world,
                 x,
@@ -746,7 +747,7 @@ final class TemplateBlock {
     }
 
     private int getColor(String suffix) {
-        return BannerData.getColorByName(this.name.substring(0, this.name.length() - suffix.length()));
+        return DyeColors.byName(this.name.substring(0, this.name.length() - suffix.length()));
     }
 
     private void placeSlab(World world, int x, int y, int z) {

@@ -17,9 +17,9 @@ import com.marrybye.retromcrenewed.modules.weather.world.SnowLogging;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
 
 /**
- * Routes vanilla world snow and water-freeze checks through Snowfall's biome and absolute winter rules without
+ * Routes vanilla world snow and water-freeze checks through this mod's biome and absolute winter rules without
  * breaking vanilla snow or ice outside those rules. The temperature value is changed with ModifyExpressionValue
- * instead of a conflicting Redirect, and the original biome temperature is kept whenever Snowfall is disabled or the
+ * instead of a conflicting Redirect, and the original biome temperature is kept whenever this module is disabled or the
  * biome is not snowy. Also converts snowlogged blocks that lose their block without a player (explosions, water,
  * fire, pistons) in the same tick.
  */

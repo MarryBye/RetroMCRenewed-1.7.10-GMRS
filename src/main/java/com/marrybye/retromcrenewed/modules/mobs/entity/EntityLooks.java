@@ -13,13 +13,13 @@ import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.entity.player.EntityPlayerMP;
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
+import com.marrybye.retromcrenewed.common.entity.EntityLook;
 import com.marrybye.retromcrenewed.modules.mobs.network.MobsNetwork;
 import com.marrybye.retromcrenewed.modules.mobs.network.PacketEntityLook;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityTurtle;
@@ -49,7 +49,6 @@ public final class EntityLooks {
     private static final int PER_PLACE = 2;
     private static final int COLD = 1;
     private static final int WARM = 2;
-    private static final String TAG = "oceansandcaves.look";
     /** The age that {@code EntityAIMate} gives both parents right before the child joins the world. */
     private static final int AGE_AFTER_BREEDING = 6000;
 
@@ -74,17 +73,7 @@ public final class EntityLooks {
     }
 
     public static int get(Entity entity) {
-        return MathHelper.clamp_int(
-            entity.getEntityData()
-                .getByte(TAG),
-            0,
-            NAMES.length - 1);
-    }
-
-    /** Before the mob joins the world, or everybody who sees it already keeps the old look. */
-    public static void set(Entity entity, int look) {
-        entity.getEntityData()
-            .setByte(TAG, (byte) look);
+        return MathHelper.clamp_int(EntityLook.get(entity), 0, NAMES.length - 1);
     }
 
     @SubscribeEvent
@@ -92,11 +81,10 @@ public final class EntityLooks {
         Entity entity = event.entity;
         if (event.world.isRemote) return;
         int count = count(entity);
-        NBTTagCompound data = entity.getEntityData();
-        if (count == 0 || data.hasKey(TAG)) return;
+        if (count == 0 || EntityLook.isChosen(entity)) return;
         Entity parent = findParent(entity);
         if (parent != null) {
-            set(entity, get(parent));
+            EntityLook.set(entity, get(parent));
             return;
         }
         int place = count >= SURFACE ? place(event.world, entity)
@@ -106,7 +94,7 @@ public final class EntityLooks {
         if (place * PER_PLACE >= count) {
             place = climate(event.world, MathHelper.floor_double(entity.posX), MathHelper.floor_double(entity.posZ));
         }
-        set(entity, place * PER_PLACE + event.world.rand.nextInt(PER_PLACE));
+        EntityLook.set(entity, place * PER_PLACE + event.world.rand.nextInt(PER_PLACE));
     }
 
     @SubscribeEvent

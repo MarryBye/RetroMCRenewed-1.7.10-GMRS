@@ -20,7 +20,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.ForgeEventFactory;
 
-import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemFishBucket;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
@@ -916,6 +916,6 @@ public class EntityAquaFish extends EntityWaterMob implements SwimSync.Swimmer {
 
     @Override
     public net.minecraft.item.ItemStack getPickedResult(net.minecraft.util.MovingObjectPosition target) {
-        return ItemSpawnEgg.of(this);
+        return SpawnEggs.of(this);
     }
 }
