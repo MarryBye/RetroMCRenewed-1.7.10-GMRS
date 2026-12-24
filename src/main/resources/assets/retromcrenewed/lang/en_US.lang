@@ -2297,3 +2297,7 @@ config.retromcrenewed.textures.title=Modern Textures
 config.retromcrenewed.textures.category.general=General
 config.retromcrenewed.textures.modernTextures=Textures of 26.4
 config.retromcrenewed.textures.modernTextures.tooltip=Draws the blocks and items of 1.7.10 with the textures of 26.4. Resource packs still replace them.
+config.retromcrenewed.text.title=Font
+config.retromcrenewed.text.category.general=General
+config.retromcrenewed.text.modernFont=Font of 26.4
+config.retromcrenewed.text.modernFont.tooltip=Writes all languages with the Minecraft letters of 26.4 in full size, also in books and screens of mods. Otherwise many languages use the thin small letters of 1.7.10.

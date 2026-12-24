@@ -9,3 +9,7 @@ config.retromcrenewed.textures.title=现代材质
 config.retromcrenewed.textures.category.general=常规
 config.retromcrenewed.textures.modernTextures=26.4 的材质
 config.retromcrenewed.textures.modernTextures.tooltip=使用 26.4 的材质绘制 1.7.10 的方块和物品。资源包仍可替换它们。
+config.retromcrenewed.text.title=字体
+config.retromcrenewed.text.category.general=常规
+config.retromcrenewed.text.modernFont=26.4 的字体
+config.retromcrenewed.text.modernFont.tooltip=所有语言都使用 26.4 的全尺寸 Minecraft 字体，包括模组的书和界面。否则许多语言会使用 1.7.10 细小的字体。

@@ -19,7 +19,13 @@ public final class LateMixins implements ILateMixinLoader {
         new MixinSet("combat", "MixinAbilityHelper MixinCleaver MixinWeapon").with("TConstruct"),
         new MixinSet("tweaks", "MixinBopLeavesDecay").with("BiomesOPlenty"),
         new MixinSet("weather.client", "MixinBopPlantColor").clientOnly()
-            .with("BiomesOPlenty"));
+            .with("BiomesOPlenty"),
+        // Salis Arcana lets Angelica draw the text of the Thaumonomicon.
+        new MixinSet("text.client", "TCFontRendererMixin").clientOnly()
+            .with("Thaumcraft")
+            .without("salisarcana"),
+        new MixinSet("text.client", "SmallFontRendererMixin").clientOnly()
+            .with("Mantle"));
 
     @Override
     public String getMixinConfig() {

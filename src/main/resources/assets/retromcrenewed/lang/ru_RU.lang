@@ -2297,3 +2297,7 @@ config.retromcrenewed.textures.title=Современные текстуры
 config.retromcrenewed.textures.category.general=Общие
 config.retromcrenewed.textures.modernTextures=Текстуры из 26.4
 config.retromcrenewed.textures.modernTextures.tooltip=Рисует блоки и предметы 1.7.10 текстурами из 26.4. Ресурспаки по-прежнему могут их заменять.
+config.retromcrenewed.text.title=Шрифт
+config.retromcrenewed.text.category.general=Общие
+config.retromcrenewed.text.modernFont=Шрифт из 26.4
+config.retromcrenewed.text.modernFont.tooltip=Пишет на всех языках буквами Minecraft из 26.4 в полный размер, в том числе в книгах и окнах модов. Иначе многие языки используют тонкие мелкие буквы 1.7.10.

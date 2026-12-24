@@ -71,6 +71,7 @@ public class ArchitectureTest {
         allow("ores");
         allow("tweaks");
         allow("textures");
+        allow("text");
     }
 
     private static void allow(String module, String... used) {

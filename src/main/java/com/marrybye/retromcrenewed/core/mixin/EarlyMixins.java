@@ -92,7 +92,11 @@ public final class EarlyMixins {
                 + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
                 + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
         new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly(),
-        new MixinSet("textures.client", "ItemMonsterPlacerMixin").clientOnly());
+        new MixinSet("textures.client", "ItemMonsterPlacerMixin").clientOnly(),
+        new MixinSet("text.client", "GuiButtonMixin MinecraftMixin").clientOnly(),
+        // It has a font renderer of its own, with an option for the modern font.
+        new MixinSet("text.client", "FontRendererMixin").clientOnly()
+            .without(ANGELICA));
 
     private EarlyMixins() {}
 
