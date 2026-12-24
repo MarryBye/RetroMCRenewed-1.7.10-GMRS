@@ -2,9 +2,8 @@ package com.marrybye.retromcrenewed.modules.wetlands.block;
 
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.util.IIcon;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -16,7 +15,7 @@ public class BlockMangroveFenceGate extends BlockFenceGate {
 
     public BlockMangroveFenceGate() {
         super();
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabRedstone);
         setHardness(2.128F);
         setResistance(3.0F);
         setStepSound(soundTypeWood);

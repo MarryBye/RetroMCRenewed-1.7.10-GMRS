@@ -1,14 +1,14 @@
 package com.marrybye.retromcrenewed.common.item;
 
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
-
+/** An item without behaviour of its own. */
 public class ItemSimple extends Item {
 
-    public ItemSimple(String name) {
+    public ItemSimple(String name, CreativeTabs tab) {
         setTextureName("retromcrenewed:" + name);
         setUnlocalizedName("retromcrenewed." + name);
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(tab);
     }
 }

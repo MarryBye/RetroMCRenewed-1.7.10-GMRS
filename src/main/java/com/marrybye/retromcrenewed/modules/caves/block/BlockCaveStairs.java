@@ -2,8 +2,7 @@ package com.marrybye.retromcrenewed.modules.caves.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockStairs;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
+import net.minecraft.creativetab.CreativeTabs;
 
 /** Stairs of a cave stone. */
 public class BlockCaveStairs extends BlockStairs {
@@ -12,6 +11,6 @@ public class BlockCaveStairs extends BlockStairs {
         super(base, 0);
         useNeighborBrightness = true;
         CaveShapes.copyStrength(this, base);
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabBlock);
     }
 }

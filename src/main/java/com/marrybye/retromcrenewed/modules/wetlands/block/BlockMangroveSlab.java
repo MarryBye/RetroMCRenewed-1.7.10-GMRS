@@ -5,12 +5,12 @@ import java.util.Random;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -25,7 +25,7 @@ public class BlockMangroveSlab extends BlockSlab {
         setResistance(3.0F);
         setStepSound(soundTypeWood);
         if (!isDouble) {
-            setCreativeTab(ModTabs.NATURE);
+            setCreativeTab(CreativeTabs.tabBlock);
         }
     }
 

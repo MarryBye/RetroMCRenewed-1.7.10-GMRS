@@ -5,7 +5,6 @@ import java.util.List;
 import java.util.Locale;
 
 import net.minecraft.block.Block;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.OreDictionary;
@@ -15,7 +14,6 @@ import com.marrybye.retromcrenewed.modules.ores.compat.ThaumcraftCompat;
 import com.marrybye.retromcrenewed.modules.ores.compat.TinkersCompat;
 import com.marrybye.retromcrenewed.modules.ores.config.OresConfig;
 import com.marrybye.retromcrenewed.modules.ores.ore.BlockFortuneOre;
-import com.marrybye.retromcrenewed.modules.ores.ore.CTabChunks;
 import com.marrybye.retromcrenewed.modules.ores.ore.ForeignOreBlock;
 import com.marrybye.retromcrenewed.modules.ores.ore.HostRock;
 import com.marrybye.retromcrenewed.modules.ores.ore.ItemBlockFortuneOre;
@@ -35,7 +33,6 @@ public final class Ores {
 
     public static ArrayList<Ore> oreStorage;
 
-    public static CreativeTabs creativeTab;
     public static ItemChunk itemChunk;
 
     public static int nextMeta;
@@ -74,7 +71,6 @@ public final class Ores {
             return;
         }
 
-        creativeTab = new CTabChunks(CreativeTabs.getNextID(), "OreChunks");
         itemChunk = new ItemChunk();
         GameRegistry.registerItem(itemChunk, "oreChunk");
 

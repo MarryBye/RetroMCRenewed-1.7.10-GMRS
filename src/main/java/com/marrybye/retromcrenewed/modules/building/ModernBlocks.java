@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
@@ -18,7 +19,6 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.building.block.BlockBeetroots;
 import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
 import com.marrybye.retromcrenewed.modules.building.block.BlockDirtPath;
@@ -265,15 +265,15 @@ public final class ModernBlocks {
         BlockBeetroots beetroots = new BlockBeetroots();
         GameRegistry.registerBlock(beetroots, null, "beetroots");
         OWN.put("beetroots", new Variant(beetroots, 0));
-        registerItem("beetroot", new ItemFood(1, 0.6F, false));
-        registerItem("beetroot_seeds", new ItemSeeds(beetroots, Blocks.farmland));
-        registerItem("beetroot_soup", new ItemSoup(6));
+        registerItem("beetroot", new ItemFood(1, 0.6F, false), CreativeTabs.tabFood);
+        registerItem("beetroot_seeds", new ItemSeeds(beetroots, Blocks.farmland), CreativeTabs.tabMaterials);
+        registerItem("beetroot_soup", new ItemSoup(6), CreativeTabs.tabFood);
         BlockComposter.addCompost(ITEMS.get("beetroot_seeds"), 0.3F);
         BlockComposter.addCompost(ITEMS.get("beetroot"), 0.65F);
         BlockSweetBerryBush bush = new BlockSweetBerryBush();
         GameRegistry.registerBlock(bush, null, "sweet_berry_bush");
         OWN.put("sweet_berry_bush", new Variant(bush, 0));
-        registerItem("sweet_berries", new ItemSweetBerries(bush));
+        registerItem("sweet_berries", new ItemSweetBerries(bush), CreativeTabs.tabFood);
         BlockComposter.addCompost(ITEMS.get("sweet_berries"), 0.3F);
         ItemStack pickle = getStack("sea_pickle", 1);
         if (pickle != null) {
@@ -309,19 +309,19 @@ public final class ModernBlocks {
         OWN.put(name, new Variant(block, meta));
     }
 
-    private static void registerItem(String name, Item item) {
+    private static void registerItem(String name, Item item, CreativeTabs tab) {
         item.setUnlocalizedName(RetroMCRenewed.MODID + "." + name)
             .setTextureName(RetroMCRenewed.MODID + ":" + name)
-            .setCreativeTab(ModTabs.VILLAGE);
+            .setCreativeTab(tab);
         GameRegistry.registerItem(item, name);
         ITEMS.put(name, item);
     }
 
-    /** Sets the names and the creative tab every block has. */
-    public static <T extends Block> T setup(T block, String name) {
+    /** Sets the names every block has and its creative tab, null for blocks that a separate item places. */
+    public static <T extends Block> T setup(T block, String name, CreativeTabs tab) {
         block.setBlockName(RetroMCRenewed.MODID + "." + name)
             .setBlockTextureName(RetroMCRenewed.MODID + ":" + name)
-            .setCreativeTab(ModTabs.VILLAGE);
+            .setCreativeTab(tab);
         return block;
     }
 

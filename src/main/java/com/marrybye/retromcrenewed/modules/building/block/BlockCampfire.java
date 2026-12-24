@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
@@ -40,7 +41,7 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
         this.setHardness(2.0F);
         this.setStepSound(soundTypeWood);
         this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.4375F, 1.0F);
-        ModernBlocks.setup(this, "campfire");
+        ModernBlocks.setup(this, "campfire", CreativeTabs.tabDecorations);
     }
 
     static boolean isLit(int meta) {

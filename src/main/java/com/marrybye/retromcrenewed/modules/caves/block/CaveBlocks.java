@@ -2,9 +2,8 @@ package com.marrybye.retromcrenewed.modules.caves.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemBlock;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -59,7 +58,7 @@ public final class CaveBlocks {
             new BlockCaveStone("dripstone_block", CaveSound.DRIPSTONE_BLOCK, 1.5F, 1.0F),
             "dripstone_block",
             ItemBlock.class);
-        pointedDripstone = register(new BlockPointedDripstone(false), "pointed_dripstone", ItemBlockSpeleothem.class);
+        pointedDripstone = decoration(new BlockPointedDripstone(false), "pointed_dripstone", ItemBlockSpeleothem.class);
         calcite = register(new BlockCaveStone("calcite", CaveSound.CALCITE, 0.75F, 0.75F), "calcite", ItemBlock.class);
         // Strength and recoloured texture of the 26.4 smooth basalt.
         scorchedStone = register(
@@ -67,16 +66,16 @@ public final class CaveBlocks {
             "scorched_stone",
             ItemBlock.class);
         mossBlock = register(new BlockMoss(), "moss_block", ItemBlock.class);
-        mossCarpet = register(new BlockMossCarpet(), "moss_carpet", ItemBlock.class);
+        mossCarpet = decoration(new BlockMossCarpet(), "moss_carpet", ItemBlock.class);
         rootedDirt = register(new BlockRootedDirt(), "rooted_dirt", ItemBlock.class);
-        hangingRoots = register(new BlockHangingRoots(), "hanging_roots", ItemBlock.class);
-        azalea = register(new BlockAzalea(), "azalea", ItemBlockVariants.class);
-        azaleaLeaves = register(new BlockAzaleaLeaves(), "azalea_leaves", ItemBlockVariants.class);
-        sporeBlossom = register(new BlockSporeBlossom(), "spore_blossom", ItemBlock.class);
-        bigDripleaf = register(new BlockBigDripleaf(), "big_dripleaf", ItemBlock.class);
-        smallDripleaf = register(new BlockSmallDripleaf(), "small_dripleaf", ItemBlock.class);
-        icicle = register(new BlockIcicle(), "icicle", ItemBlockSpeleothem.class);
-        iceCrystal = register(new BlockIceCrystal("ice_crystal", 4), "ice_crystal", ItemBlock.class);
+        hangingRoots = decoration(new BlockHangingRoots(), "hanging_roots", ItemBlock.class);
+        azalea = decoration(new BlockAzalea(), "azalea", ItemBlockVariants.class);
+        azaleaLeaves = decoration(new BlockAzaleaLeaves(), "azalea_leaves", ItemBlockVariants.class);
+        sporeBlossom = decoration(new BlockSporeBlossom(), "spore_blossom", ItemBlock.class);
+        bigDripleaf = decoration(new BlockBigDripleaf(), "big_dripleaf", ItemBlock.class);
+        smallDripleaf = decoration(new BlockSmallDripleaf(), "small_dripleaf", ItemBlock.class);
+        icicle = decoration(new BlockIcicle(), "icicle", ItemBlockSpeleothem.class);
+        iceCrystal = decoration(new BlockIceCrystal("ice_crystal", 4), "ice_crystal", ItemBlock.class);
         brittleIce = register(new BlockBrittleIce(true), "brittle_ice", ItemBlock.class);
         frostedIce = new BlockFrostedIce();
         GameRegistry.registerBlock(frostedIce, null, "frosted_ice");
@@ -84,11 +83,11 @@ public final class CaveBlocks {
             new BlockCaveStone("red_dripstone_block", CaveSound.DRIPSTONE_BLOCK, 1.5F, 1.0F),
             "red_dripstone_block",
             ItemBlock.class);
-        pointedRedDripstone = register(
+        pointedRedDripstone = decoration(
             new BlockPointedDripstone(true),
             "pointed_red_dripstone",
             ItemBlockSpeleothem.class);
-        emberCrystal = register(new BlockIceCrystal("ember_crystal", 9), "ember_crystal", ItemBlock.class);
+        emberCrystal = decoration(new BlockIceCrystal("ember_crystal", 9), "ember_crystal", ItemBlock.class);
         brittleCrust = register(new BlockBrittleIce(false), "brittle_crust", ItemBlock.class);
         bigDripleafStem = new BlockDripleafStem().setBlockName("big_dripleaf");
         GameRegistry.registerBlock(bigDripleafStem, null, "big_dripleaf_stem");
@@ -104,8 +103,8 @@ public final class CaveBlocks {
         sulfurBricks = stone("sulfur_bricks", CaveSound.SULFUR);
         chiseledSulfur = stone("chiseled_sulfur", CaveSound.SULFUR);
         potentSulfur = register(new BlockPotentSulfur(), "potent_sulfur", ItemBlock.class);
-        sulfurSpike = register(new BlockSulfurSpike(), "sulfur_spike", ItemBlockSpeleothem.class);
-        sulfurCrystal = register(new BlockIceCrystal("sulfur_crystal", 6), "sulfur_crystal", ItemBlock.class);
+        sulfurSpike = decoration(new BlockSulfurSpike(), "sulfur_spike", ItemBlockSpeleothem.class);
+        sulfurCrystal = decoration(new BlockIceCrystal("sulfur_crystal", 6), "sulfur_crystal", ItemBlock.class);
         cinnabar = stone("cinnabar", CaveSound.CINNABAR);
         polishedCinnabar = stone("polished_cinnabar", CaveSound.CINNABAR);
         cinnabarBricks = stone("cinnabar_bricks", CaveSound.CINNABAR);
@@ -148,7 +147,11 @@ public final class CaveBlocks {
 
     private static Block register(Block block, String name, Class<? extends ItemBlock> item) {
         block.setBlockName(name)
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         return GameRegistry.registerBlock(block, item, name);
+    }
+
+    private static Block decoration(Block block, String name, Class<? extends ItemBlock> item) {
+        return register(block, name, item).setCreativeTab(CreativeTabs.tabDecorations);
     }
 }

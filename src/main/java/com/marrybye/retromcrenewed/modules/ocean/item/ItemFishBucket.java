@@ -4,6 +4,7 @@ import java.util.List;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -15,7 +16,6 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAquaFish;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
@@ -48,7 +48,7 @@ public class ItemFishBucket extends Item {
         setMaxStackSize(1);
         setTextureName("retromcrenewed:" + name);
         setUnlocalizedName("retromcrenewed." + name);
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabMisc);
     }
 
     /** Maps the entity fish type constants to the registered bucket item names. */

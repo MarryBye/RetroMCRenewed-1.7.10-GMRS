@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.wetlands.item;
 
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemDoor;
@@ -7,7 +8,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 /** Mangrove door item, placing the mangrove door block like the vanilla wooden door item. */
@@ -15,7 +15,7 @@ public class ItemMangroveDoor extends Item {
 
     public ItemMangroveDoor() {
         setMaxStackSize(64);
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabRedstone);
         setTextureName("retromcrenewed:mangrove_door");
         setUnlocalizedName("retromcrenewed.mangrove_door");
     }

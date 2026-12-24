@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.ocean.item;
 
 import net.minecraft.block.material.MapColor;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemMap;
@@ -13,7 +14,6 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.storage.MapData;
 
 import com.marrybye.retromcrenewed.common.item.ICartographyMap;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
 
 /**
@@ -35,7 +35,7 @@ public class ItemTreasureMap extends ItemMap implements ICartographyMap {
         setMaxStackSize(1);
         setTextureName("map_filled");
         setUnlocalizedName("retromcrenewed.treasure_map");
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabMisc);
     }
 
     @Override

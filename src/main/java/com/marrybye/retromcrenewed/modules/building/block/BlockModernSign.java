@@ -39,8 +39,7 @@ public class BlockModernSign extends BlockSign implements IModelBlock {
         this.setHardness(1.0F);
         this.setStepSound(soundTypeWood);
         this.disableStats();
-        ModernBlocks.setup(this, this.item)
-            .setCreativeTab(null);
+        ModernBlocks.setup(this, this.item, null);
     }
 
     @Override

@@ -13,8 +13,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
-
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -31,7 +29,7 @@ public class BlockCaveSlab extends BlockSlab {
         this.single = single;
         useNeighborBrightness = single == null;
         CaveShapes.copyStrength(this, bases[0]);
-        if (single == null) setCreativeTab(ModTabs.NATURE);
+        if (single == null) setCreativeTab(CreativeTabs.tabBlock);
     }
 
     private Item item() {

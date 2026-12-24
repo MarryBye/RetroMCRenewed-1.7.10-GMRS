@@ -23,8 +23,7 @@ public class BlockModernDoor extends BlockDoor {
         this.setHardness(3.0F);
         this.setStepSound(soundTypeWood);
         this.disableStats();
-        ModernBlocks.setup(this, this.name)
-            .setCreativeTab(null);
+        ModernBlocks.setup(this, this.name, null);
     }
 
     @Override

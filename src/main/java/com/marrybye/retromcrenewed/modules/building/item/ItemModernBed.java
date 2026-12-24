@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.building.item;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -9,7 +10,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernBed;
 
 /** Places both halves of a bed. */
@@ -23,7 +23,7 @@ public class ItemModernBed extends Item {
         this.setUnlocalizedName(RetroMCRenewed.MODID + "." + bed.getName());
         // The renderer draws the block instead.
         this.setTextureName("bed");
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
     }
 
     public BlockModernBed getBed() {

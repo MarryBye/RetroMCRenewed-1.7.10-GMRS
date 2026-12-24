@@ -39,7 +39,7 @@ public class BlockWoodPillar extends BlockRotatedPillar implements IVariantNames
         this.hasRings = hasRings;
         this.setHardness(2.0F);
         this.setStepSound(soundTypeWood);
-        ModernBlocks.setup(this, names[0]);
+        ModernBlocks.setup(this, names[0], CreativeTabs.tabBlock);
     }
 
     public boolean hasBark() {

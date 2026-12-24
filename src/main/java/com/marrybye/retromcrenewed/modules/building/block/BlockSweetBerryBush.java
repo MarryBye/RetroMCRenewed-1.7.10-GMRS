@@ -36,8 +36,7 @@ public class BlockSweetBerryBush extends BlockBush implements IGrowable {
     public BlockSweetBerryBush() {
         this.setStepSound(soundTypeGrass);
         this.disableStats();
-        ModernBlocks.setup(this, "sweet_berry_bush")
-            .setCreativeTab(null);
+        ModernBlocks.setup(this, "sweet_berry_bush", null);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.building.item;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -11,7 +12,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 /** Places a sign on the ground or on a wall. */
 public class ItemModernSign extends Item {
@@ -25,7 +25,7 @@ public class ItemModernSign extends Item {
         this.setMaxStackSize(16);
         this.setUnlocalizedName(RetroMCRenewed.MODID + "." + wood + "_sign");
         this.setTextureName(RetroMCRenewed.MODID + ":" + wood + "_sign");
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
     }
 
     @Override

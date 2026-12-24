@@ -26,7 +26,7 @@ public class ItemPowderSnowBucket extends Item {
     public ItemPowderSnowBucket() {
         setUnlocalizedName("retromcrenewed.powder_snow_bucket");
         setMaxStackSize(1);
-        setCreativeTab(CreativeTabs.tabTools);
+        setCreativeTab(CreativeTabs.tabMisc);
     }
 
     @Override

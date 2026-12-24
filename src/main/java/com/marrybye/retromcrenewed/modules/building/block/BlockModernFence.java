@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import net.minecraft.block.BlockFence;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 
@@ -22,7 +23,7 @@ public class BlockModernFence extends BlockFence {
         this.setHardness(2.0F);
         this.setResistance(5.0F);
         this.setStepSound(soundTypeWood);
-        ModernBlocks.setup(this, name + "_fence");
+        ModernBlocks.setup(this, name + "_fence", CreativeTabs.tabDecorations);
     }
 
     @SideOnly(Side.CLIENT)

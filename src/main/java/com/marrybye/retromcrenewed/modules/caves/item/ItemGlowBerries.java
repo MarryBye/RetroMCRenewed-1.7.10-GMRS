@@ -1,11 +1,11 @@
 package com.marrybye.retromcrenewed.modules.caves.item;
 
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 
 /** Glow berries: food, and the seed of the cave vines when used on the underside of a block. */
@@ -15,7 +15,7 @@ public class ItemGlowBerries extends ItemFood {
         super(2, 0.1F, false);
         setUnlocalizedName("retromcrenewed.glow_berries");
         setTextureName("retromcrenewed:glow_berries");
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabFood);
     }
 
     @Override

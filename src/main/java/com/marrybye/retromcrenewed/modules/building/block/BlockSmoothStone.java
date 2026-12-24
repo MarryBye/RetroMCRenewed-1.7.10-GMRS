@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.modules.building.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
@@ -13,7 +14,7 @@ public class BlockSmoothStone extends Block {
         this.setHardness(2.0F);
         this.setResistance(10.0F);
         this.setStepSound(soundTypePiston);
-        ModernBlocks.setup(this, name)
+        ModernBlocks.setup(this, name, CreativeTabs.tabBlock)
             .setBlockTextureName("smooth_stone".equals(name) ? "stone_slab_top" : "sandstone_top");
     }
 }

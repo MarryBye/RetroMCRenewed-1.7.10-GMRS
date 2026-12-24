@@ -1,10 +1,10 @@
 package com.marrybye.retromcrenewed.modules.ocean;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.item.ItemBlockMetadata;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBlueIce;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockConduit;
@@ -79,15 +79,15 @@ public final class OceanBlocks {
     public static void register() {
 
         coralBlock = new BlockCoral().setBlockName("coral_block")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(coralBlock, ItemBlockCoral.class, "coral_block");
 
         coralPlant = new BlockCoralPlant().setBlockName("coral_plant")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(coralPlant, ItemBlockCoral.class, "coral_plant");
 
         coralFan = new BlockCoralFan().setBlockName("coral_fan")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(coralFan, ItemBlockCoralFan.class, "coral_fan");
 
         coralWallFanNorth = new BlockCoralWallFan(ForgeDirection.NORTH).setBlockName("coral_fan");
@@ -101,22 +101,22 @@ public final class OceanBlocks {
 
         kelp = new BlockKelp().setBlockName("kelp");
         GameRegistry.registerBlock(kelp, ItemKelp.class, "kelp");
-        kelp.setCreativeTab(ModTabs.NATURE);
+        kelp.setCreativeTab(CreativeTabs.tabDecorations);
 
         seagrass = new BlockSeagrass().setBlockName("seagrass")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(seagrass, ItemBlockMetadata.class, "seagrass");
 
         seaPickle = new BlockSeaPickle().setBlockName("sea_pickle")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(seaPickle, ItemBlockMetadata.class, "sea_pickle");
 
         turtleEgg = new BlockTurtleEgg().setBlockName("turtle_egg")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(turtleEgg, ItemTurtleEgg.class, "turtle_egg");
 
         prismarine = new BlockPrismarine().setBlockName("prismarine")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(prismarine, ItemBlockMetadata.class, "prismarine");
 
         prismarineStairs = new BlockPrismarineStairs(prismarine, BlockPrismarine.NORMAL, "prismarine_stairs");
@@ -142,26 +142,26 @@ public final class OceanBlocks {
             "prismarine_slab");
 
         blueIce = new BlockBlueIce().setBlockName("blue_ice")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(blueIce, "blue_ice");
 
         seaLantern = new BlockSeaLantern().setBlockName("sea_lantern")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(seaLantern, "sea_lantern");
 
         sponge = new BlockSponge().setBlockName("sponge")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(sponge, ItemBlockSponge.class, "sponge");
         // One sponge is enough in the creative menu; the vanilla one stays craftable for recipes that ask for it.
         net.minecraft.init.Blocks.sponge.setCreativeTab(null);
 
         driedKelpBlock = new BlockDriedKelp().setBlockName("dried_kelp_block")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(driedKelpBlock, "dried_kelp_block");
 
         if (OceanConfig.enableMagmaBlock) {
             magmaBlock = new BlockMagma().setBlockName("magma_block")
-                .setCreativeTab(ModTabs.NATURE);
+                .setCreativeTab(CreativeTabs.tabBlock);
             GameRegistry.registerBlock(magmaBlock, "magma_block");
         }
 
@@ -169,7 +169,7 @@ public final class OceanBlocks {
         GameRegistry.registerBlock(bubbleColumn, "bubble_column");
 
         conduit = new BlockConduit().setBlockName("conduit")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(conduit, "conduit");
 
     }

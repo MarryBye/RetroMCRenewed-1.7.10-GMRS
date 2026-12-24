@@ -7,7 +7,6 @@ import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.enchantment.EnchantmentIds;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAquaFish;
@@ -56,7 +55,6 @@ public final class TridentEnchantments {
             maxBase,
             maxStep);
         Enchantment.addToBookList(enchantment);
-        ModTabs.NATURE.addBook(enchantment);
         return enchantment;
     }
 

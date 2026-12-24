@@ -30,7 +30,7 @@ public class BlockModernStone extends Block implements IVariantNames {
         this.setHardness(1.5F);
         this.setResistance(10.0F);
         this.setStepSound(soundTypePiston);
-        ModernBlocks.setup(this, names[0]);
+        ModernBlocks.setup(this, names[0], CreativeTabs.tabBlock);
     }
 
     @Override

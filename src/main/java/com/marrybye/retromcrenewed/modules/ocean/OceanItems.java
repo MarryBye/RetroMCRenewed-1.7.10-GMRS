@@ -1,9 +1,9 @@
 package com.marrybye.retromcrenewed.modules.ocean;
 
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAquaFish;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemDriedKelp;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemFishBucket;
@@ -43,7 +43,7 @@ public final class OceanItems {
 
         trident = new ItemTrident();
         GameRegistry.registerItem(trident, "trident");
-        driedKelp = new ItemDriedKelp().setCreativeTab(ModTabs.NATURE);
+        driedKelp = new ItemDriedKelp().setCreativeTab(CreativeTabs.tabFood);
         GameRegistry.registerItem(driedKelp, "dried_kelp");
 
         kelp = Item.getItemFromBlock(OceanBlocks.kelp);
@@ -63,7 +63,7 @@ public final class OceanItems {
     }
 
     private static Item simple(String name) {
-        Item item = new ItemSimple(name);
+        Item item = new ItemSimple(name, CreativeTabs.tabMaterials);
         GameRegistry.registerItem(item, name);
         return item;
     }

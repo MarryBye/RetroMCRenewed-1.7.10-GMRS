@@ -2,14 +2,13 @@ package com.marrybye.retromcrenewed.modules.banners;
 
 import java.util.List;
 
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 /**
  * Banner pattern item; the loom does not use it up. Neither the class nor the unlocalized name contains "banner",
@@ -24,7 +23,7 @@ public class ItemLoomPattern extends Item {
         this.setUnlocalizedName("retromcrenewed.loom_pattern");
         this.setTextureName("retromcrenewed:" + pattern.getItemName());
         this.setMaxStackSize(1);
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabMisc);
     }
 
     @Override

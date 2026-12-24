@@ -8,7 +8,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandItems;
 
 import cpw.mods.fml.relauncher.Side;
@@ -20,7 +19,6 @@ public class BlockMangroveDoor extends BlockDoor {
         super(Material.wood);
         setBlockName("mangrove_door");
         setBlockTextureName("retromcrenewed:mangrove_door");
-        setCreativeTab(ModTabs.NATURE);
         setHardness(3.0F);
         setStepSound(soundTypeWood);
         disableStats();

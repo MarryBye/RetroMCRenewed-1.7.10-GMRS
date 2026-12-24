@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
@@ -25,7 +26,7 @@ public class BlockGlazedTerracotta extends Block implements IModelBlock {
         this.name = name;
         this.setHardness(1.4F);
         this.setStepSound(soundTypePiston);
-        ModernBlocks.setup(this, name);
+        ModernBlocks.setup(this, name, CreativeTabs.tabBlock);
     }
 
     /** The pattern looks at the player. */

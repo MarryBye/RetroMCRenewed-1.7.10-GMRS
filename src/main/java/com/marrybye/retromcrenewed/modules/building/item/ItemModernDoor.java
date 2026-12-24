@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.building.item;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemDoor;
@@ -9,7 +10,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 /** Places a door. {@link ItemDoor} only knows the doors of 1.7.10. */
 public class ItemModernDoor extends Item {
@@ -20,7 +20,7 @@ public class ItemModernDoor extends Item {
         this.door = door;
         this.setUnlocalizedName(RetroMCRenewed.MODID + "." + wood + "_door");
         this.setTextureName(RetroMCRenewed.MODID + ":" + wood + "_door");
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabRedstone);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.ocean.item;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.attributes.AttributeModifier;
@@ -12,7 +13,6 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.google.common.collect.Multimap;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentEnchantments;
@@ -32,7 +32,7 @@ public class ItemTrident extends Item {
         setFull3D();
         setTextureName("retromcrenewed:trident");
         setUnlocalizedName("retromcrenewed.trident");
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabCombat);
     }
 
     @Override

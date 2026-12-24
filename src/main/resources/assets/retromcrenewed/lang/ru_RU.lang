@@ -1076,8 +1076,6 @@ commands.retromcrenewed.debug.tickspeed=Растения, тики блоков 
 commands.retromcrenewed.debug.spawnspeed=Спавн мобов теперь ускорен в %s раз
 commands.retromcrenewed.debug.clearmobs=Удалено мобов: %s в радиусе %s блоков, оставлено: %s (жители, боссы, питомцы и мобы с именем)
 
-# itemGroup
-itemGroup.OreChunks=RetroMC: Руды
 
 # tile
 tile.retromcrenewed.ore.copper.name=Медная руда
@@ -2290,8 +2288,6 @@ config.retromcrenewed.workstations.category.general=Общие
 config.retromcrenewed.workstations.category.blocks=Блоки
 config.retromcrenewed.workstations.debugLogging=Отладочные логи
 config.retromcrenewed.workstations.debugLogging.tooltip=Пишет диагностические сообщения в лог.
-itemGroup.retromcrenewed.nature=RetroMC: Природа
-itemGroup.retromcrenewed.village=RetroMC: Деревни
 
 menu.retromcrenewed.background=Фон: %s
 config.retromcrenewed.textures.title=Современные текстуры

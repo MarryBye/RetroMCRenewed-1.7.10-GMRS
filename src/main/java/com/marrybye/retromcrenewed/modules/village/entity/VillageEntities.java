@@ -32,6 +32,10 @@ public final class VillageEntities {
             this.spotColor = spotColor;
         }
 
+        public String getName() {
+            return this.name;
+        }
+
         /** Name under which Forge stores the entity, also used by mob spawners. */
         public String getEntityId() {
             return ModEntityRegistry.fullName(this.name);

@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.village.item;
 
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.item.EnumAction;
@@ -8,8 +9,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -31,7 +30,7 @@ public class ItemCrossbow extends Item {
         this.setTextureName("retromcrenewed:crossbow_standby");
         this.setMaxStackSize(1);
         this.setMaxDamage(465);
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabCombat);
     }
 
     @Override

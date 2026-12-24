@@ -4,13 +4,13 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
 
 import cpw.mods.fml.relauncher.Side;
@@ -31,7 +31,7 @@ public class BlockBarrel extends BlockContainer {
         this.setResistance(2.5F);
         this.setStepSound(soundTypeWood);
         this.setBlockName("retromcrenewed.barrel");
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
     }
 
     @Override

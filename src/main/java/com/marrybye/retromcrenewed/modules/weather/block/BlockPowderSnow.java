@@ -52,7 +52,7 @@ public class BlockPowderSnow extends Block {
         setHardness(0.25F);
         setStepSound(soundTypeSnow);
         setLightOpacity(0);
-        setCreativeTab(CreativeTabs.tabDecorations);
+        setCreativeTab(CreativeTabs.tabBlock);
     }
 
     @Override

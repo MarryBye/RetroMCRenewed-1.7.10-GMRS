@@ -3,13 +3,12 @@ package com.marrybye.retromcrenewed.modules.workstations.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -29,7 +28,7 @@ public class BlockFletchingTable extends Block {
         this.setResistance(2.5F);
         this.setStepSound(soundTypeWood);
         this.setBlockName("retromcrenewed.fletching_table");
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabDecorations);
     }
 
     @Override

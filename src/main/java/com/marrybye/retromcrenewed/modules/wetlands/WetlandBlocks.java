@@ -1,8 +1,8 @@
 package com.marrybye.retromcrenewed.modules.wetlands;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.wetlands.block.BlockFrogspawn;
 import com.marrybye.retromcrenewed.modules.wetlands.block.BlockMangroveDoor;
 import com.marrybye.retromcrenewed.modules.wetlands.block.BlockMangroveFenceGate;
@@ -55,19 +55,19 @@ public final class WetlandBlocks {
 
     public static void register() {
         frogspawn = new BlockFrogspawn().setBlockName("frogspawn")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(frogspawn, ItemFrogspawn.class, "frogspawn");
 
         mud = new BlockMud().setBlockName("mud")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(mud, "mud");
 
         packedMud = new BlockPackedMud().setBlockName("packed_mud")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(packedMud, "packed_mud");
 
         mudBricks = new BlockMudBricks().setBlockName("mud_bricks")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(mudBricks, "mud_bricks");
 
         mudBrickStairs = new BlockMudBrickStairs();
@@ -93,7 +93,7 @@ public final class WetlandBlocks {
             "retromcrenewed:mangrove_log",
             "retromcrenewed:mangrove_log_top",
             2.0F,
-            2.0F).setCreativeTab(ModTabs.NATURE);
+            2.0F).setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(mangroveLog, "mangrove_log");
 
         strippedMangroveLog = new BlockMangroveLog(
@@ -101,26 +101,26 @@ public final class WetlandBlocks {
             "retromcrenewed:stripped_mangrove_log",
             "retromcrenewed:stripped_mangrove_log_top",
             2.0F,
-            2.0F).setCreativeTab(ModTabs.NATURE);
+            2.0F).setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(strippedMangroveLog, "stripped_mangrove_log");
 
         mangrovePlanks = new BlockMangrovePlanks().setBlockName("mangrove_planks")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(mangrovePlanks, "mangrove_planks");
 
         mangroveLeaves = new BlockMangroveLeaves().setBlockName("mangrove_leaves")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(mangroveLeaves, "mangrove_leaves");
 
         mangroveRoots = new BlockMangroveRoots().setBlockName("mangrove_roots")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(mangroveRoots, "mangrove_roots");
 
-        muddyMangroveRoots = new BlockMuddyMangroveRoots().setCreativeTab(ModTabs.NATURE);
+        muddyMangroveRoots = new BlockMuddyMangroveRoots().setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(muddyMangroveRoots, "muddy_mangrove_roots");
 
         mangrovePropagule = new BlockMangrovePropagule().setBlockName("mangrove_propagule")
-            .setCreativeTab(ModTabs.NATURE);
+            .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(mangrovePropagule, "mangrove_propagule");
 
         mangroveStairs = new BlockMangroveStairs();
@@ -144,7 +144,7 @@ public final class WetlandBlocks {
                 .setResistance(5.0F)
                 .setStepSound(Block.soundTypeWood)
                 .setBlockName("mangrove_fence")
-                .setCreativeTab(ModTabs.NATURE);
+                .setCreativeTab(CreativeTabs.tabDecorations);
         GameRegistry.registerBlock(mangroveFence, "mangrove_fence");
 
         mangroveFenceGate = new BlockMangroveFenceGate().setBlockName("mangrove_fence_gate");

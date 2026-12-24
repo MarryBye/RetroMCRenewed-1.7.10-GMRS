@@ -5,7 +5,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityEvent;
 
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
@@ -63,7 +62,6 @@ public class OceanModule extends Module {
         OceanBlocks.register();
         GameRegistry.registerTileEntity(TileEntityConduit.class, "oceansandcaves.conduit");
         OceanItems.register();
-        ModTabs.NATURE.setIcon(() -> OceanItems.nautilusShell);
         TridentEnchantments.init();
         ModEntityRegistry.register(EntityAquaFish.class, "aqua_fish", 64, 3, true);
         ModEntityRegistry.registerMob(EntityDrowned.class, "drowned");

@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.ocean.item;
 
 import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemArmor;
@@ -10,7 +11,6 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.EnumHelper;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 
 /** Turtle shell of 26.4: ten seconds of water breathing that only run down under water. */
@@ -26,7 +26,7 @@ public class ItemTurtleHelmet extends ItemArmor {
         super(SCUTE, 0, 0);
         setTextureName("retromcrenewed:turtle_helmet");
         setUnlocalizedName("retromcrenewed.turtle_helmet");
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabCombat);
     }
 
     @Override

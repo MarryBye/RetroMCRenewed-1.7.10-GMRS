@@ -2,8 +2,7 @@ package com.marrybye.retromcrenewed.modules.wetlands.block;
 
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.material.Material;
-
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
+import net.minecraft.creativetab.CreativeTabs;
 
 public class BlockMangroveTrapdoor extends BlockTrapDoor {
 
@@ -11,7 +10,7 @@ public class BlockMangroveTrapdoor extends BlockTrapDoor {
         super(Material.wood);
         setBlockName("mangrove_trapdoor");
         setBlockTextureName("retromcrenewed:mangrove_trapdoor");
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabRedstone);
         setHardness(3.0F);
         setStepSound(soundTypeWood);
     }

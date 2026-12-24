@@ -6,6 +6,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
@@ -31,7 +32,7 @@ public class BlockDirtPath extends Block {
         this.setHardness(0.65F);
         this.setStepSound(soundTypeGrass);
         this.setHarvestLevel("shovel", 0);
-        ModernBlocks.setup(this, "dirt_path");
+        ModernBlocks.setup(this, "dirt_path", CreativeTabs.tabBlock);
     }
 
     @Override

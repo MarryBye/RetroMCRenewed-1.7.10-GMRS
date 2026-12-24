@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.building.block;
 
 import net.minecraft.block.BlockButtonWood;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 
@@ -18,7 +19,7 @@ public class BlockModernButton extends BlockButtonWood {
         this.wood = wood;
         this.setHardness(0.5F);
         this.setStepSound(soundTypeWood);
-        ModernBlocks.setup(this, name + "_button");
+        ModernBlocks.setup(this, name + "_button", CreativeTabs.tabRedstone);
     }
 
     @SideOnly(Side.CLIENT)

@@ -1076,8 +1076,6 @@ commands.retromcrenewed.debug.tickspeed=Plants, block ticks and machines now run
 commands.retromcrenewed.debug.spawnspeed=Mob spawning now runs at x%s speed
 commands.retromcrenewed.debug.clearmobs=Removed %s mobs within %s blocks, kept %s (villagers, bosses, pets and named mobs)
 
-# itemGroup
-itemGroup.OreChunks=RetroMC: Ores
 
 # tile
 tile.retromcrenewed.ore.copper.name=Copper Ore
@@ -2290,8 +2288,6 @@ config.retromcrenewed.workstations.category.general=General
 config.retromcrenewed.workstations.category.blocks=Blocks
 config.retromcrenewed.workstations.debugLogging=Debug Logging
 config.retromcrenewed.workstations.debugLogging.tooltip=Writes diagnostic messages to the log.
-itemGroup.retromcrenewed.nature=RetroMC: Nature
-itemGroup.retromcrenewed.village=RetroMC: Villages
 
 menu.retromcrenewed.background=Background: %s
 config.retromcrenewed.textures.title=Modern Textures

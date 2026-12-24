@@ -42,7 +42,7 @@ public class BlockFortuneOre extends Block {
         setHardness(3.0F);
         setResistance(5.0F);
         setStepSound(soundTypeStone);
-        setCreativeTab(Ores.creativeTab);
+        setCreativeTab(CreativeTabs.tabBlock);
         setBlockName("retromcrenewed.ore." + ore.name.toLowerCase(Locale.ROOT));
         refreshHarvestLevel();
     }

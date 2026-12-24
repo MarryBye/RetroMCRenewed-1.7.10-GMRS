@@ -11,8 +11,6 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
-
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
@@ -25,7 +23,7 @@ public class BlockCaveWall extends BlockWall {
         super(bases[0]);
         this.bases = bases;
         CaveShapes.copyStrength(this, bases[0]);
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabBlock);
     }
 
     private Block base(int meta) {

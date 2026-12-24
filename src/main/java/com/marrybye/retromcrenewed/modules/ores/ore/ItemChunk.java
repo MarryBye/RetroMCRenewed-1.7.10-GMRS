@@ -34,7 +34,7 @@ public class ItemChunk extends Item {
     public ItemChunk() {
         super();
         setMaxStackSize(64);
-        setCreativeTab(Ores.creativeTab);
+        setCreativeTab(CreativeTabs.tabMaterials);
         this.setMaxDamage(0);
         this.setHasSubtypes(true);
 

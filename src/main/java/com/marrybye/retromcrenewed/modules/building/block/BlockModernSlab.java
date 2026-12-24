@@ -35,7 +35,7 @@ public class BlockModernSlab extends BlockSlab {
         this.setHardness(2.0F);
         this.setResistance(10.0F);
         this.setStepSound(soundTypePiston);
-        ModernBlocks.setup(this, "stone_slab");
+        ModernBlocks.setup(this, "stone_slab", CreativeTabs.tabBlock);
         if (isDouble) {
             this.setCreativeTab(null);
         }

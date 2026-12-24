@@ -28,8 +28,7 @@ public class BlockModernBed extends BlockBed implements IModelBlock {
         this.setHardness(0.2F);
         this.setStepSound(soundTypeWood);
         this.disableStats();
-        ModernBlocks.setup(this, name)
-            .setCreativeTab(null);
+        ModernBlocks.setup(this, name, null);
     }
 
     public String getName() {

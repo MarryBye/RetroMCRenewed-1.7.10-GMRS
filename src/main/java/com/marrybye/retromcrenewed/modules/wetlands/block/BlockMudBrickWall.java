@@ -9,7 +9,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -24,7 +23,7 @@ public class BlockMudBrickWall extends BlockWall {
     public BlockMudBrickWall() {
         super(WetlandBlocks.mudBricks);
         setBlockName("mud_brick_wall");
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabBlock);
     }
 
     @Override

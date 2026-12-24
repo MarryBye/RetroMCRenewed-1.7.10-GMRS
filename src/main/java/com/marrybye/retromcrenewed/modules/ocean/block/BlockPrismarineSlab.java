@@ -11,7 +11,6 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -32,7 +31,7 @@ public class BlockPrismarineSlab extends BlockSlab {
         setResistance(10.0F);
         setStepSound(soundTypeStone);
         if (!isDouble) {
-            setCreativeTab(ModTabs.NATURE);
+            setCreativeTab(CreativeTabs.tabBlock);
         }
     }
 

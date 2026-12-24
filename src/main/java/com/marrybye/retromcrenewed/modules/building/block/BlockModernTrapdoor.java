@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
@@ -22,7 +23,7 @@ public class BlockModernTrapdoor extends BlockTrapDoor {
         this.setHardness(3.0F);
         this.setStepSound(soundTypeWood);
         this.disableStats();
-        ModernBlocks.setup(this, wood + "_trapdoor");
+        ModernBlocks.setup(this, wood + "_trapdoor", CreativeTabs.tabRedstone);
     }
 
     @Override

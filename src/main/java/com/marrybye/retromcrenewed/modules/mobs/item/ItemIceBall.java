@@ -15,7 +15,7 @@ import com.marrybye.retromcrenewed.modules.mobs.entity.EntityIceBall;
 public class ItemIceBall extends ItemSimple {
 
     public ItemIceBall() {
-        super("ice_ball");
+        super("ice_ball", net.minecraft.creativetab.CreativeTabs.tabMisc);
         setMaxStackSize(16);
         BlockDispenser.dispenseBehaviorRegistry.putObject(this, new BehaviorProjectileDispense() {
 
