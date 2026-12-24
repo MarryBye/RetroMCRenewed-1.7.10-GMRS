@@ -124,13 +124,13 @@ public final class WeatherConfig {
 
     // Interface
     /** Falling snow in screens. */
-    public static boolean guiSnowfall = true;
+    public static boolean guiSnowfall = false;
     /** Snow piles up along the bottom edge while a screen stays open. */
-    public static boolean guiSnowAccumulation = true;
+    public static boolean guiSnowAccumulation = false;
     /** Draw a snow cap over buttons, panels and text fields in screens. */
-    public static boolean guiSnowCover = true;
+    public static boolean guiSnowCover = false;
     /** Draw snow caps on the hotbar, experience bar and supported HUD overlays. */
-    public static boolean guiHudSnowCover = true;
+    public static boolean guiHudSnowCover = false;
     /** Apply the snow overlay to every screen, not only container screens. */
     public static boolean guiSnowAllScreens = true;
     /** Number of falling flakes, 0-200. */
@@ -497,13 +497,13 @@ public final class WeatherConfig {
         configuration.get(POWDER, "powderSnowExtinguishFire", true, "Powder snow extinguishes fire.")
             .set(powderSnowExtinguishFire);
 
-        configuration.get(GUI, "guiSnowfall", true, "Falling snow in screens.")
+        configuration.get(GUI, "guiSnowfall", false, "Falling snow in screens.")
             .set(guiSnowfall);
-        configuration.get(GUI, "guiSnowAccumulation", true, "Snow accumulates at the bottom of screens.")
+        configuration.get(GUI, "guiSnowAccumulation", false, "Snow accumulates at the bottom of screens.")
             .set(guiSnowAccumulation);
-        configuration.get(GUI, "guiSnowCover", true, "Snow caps over buttons, panels and text fields.")
+        configuration.get(GUI, "guiSnowCover", false, "Snow caps over buttons, panels and text fields.")
             .set(guiSnowCover);
-        configuration.get(GUI, "guiHudSnowCover", true, "Snow caps on the hotbar, experience bar and HUD overlays.")
+        configuration.get(GUI, "guiHudSnowCover", false, "Snow caps on the hotbar, experience bar and HUD overlays.")
             .set(guiHudSnowCover);
         configuration.get(GUI, "guiSnowAllScreens", true, "Snow on all screens.")
             .set(guiSnowAllScreens);
