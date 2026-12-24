@@ -2293,6 +2293,7 @@ config.retromcrenewed.workstations.debugLogging.tooltip=Writes diagnostic messag
 itemGroup.retromcrenewed.nature=RetroMC: Nature
 itemGroup.retromcrenewed.village=RetroMC: Villages
 
+menu.retromcrenewed.background=Background: %s
 config.retromcrenewed.textures.title=Modern Textures
 config.retromcrenewed.textures.category.general=General
 config.retromcrenewed.textures.modernTextures=Textures of 26.4
@@ -2301,3 +2302,9 @@ config.retromcrenewed.text.title=Font
 config.retromcrenewed.text.category.general=General
 config.retromcrenewed.text.modernFont=Font of 26.4
 config.retromcrenewed.text.modernFont.tooltip=Writes all languages with the Minecraft letters of 26.4 in full size, also in books and screens of mods. Otherwise many languages use the thin small letters of 1.7.10.
+config.retromcrenewed.menu.title=Main Menu
+config.retromcrenewed.menu.category.general=General
+config.retromcrenewed.menu.background=Background
+config.retromcrenewed.menu.background.tooltip=Version of the game whose background the main menu shows.
+config.retromcrenewed.menu.backgroundButton=Background Button
+config.retromcrenewed.menu.backgroundButton.tooltip=Shows a small button in the main menu that changes the background.

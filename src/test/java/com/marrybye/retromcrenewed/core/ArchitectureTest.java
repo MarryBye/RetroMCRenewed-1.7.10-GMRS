@@ -72,6 +72,7 @@ public class ArchitectureTest {
         allow("tweaks");
         allow("textures");
         allow("text");
+        allow("menu");
     }
 
     private static void allow(String module, String... used) {

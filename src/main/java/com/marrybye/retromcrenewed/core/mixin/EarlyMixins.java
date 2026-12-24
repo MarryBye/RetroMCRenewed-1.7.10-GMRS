@@ -96,7 +96,8 @@ public final class EarlyMixins {
         new MixinSet("text.client", "GuiButtonMixin MinecraftMixin").clientOnly(),
         // It has a font renderer of its own, with an option for the modern font.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()
-            .without(ANGELICA));
+            .without(ANGELICA),
+        new MixinSet("menu.client", "GuiMainMenuMixin").clientOnly());
 
     private EarlyMixins() {}
 

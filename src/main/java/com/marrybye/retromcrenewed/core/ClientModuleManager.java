@@ -9,6 +9,7 @@ import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
+import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
 import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
@@ -34,6 +35,7 @@ public class ClientModuleManager extends ModuleManager {
         // These have nothing to do on a server.
         add(new TexturesClientModule());
         add(new TextClientModule());
+        add(new MenuClientModule());
     }
 
     @Override

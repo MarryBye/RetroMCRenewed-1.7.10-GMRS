@@ -5,6 +5,7 @@ chat.retromcrenewed.cannot_toggle_crawling=现在不能切换爬行！
 key.retromcrenewed.category=RetroMC Renewed
 key.retromcrenewed.toggle_crawling=切换爬行
 
+menu.retromcrenewed.background=背景：%s
 config.retromcrenewed.textures.title=现代材质
 config.retromcrenewed.textures.category.general=常规
 config.retromcrenewed.textures.modernTextures=26.4 的材质
@@ -13,3 +14,9 @@ config.retromcrenewed.text.title=字体
 config.retromcrenewed.text.category.general=常规
 config.retromcrenewed.text.modernFont=26.4 的字体
 config.retromcrenewed.text.modernFont.tooltip=所有语言都使用 26.4 的全尺寸 Minecraft 字体，包括模组的书和界面。否则许多语言会使用 1.7.10 细小的字体。
+config.retromcrenewed.menu.title=主菜单
+config.retromcrenewed.menu.category.general=常规
+config.retromcrenewed.menu.background=背景
+config.retromcrenewed.menu.background.tooltip=主菜单显示哪个游戏版本的背景。
+config.retromcrenewed.menu.backgroundButton=背景按钮
+config.retromcrenewed.menu.backgroundButton.tooltip=在主菜单中显示用于更换背景的小按钮。

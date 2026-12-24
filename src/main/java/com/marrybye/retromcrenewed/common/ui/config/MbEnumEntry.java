@@ -45,7 +45,7 @@ public final class MbEnumEntry<E extends Enum<E>> extends MbConfigEntry {
 
     @Override
     public String valueText() {
-        return staged == null ? "" : staged.name();
+        return staged == null ? "" : staged.toString();
     }
 
     @Override

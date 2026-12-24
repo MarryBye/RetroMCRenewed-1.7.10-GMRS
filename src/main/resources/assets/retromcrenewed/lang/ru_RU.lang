@@ -2293,6 +2293,7 @@ config.retromcrenewed.workstations.debugLogging.tooltip=Пишет диагно�
 itemGroup.retromcrenewed.nature=RetroMC: Природа
 itemGroup.retromcrenewed.village=RetroMC: Деревни
 
+menu.retromcrenewed.background=Фон: %s
 config.retromcrenewed.textures.title=Современные текстуры
 config.retromcrenewed.textures.category.general=Общие
 config.retromcrenewed.textures.modernTextures=Текстуры из 26.4
@@ -2301,3 +2302,9 @@ config.retromcrenewed.text.title=Шрифт
 config.retromcrenewed.text.category.general=Общие
 config.retromcrenewed.text.modernFont=Шрифт из 26.4
 config.retromcrenewed.text.modernFont.tooltip=Пишет на всех языках буквами Minecraft из 26.4 в полный размер, в том числе в книгах и окнах модов. Иначе многие языки используют тонкие мелкие буквы 1.7.10.
+config.retromcrenewed.menu.title=Главное меню
+config.retromcrenewed.menu.category.general=Общие
+config.retromcrenewed.menu.background=Фон
+config.retromcrenewed.menu.background.tooltip=Версия игры, фон которой показывает главное меню.
+config.retromcrenewed.menu.backgroundButton=Кнопка смены фона
+config.retromcrenewed.menu.backgroundButton.tooltip=Показывает в главном меню маленькую кнопку, которая меняет фон.

@@ -128,8 +128,10 @@ public final class OptionFile {
             property = this.configuration.get(category, name, number);
         } else if (value instanceof String[]texts) {
             property = this.configuration.get(category, name, texts);
-        } else if (value instanceof Enum || value instanceof String) {
-            property = this.configuration.get(category, name, value.toString());
+        } else if (value instanceof Enum<?>constant) {
+            property = this.configuration.get(category, name, constant.name());
+        } else if (value instanceof String text) {
+            property = this.configuration.get(category, name, text);
         } else {
             throw new IllegalStateException("Unsupported type of option " + entry.field);
         }
@@ -153,6 +155,15 @@ public final class OptionFile {
                 .append(" ~ ")
                 .append(entry.option.max())
                 .append(", ");
+        }
+        if (value instanceof Enum<?>constant) {
+            text.append("values: ");
+            for (Object other : constant.getDeclaringClass()
+                .getEnumConstants()) {
+                text.append(((Enum<?>) other).name())
+                    .append(", ");
+            }
+            value = constant.name();
         }
         return text.append("default: ")
             .append(value instanceof String[]texts ? String.join(", ", texts) : value)
@@ -190,8 +201,10 @@ public final class OptionFile {
             property.set(number);
         } else if (value instanceof String[]texts) {
             property.set(texts);
+        } else if (value instanceof Enum<?>constant) {
+            property.set(constant.name());
         } else {
-            property.set(value.toString());
+            property.set((String) value);
         }
     }
 
