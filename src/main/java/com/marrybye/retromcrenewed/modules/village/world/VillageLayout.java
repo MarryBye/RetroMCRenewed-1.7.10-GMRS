@@ -127,6 +127,7 @@ final class VillageLayout {
     /** Level ground below the houses. */
     private final List<GroundPad> pads = new ArrayList<GroundPad>();
     private int placedCount;
+    private int workplaces;
 
     VillageLayout(World world, Random random, int x, int z, VillageStyle style) {
         this.random = random;
@@ -149,6 +150,11 @@ final class VillageLayout {
             }
         }
         this.build(x, z);
+    }
+
+    /** How many of the houses have a block that gives a profession. */
+    int getWorkplaces() {
+        return this.workplaces;
     }
 
     List<StructureComponent> getComponents() {
@@ -187,6 +193,10 @@ final class VillageLayout {
     private void add(TemplatePool.Element element, int x, int y, int z, int rotation, StructureBoundingBox box,
         int groundLevelDelta, Space space, int depth, int priority, boolean outside) {
         this.components.add(new VillagePiece(element, x, y, z, rotation, box));
+        if (!element.feature && StructureTemplate.get(element.name)
+            .hasWorkstation()) {
+            ++this.workplaces;
+        }
         if (depth <= MAX_DEPTH) {
             this.queue.add(
                 new Placed(

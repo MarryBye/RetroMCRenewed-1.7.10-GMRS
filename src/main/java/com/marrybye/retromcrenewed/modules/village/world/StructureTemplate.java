@@ -3,9 +3,12 @@ package com.marrybye.retromcrenewed.modules.village.world;
 import java.io.IOException;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.nbt.NBTTagCompound;
@@ -52,6 +55,21 @@ final class StructureTemplate {
     }
 
     private static final String OWN_DOMAIN = "retromcrenewed";
+    private static final Set<String> WORKSTATIONS = new HashSet<String>(
+        Arrays.asList(
+            "blast_furnace",
+            "smoker",
+            "cartography_table",
+            "brewing_stand",
+            "composter",
+            "barrel",
+            "fletching_table",
+            "cauldron",
+            "lectern",
+            "stonecutter",
+            "loom",
+            "smithing_table",
+            "grindstone"));
     private static final Map<String, StructureTemplate> CACHE = new HashMap<String, StructureTemplate>();
 
     final int sizeX;
@@ -78,6 +96,15 @@ final class StructureTemplate {
             CACHE.put(name, template);
         }
         return template;
+    }
+
+    boolean hasWorkstation() {
+        for (Entry entry : this.entries) {
+            if (WORKSTATIONS.contains(entry.block.name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static StructureTemplate load(String name) {

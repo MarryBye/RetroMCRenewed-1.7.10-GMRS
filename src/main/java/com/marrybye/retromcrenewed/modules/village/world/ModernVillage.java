@@ -24,6 +24,12 @@ public class ModernVillage extends StructureStart {
 
     private static final String NAME = "VTB_Village";
     private static final int INT_ARRAY = 11;
+    /**
+     * Not in 26.4: houses do not stand above each other here, so slopes leave room for fewer of them, and some
+     * villages would have no work at all. Those are planned again.
+     */
+    private static final int MIN_WORKPLACES = 4;
+    private static final int MAX_LAYOUTS = 6;
 
     private final List<GroundPad> pads = new ArrayList<GroundPad>();
 
@@ -34,7 +40,14 @@ public class ModernVillage extends StructureStart {
         super(chunkX, chunkZ);
         int x = chunkX << 4;
         int z = chunkZ << 4;
-        VillageLayout layout = new VillageLayout(world, random, x, z, getStyle(world, x + 8, z + 8));
+        VillageStyle style = getStyle(world, x + 8, z + 8);
+        VillageLayout layout = new VillageLayout(world, random, x, z, style);
+        for (int i = 1; i < MAX_LAYOUTS && layout.getWorkplaces() < MIN_WORKPLACES; ++i) {
+            VillageLayout other = new VillageLayout(world, random, x, z, style);
+            if (other.getWorkplaces() > layout.getWorkplaces()) {
+                layout = other;
+            }
+        }
         this.components.addAll(layout.getComponents());
         this.pads.addAll(layout.getPads());
         this.updateBoundingBox();
