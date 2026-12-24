@@ -25,6 +25,7 @@ import net.minecraftforge.event.terraingen.PopulateChunkEvent;
 import net.minecraftforge.event.world.WorldEvent;
 
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityPillager;
 import com.marrybye.retromcrenewed.modules.village.entity.RaiderStyle;
@@ -79,6 +80,14 @@ public final class IllagerStructures implements IWorldGenerator {
         MapGenStructureIO.func_143031_a(TemplatePiece.class, "VTB_Piece");
         GameRegistry.registerWorldGenerator(INSTANCE, 0);
         MinecraftForge.EVENT_BUS.register(INSTANCE);
+        StructurePlaces.add("mansion", (world, chunkX, chunkZ) -> {
+            Generators found = INSTANCE.getGenerators(world);
+            return found != null && found.mansions.canSpawnStructureAtCoords(chunkX, chunkZ);
+        });
+        StructurePlaces.add("pillager_outpost", (world, chunkX, chunkZ) -> {
+            Generators found = INSTANCE.getGenerators(world);
+            return found != null && found.outposts.canSpawnStructureAtCoords(chunkX, chunkZ);
+        });
     }
 
     /** Generators of a world, or null where these structures do not occur. */

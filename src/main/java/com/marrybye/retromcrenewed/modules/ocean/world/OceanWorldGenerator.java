@@ -5,6 +5,7 @@ import java.util.Random;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 
@@ -28,6 +29,13 @@ public final class OceanWorldGenerator {
             WorldFeatures.Stage.BIOMES,
             (world, random, chunkX, chunkZ) -> OceanBiomeEvents.replaceVanillaBiomes(world, chunkX, chunkZ));
         WorldFeatures.add(WorldFeatures.Stage.OCEAN, OceanWorldGenerator::generate);
+        StructurePlaces.add("monument", WorldGenMonument::isAt);
+        StructurePlaces.add("ocean_ruin", WorldGenOceanRuins::isAt);
+        StructurePlaces.add("shipwreck", WorldGenShipwreck::isAt);
+        StructurePlaces.add(
+            "buried_treasure",
+            (world, chunkX, chunkZ) -> OceanConfig.generateOceans
+                && WorldGenBuriedTreasure.shouldGenerateAt(world, chunkX, chunkZ));
         WorldFeatures.add(WorldFeatures.Stage.FINISH, (world, random, chunkX, chunkZ) -> {
             OceanBlockPlacer.startFlowIntoCaves(world, chunkX, chunkZ);
             OceanBlockPlacer.flushLight(world);

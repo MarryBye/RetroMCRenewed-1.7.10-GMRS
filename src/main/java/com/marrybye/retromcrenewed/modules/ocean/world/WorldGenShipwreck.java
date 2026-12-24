@@ -9,6 +9,8 @@ import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
+import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 
 /**
@@ -42,6 +44,15 @@ public final class WorldGenShipwreck {
         "shipwreck/rightsideup_backhalf_degraded" };
 
     private WorldGenShipwreck() {}
+
+    /** For /locate. */
+    static boolean isAt(World world, int chunkX, int chunkZ) {
+        if (!OceanConfig.generateOceans || !OceanConfig.generateOceanRuins) return false;
+        if (!StructurePlaces.isRegionStart(world, chunkX, chunkZ, SPACING, SEPARATION, SALT, false)) return false;
+        BiomeGenBase biome = world.getWorldChunkManager()
+            .getBiomeGenAt(chunkX * 16 + 16, chunkZ * 16 + 16);
+        return AquaBiomes.isBeach(biome) || AquaBiomes.isOcean(biome);
+    }
 
     public static void tryGenerate(World world, int chunkX, int chunkZ) {
         int regionX = Math.floorDiv(chunkX, SPACING);

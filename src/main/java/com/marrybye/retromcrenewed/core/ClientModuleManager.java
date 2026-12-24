@@ -8,6 +8,7 @@ import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
+import com.marrybye.retromcrenewed.modules.commands.client.CommandsClientModule;
 import com.marrybye.retromcrenewed.modules.cursor.client.CursorClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
@@ -113,6 +114,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module ores() {
         return new OresClientModule();
+    }
+
+    @Override
+    protected Module commands() {
+        return new CommandsClientModule();
     }
 
     @Override

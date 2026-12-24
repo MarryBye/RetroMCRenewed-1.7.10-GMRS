@@ -15,7 +15,7 @@ public final class EarlyMixins {
         "com.creativemd.itemphysic.ItemPatchingLoader" };
 
     private static final List<MixinSet> SETS = Arrays.asList(
-        new MixinSet("common", "EntityLivingBaseAccessor"),
+        new MixinSet("common", "ClickActionAccessor EntityLivingBaseAccessor EntityTrackerAccessor"),
         new MixinSet("common.client", "GuiButtonMixin GuiScreenAccessor MinecraftAccessor ModelBipedMixin")
             .clientOnly(),
         new MixinSet(
@@ -48,6 +48,15 @@ public final class EarlyMixins {
                 .clientOnly(),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
+        new MixinSet(
+            "commands",
+            "C01PacketChatMessageMixin CommandHandlerAccessor CommandHandlerMixin EntityLivingBaseMixin "
+                + "EntityPlayerMixin EntityPlayerMPMixin EntityTrackerEntryMixin GameTypeMixin MapGenBaseAccessor MapGenBaseMixin "
+                + "MapGenStructureAccessor NbtListAccessor NetHandlerPlayServerMixin S3CPacketUpdateScoreMixin WorldMixin"),
+        new MixinSet(
+            "commands.client",
+            "ClientEntityPlayerMixin GuiChatMixin GuiCommandBlockMixin MinecraftMixin PlayerControllerAccessor "
+                + "PlayerControllerMPMixin SoundHandlerAccessor").clientOnly(),
         new MixinSet("mobs", "EntitySkeletonAccessor WorldServerMixin"),
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),
         new MixinSet(
@@ -83,7 +92,7 @@ public final class EarlyMixins {
                 + "MixinGuiContainer MixinGuiIngameForge MixinGuiScreen MixinGuiTextField "
                 + "MixinItemBlockPlacement MixinPlayerControllerMP MixinRenderBlocks "
                 + "MixinRenderBlocksSnow MixinWorldChunkManager").clientOnly(),
-        new MixinSet("skins", "AccessorEntityTracker MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
+        new MixinSet("skins", "MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
         new MixinSet("skins.client", "MixinRenderPlayer MixinSkinManager").clientOnly(),
         new MixinSet("ores", "MixinBlock MixinChunkProviderServer MixinWorld"),
         new MixinSet(

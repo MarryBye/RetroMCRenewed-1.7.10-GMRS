@@ -8,6 +8,7 @@ import com.marrybye.retromcrenewed.modules.banners.BannersModule;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
+import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
@@ -44,6 +45,7 @@ public class ModuleManager {
         add(skins());
         add(ores());
         add(tweaks());
+        add(commands());
     }
 
     protected final void add(Module module) {
@@ -116,5 +118,9 @@ public class ModuleManager {
 
     protected Module tweaks() {
         return new TweaksModule();
+    }
+
+    protected Module commands() {
+        return new CommandsModule();
     }
 }

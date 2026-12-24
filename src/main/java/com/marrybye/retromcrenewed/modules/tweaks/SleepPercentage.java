@@ -3,10 +3,11 @@ package com.marrybye.retromcrenewed.modules.tweaks;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.GameRules;
 import net.minecraft.world.World;
+
+import com.marrybye.retromcrenewed.common.entity.GameModes;
 
 /** 26.4 {@code SleepStatus}: how many players of a dimension have to sleep to skip the night. */
 public final class SleepPercentage {
@@ -41,16 +42,10 @@ public final class SleepPercentage {
         int players = 0;
         int sleeping = 0;
         for (EntityPlayer player : (List<EntityPlayer>) world.playerEntities) {
-            if (isSpectator(player)) continue;
+            if (GameModes.isSpectator(player)) continue;
             players++;
             if (longEnough ? player.isPlayerFullyAsleep() : player.isPlayerSleeping()) sleeping++;
         }
         return sleeping >= sleepersNeeded(players, percentage);
-    }
-
-    /** Mods add the spectator mode under the id it has in modern versions. */
-    private static boolean isSpectator(EntityPlayer player) {
-        return player instanceof EntityPlayerMP playerMP && playerMP.theItemInWorldManager.getGameType()
-            .getID() == 3;
     }
 }

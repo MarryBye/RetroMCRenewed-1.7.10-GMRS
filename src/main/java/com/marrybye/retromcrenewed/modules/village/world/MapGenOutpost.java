@@ -10,6 +10,7 @@ import net.minecraft.world.gen.structure.StructureStart;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 
 /** Pillager outposts in open biomes, away from villages. */
@@ -75,7 +76,8 @@ final class MapGenOutpost extends MapGenIllagerStructure {
         List biomes = MapGenVillage.villageSpawnBiomes;
         for (int x = chunkX - VILLAGE_DISTANCE; x <= chunkX + VILLAGE_DISTANCE; ++x) {
             for (int z = chunkZ - VILLAGE_DISTANCE; z <= chunkZ + VILLAGE_DISTANCE; ++z) {
-                if (isRegionStart(this.worldObj, x, z, VILLAGE_SPACING, VILLAGE_SEPARATION, VILLAGE_SALT, false)
+                if (StructurePlaces
+                    .isRegionStart(this.worldObj, x, z, VILLAGE_SPACING, VILLAGE_SEPARATION, VILLAGE_SALT, false)
                     && this.worldObj.getWorldChunkManager()
                         .areBiomesViable((x << 4) + 8, (z << 4) + 8, 0, biomes)) {
                     return true;

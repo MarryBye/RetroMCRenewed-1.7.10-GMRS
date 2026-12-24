@@ -12,6 +12,7 @@ import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.event.FMLModIdMappingEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.event.FMLServerStoppingEvent;
@@ -76,6 +77,11 @@ public class RetroMCRenewed {
     @Mod.EventHandler
     public void serverStarting(FMLServerStartingEvent event) {
         modules.forEach(module -> module.serverStarting(event));
+    }
+
+    @Mod.EventHandler
+    public void serverStarted(FMLServerStartedEvent event) {
+        modules.forEach(module -> module.serverStarted(event));
     }
 
     @Mod.EventHandler

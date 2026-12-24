@@ -9,6 +9,7 @@ import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLModIdMappingEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.event.FMLServerStartedEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.event.FMLServerStoppedEvent;
 import cpw.mods.fml.common.event.FMLServerStoppingEvent;
@@ -52,6 +53,9 @@ public abstract class Module {
     public void idMapping(FMLModIdMappingEvent event) {}
 
     public void serverStarting(FMLServerStartingEvent event) {}
+
+    /** All mods have registered their commands. */
+    public void serverStarted(FMLServerStartedEvent event) {}
 
     public void serverStopping(FMLServerStoppingEvent event) {}
 

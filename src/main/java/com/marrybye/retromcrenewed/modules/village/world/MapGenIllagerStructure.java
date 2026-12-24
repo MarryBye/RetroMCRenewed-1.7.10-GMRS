@@ -9,6 +9,8 @@ import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureStart;
 
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
+
 /** Structure that vanilla spreads over a grid of regions with one attempt each. */
 abstract class MapGenIllagerStructure extends MapGenStructure {
 
@@ -31,28 +33,14 @@ abstract class MapGenIllagerStructure extends MapGenStructure {
 
     @Override
     protected boolean canSpawnStructureAtCoords(int chunkX, int chunkZ) {
-        return this.isEnabled()
-            && isRegionStart(
-                this.worldObj,
-                chunkX,
-                chunkZ,
-                Math.max(this.getSpacing(), this.separation + 1),
-                this.separation,
-                this.salt,
-                this.triangular)
-            && this.isValidLocation(chunkX, chunkZ);
-    }
-
-    /** 26.4 RandomSpreadStructurePlacement. */
-    static boolean isRegionStart(World world, int chunkX, int chunkZ, int spacing, int separation, int salt,
-        boolean triangular) {
-        int regionX = Math.floorDiv(chunkX, spacing);
-        int regionZ = Math.floorDiv(chunkZ, spacing);
-        Random random = new Random(regionX * 341873128712L + regionZ * 132897987541L + world.getSeed() + salt);
-        int range = spacing - separation;
-        int offsetX = triangular ? (random.nextInt(range) + random.nextInt(range)) / 2 : random.nextInt(range);
-        int offsetZ = triangular ? (random.nextInt(range) + random.nextInt(range)) / 2 : random.nextInt(range);
-        return chunkX == regionX * spacing + offsetX && chunkZ == regionZ * spacing + offsetZ;
+        return this.isEnabled() && StructurePlaces.isRegionStart(
+            this.worldObj,
+            chunkX,
+            chunkZ,
+            Math.max(this.getSpacing(), this.separation + 1),
+            this.separation,
+            this.salt,
+            this.triangular) && this.isValidLocation(chunkX, chunkZ);
     }
 
     /** The box around the whole structure of this kind at a position, or null. */

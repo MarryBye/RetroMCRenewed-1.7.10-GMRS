@@ -14,6 +14,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityDrowned;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
@@ -53,6 +54,15 @@ public final class WorldGenOceanRuins {
         "underwater_ruin/big_mossy_3", "underwater_ruin/big_mossy_8" };
 
     private WorldGenOceanRuins() {}
+
+    /** For /locate. */
+    static boolean isAt(World world, int chunkX, int chunkZ) {
+        if (!OceanConfig.generateOceans || !OceanConfig.generateOceanRuins) return false;
+        return StructurePlaces.isRegionStart(world, chunkX, chunkZ, SPACING, SEPARATION, SALT, false)
+            && AquaBiomes.isOcean(
+                world.getWorldChunkManager()
+                    .getBiomeGenAt(chunkX * 16 + 8, chunkZ * 16 + 8));
+    }
 
     public static void tryGenerate(World world, Random random, int chunkX, int chunkZ) {
         WorldChunkManager wcm = world.getWorldChunkManager();

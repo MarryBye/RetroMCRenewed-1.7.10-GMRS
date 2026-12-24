@@ -11,7 +11,7 @@ import net.minecraft.network.play.server.S13PacketDestroyEntities;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.event.ForgeEventFactory;
 
-import com.marrybye.retromcrenewed.mixins.early.skins.AccessorEntityTracker;
+import com.marrybye.retromcrenewed.mixins.early.common.EntityTrackerAccessor;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
 
@@ -65,7 +65,7 @@ public final class ServerSkins {
         if (!(player.worldObj instanceof WorldServer)) {
             return;
         }
-        AccessorEntityTracker tracker = (AccessorEntityTracker) ((WorldServer) player.worldObj).getEntityTracker();
+        EntityTrackerAccessor tracker = (EntityTrackerAccessor) ((WorldServer) player.worldObj).getEntityTracker();
         EntityTrackerEntry entry = (EntityTrackerEntry) tracker.getTrackedEntityIDs()
             .lookup(player.getEntityId());
         if (entry == null || entry.myEntity != player) {

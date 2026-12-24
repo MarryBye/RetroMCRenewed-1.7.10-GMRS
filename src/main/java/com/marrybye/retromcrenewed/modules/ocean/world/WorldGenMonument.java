@@ -8,6 +8,9 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 
+import com.marrybye.retromcrenewed.common.world.StructurePlaces;
+import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
+
 /**
  * Places the full Minecraft 26.4 Ocean Monument ({@link OceanMonumentPieces.MonumentBuilding}, 58x23x58) on a 32-chunk
  * grid (matching 26.4 {@code ocean_monuments} structure_set spacing=32, separation=5).
@@ -39,6 +42,13 @@ public final class WorldGenMonument {
     };
 
     private WorldGenMonument() {}
+
+    /** For /locate. */
+    static boolean isAt(World world, int chunkX, int chunkZ) {
+        if (!OceanConfig.generateOceans || !OceanConfig.generateMonuments) return false;
+        return StructurePlaces.isRegionStart(world, chunkX, chunkZ, SPACING, SEPARATION, SALT, true)
+            && isValidMonumentSite(world.getWorldChunkManager(), chunkX * 16 + 8, chunkZ * 16 + 8);
+    }
 
     public static void tryGenerate(World world, Random random, int chunkX, int chunkZ) {
         int regionX = Math.floorDiv(chunkX, SPACING);

@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.mixins.early.skins;
+package com.marrybye.retromcrenewed.mixins.early.common;
 
 import net.minecraft.entity.EntityTracker;
 import net.minecraft.util.IntHashMap;
@@ -7,7 +7,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(EntityTracker.class)
-public interface AccessorEntityTracker {
+public interface EntityTrackerAccessor {
 
     @Accessor
     IntHashMap getTrackedEntityIDs();
