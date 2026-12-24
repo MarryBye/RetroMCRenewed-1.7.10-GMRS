@@ -3,7 +3,7 @@
 	"modList": [{
 		"modid": "${modId}",
 		"name": "${modName}",
-		"description": "One modular mod that brings the modern game to Minecraft 1.7.10: combat, movement, oceans, caves, mangrove swamps, snow, villages, raids, workstations, building blocks, skins, ores and tweaks.",
+		"description": "One modular mod that brings the modern game to Minecraft 1.7.10: combat, movement, oceans, caves, mangrove swamps, snow, villages, raids, workstations, building blocks, skins, ores, textures, fonts, menu backgrounds and tweaks.",
 		"version": "${modVersion}",
 		"mcversion": "${minecraftVersion}",
 		"url": "https://github.com/MarryBye/RetroMCRenewed",

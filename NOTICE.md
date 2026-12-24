@@ -8,4 +8,8 @@ RetroMC Renewed is under the [MIT licence](LICENSE). It contains code of these p
 - **Fortune Ores** by DemoXin and KurtusReto, continued as Fortune Ores Redropped by MarryBye. The `ores` module comes
   from there.
 
-Models, structures and many textures follow or are recoloured from those of Minecraft, which belong to Mojang.
+It contains **GNU Unifont** in the version that comes with Minecraft 26.4
+(`assets/retromcrenewed/font/unifont.zip`). Its licence is in the archive.
+
+Models, structures and many textures follow or are recoloured from those of Minecraft, which belong to Mojang. The
+textures of the `textures` module, the font and the panoramas of the main menu are copies of them.
