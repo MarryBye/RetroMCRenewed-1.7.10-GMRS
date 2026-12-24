@@ -10,7 +10,7 @@ import com.marrybye.retromcrenewed.core.Module;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
-/** The font of 26.4, which has letters of full size for many more languages. */
+/** The font of 26.4, which has letters of full size for many more languages, and the selection of text in fields. */
 public class TextClientModule extends Module {
 
     public TextClientModule() {

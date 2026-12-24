@@ -11,5 +11,9 @@ public final class TextConfig {
         comment = "Write all languages with the font of 26.4, also in books and screens of mods that ask for the small Unicode font of 1.7.10.")
     public static boolean modernFont = true;
 
+    @Option(
+        comment = "Select text in input fields with the mouse: by dragging, with a double click on a word or with Shift. Works in the screens of all mods.")
+    public static boolean textSelection = true;
+
     private TextConfig() {}
 }
