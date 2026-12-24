@@ -1,0 +1,29 @@
+package com.marrybye.retromcrenewed.mixins.early.weather.client;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockTallGrass;
+import net.minecraft.world.IBlockAccess;
+
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+
+import com.marrybye.retromcrenewed.modules.weather.client.SnowClientWorld;
+import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
+
+/** Frosts tall grass and ferns while they carry snow, sit on a snowy column or are snowlogged. */
+@Mixin(BlockTallGrass.class)
+public class MixinBlockTallGrass {
+
+    @Inject(method = "colorMultiplier", at = @At("RETURN"), cancellable = true)
+    private void weather$colorMultiplier(IBlockAccess world, int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
+        Block self = (Block) (Object) this;
+        SnowSupport.TintKind kind = SnowSupport
+            .classifyTintablePlant(world, x, y, z, self, world.getBlockMetadata(x, y, z));
+        if (kind != SnowSupport.TintKind.NONE
+            && SnowSupport.shouldTintPlants(world, SnowClientWorld.resolve(world), x, y, z)) {
+            cir.setReturnValue(SnowSupport.applyTint(cir.getReturnValue(), kind));
+        }
+    }
+}

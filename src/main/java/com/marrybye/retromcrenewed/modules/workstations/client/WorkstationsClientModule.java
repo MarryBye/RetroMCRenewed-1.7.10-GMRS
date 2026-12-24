@@ -1,0 +1,148 @@
+package com.marrybye.retromcrenewed.modules.workstations.client;
+
+import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Container;
+import net.minecraft.item.Item;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.util.ResourceLocation;
+import net.minecraft.world.World;
+import net.minecraftforge.client.IItemRenderer;
+import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.common.MinecraftForge;
+
+import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
+import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
+import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
+import com.marrybye.retromcrenewed.modules.workstations.WorkstationsConfig;
+import com.marrybye.retromcrenewed.modules.workstations.WorkstationsModule;
+import com.marrybye.retromcrenewed.modules.workstations.block.BlockBell;
+import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
+import com.marrybye.retromcrenewed.modules.workstations.block.BlockStonecutter;
+import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityBarrel;
+import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityBell;
+import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityGrindstone;
+import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityLectern;
+import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiBarrel;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiGrindstone;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiLoom;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiMachineFurnace;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStationContainer;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStonecutter;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.BellBlockRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.ComposterBlockRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.GlowRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderComposter;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderGrindstone;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderLectern;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderStonecutter;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.StonecutterBlockRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntityBellRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntityGrindstoneRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntityLecternRenderer;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerCartographyTable;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerSmithingTable;
+import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
+
+import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+
+public class WorkstationsClientModule extends WorkstationsModule {
+
+    private final GlowRenderer glowRenderer = new GlowRenderer();
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        super.preInit(event);
+        MbUiRegistry.register(new OptionScreen(WorkstationsConfig.FILE, UiIcons.CRAFTING_TABLE));
+    }
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        super.init(event);
+        MinecraftForge.EVENT_BUS.register(this.glowRenderer);
+        if (WorkstationBlocks.lectern != null) {
+            TileEntityLecternRenderer renderer = new TileEntityLecternRenderer();
+            ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLectern.class, renderer);
+            registerItem(WorkstationBlocks.lectern, new ItemRenderLectern(renderer));
+        }
+        if (WorkstationBlocks.grindstone != null) {
+            TileEntityGrindstoneRenderer renderer = new TileEntityGrindstoneRenderer();
+            ClientRegistry.bindTileEntitySpecialRenderer(TileEntityGrindstone.class, renderer);
+            registerItem(WorkstationBlocks.grindstone, new ItemRenderGrindstone(renderer));
+        }
+        if (WorkstationBlocks.bell != null) {
+            BlockBell.renderId = RenderingRegistry.getNextAvailableRenderId();
+            RenderingRegistry.registerBlockHandler(new BellBlockRenderer());
+            ClientRegistry.bindTileEntitySpecialRenderer(TileEntityBell.class, new TileEntityBellRenderer());
+        }
+        if (WorkstationBlocks.composter != null) {
+            BlockComposter.renderId = RenderingRegistry.getNextAvailableRenderId();
+            RenderingRegistry.registerBlockHandler(new ComposterBlockRenderer());
+            registerItem(WorkstationBlocks.composter, new ItemRenderComposter());
+        }
+        if (WorkstationBlocks.stonecutter != null) {
+            BlockStonecutter.renderId = RenderingRegistry.getNextAvailableRenderId();
+            RenderingRegistry.registerBlockHandler(new StonecutterBlockRenderer());
+            registerItem(WorkstationBlocks.stonecutter, new ItemRenderStonecutter());
+        }
+    }
+
+    private static void registerItem(Block block, IItemRenderer renderer) {
+        Item item = Item.getItemFromBlock(block);
+        if (item != null) MinecraftForgeClient.registerItemRenderer(item, renderer);
+    }
+
+    @Override
+    public void handleGlow(PacketGlow message) {
+        World world = Minecraft.getMinecraft().theWorld;
+        if (world != null) this.glowRenderer.add(world, message.getEntityIds(), message.getTicks());
+    }
+
+    @Override
+    public Object createClientGui(int id, EntityPlayer player, World world, int x, int y, int z) {
+        TileEntity tile = world.getTileEntity(x, y, z);
+        switch (id) {
+            case WorkstationGuis.GUI_GRINDSTONE:
+                return new GuiGrindstone(player.inventory, world, x, y, z);
+            case WorkstationGuis.GUI_BLAST_FURNACE:
+            case WorkstationGuis.GUI_SMOKER:
+                return tile instanceof TileEntityMachineFurnace furnace
+                    ? new GuiMachineFurnace(player.inventory, furnace)
+                    : null;
+            case WorkstationGuis.GUI_BARREL:
+                return tile instanceof TileEntityBarrel barrel ? new GuiBarrel(player.inventory, barrel, x, y, z)
+                    : null;
+            case WorkstationGuis.GUI_STONECUTTER:
+                return new GuiStonecutter(player.inventory, world, x, y, z);
+            case WorkstationGuis.GUI_CARTOGRAPHY_TABLE:
+                return station(
+                    new ContainerCartographyTable(player.inventory, world, x, y, z),
+                    "cartography_table",
+                    "cartography_table");
+            case WorkstationGuis.GUI_LOOM:
+                return new GuiLoom(player.inventory, world, x, y, z);
+            case WorkstationGuis.GUI_SMITHING_TABLE:
+                return station(
+                    new ContainerSmithingTable(player.inventory, world, x, y, z),
+                    "smithing",
+                    "smithing_table");
+            default:
+                return null;
+        }
+    }
+
+    private static GuiStationContainer station(Container container, String texture, String name) {
+        return new GuiStationContainer(
+            container,
+            new ResourceLocation(RetroMCRenewed.MODID, "textures/gui/container/" + texture + ".png"),
+            "container.retromcrenewed." + name);
+    }
+}

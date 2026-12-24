@@ -1,0 +1,104 @@
+package com.marrybye.retromcrenewed.core.mixin;
+
+import java.util.Arrays;
+import java.util.List;
+import java.util.Set;
+
+/** Mixins into the game, Forge and core mods, below {@code mixins.early}. A new mixin has to be added here. */
+public final class EarlyMixins {
+
+    private static final String ANGELICA = "com.gtnewhorizons.angelica.loading.AngelicaTweaker";
+    /** Does the same to the spread of grass and mycelium. */
+    private static final String HODGEPODGE = "com.mitchej123.hodgepodge.core.HodgepodgeCore";
+    /** Replaces the movement of dropped items. */
+    private static final String[] ITEM_PHYSIC = { "com.creativemd.itemphysic.asm.ItemPhysicEarlyMixins",
+        "com.creativemd.itemphysic.ItemPatchingLoader" };
+
+    private static final List<MixinSet> SETS = Arrays.asList(
+        new MixinSet("common.client", "MinecraftAccessor").clientOnly(),
+        new MixinSet(
+            "movement",
+            "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin " + "EntityThrowableMixin"),
+        new MixinSet(
+            "movement.client",
+            "EntityClientPlayerMPMixin EntityOtherPlayerMPMixin EntityPlayerSPMixin "
+                + "EntityRendererMixin ItemRendererMixin ModelBipedMixin PlayerControllerMPMixin "
+                + "RenderPlayerMixin").clientOnly(),
+        new MixinSet(
+            "waterlogging",
+            "BlockDynamicLiquidMixin BlockFarmlandMixin BlockLiquidMixin BlockReedMixin "
+                + "ChunkCacheAccessor ItemBucketMixin ItemInvoker WorldMixin"),
+        new MixinSet(
+            "waterlogging.client",
+            "ActiveRenderInfoMixin BlockFluidlogRenderMixin RenderBlocksMixin TessellatorMixin").clientOnly(),
+        new MixinSet(
+            "ocean",
+            "BiomeMixin BlockSpongeMixin ChunkMixin EntityBoatMixin EntityFishHookMixin "
+                + "EntitySquidMixin EntityZombieMixin MapDataMixin SpawnerAnimalsMixin "
+                + "WorldChunkManagerMixin WorldGenLiquidsMixin"),
+        new MixinSet("ocean", "BlockGrassMixin BlockMyceliumMixin").without(HODGEPODGE),
+        new MixinSet("ocean", "EntityItemMixin").without(ITEM_PHYSIC),
+        new MixinSet("ocean.client", "BiomeVertexBlenderMixin").clientOnly()
+            .with(ANGELICA),
+        new MixinSet("ocean.client", "BlockLiquidClientMixin ChunkClientMixin FluidMixin RenderBoatMixin").clientOnly(),
+        new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
+        new MixinSet("mobs", "EntitySkeletonAccessor WorldServerMixin"),
+        new MixinSet("mobs.client", "RenderMixin").clientOnly(),
+        new MixinSet(
+            "building",
+            "MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
+                + "MixinPathFinder MixinVillage MixinVillageCollection"),
+        new MixinSet("workstations", "MixinItemMap"),
+        new MixinSet(
+            "combat",
+            "MixinBlock MixinEnchantmentDamage MixinEnchantmentHelper MixinEnchantmentProtection "
+                + "MixinEntityArrow MixinEntityLivingBase MixinEntityPlayer MixinEntityXPOrb "
+                + "MixinExplosion MixinFoodStats MixinItemStack MixinItemSword MixinNetHandlerPlayServer"),
+        new MixinSet(
+            "combat.client",
+            "AccessorGuiIngame MixinItemRenderer MixinMinecraft MixinModelBiped " + "MixinPlayerControllerMP")
+                .clientOnly(),
+        new MixinSet(
+            "village",
+            "AccessorEntityLiving AccessorEntityVillager AccessorMerchantRecipe "
+                + "MixinChunkProviderServer MixinEntityPlayerMP MixinEntityVillager MixinEntityWitch "
+                + "MixinEntityZombie MixinMapGenVillage MixinMerchantRecipe MixinMerchantRecipeList "
+                + "MixinSlotMerchantResult"),
+        new MixinSet("village.client", "AccessorGuiMerchant MixinModelBiped MixinNetHandlerPlayClient MixinPotion")
+            .clientOnly(),
+        new MixinSet("foliage", "AccessorEntityLivingBase MixinBlock MixinBlockSnow"),
+        new MixinSet(
+            "weather",
+            "AccessorEntityLivingBase MixinBiomeRain MixinBlockCollision MixinBlockMushroom "
+                + "MixinBlockSnow MixinItemInWorldManager MixinWorld"),
+        new MixinSet("weather.client", "MixinAngelicaBlender MixinAngelicaWeather").clientOnly()
+            .with(ANGELICA),
+        new MixinSet(
+            "weather.client",
+            "MixinBiomeGenBase MixinBlockDoublePlant MixinBlockFoliageOverrides MixinBlockGrass "
+                + "MixinBlockLeaves MixinBlockPlantColor MixinBlockTallGrass MixinEntityRenderer "
+                + "MixinGuiContainer MixinGuiIngameForge MixinGuiScreen MixinGuiTextField "
+                + "MixinItemBlockPlacement MixinPlayerControllerMP MixinRenderBlocks "
+                + "MixinRenderBlocksSnow MixinWorldChunkManager").clientOnly(),
+        new MixinSet("skins", "AccessorEntityTracker MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
+        new MixinSet("skins.client", "MixinModelBiped MixinRenderPlayer MixinSkinManager").clientOnly(),
+        new MixinSet("ores", "MixinBlock MixinChunkProviderServer MixinWorld"),
+        new MixinSet(
+            "tweaks",
+            "BlockBoundsAccessor MixinBlock MixinBlockCactus MixinBlockChest MixinBlockReed "
+                + "MixinBlockTrapDoor MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest "
+                + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
+                + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
+        new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly());
+
+    private EarlyMixins() {}
+
+    public static List<String> select(boolean client, Set<String> loadedCoreMods) {
+        return MixinSet.select(SETS, client, loadedCoreMods);
+    }
+
+    /** Every mixin, whatever its condition. */
+    static List<String> all() {
+        return MixinSet.all(SETS);
+    }
+}

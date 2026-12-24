@@ -1,0 +1,80 @@
+package com.marrybye.retromcrenewed.modules.movement.client;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.util.ChatComponentTranslation;
+
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
+import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
+import com.marrybye.retromcrenewed.modules.movement.MovementModule;
+import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
+import com.marrybye.retromcrenewed.modules.movement.network.PacketSendKey;
+import com.marrybye.retromcrenewed.modules.movement.util.Keybindings;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
+
+public class MovementClientModule extends MovementModule {
+
+    private boolean wasCrawlKeyDown;
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        super.preInit(event);
+        MbUiRegistry.register(new OptionScreen(MovementConfig.FILE, UiIcons.EXPLORE));
+        FMLCommonHandler.instance()
+            .bus()
+            .register(this);
+    }
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        super.init(event);
+        Keybindings.register();
+    }
+
+    @Override
+    public void onSpinAttack(boolean active) {
+        IPlayerResizeable player = (IPlayerResizeable) Minecraft.getMinecraft().thePlayer;
+        if (player == null) return;
+        if (!active) {
+            player.stopSpinAttack();
+        } else if (!player.isSpinAttacking()) {
+            // The local client predicted the spin on release; do not reset a running timer.
+            player.startSpinAttack(20);
+        }
+    }
+
+    @SubscribeEvent
+    public void onClientTick(TickEvent.ClientTickEvent event) {
+        if (event.phase != TickEvent.Phase.END) return;
+        if (!MovementConfig.enableToggleCrawling || Keybindings.forceCrawling == null) {
+            this.wasCrawlKeyDown = false;
+            return;
+        }
+        if (Minecraft.getMinecraft().theWorld == null) this.wasCrawlKeyDown = false;
+        boolean isCrawlKeyDown = Keybindings.forceCrawling.getIsKeyPressed();
+        if (isCrawlKeyDown == this.wasCrawlKeyDown) return;
+        this.wasCrawlKeyDown = isCrawlKeyDown;
+        if (!(Minecraft.getMinecraft().thePlayer instanceof IPlayerResizeable player)) return;
+        if (!isCrawlKeyDown) {
+            if (MovementConfig.holdToCrawl) send(PacketSendKey.KeybindPacket.STOP_CRAWLING);
+        } else if (!player.canForceCrawling()) {
+            Minecraft.getMinecraft().thePlayer
+                .addChatMessage(new ChatComponentTranslation("chat.retromcrenewed.cannot_toggle_crawling"));
+        } else {
+            send(
+                MovementConfig.holdToCrawl ? PacketSendKey.KeybindPacket.START_CRAWLING
+                    : PacketSendKey.KeybindPacket.TOGGLE_CRAWLING);
+        }
+    }
+
+    private static void send(PacketSendKey.KeybindPacket key) {
+        MovementNetwork.INSTANCE.sendToServer(new PacketSendKey(key));
+    }
+}

@@ -1,0 +1,115 @@
+package com.marrybye.retromcrenewed.modules.ocean;
+
+import net.minecraft.entity.item.EntityBoat;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.EntityEvent;
+
+import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
+import com.marrybye.retromcrenewed.common.registry.ModTabs;
+import com.marrybye.retromcrenewed.common.util.ModuleLogger;
+import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.ocean.block.TileEntityConduit;
+import com.marrybye.retromcrenewed.modules.ocean.client.render.BiomeWaterFogColors;
+import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentEnchantments;
+import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentHandler;
+import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAquaFish;
+import com.marrybye.retromcrenewed.modules.ocean.entity.EntityDrowned;
+import com.marrybye.retromcrenewed.modules.ocean.entity.EntityGuardian;
+import com.marrybye.retromcrenewed.modules.ocean.entity.EntityThrownTrident;
+import com.marrybye.retromcrenewed.modules.ocean.entity.EntityTurtle;
+import com.marrybye.retromcrenewed.modules.ocean.entity.IRockableBoat;
+import com.marrybye.retromcrenewed.modules.ocean.entity.OceanSpawnHandler;
+import com.marrybye.retromcrenewed.modules.ocean.entity.SquidSpawnRules;
+import com.marrybye.retromcrenewed.modules.ocean.fishing.ModernFishing;
+import com.marrybye.retromcrenewed.modules.ocean.network.OceanNetwork;
+import com.marrybye.retromcrenewed.modules.ocean.network.PacketSwimSync;
+import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
+import com.marrybye.retromcrenewed.modules.ocean.world.OceanBiomeEvents;
+import com.marrybye.retromcrenewed.modules.ocean.world.OceanStructureEvents;
+import com.marrybye.retromcrenewed.modules.ocean.world.OceanWorldGenerator;
+import com.marrybye.retromcrenewed.modules.ocean.world.VanillaSpongeReplacer;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.registry.GameRegistry;
+
+/** Oceans, rivers, their plants, structures, mobs and items. */
+public class OceanModule extends Module {
+
+    public static final ModuleLogger LOG = new ModuleLogger("ocean", () -> OceanConfig.debugLogging);
+
+    private static OceanModule instance;
+
+    public OceanModule() {
+        super("ocean");
+        instance = this;
+    }
+
+    public static OceanModule get() {
+        return instance;
+    }
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        OceanConfig.FILE.load(event.getModConfigurationDirectory());
+        OceanNetwork.register();
+        OceanBlocks.register();
+        GameRegistry.registerTileEntity(TileEntityConduit.class, "oceansandcaves.conduit");
+        OceanItems.register();
+        ModTabs.NATURE.setIcon(() -> OceanItems.nautilusShell);
+        TridentEnchantments.init();
+        ModEntityRegistry.register(EntityAquaFish.class, "aqua_fish", 64, 3, true);
+        ModEntityRegistry.registerMob(EntityDrowned.class, "drowned");
+        ModEntityRegistry.registerMob(EntityGuardian.class, "guardian");
+        ModEntityRegistry.register(EntityThrownTrident.class, "thrown_trident", 64, 20, false);
+        ModEntityRegistry.registerMob(EntityTurtle.class, "turtle");
+        AquaBiomes.init();
+        OceanWorldGenerator.init();
+        VanillaSpongeReplacer.init();
+
+        OceanBiomeEvents biomeEvents = new OceanBiomeEvents();
+        MinecraftForge.TERRAIN_GEN_BUS.register(biomeEvents);
+        MinecraftForge.EVENT_BUS.register(biomeEvents);
+        MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new OceanBonemealHandler());
+        MinecraftForge.EVENT_BUS.register(new SquidSpawnRules());
+        MinecraftForge.EVENT_BUS.register(new OceanStructureEvents());
+        MinecraftForge.EVENT_BUS.register(new TridentHandler());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new OceanSpawnHandler());
+    }
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        OceanRecipes.register();
+        ModernFishing.initLoot();
+    }
+
+    @Override
+    public void postInit(FMLPostInitializationEvent event) {
+        AquaBiomes.checkIds();
+        BiomeWaterFogColors.recomputeColors();
+    }
+
+    @Override
+    public void loadComplete(FMLLoadCompleteEvent event) {
+        AquaBiomes.listReplacedOceans();
+        AquaBiomes.inheritSpawns();
+    }
+
+    @SubscribeEvent
+    public void onEntityConstructing(EntityEvent.EntityConstructing event) {
+        if (event.entity instanceof EntityBoat) ((IRockableBoat) event.entity).aqua$doRegisterData();
+    }
+
+    /** Client only: an elder guardian cursed the local player. */
+    public void onElderGuardianCurse(boolean playSound) {}
+
+    /** Client only: position of a swimming mob. */
+    public void onSwimSync(PacketSwimSync message) {}
+}

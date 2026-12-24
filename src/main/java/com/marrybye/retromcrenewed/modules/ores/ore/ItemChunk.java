@@ -1,0 +1,102 @@
+package com.marrybye.retromcrenewed.modules.ores.ore;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.IIcon;
+
+import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.modules.ores.Ores;
+import com.marrybye.retromcrenewed.modules.ores.client.OreSprites;
+
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
+/**
+ * The ore chunks - the raw form every handled ore drops - as one item with a metadata value per ore. Only the ores with
+ * raw ore switched on take part: any other one keeps its metadata slot (the slots are baked into existing worlds) but
+ * gets no name, no
+ * icon and no entry in the creative tab. The icons are tinted patterns, see {@link OreSprites}.
+ */
+public class ItemChunk extends Item {
+
+    @SideOnly(Side.CLIENT)
+    private ArrayList<IIcon> iconStorage;
+    private ArrayList<String> nameStorage;
+    @SideOnly(Side.CLIENT)
+    private IIcon mysterious;
+
+    public ItemChunk() {
+        super();
+        setMaxStackSize(64);
+        setCreativeTab(Ores.creativeTab);
+        this.setMaxDamage(0);
+        this.setHasSubtypes(true);
+
+        createNames();
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public IIcon getIconFromDamage(int meta) {
+        // Null until registerIcons has run, which never happens on a dedicated server.
+        if (iconStorage == null) return mysterious;
+        if (meta < 0 || meta >= iconStorage.size() || iconStorage.get(meta) == null) {
+            return mysterious;
+        }
+        return iconStorage.get(meta);
+    }
+
+    /** One entry per metadata value, so the list index stays the ore's meta; a disabled ore gets the fallback name. */
+    public void createNames() {
+        nameStorage = new ArrayList<String>();
+        for (int i = 0; i < Ores.nextMeta; i++) {
+            Ore ore = Ores.oreStorage.get(i);
+            nameStorage.add(
+                i,
+                ore.hasChunk() ? "item.orechunks." + ore.name.toLowerCase(Locale.ROOT) : "item.orechunks.mysterious");
+        }
+    }
+
+    @SideOnly(Side.CLIENT)
+    @Override
+    public void registerIcons(IIconRegister iconRegister) {
+        mysterious = iconRegister.registerIcon(RetroMCRenewed.MODID + ":fallback");
+        iconStorage = new ArrayList<IIcon>();
+        // Only the ores with raw ore get a sprite: any other one has no way of ever reaching an inventory.
+        for (int i = 0; i < Ores.nextMeta; i++) {
+            Ore ore = Ores.oreStorage.get(i);
+            iconStorage.add(i, ore.hasChunk() ? OreSprites.registerRaw(iconRegister, ore) : null);
+        }
+    }
+
+    @Override
+    public String getUnlocalizedName(ItemStack itemStack) {
+        if (nameStorage == null) return "item.orechunks.mysterious";
+
+        int meta = itemStack.getItemDamage();
+
+        if (meta < 0 || meta >= nameStorage.size() || nameStorage.get(meta) == null) return "item.orechunks.mysterious";
+
+        return nameStorage.get(meta);
+    }
+
+    @SideOnly(Side.CLIENT)
+    @SuppressWarnings({ "unchecked", "rawtypes" })
+    @Override
+    public void getSubItems(Item item, CreativeTabs tabs, List list) {
+        for (int i = 0; i < nameStorage.size(); ++i) {
+            // Disabled ores keep their metadata slot but are not part of the game any more, so they stay out of the
+            // creative tab (and out of NEI, which reads the same list).
+            if (!Ores.oreStorage.get(i)
+                .hasChunk()) continue;
+
+            list.add(new ItemStack(this, 1, i));
+        }
+    }
+}

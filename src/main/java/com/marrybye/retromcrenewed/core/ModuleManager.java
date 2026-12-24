@@ -1,0 +1,120 @@
+package com.marrybye.retromcrenewed.core;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.function.Consumer;
+
+import com.marrybye.retromcrenewed.modules.banners.BannersModule;
+import com.marrybye.retromcrenewed.modules.building.BuildingModule;
+import com.marrybye.retromcrenewed.modules.caves.CavesModule;
+import com.marrybye.retromcrenewed.modules.combat.CombatModule;
+import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
+import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
+import com.marrybye.retromcrenewed.modules.movement.MovementModule;
+import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
+import com.marrybye.retromcrenewed.modules.ores.OresModule;
+import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
+import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
+import com.marrybye.retromcrenewed.modules.village.VillageModule;
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingModule;
+import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
+import com.marrybye.retromcrenewed.modules.wetlands.WetlandsModule;
+import com.marrybye.retromcrenewed.modules.workstations.WorkstationsModule;
+
+/** Creates the modules and keeps their order. This class is used on a dedicated server. */
+public class ModuleManager {
+
+    private final List<Module> modules = new ArrayList<>();
+
+    /** A module comes after the ones whose content it uses. */
+    public void create() {
+        add(movement());
+        add(waterlogging());
+        add(ocean());
+        add(wetlands());
+        add(caves());
+        add(mobs());
+        add(banners());
+        add(building());
+        add(workstations());
+        add(combat());
+        add(village());
+        add(foliage());
+        add(weather());
+        add(skins());
+        add(ores());
+        add(tweaks());
+    }
+
+    private void add(Module module) {
+        this.modules.add(module);
+    }
+
+    public final void forEach(Consumer<Module> action) {
+        this.modules.forEach(action);
+    }
+
+    protected Module movement() {
+        return new MovementModule();
+    }
+
+    protected Module waterlogging() {
+        return new WaterloggingModule();
+    }
+
+    protected Module ocean() {
+        return new OceanModule();
+    }
+
+    protected Module wetlands() {
+        return new WetlandsModule();
+    }
+
+    protected Module caves() {
+        return new CavesModule();
+    }
+
+    protected Module mobs() {
+        return new MobsModule();
+    }
+
+    protected Module banners() {
+        return new BannersModule();
+    }
+
+    protected Module building() {
+        return new BuildingModule();
+    }
+
+    protected Module workstations() {
+        return new WorkstationsModule();
+    }
+
+    protected Module combat() {
+        return new CombatModule();
+    }
+
+    protected Module village() {
+        return new VillageModule();
+    }
+
+    protected Module foliage() {
+        return new FoliageModule();
+    }
+
+    protected Module weather() {
+        return new WeatherModule();
+    }
+
+    protected Module skins() {
+        return new SkinsModule();
+    }
+
+    protected Module ores() {
+        return new OresModule();
+    }
+
+    protected Module tweaks() {
+        return new TweaksModule();
+    }
+}

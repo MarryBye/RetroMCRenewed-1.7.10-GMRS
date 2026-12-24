@@ -1,0 +1,29 @@
+package com.marrybye.retromcrenewed.modules.mobs;
+
+import com.marrybye.retromcrenewed.common.config.Option;
+import com.marrybye.retromcrenewed.common.config.OptionFile;
+
+/** Options of the mobs and animals that change with their climate. */
+public final class MobsConfig {
+
+    public static final OptionFile FILE = new OptionFile("mobs", MobsConfig.class).legacy("oceansandcaves");
+
+    @Option(comment = "Write diagnostic messages to the log.", legacy = "general.enableDebugLogging")
+    public static boolean debugLogging = false;
+
+    @Option(
+        comment = "Cows, pigs, chickens, sheep, wolves, squid, bats, turtles, frogs and tadpoles look different by climate and place.",
+        legacy = "miscellaneous.climateAnimals")
+    public static boolean climateAnimals = true;
+
+    @Option(
+        comment = "Zombies, skeletons, spiders, creepers, endermen and slimes of deserts, swamps, snow, jungles, mesas and the special caves.",
+        legacy = "caves.spawnBiomeMobs")
+    public static boolean spawnBiomeMobs = true;
+
+    private MobsConfig() {}
+
+    public static void save() {
+        FILE.save();
+    }
+}

@@ -1,0 +1,102 @@
+package com.marrybye.retromcrenewed.core;
+
+import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
+import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
+import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
+import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
+import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
+import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
+import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
+import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
+import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
+import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
+import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
+import com.marrybye.retromcrenewed.modules.village.client.VillageClientModule;
+import com.marrybye.retromcrenewed.modules.waterlogging.client.WaterloggingClientModule;
+import com.marrybye.retromcrenewed.modules.weather.client.WeatherClientModule;
+import com.marrybye.retromcrenewed.modules.wetlands.client.WetlandsClientModule;
+import com.marrybye.retromcrenewed.modules.workstations.client.WorkstationsClientModule;
+
+/** The client classes of the modules. */
+public class ClientModuleManager extends ModuleManager {
+
+    @Override
+    protected Module movement() {
+        return new MovementClientModule();
+    }
+
+    @Override
+    protected Module waterlogging() {
+        return new WaterloggingClientModule();
+    }
+
+    @Override
+    protected Module ocean() {
+        return new OceanClientModule();
+    }
+
+    @Override
+    protected Module wetlands() {
+        return new WetlandsClientModule();
+    }
+
+    @Override
+    protected Module caves() {
+        return new CavesClientModule();
+    }
+
+    @Override
+    protected Module mobs() {
+        return new MobsClientModule();
+    }
+
+    @Override
+    protected Module banners() {
+        return new BannersClientModule();
+    }
+
+    @Override
+    protected Module building() {
+        return new BuildingClientModule();
+    }
+
+    @Override
+    protected Module workstations() {
+        return new WorkstationsClientModule();
+    }
+
+    @Override
+    protected Module combat() {
+        return new CombatClientModule();
+    }
+
+    @Override
+    protected Module village() {
+        return new VillageClientModule();
+    }
+
+    @Override
+    protected Module foliage() {
+        return new FoliageClientModule();
+    }
+
+    @Override
+    protected Module weather() {
+        return new WeatherClientModule();
+    }
+
+    @Override
+    protected Module skins() {
+        return new SkinsClientModule();
+    }
+
+    @Override
+    protected Module ores() {
+        return new OresClientModule();
+    }
+
+    @Override
+    protected Module tweaks() {
+        return new TweaksClientModule();
+    }
+}

@@ -1,6 +1,6 @@
 // The mod depends on Minecraft 1.7.10, Forge 10.13.4.1614 and UniMixins 0.3.2 and on nothing else.
 // Do not add runtime dependencies here. Integrations with other mods go through reflection or string mixin targets
-// (see common/integration), so that they need no dependency either.
+// (see common/compat), so that they need no dependency either.
 
 def unimixins = "com.github.LegacyModdingMC.UniMixins:unimixins-all-1.7.10:0.3.2:dev"
 
