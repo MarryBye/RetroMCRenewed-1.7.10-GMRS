@@ -1,0 +1,157 @@
+# AGENTS.md
+
+Instructions for everyone, human or AI, who changes the code of RetroMC Renewed.
+
+## What this is
+
+One modular Minecraft 1.7.10 mod, merged from nine mods. New features are ports of modern Minecraft; the reference is
+**26.4**. Keep behaviour, numbers and textures as they are there unless 1.7.10 makes it impossible, and say so in a
+comment when they differ.
+
+## Rules
+
+1. **No dependencies** besides Minecraft 1.7.10, Forge 10.13.4.1614 and UniMixins 0.3.2. Not as an optional one either:
+   other mods are reached by reflection, `Loader.isModLoaded`, or mixins with `@Pseudo` and `targets = "..."`.
+2. **No bridges between modules.** They always exist together, so call the other module directly if the table below allows
+   it, or put the shared part into `common`. Never check whether a module "is installed".
+3. **Never rename what is saved in worlds**: block, item and entity names, tile entity ids (`vtb_*`,
+   `snowfall.snow_cover`, `oceansandcaves:potent_sulfur`, ...), NBT keys, structure ids and the names of world data. Old
+   prefixes in them are intended. If a rename is unavoidable, extend `core/LegacyIds`.
+4. **No client classes in common code.** A dedicated server crashes when it loads one.
+5. There is no integration with Et Futurum Requiem and Neorism for now. Do not add one without being asked.
+6. `docs/` is reference material for ports. `docs/legacy-mods/` (clones of the old mods) and `ref/` (Mojang jars) are not
+   committed.
+
+`ArchitectureTest` and `MixinListsTest` check 1, 2, 4 and the mixin lists.
+
+## Commands
+
+```bash
+./gradlew compileJava      # quick check
+./gradlew spotlessApply    # format; the build fails on unformatted code
+./gradlew test             # architecture, mixin lists, unit tests
+./gradlew build            # everything, jars in build/libs
+./gradlew runClient        # the game
+./gradlew runServer        # needs run/server/eula.txt, which the developer accepts personally
+```
+
+Modern Java syntax (Jabel) compiles to Java 8 bytecode: `var`, `instanceof` patterns, switch expressions and text blocks
+work, but classes and methods newer than Java 8 do not exist at run time. Wildcard imports are forbidden.
+
+## Structure
+
+Everything is below `src/main/java/com/marrybye/retromcrenewed`:
+
+| Package | Content |
+| --- | --- |
+| `RetroMCRenewed` | The `@Mod` class; passes the Forge events on to the modules |
+| `core` | Module base class and order, core mod, mixin lists, names of old worlds. Knows all modules |
+| `common` | Systems that several modules share. Knows no module |
+| `modules/<module>` | One feature area. Client code is in `modules/<module>/client` |
+| `mixins/early/<module>` | Mixins into Minecraft and Forge, and into other core mods |
+| `mixins/late/<module>` | Mixins into ordinary mods |
+| `api` | For other mods. Changes must stay compatible |
+
+Mixin packages contain only mixins and accessors; the logic belongs to the module. Assets of all modules are in
+`assets/retromcrenewed`.
+
+### Which module may use which
+
+| Module | May use |
+| --- | --- |
+| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks` | - |
+| `movement` | `waterlogging` |
+| `ocean` | `waterlogging`, `movement` |
+| `wetlands` | `waterlogging`, `ocean` |
+| `caves` | `waterlogging`, `ocean`, `wetlands` |
+| `mobs` | `ocean`, `wetlands`, `caves` |
+| `workstations` | `banners` |
+| `building` | `ocean`, `workstations` |
+| `combat` | `banners` |
+| `village` | `ocean`, `banners`, `workstations`, `building`, `combat` |
+| `weather` | `waterlogging` |
+
+There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
+interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
+`IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
+really builds upon the content of another.
+
+### Shared systems in `common`
+
+Look here before writing something new. If two modules need the same thing, it moves here.
+
+| Task | Use |
+| --- | --- |
+| Pose of a player or another biped | `client.animation.BipedAnimation`, registered in `BipedAnimations` with an `Order` |
+| Another texture over a mob: clothes, patterns, glowing eyes | `client.render.layer.TextureLayer` and `TextureLayers` |
+| Second skin layer of one body part | `client.render.layer.OverlayPart` |
+| Held item placed as in 26.4 | `client.render.HeldItemTransforms` |
+| JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place `PlacedModels` with `IPlacedModel` |
+| Keyframe animations of a mob | `client.model.Keyframes`, `AnimatedPart` |
+| Particles | `client.particle` |
+| Colours of dyes | `util.DyeColors` |
+| World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
+| Biome ids | `world.BiomeIds` |
+| Mobs that the vanilla spawner cannot place | `entity.PlayerAreaSpawner` |
+| Looks of a mob that are saved and synchronised | `entity.EntityLook` |
+| Entities, GUIs, creative tabs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `registry.ModTabs`, `item.SpawnEggs` |
+| Messages | `network.ModuleChannel` |
+| Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
+| Widgets for screens | `ui.widget` |
+| Maps that the cartography table accepts | `item.ICartographyMap` |
+
+Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
+on every item that shows one.
+
+## How to
+
+**Add a module**
+1. `modules/<name>/<Name>Module` extends `Module`; `modules/<name>/client/<Name>ClientModule` extends it.
+2. Add it to `ModuleManager` and `ClientModuleManager`, after the modules that it uses.
+3. Add it to the table above, to `ArchitectureTest` and to the README.
+
+The common class registers content; the client class overrides methods, calls `super` and adds renderers and screens.
+Where common code needs the client, the module has a method that does nothing on a server and that the client class
+overrides (`WaterloggingModule.getClientWorld`).
+
+**Add an option.** A `public static` field with `@Option(comment = "...")` in the config class of the module, plus
+`config.retromcrenewed.<module>.<field>` and its `.tooltip` in every language file. File and screen follow by themselves.
+Modules with an older config class (`synchronizeConfiguration`) have a `...ConfigProvider` for the screen; use `Option` in
+new code.
+
+**Add a mixin.** Put it below `mixins/early/<module>` or `mixins/late/<module>`, client ones in `client`, and list it in
+`EarlyMixins` or `LateMixins`. Prefix added members with the module (`weather$melt`). Prefer MixinExtras
+(`@WrapOperation`, `@ModifyExpressionValue`) to `@Redirect` and `@Overwrite`, so that other mods can change the same
+place. If two modules need the same accessor, it goes to `mixins/early/common`.
+
+**Add a block, item or mob.** Register it in `preInit` with a new name; texts go to `en_US`, `ru_RU` and `zh_CN`. Mobs
+use `ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
+order.
+
+**Add world generation.** `WorldFeatures.add` in `init`. Use the random you get and stay within the 2x2 chunks that are
+being populated, otherwise generation cascades.
+
+**Port a feature of 26.4**
+1. Read the original classes and data, and note the numbers.
+2. Look for a module that it belongs to and for systems in `common` that it can use.
+3. Port it with an option to turn it off if it changes vanilla behaviour.
+4. Add tests for logic without the game, then try it in the game: first and third person, multiplayer, after reloading
+   the world.
+
+## Style
+
+- Simple, short code. No interfaces, options or abstractions for things that may be needed one day.
+- Comments explain why, or which part of 26.4 the code follows. They are in English, like all names.
+- Common and client code are separate classes; `@SideOnly` is for exceptions.
+- Look up reflection once, keep the result, and turn the integration off with one warning when it fails.
+- Config files are only read while the game starts or when the player changes an option.
+- Commits: `feat:`, `fix:`, `refactor:`, `docs:`, `chore:` and one topic each.
+
+## Textures
+
+`tools/*.java` draw or recolour the original textures. Run them from the project folder, for example
+`java tools/MobTextures.java`; without changes they write the same files again. Do not edit their results by hand. The
+numbers of ore patterns are saved in the configs of players, so new ones go to the end of the list in `OrePatterns`.
+
+Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses the transparency of grey and RGB files
+with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them.

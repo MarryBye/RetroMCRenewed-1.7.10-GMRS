@@ -1,0 +1,75 @@
+# RetroMC Renewed
+
+One modular mod that brings the modern game to Minecraft 1.7.10. Mechanics, models and textures follow Minecraft 26.4
+where 1.7.10 allows it.
+
+RetroMC Renewed is the successor of nine separate mods: Villager Trades Backport, Snowfall, Passable Leaves,
+SkinRestorerRetro, MBUI, Oceans And Caves, Fortune Ores Redropped, Combat Backport and EasyTweaks. Do not install any of
+them next to it.
+
+## Requirements
+
+| Dependency | Version |
+| --- | --- |
+| Minecraft | 1.7.10 |
+| [Minecraft Forge](https://files.minecraftforge.net/net/minecraftforge/forge/index_1.7.10.html) | 10.13.4.1614 |
+| [UniMixins](https://github.com/LegacyModdingMC/UniMixins/releases) | 0.3.2 |
+
+There are no other dependencies. Both the server and its clients need the mod.
+
+## Modules
+
+| Module | What it does |
+| --- | --- |
+| `waterlogging` | Slabs, stairs, fences and other blocks hold water |
+| `movement` | Swimming, crawling, modern sneaking, water physics and the poses of the player |
+| `ocean` | Ocean biomes, corals, kelp, monuments, shipwrecks, ruins and treasure maps, fish, guardians and drowned, tridents, conduits, bubble columns, modern fishing |
+| `wetlands` | Mangrove swamps, mud, frogs and tadpoles |
+| `caves` | Large caves; lush, dripstone, ice, hot and sulfur caves; axolotls and geysers |
+| `mobs` | Zombies, skeletons, spiders, creepers, endermen, slimes and animals that differ between biomes |
+| `banners` | Banners and their patterns, used by the loom, shields and raiders |
+| `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
+| `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
+| `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
+| `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |
+| `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
+| `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
+| `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
+| `ores` | Ore generation, raw ores, ore blocks that look like the rock around them |
+| `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
+
+Everything can be set up in the game under *Mods → RetroMC Renewed → Config*. Every module has a file of its own in
+`config/retromcrenewed/`.
+
+## Coming from the separate mods
+
+1. **Make a copy of the world.**
+2. Remove the nine old mods and add this one.
+3. The files in `config/retromcrenewed/` start with the values of the old mods.
+4. Blocks, items and mobs get their new names when the world loads. If Oceans And Caves and Villager Trades Backport were
+   both installed, blocks that both had, such as blue ice, take over the ones of Oceans And Caves.
+
+## Other mods
+
+Integrations are optional and are found while the game starts, among them Not Enough Items, Backhand, Tinkers' Construct,
+Biomes O' Plenty, Thaumcraft, Xaero's Minimap, Angelica and OptiFine. There is no integration with Et Futurum Requiem and
+Neorism at the moment.
+
+The package `com.marrybye.retromcrenewed.api` is for other mods, see [API.md](API.md).
+
+## Building
+
+Install JDK 25 or let Gradle download it.
+
+```bash
+./gradlew build
+```
+
+The playable jar is `build/libs/RetroMCRenewed-<version>-1.7.10.jar`; the jars that end in `-dev` and `-sources` are for
+developers. `./gradlew runClient` starts the game. [AGENTS.md](AGENTS.md) explains how the code is organised.
+
+## Licence and credits
+
+[MIT](LICENSE), by MarryBye. Parts of the mod come from the work of others, see [NOTICE.md](NOTICE.md).
+
+This is not an official Minecraft product. It is not approved by or associated with Mojang or Microsoft.
