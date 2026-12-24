@@ -62,7 +62,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks` | - |
+| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `textures`, `text`, `menu` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement` |
 | `wetlands` | `waterlogging`, `ocean` |
@@ -78,6 +78,8 @@ There are no cycles. When a lower module has to react to a higher one, turn the 
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
+
+`textures`, `text` and `menu` exist only on the client. They have no common class, and only `ClientModuleManager` adds them.
 
 ### Shared systems in `common`
 
@@ -97,7 +99,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Biome ids | `world.BiomeIds` |
 | Mobs that the vanilla spawner cannot place | `entity.PlayerAreaSpawner` |
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |
-| Entities, GUIs, creative tabs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `registry.ModTabs`, `item.SpawnEggs` |
+| Entities, GUIs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `item.SpawnEggs` |
+| Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
+| Bed as an item | `client.render.BedItemRenderer` |
 | Messages | `network.ModuleChannel` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
 | Widgets for screens | `ui.widget` |
@@ -127,9 +131,13 @@ new code.
 (`@WrapOperation`, `@ModifyExpressionValue`) to `@Redirect` and `@Overwrite`, so that other mods can change the same
 place. If two modules need the same accessor, it goes to `mixins/early/common`.
 
-**Add a block, item or mob.** Register it in `preInit` with a new name; texts go to `en_US`, `ru_RU` and `zh_CN`. Mobs
-use `ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
+**Add a block, item or mob.** Register it in `preInit` with a new name; texts go to `en_US`, `ru_RU` and `zh_CN`. Put it
+into the vanilla creative tab where 1.7.10 has similar things; the mod has no tab of its own. Mobs use
+`ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
 order.
+
+**Add a menu background.** Six pictures `panorama_0..5.png` in `textures/gui/panorama/<version>` and a value in
+`MenuBackground`.
 
 **Add world generation.** `WorldFeatures.add` in `init`. Use the random you get and stay within the 2x2 chunks that are
 being populated, otherwise generation cascades.
@@ -159,3 +167,8 @@ numbers of ore patterns are saved in the configs of players, so new ones go to t
 Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses the transparency of grey and RGB files
 with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also finds
 block and item textures with several frames that lack their `.mcmeta` file.
+
+`tools/ModernTextures.java` copies the textures of 26.4 for the content of 1.7.10 into `resources/modern_textures`, a
+resource pack that the `textures` module turns on, and the font and the spawn eggs into the assets of the mod. It needs both
+game jars: `java tools/ModernTextures.java <1.7.10 client.jar> <26.4 client.jar>`. Textures that only our own content uses
+stay in `assets/retromcrenewed`.

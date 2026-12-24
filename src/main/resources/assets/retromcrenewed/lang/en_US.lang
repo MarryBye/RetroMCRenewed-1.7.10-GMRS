@@ -2292,3 +2292,8 @@ config.retromcrenewed.workstations.debugLogging=Debug Logging
 config.retromcrenewed.workstations.debugLogging.tooltip=Writes diagnostic messages to the log.
 itemGroup.retromcrenewed.nature=RetroMC: Nature
 itemGroup.retromcrenewed.village=RetroMC: Villages
+
+config.retromcrenewed.textures.title=Modern Textures
+config.retromcrenewed.textures.category.general=General
+config.retromcrenewed.textures.modernTextures=Textures of 26.4
+config.retromcrenewed.textures.modernTextures.tooltip=Draws the blocks and items of 1.7.10 with the textures of 26.4. Resource packs still replace them.

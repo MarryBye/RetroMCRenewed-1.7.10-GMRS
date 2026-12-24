@@ -91,7 +91,8 @@ public final class EarlyMixins {
                 + "MixinBlockTrapDoor MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest "
                 + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
                 + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
-        new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly());
+        new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly(),
+        new MixinSet("textures.client", "ItemMonsterPlacerMixin").clientOnly());
 
     private EarlyMixins() {}
 

@@ -14,6 +14,7 @@ import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
 import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
+import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
 import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
 import com.marrybye.retromcrenewed.modules.village.client.VillageClientModule;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.WaterloggingClientModule;
@@ -29,6 +30,8 @@ public class ClientModuleManager extends ModuleManager {
         PlacedModels.init();
         MinecraftForge.EVENT_BUS.register(new ParticleSprites());
         super.create();
+        // These have nothing to do on a server.
+        add(new TexturesClientModule());
     }
 
     @Override

@@ -47,8 +47,10 @@ public class TextureFormatTest {
     /** Blocks and items only accept a texture with several frames if a .mcmeta file animates it. */
     @Test
     public void framesAreAnimated() throws IOException {
-        List<Path> textures = textures("retromcrenewed/textures/blocks");
-        textures.addAll(textures("retromcrenewed/textures/items"));
+        List<Path> textures = textures("assets/retromcrenewed/textures/blocks");
+        textures.addAll(textures("assets/retromcrenewed/textures/items"));
+        textures.addAll(textures("modern_textures/assets/minecraft/textures/blocks"));
+        textures.addAll(textures("modern_textures/assets/minecraft/textures/items"));
         TreeSet<String> wrong = new TreeSet<>();
         for (Path texture : textures) {
             ByteBuffer data = ByteBuffer.wrap(Files.readAllBytes(texture));
@@ -60,7 +62,7 @@ public class TextureFormatTest {
     }
 
     private static List<Path> textures(String folder) throws IOException {
-        try (Stream<Path> files = Files.walk(Paths.get("src/main/resources/assets", folder))) {
+        try (Stream<Path> files = Files.walk(Paths.get("src/main/resources", folder))) {
             return files.filter(
                 file -> file.toString()
                     .endsWith(".png"))

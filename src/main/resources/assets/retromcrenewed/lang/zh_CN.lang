@@ -4,3 +4,8 @@ chat.retromcrenewed.cannot_toggle_crawling=现在不能切换爬行！
 # key
 key.retromcrenewed.category=RetroMC Renewed
 key.retromcrenewed.toggle_crawling=切换爬行
+
+config.retromcrenewed.textures.title=现代材质
+config.retromcrenewed.textures.category.general=常规
+config.retromcrenewed.textures.modernTextures=26.4 的材质
+config.retromcrenewed.textures.modernTextures.tooltip=使用 26.4 的材质绘制 1.7.10 的方块和物品。资源包仍可替换它们。

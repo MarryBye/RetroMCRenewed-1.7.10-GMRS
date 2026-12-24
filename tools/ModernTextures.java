@@ -1,0 +1,526 @@
+import java.awt.Graphics2D;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
+
+import javax.imageio.ImageIO;
+
+/**
+ * Builds the resource pack of the {@code textures} module: the textures of 26.4 under the names and in the layouts of
+ * 1.7.10. Nothing is drawn here, the pixels are only copied and moved. Run it from the project folder with the client
+ * jars of both versions: {@code java tools/ModernTextures.java <1.7.10 jar> <26.4 jar>}.
+ */
+public class ModernTextures {
+
+    private static final Path OUT = Path.of("src/main/resources/modern_textures/assets/minecraft/textures");
+    private static final String ROOT = "assets/minecraft/textures/";
+    private static final String[] COLORS = { "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
+        "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black" };
+    private static final String[] WOODS = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak" };
+
+    private static ZipFile old;
+    private static ZipFile modern;
+
+    public static void main(String[] args) throws Exception {
+        old = new ZipFile(args[0]);
+        modern = new ZipFile(args[1]);
+        List<String> missing = new ArrayList<>();
+        copyAll("blocks", "block", blocks(), missing);
+        copyAll("items", "item", items(), missing);
+        slots();
+        armor();
+        copy("entity/enchanting_table_book", "entity/enchantment/enchanting_table_book");
+        leaves();
+        redstone();
+        // The bed of 1.7.10 lies along the other axis.
+        write("blocks/bed_feet_top", rotate(read("block/red_bed_foot_up")));
+        write("blocks/bed_head_top", rotate(read("block/red_bed_head_up")));
+        sign();
+        for (String chest : new String[] { "normal", "trapped", "christmas" }) {
+            chest(chest);
+            doubleChest(chest);
+        }
+        chest("ender");
+        own();
+        strip("clock", 64);
+        strip("compass", 32);
+        System.out.println("Without a counterpart in 26.4: " + missing);
+    }
+
+    /** Copies every texture of a folder of 1.7.10 that 26.4 has under the same name or the one in the table. */
+    private static void copyAll(String folder, String modernFolder, Map<String, String> names, List<String> missing)
+        throws IOException {
+        String prefix = ROOT + folder + "/";
+        for (ZipEntry entry : Collections.list(old.entries())) {
+            String path = entry.getName();
+            if (!path.startsWith(prefix) || !path.endsWith(".png")) continue;
+            String name = path.substring(prefix.length(), path.length() - 4);
+            // The ocean module already has the water and the fish.
+            if (name.startsWith("water_") || name.startsWith("fish_")) continue;
+            String source = modernFolder + "/" + names.getOrDefault(name, name);
+            if (modern.getEntry(ROOT + source + ".png") == null) missing.add(folder + "/" + name);
+            else copy(folder + "/" + name, source);
+        }
+    }
+
+    private static Map<String, String> blocks() {
+        Map<String, String> names = new LinkedHashMap<>();
+        for (String color : COLORS) {
+            String name = oldColor(color);
+            names.put("glass_" + name, color + "_stained_glass");
+            names.put("glass_pane_top_" + name, color + "_stained_glass_pane_top");
+            names.put("hardened_clay_stained_" + name, color + "_terracotta");
+            names.put("wool_colored_" + name, color + "_wool");
+        }
+        for (String wood : WOODS) {
+            String name = wood.equals("dark_oak") ? "big_oak" : wood;
+            names.put("leaves_" + name, wood + "_leaves");
+            names.put("log_" + name, wood + "_log");
+            names.put("log_" + name + "_top", wood + "_log_top");
+            names.put("planks_" + name, wood + "_planks");
+            names.put("sapling_" + (wood.equals("dark_oak") ? "roofed_oak" : wood), wood + "_sapling");
+        }
+        for (int stage = 0; stage < 8; stage++) {
+            for (String crop : new String[] { "wheat", "carrots", "potatoes", "nether_wart", "cocoa" }) {
+                names.put(crop + "_stage_" + stage, crop + "_stage" + stage);
+            }
+        }
+        for (String half : new String[] { "_bottom", "_top" }) {
+            names.put("double_plant_fern" + half, "large_fern" + half);
+            names.put("double_plant_grass" + half, "tall_grass" + half);
+            names.put("double_plant_paeonia" + half, "peony" + half);
+            names.put("double_plant_rose" + half, "rose_bush" + half);
+            names.put("double_plant_sunflower" + half, "sunflower" + half);
+            names.put("double_plant_syringa" + half, "lilac" + half);
+        }
+        for (String color : new String[] { "orange", "pink", "red", "white" }) {
+            names.put("flower_tulip_" + color, color + "_tulip");
+        }
+        put(names, """
+            anvil_base anvil
+            anvil_top_damaged_0 anvil_top
+            anvil_top_damaged_1 chipped_anvil_top
+            anvil_top_damaged_2 damaged_anvil_top
+            bed_feet_end red_bed_foot_south
+            bed_feet_side red_bed_foot_west
+            bed_feet_top red_bed_foot_up
+            bed_head_end bed_head_north
+            bed_head_side red_bed_head_west
+            bed_head_top red_bed_head_up
+            brick bricks
+            cobblestone_mossy mossy_cobblestone
+            command_block command_block_back
+            comparator_off comparator
+            deadbush dead_bush
+            dirt_podzol_side podzol_side
+            dirt_podzol_top podzol_top
+            dispenser_front_horizontal dispenser_front
+            door_iron_lower iron_door_bottom
+            door_iron_upper iron_door_top
+            door_wood_lower oak_door_bottom
+            door_wood_upper oak_door_top
+            double_plant_sunflower_back sunflower_back
+            double_plant_sunflower_front sunflower_front
+            dropper_front_horizontal dropper_front
+            endframe_eye end_portal_frame_eye
+            endframe_side end_portal_frame_side
+            endframe_top end_portal_frame_top
+            farmland_dry farmland
+            farmland_wet farmland_moist
+            fire_layer_0 fire_0
+            fire_layer_1 fire_1
+            flower_allium allium
+            flower_blue_orchid blue_orchid
+            flower_dandelion dandelion
+            flower_houstonia azure_bluet
+            flower_oxeye_daisy oxeye_daisy
+            flower_rose poppy
+            furnace_front_off furnace_front
+            grass_side grass_block_side
+            grass_side_overlay grass_block_side_overlay
+            grass_side_snowed grass_block_snow
+            grass_top grass_block_top
+            hardened_clay terracotta
+            ice_packed packed_ice
+            itemframe_background item_frame
+            melon_stem_connected attached_melon_stem
+            melon_stem_disconnected melon_stem
+            mob_spawner spawner
+            mushroom_block_skin_brown brown_mushroom_block
+            mushroom_block_skin_red red_mushroom_block
+            mushroom_block_skin_stem mushroom_stem
+            mushroom_brown brown_mushroom
+            mushroom_red red_mushroom
+            nether_brick nether_bricks
+            noteblock note_block
+            piston_top_normal piston_top
+            portal nether_portal
+            pumpkin_face_off carved_pumpkin
+            pumpkin_face_on jack_o_lantern
+            pumpkin_stem_connected attached_pumpkin_stem
+            pumpkin_stem_disconnected pumpkin_stem
+            quartz_block_chiseled chiseled_quartz_block
+            quartz_block_chiseled_top chiseled_quartz_block_top
+            quartz_block_lines quartz_pillar_side
+            quartz_block_lines_top quartz_pillar_top
+            quartz_ore nether_quartz_ore
+            rail_activator activator_rail
+            rail_activator_powered activator_rail_on
+            rail_detector detector_rail
+            rail_detector_powered detector_rail_on
+            rail_golden powered_rail
+            rail_golden_powered powered_rail_on
+            rail_normal rail
+            rail_normal_turned rail_corner
+            redstone_lamp_off redstone_lamp
+            redstone_torch_on redstone_torch
+            reeds sugar_cane
+            repeater_off repeater
+            sandstone_carved chiseled_sandstone
+            sandstone_normal sandstone
+            sandstone_smooth cut_sandstone
+            stone_slab_side smooth_stone_slab_side
+            stone_slab_top smooth_stone
+            stonebrick stone_bricks
+            stonebrick_carved chiseled_stone_bricks
+            stonebrick_cracked cracked_stone_bricks
+            stonebrick_mossy mossy_stone_bricks
+            tallgrass short_grass
+            torch_on torch
+            trapdoor oak_trapdoor
+            trip_wire tripwire
+            trip_wire_source tripwire_hook
+            waterlily lily_pad
+            web cobweb
+            """);
+        return names;
+    }
+
+    private static Map<String, String> items() {
+        Map<String, String> names = new LinkedHashMap<>();
+        for (String color : COLORS) names.put("dye_powder_" + oldColor(color), color + "_dye");
+        for (String tool : new String[] { "axe", "hoe", "pickaxe", "shovel", "sword" }) {
+            names.put("wood_" + tool, "wooden_" + tool);
+            names.put("gold_" + tool, "golden_" + tool);
+        }
+        for (String armor : new String[] { "boots", "chestplate", "helmet", "leggings", "horse_armor" }) {
+            names.put("gold_" + armor, "golden_" + armor);
+        }
+        for (String record : "11 13 blocks cat chirp far mall mellohi stal strad wait ward".split(" ")) {
+            names.put("record_" + record, "music_disc_" + record);
+        }
+        put(names, """
+            apple_golden golden_apple
+            beef_cooked cooked_beef
+            beef_raw beef
+            boat oak_boat
+            book_enchanted enchanted_book
+            book_normal book
+            book_writable writable_book
+            book_written written_book
+            bow_standby bow
+            bucket_empty bucket
+            bucket_lava lava_bucket
+            bucket_milk milk_bucket
+            bucket_water water_bucket
+            carrot_golden golden_carrot
+            chicken_cooked cooked_chicken
+            chicken_raw chicken
+            door_iron iron_door
+            door_wood oak_door
+            dye_powder_black ink_sac
+            dye_powder_blue lapis_lazuli
+            dye_powder_brown cocoa_beans
+            dye_powder_white bone_meal
+            fireball fire_charge
+            fireworks firework_rocket
+            fireworks_charge firework_star
+            fireworks_charge_overlay firework_star_overlay
+            fishing_rod_uncast fishing_rod
+            map_empty map
+            map_filled filled_map
+            melon melon_slice
+            melon_speckled glistering_melon_slice
+            minecart_chest chest_minecart
+            minecart_command_block command_block_minecart
+            minecart_furnace furnace_minecart
+            minecart_hopper hopper_minecart
+            minecart_normal minecart
+            minecart_tnt tnt_minecart
+            netherbrick nether_brick
+            porkchop_cooked cooked_porkchop
+            porkchop_raw porkchop
+            potato_baked baked_potato
+            potato_poisonous poisonous_potato
+            potion_bottle_drinkable potion
+            potion_bottle_empty glass_bottle
+            potion_bottle_splash splash_potion
+            redstone_dust redstone
+            reeds sugar_cane
+            seeds_melon melon_seeds
+            seeds_pumpkin pumpkin_seeds
+            seeds_wheat wheat_seeds
+            sign oak_sign
+            slimeball slime_ball
+            spider_eye_fermented fermented_spider_eye
+            """);
+        return names;
+    }
+
+    private static void put(Map<String, String> names, String table) {
+        table.lines()
+            .map(line -> line.split(" "))
+            .forEach(pair -> names.put(pair[0], pair[1]));
+    }
+
+    private static String oldColor(String color) {
+        return color.equals("light_gray") ? "silver" : color;
+    }
+
+    private static void slots() throws IOException {
+        for (String armor : new String[] { "boots", "chestplate", "helmet", "leggings" }) {
+            copy("items/empty_armor_slot_" + armor, "gui/sprites/container/slot/" + armor);
+        }
+    }
+
+    /** What players and mobs wear. */
+    private static void armor() throws IOException {
+        for (String material : new String[] { "chainmail", "diamond", "gold", "iron", "leather" }) {
+            copy("models/armor/" + material + "_layer_1", "entity/equipment/humanoid/" + material);
+            copy("models/armor/" + material + "_layer_2", "entity/equipment/humanoid_leggings/" + material);
+        }
+        copy("models/armor/leather_layer_1_overlay", "entity/equipment/humanoid/leather_overlay");
+        copy("models/armor/leather_layer_2_overlay", "entity/equipment/humanoid_leggings/leather_overlay");
+    }
+
+    /** The leaves of the fast graphics, with the colour that 26.4 puts into the gaps ({@code dark_cutout}). */
+    private static void leaves() throws IOException {
+        for (String wood : WOODS) {
+            BufferedImage leaves = read("block/" + wood + "_leaves");
+            int darkest = 0;
+            int least = Integer.MAX_VALUE;
+            for (int x = 0; x < leaves.getWidth(); x++) {
+                for (int y = 0; y < leaves.getHeight(); y++) {
+                    int color = leaves.getRGB(x, y);
+                    int brightness = (color >> 16 & 255) + (color >> 8 & 255) + (color & 255);
+                    if (color >>> 24 != 0 && brightness < least) {
+                        least = brightness;
+                        darkest = color;
+                    }
+                }
+            }
+            int gap = (darkest >> 16 & 255) * 3 / 4 << 16 | (darkest >> 8 & 255) * 3 / 4 << 8 | (darkest & 255) * 3 / 4;
+            for (int x = 0; x < leaves.getWidth(); x++) {
+                for (int y = 0; y < leaves.getHeight(); y++) {
+                    int color = leaves.getRGB(x, y);
+                    leaves.setRGB(x, y, 0xFF000000 | (color >>> 24 == 0 ? gap : color));
+                }
+            }
+            write("blocks/leaves_" + (wood.equals("dark_oak") ? "big_oak" : wood) + "_opaque", leaves);
+        }
+    }
+
+    /** The sign of 26.4 is a block model, see {@code template_sign_rot_0}; 1.7.10 has the sides of two boxes. */
+    private static void sign() throws IOException {
+        BufferedImage from = read("block/oak_sign");
+        BufferedImage to = new BufferedImage(64, 32, BufferedImage.TYPE_INT_ARGB);
+        int[][] parts = {
+            // Board: top, bottom, west, south, east, north.
+            { 0, 0, 24, 2, 2, 0 }, { 0, 28, 24, 2, 26, 0 }, { 24, 16, 2, 12, 0, 2 }, { 0, 2, 24, 12, 2, 2 },
+            { 24, 2, 2, 12, 26, 2 }, { 0, 16, 24, 12, 28, 2 },
+            // Post, whose top is hidden.
+            { 28, 30, 2, 2, 4, 14 }, { 30, 16, 2, 14, 0, 16 }, { 28, 0, 2, 14, 2, 16 }, { 30, 0, 2, 14, 4, 16 },
+            { 28, 16, 2, 14, 6, 16 } };
+        for (int[] part : parts) {
+            move(from, part[0], part[1], part[2], part[3], to, part[4], part[5], false);
+        }
+        write("entity/sign", to);
+    }
+
+    /** Boxes of a chest: position in the texture, width, height and depth. */
+    private static final int[][] CHEST = { { 0, 0, 14, 5, 14 }, { 0, 19, 14, 10, 14 }, { 0, 0, 2, 4, 1 } };
+
+    /** Since 1.15 the boxes of chests stand on their head: every side is turned and the front is at the back. */
+    private static void chest(String name) throws IOException {
+        BufferedImage from = read("entity/chest/" + name);
+        BufferedImage to = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        for (int[] box : CHEST) {
+            int u = box[0];
+            int v = box[1];
+            int width = box[2];
+            int height = box[3];
+            int depth = box[4];
+            move(from, u + depth + width, v, width, depth, to, u + depth, v, true);
+            move(from, u + depth, v, width, depth, to, u + depth + width, v, true);
+            turn(from, u, v + depth, depth, height, to, u);
+            turn(from, u + 2 * depth + width, v + depth, width, height, to, u + depth);
+            turn(from, u + depth + width, v + depth, depth, height, to, u + depth + width);
+            turn(from, u + depth, v + depth, width, height, to, u + 2 * depth + width);
+        }
+        write("entity/chest/" + name, to);
+    }
+
+    /** 26.4 has one texture for each half. */
+    private static void doubleChest(String name) throws IOException {
+        BufferedImage left = read("entity/chest/" + name + "_left");
+        BufferedImage right = read("entity/chest/" + name + "_right");
+        BufferedImage to = new BufferedImage(128, 64, BufferedImage.TYPE_INT_ARGB);
+        for (int[] box : CHEST) {
+            int u = box[0];
+            int v = box[1];
+            int half = box[2] == 2 ? 1 : 15;
+            int height = box[3];
+            int depth = box[4];
+            int width = 2 * half;
+            for (int i = 0; i < 2; i++) {
+                BufferedImage top = i == 0 ? right : left;
+                move(top, u + depth + half, v, half, depth, to, u + depth + i * half, v, true);
+                move(top, u + depth, v, half, depth, to, u + depth + width + i * half, v, true);
+                turn(top, u + 2 * depth + half, v + depth, half, height, to, u + depth + i * half);
+                BufferedImage back = i == 0 ? left : right;
+                turn(back, u + depth, v + depth, half, height, to, u + 2 * depth + width + i * half);
+            }
+            turn(right, u, v + depth, depth, height, to, u);
+            turn(left, u + depth + half, v + depth, depth, height, to, u + depth + width);
+        }
+        write("entity/chest/" + name + "_double", to);
+    }
+
+    /** Copies a part of a texture, upside down if wanted. */
+    private static void move(BufferedImage from, int x, int y, int width, int height, BufferedImage to, int toX,
+        int toY, boolean flip) {
+        for (int row = 0; row < height; row++) {
+            for (int column = 0; column < width; column++) {
+                to.setRGB(toX + column, toY + (flip ? height - 1 - row : row), from.getRGB(x + column, y + row));
+            }
+        }
+    }
+
+    /** Copies a part of a texture turned by 180 degrees into the same rows. */
+    private static void turn(BufferedImage from, int x, int y, int width, int height, BufferedImage to, int toX) {
+        for (int row = 0; row < height; row++) {
+            for (int column = 0; column < width; column++) {
+                to.setRGB(toX + width - 1 - column, y + height - 1 - row, from.getRGB(x + column, y + row));
+            }
+        }
+    }
+
+    /** Textures that 1.7.10 has no file for: the spawn eggs, the bed as an item and the font. */
+    private static void own() throws IOException {
+        Path assets = Path.of("src/main/resources/assets/retromcrenewed/textures");
+        String list = Files.readString(Path.of("src/main/java/com/marrybye/retromcrenewed/common/item/SpawnEggIcons.java"));
+        Matcher names = Pattern.compile("\"([a-z_]+ [a-z_ ]+)\"")
+            .matcher(list.substring(list.indexOf("MOBS ="), list.indexOf(";", list.indexOf("MOBS ="))));
+        while (names.find()) {
+            for (String mob : names.group(1)
+                .trim()
+                .split(" ")) {
+                write(assets, "items/" + mob + "_spawn_egg", read("item/" + mob + "_spawn_egg"));
+            }
+        }
+        for (String part : "foot_east foot_south foot_up foot_west head_east head_up head_west".split(" ")) {
+            write(assets, "blocks/red_bed_" + part, read("block/red_bed_" + part));
+        }
+        write(assets, "font/accented", read("font/accented"));
+        write(assets, "font/ascii", read("font/ascii"));
+        write(assets, "font/nonlatin_european", read("font/nonlatin_european"));
+    }
+
+    /** 1.7.10 has one texture for a line and one for the cross of two lines, 26.4 a dot and one line per direction. */
+    private static void redstone() throws IOException {
+        BufferedImage cross = read("block/redstone_dust_dot");
+        Graphics2D graphics = cross.createGraphics();
+        graphics.drawImage(read("block/redstone_dust_line0"), 0, 0, null);
+        graphics.drawImage(rotate(read("block/redstone_dust_line1")), 0, 0, null);
+        graphics.dispose();
+        write("blocks/redstone_dust_cross", cross);
+        write("blocks/redstone_dust_line", rotate(read("block/redstone_dust_line0")));
+        copy("blocks/redstone_dust_cross_overlay", "block/redstone_dust_overlay");
+        copy("blocks/redstone_dust_line_overlay", "block/redstone_dust_overlay");
+    }
+
+    private static BufferedImage rotate(BufferedImage image) {
+        int size = image.getWidth();
+        BufferedImage turned = new BufferedImage(size, size, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < size; y++) for (int x = 0; x < size; x++) turned.setRGB(size - 1 - y, x, image.getRGB(x, y));
+        return turned;
+    }
+
+    /** 1.7.10 keeps the pictures of the clock and the compass in one file. */
+    private static void strip(String item, int frames) throws IOException {
+        BufferedImage strip = new BufferedImage(16, 16 * frames, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D graphics = strip.createGraphics();
+        for (int frame = 0; frame < frames; frame++) {
+            graphics.drawImage(read("item/" + item + "_" + (frame < 10 ? "0" : "") + frame), 0, 16 * frame, null);
+        }
+        graphics.dispose();
+        write("items/" + item, strip);
+        try (InputStream meta = old.getInputStream(old.getEntry(ROOT + "items/" + item + ".png.mcmeta"))) {
+            Files.copy(meta, OUT.resolve("items/" + item + ".png.mcmeta"), StandardCopyOption.REPLACE_EXISTING);
+        }
+    }
+
+    private static void copy(String name, String source) throws IOException {
+        write(name, read(source));
+        ZipEntry meta = modern.getEntry(ROOT + source + ".png.mcmeta");
+        if (meta == null) return;
+        try (InputStream in = modern.getInputStream(meta)) {
+            String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            // Other sections are unknown to 1.7.10.
+            if (text.contains("\"animation\"")) Files.writeString(OUT.resolve(name + ".png.mcmeta"), text);
+        }
+    }
+
+    /** With an alpha channel, because Java 8 loses the transparency of the other formats. */
+    private static BufferedImage read(String name) throws IOException {
+        ZipEntry entry = modern.getEntry(ROOT + name + ".png");
+        if (entry == null) throw new IOException("26.4 has no " + name);
+        try (InputStream in = modern.getInputStream(entry)) {
+            BufferedImage image = ImageIO.read(in);
+            BufferedImage result = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            // Not getRGB, which would convert the grey ones to another brightness.
+            int bands = image.getRaster()
+                .getNumBands();
+            boolean grey = bands < 3 && !(image.getColorModel() instanceof java.awt.image.IndexColorModel);
+            int max = (1 << image.getSampleModel()
+                .getSampleSize(0)) - 1;
+            for (int y = 0; y < image.getHeight(); y++) {
+                for (int x = 0; x < image.getWidth(); x++) {
+                    int color = image.getRGB(x, y);
+                    if (grey) {
+                        int value = image.getRaster()
+                            .getSample(x, y, 0) * 255 / max;
+                        color = color & 0xFF000000 | value * 0x010101;
+                    }
+                    result.setRGB(x, y, color);
+                }
+            }
+            return result;
+        }
+    }
+
+    private static void write(String name, BufferedImage image) throws IOException {
+        write(OUT, name, image);
+    }
+
+    private static void write(Path folder, String name, BufferedImage image) throws IOException {
+        File file = folder.resolve(name + ".png")
+            .toFile();
+        file.getParentFile()
+            .mkdirs();
+        ImageIO.write(image, "png", file);
+    }
+}

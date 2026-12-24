@@ -46,7 +46,7 @@ public class ModuleManager {
         add(tweaks());
     }
 
-    private void add(Module module) {
+    protected final void add(Module module) {
         this.modules.add(module);
     }
 

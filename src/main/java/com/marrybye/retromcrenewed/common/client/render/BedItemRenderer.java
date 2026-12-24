@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.building.client;
+package com.marrybye.retromcrenewed.common.client.render;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.TextureMap;
@@ -8,17 +8,15 @@ import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernBed;
-import com.marrybye.retromcrenewed.modules.building.item.ItemModernBed;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** Beds of 26.4 have no picture, their items show the block. */
 @SideOnly(Side.CLIENT)
-public class ItemRenderBed implements IItemRenderer {
+public abstract class BedItemRenderer implements IItemRenderer {
 
-    private static final int HEAD = 8;
+    protected abstract String getModel(ItemStack item, boolean head);
 
     @Override
     public boolean handleRenderType(ItemStack item, ItemRenderType type) {
@@ -32,7 +30,6 @@ public class ItemRenderBed implements IItemRenderer {
 
     @Override
     public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
-        BlockModernBed bed = ((ItemModernBed) item.getItem()).getBed();
         Minecraft.getMinecraft()
             .getTextureManager()
             .bindTexture(TextureMap.locationBlocksTexture);
@@ -45,10 +42,10 @@ public class ItemRenderBed implements IItemRenderer {
         GL11.glScalef(0.6F, 0.6F, 0.6F);
         // The bed lies along the z axis, with the foot at the front.
         GL11.glTranslatef(-0.5F, -0.3F, 0.0F);
-        BlockModels.get(bed.getModel(0))
+        BlockModels.get(getModel(item, false))
             .render(0);
         GL11.glTranslatef(0.0F, 0.0F, -1.0F);
-        BlockModels.get(bed.getModel(HEAD))
+        BlockModels.get(getModel(item, true))
             .render(0);
         GL11.glPopMatrix();
     }

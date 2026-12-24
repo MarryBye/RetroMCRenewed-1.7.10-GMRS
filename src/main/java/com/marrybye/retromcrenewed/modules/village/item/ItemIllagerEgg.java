@@ -23,14 +23,15 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
+import com.marrybye.retromcrenewed.common.item.SpawnEggIcons;
 import com.marrybye.retromcrenewed.modules.village.entity.VillageEntities;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Spawn eggs that look and work like the vanilla 1.7.10 egg. The vanilla item can only hold global entity ids, which
+ * Spawn eggs that work like the vanilla 1.7.10 egg. Mobs that 26.4 does not have also look like it. The vanilla item
+ * can only hold global entity ids, which
  * mod
  * entities no longer have.
  */
@@ -38,17 +39,22 @@ public class ItemIllagerEgg extends Item {
 
     @SideOnly(Side.CLIENT)
     private IIcon overlay;
+    @SideOnly(Side.CLIENT)
+    private SpawnEggIcons icons;
 
     public ItemIllagerEgg() {
         this.setHasSubtypes(true);
         this.setMaxDamage(0);
         this.setUnlocalizedName("monsterPlacer");
-        this.setCreativeTab(ModTabs.VILLAGE);
+        this.setCreativeTab(CreativeTabs.tabMisc);
     }
 
     private static VillageEntities.Egg getEgg(ItemStack stack) {
+        return getEgg(stack.getItemDamage());
+    }
+
+    private static VillageEntities.Egg getEgg(int index) {
         List<VillageEntities.Egg> eggs = VillageEntities.getEggs();
-        int index = stack.getItemDamage();
         return eggs.get(index >= 0 && index < eggs.size() ? index : 0);
     }
 
@@ -135,6 +141,7 @@ public class ItemIllagerEgg extends Item {
     @SideOnly(Side.CLIENT)
     public int getColorFromItemStack(ItemStack stack, int pass) {
         VillageEntities.Egg egg = getEgg(stack);
+        if (this.icons.get(egg.getName()) != null) return 0xFFFFFF;
         return pass == 0 ? egg.baseColor : egg.spotColor;
     }
 
@@ -147,6 +154,8 @@ public class ItemIllagerEgg extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIconFromDamageForRenderPass(int damage, int pass) {
+        IIcon own = this.icons.get(getEgg(damage).getName());
+        if (own != null) return own;
         return pass > 0 ? this.overlay : this.itemIcon;
     }
 
@@ -155,6 +164,8 @@ public class ItemIllagerEgg extends Item {
     public void registerIcons(IIconRegister register) {
         this.itemIcon = register.registerIcon("spawn_egg");
         this.overlay = register.registerIcon("spawn_egg_overlay");
+        this.icons = new SpawnEggIcons();
+        for (VillageEntities.Egg egg : VillageEntities.getEggs()) this.icons.register(register, egg.getName());
     }
 
     @Override

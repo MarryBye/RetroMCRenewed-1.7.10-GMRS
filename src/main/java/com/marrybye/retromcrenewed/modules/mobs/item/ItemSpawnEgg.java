@@ -22,7 +22,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.marrybye.retromcrenewed.common.registry.ModTabs;
+import com.marrybye.retromcrenewed.common.item.SpawnEggIcons;
 import com.marrybye.retromcrenewed.modules.mobs.MobItems;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityAquaFish;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityGuardian;
@@ -72,11 +72,13 @@ public class ItemSpawnEgg extends Item {
 
     @SideOnly(Side.CLIENT)
     private IIcon spots;
+    @SideOnly(Side.CLIENT)
+    private SpawnEggIcons icons;
 
     public ItemSpawnEgg() {
         setUnlocalizedName("retromcrenewed.spawn_egg");
         setHasSubtypes(true);
-        setCreativeTab(ModTabs.NATURE);
+        setCreativeTab(CreativeTabs.tabMisc);
         BlockDispenser.dispenseBehaviorRegistry.putObject(this, new BehaviorDefaultDispenseItem() {
 
             @Override
@@ -177,12 +179,14 @@ public class ItemSpawnEgg extends Item {
         for (int i = 0; i < KINDS.length; i++) list.add(new ItemStack(item, 1, i));
     }
 
-    /** The egg of 1.7.10 and 1.21.1: one picture for all mobs, tinted in two layers. */
+    /** Mobs that 26.4 does not have get the egg of 1.7.10: one picture for all, tinted in two layers. */
     @SideOnly(Side.CLIENT)
     @Override
     public void registerIcons(IIconRegister register) {
         this.itemIcon = register.registerIcon("spawn_egg");
         this.spots = register.registerIcon("spawn_egg_overlay");
+        this.icons = new SpawnEggIcons();
+        for (String kind : KINDS) this.icons.register(register, kind);
     }
 
     @SideOnly(Side.CLIENT)
@@ -194,12 +198,15 @@ public class ItemSpawnEgg extends Item {
     @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIconFromDamageForRenderPass(int damage, int pass) {
+        IIcon own = this.icons.get(KINDS[MathHelper.clamp_int(damage, 0, KINDS.length - 1)]);
+        if (own != null) return own;
         return pass > 0 ? this.spots : this.itemIcon;
     }
 
     @SideOnly(Side.CLIENT)
     @Override
     public int getColorFromItemStack(ItemStack stack, int pass) {
+        if (this.icons.get(KINDS[kind(stack)]) != null) return 0xFFFFFF;
         return COLOURS[kind(stack)][pass > 0 ? 1 : 0];
     }
 }
