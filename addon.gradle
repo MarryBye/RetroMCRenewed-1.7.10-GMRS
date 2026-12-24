@@ -1,0 +1,7 @@
+// Release artifact naming: RetroMCRenewed-<version>-1.7.10[-classifier].jar
+tasks.withType(org.gradle.jvm.tasks.Jar).configureEach {
+    if (name in ["jar", "devJar", "sourcesJar", "apiJar"]) {
+        archiveBaseName.set("RetroMCRenewed")
+        archiveVersion.set("${project.version}-1.7.10")
+    }
+}
