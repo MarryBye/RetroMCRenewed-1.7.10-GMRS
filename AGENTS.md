@@ -62,7 +62,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `menu` | - |
+| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement` |
 | `wetlands` | `waterlogging`, `ocean` |
@@ -80,7 +80,7 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `menu` and `textures` exist only on the client. They have no common class, and only
+`text`, `cursor`, `menu` and `textures` exist only on the client. They have no common class, and only
 `ClientModuleManager` adds them.
 
 ### Shared systems in `common`
@@ -98,6 +98,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Particles | `client.particle` |
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
+| Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
 | Colours of dyes | `util.DyeColors` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |

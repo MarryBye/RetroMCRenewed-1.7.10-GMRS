@@ -71,6 +71,7 @@ public class ArchitectureTest {
         allow("ores");
         allow("tweaks");
         allow("text");
+        allow("cursor");
         allow("menu");
         allow("textures", "menu");
     }

@@ -39,6 +39,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |
 | `text` | The font of 26.4 for all languages, also in books of other mods |
+| `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
 | `menu` | Backgrounds of the main menu from different versions, chosen with a button in the menu or in the config |
 
 Everything can be set up in the game under *Mods → RetroMC Renewed → Config*. Every module has a file of its own in

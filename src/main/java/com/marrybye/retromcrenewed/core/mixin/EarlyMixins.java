@@ -97,6 +97,10 @@ public final class EarlyMixins {
             "textures.client",
             "GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "
                 + "GuiSlotMixin GuiTextFieldMixin ItemMonsterPlacerMixin LoadingScreenRendererMixin").clientOnly(),
+        new MixinSet(
+            "cursor.client",
+            "GuiAchievementsMixin GuiButtonMixin GuiChatMixin GuiContainerCreativeMixin GuiScrollingListMixin "
+                + "GuiSlotMixin GuiTextFieldMixin ResourcePackListEntryMixin TessellatorMixin").clientOnly(),
         new MixinSet("text.client", "GuiButtonMixin MinecraftMixin").clientOnly(),
         // It has a font renderer of its own, with an option for the modern font.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()
