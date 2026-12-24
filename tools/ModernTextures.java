@@ -57,6 +57,13 @@ public class ModernTextures {
         own();
         strip("clock", 64);
         strip("compass", 32);
+        gui();
+        hud();
+        maps();
+        for (String name : new String[] { "pumpkinblur", "shadow", "underwater", "vignette", "unknown_pack" }) {
+            copy("misc/" + name, "misc/" + name);
+            keepMeta("misc/" + name);
+        }
         System.out.println("Without a counterpart in 26.4: " + missing);
     }
 
@@ -450,6 +457,287 @@ public class ModernTextures {
         write("blocks/redstone_dust_line", rotate(read("block/redstone_dust_line0")));
         copy("blocks/redstone_dust_cross_overlay", "block/redstone_dust_overlay");
         copy("blocks/redstone_dust_line_overlay", "block/redstone_dust_overlay");
+    }
+
+    /**
+     * The screens. 26.4 has the same panels, but a file for every button, arrow and icon on them, which belong into the
+     * sheets of 1.7.10. The rest of the sheets stays, because some slots are at other places in 26.4.
+     */
+    private static void gui() throws IOException {
+        BufferedImage sheet = readOld("gui/widgets");
+        put(sheet, "hud/hotbar", 0, 0);
+        clear(sheet, 0, 22, 24, 24);
+        put(sheet, "hud/hotbar_selection", 0, 22);
+        put(sheet, "widget/button_disabled", 0, 46);
+        put(sheet, "widget/button", 0, 66);
+        put(sheet, "widget/button_highlighted", 0, 86);
+        for (int hovered = 0; hovered < 2; hovered++) {
+            clear(sheet, 0, 106 + 20 * hovered, 20, 20);
+            BufferedImage button = read("gui/sprites/widget/button" + (hovered == 0 ? "" : "_highlighted"));
+            blend(sheet, slice(button, 20, 20, 3), 0, 106 + 20 * hovered);
+            blend(sheet, read("gui/sprites/icon/language"), 2, 108 + 20 * hovered);
+        }
+        write("gui/widgets", sheet);
+
+        sheet = readOld("gui/book");
+        put(sheet, "widget/page_forward", 0, 192);
+        put(sheet, "widget/page_forward_highlighted", 23, 192);
+        put(sheet, "widget/page_backward", 0, 205);
+        put(sheet, "widget/page_backward_highlighted", 23, 205);
+        write("gui/book", sheet);
+
+        sheet = readOld("gui/resource_packs");
+        String[] buttons = { "select", "unselect", "move_down", "move_up" };
+        for (int index = 0; index < buttons.length; index++) {
+            put(sheet, "transferable_list/" + buttons[index], 32 * index, 0);
+            put(sheet, "transferable_list/" + buttons[index] + "_highlighted", 32 * index, 32);
+        }
+        write("gui/resource_packs", sheet);
+
+        sheet = readOld("gui/achievement/achievement_background");
+        put(sheet, "advancements/task_frame_unobtained", 0, 202);
+        put(sheet, "advancements/challenge_frame_unobtained", 26, 202);
+        put(sheet, "toast/advancement", 96, 202);
+        write("gui/achievement/achievement_background", sheet);
+
+        containers();
+        logo();
+        for (String name : new String[] { "menu_background", "menu_list_background", "inworld_menu_background",
+            "inworld_menu_list_background", "header_separator", "footer_separator", "inworld_header_separator",
+            "inworld_footer_separator", "title/edition", "sprites/widget/slider", "sprites/widget/slider_handle",
+            "sprites/widget/slider_handle_highlighted", "sprites/widget/text_field",
+            "sprites/widget/text_field_highlighted", "sprites/widget/scroller", "sprites/widget/scroller_background",
+            "sprites/container/slot_highlight_back", "sprites/container/slot_highlight_front" }) {
+            copy("gui/" + name, "gui/" + name);
+        }
+    }
+
+    private static void containers() throws IOException {
+        for (String name : new String[] { "crafting_table", "dispenser", "generic_54", "hopper",
+            "creative_inventory/tab_items", "creative_inventory/tab_item_search" }) {
+            copy("gui/container/" + name, "gui/container/" + name);
+        }
+
+        BufferedImage sheet = readOld("gui/container/anvil");
+        put(sheet, "container/anvil/text_field", 0, 166);
+        put(sheet, "container/anvil/text_field_disabled", 0, 182);
+        put(sheet, "container/anvil/error", 176, 0);
+        write("gui/container/anvil", sheet);
+
+        sheet = readOld("gui/container/beacon");
+        put(sheet, "container/beacon/button", 0, 219);
+        put(sheet, "container/beacon/button_selected", 22, 219);
+        put(sheet, "container/beacon/button_disabled", 44, 219);
+        put(sheet, "container/beacon/button_highlighted", 66, 219);
+        put(sheet, "container/beacon/confirm", 90, 220);
+        put(sheet, "container/beacon/cancel", 112, 220);
+        write("gui/container/beacon", sheet);
+
+        sheet = readOld("gui/container/brewing_stand");
+        put(sheet, "container/brewing_stand/brew_progress", 176, 0);
+        put(sheet, "container/brewing_stand/bubbles", 185, 0);
+        for (int[] slot : new int[][] { { 56, 46 }, { 79, 53 }, { 102, 46 } }) {
+            put(sheet, "container/slot", slot[0] - 1, slot[1] - 1);
+            blend(sheet, read("gui/sprites/container/slot/potion"), slot[0], slot[1]);
+        }
+        write("gui/container/brewing_stand", sheet);
+
+        sheet = readOld("gui/container/enchanting_table");
+        put(sheet, "container/enchanting_table/enchantment_slot", 0, 166);
+        put(sheet, "container/enchanting_table/enchantment_slot_disabled", 0, 185);
+        put(sheet, "container/enchanting_table/enchantment_slot_highlighted", 0, 204);
+        write("gui/container/enchanting_table", sheet);
+
+        sheet = readOld("gui/container/furnace");
+        put(sheet, "container/furnace/lit_progress", 176, 0);
+        put(sheet, "container/furnace/burn_progress", 176, 14);
+        write("gui/container/furnace", sheet);
+
+        sheet = readOld("gui/container/horse");
+        put(sheet, "container/horse/chest_slots", 0, 166);
+        put(sheet, "container/slot", 7, 17);
+        blend(sheet, read("gui/sprites/container/slot/saddle"), 8, 18);
+        put(sheet, "container/slot", 0, 220);
+        blend(sheet, read("gui/sprites/container/slot/horse_armor"), 1, 221);
+        write("gui/container/horse", sheet);
+
+        sheet = readOld("gui/container/inventory");
+        clear(sheet, 0, 166, 140, 32);
+        // The game draws 140 pixels, but only 120 fit beside the window.
+        blend(sheet, slice(read("gui/sprites/container/inventory/effect_background"), 120, 32, 4), 0, 166);
+        String[] effects = { "speed 0 0", "slowness 1 0", "haste 2 0", "mining_fatigue 3 0", "strength 4 0",
+            "weakness 5 0", "poison 6 0", "regeneration 7 0", "invisibility 0 1", "hunger 1 1", "jump_boost 2 1",
+            "nausea 3 1", "night_vision 4 1", "blindness 5 1", "resistance 6 1", "fire_resistance 7 1",
+            "water_breathing 0 2", "wither 1 2", "absorption 2 2" };
+        for (String effect : effects) {
+            String[] parts = effect.split(" ");
+            int x = 18 * Integer.parseInt(parts[1]);
+            int y = 198 + 18 * Integer.parseInt(parts[2]);
+            clear(sheet, x, y, 18, 18);
+            blend(sheet, read("mob_effect/" + parts[0]), x, y);
+        }
+        write("gui/container/inventory", sheet);
+
+        sheet = readOld("gui/container/stats_icons");
+        String[] icons = { "header 0 0", "header 0 18", "sort_down 18 0", "sort_up 36 0", "item_crafted 18 18",
+            "item_used 36 18", "block_mined 54 18", "item_broken 72 18" };
+        for (String icon : icons) {
+            String[] parts = icon.split(" ");
+            put(sheet, "statistics/" + parts[0], Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+        }
+        write("gui/container/stats_icons", sheet);
+
+        sheet = readOld("gui/container/creative_inventory/tabs");
+        put(sheet, "container/creative_inventory/scroller", 232, 0);
+        put(sheet, "container/creative_inventory/scroller_disabled", 244, 0);
+        String[] rows = { "top_unselected", "top_selected", "bottom_unselected", "bottom_selected" };
+        for (int row = 0; row < rows.length; row++) {
+            for (int column = 0; column < 6; column++) {
+                // 26.4 has seven tabs in a row, which are two pixels narrower.
+                int number = column == 5 ? 7 : column + 1;
+                BufferedImage tab = read("gui/sprites/container/creative_inventory/tab_" + rows[row] + "_" + number);
+                for (int y = 0; y < 32; y++) {
+                    for (int x = 0; x < 28; x++) {
+                        int from = x < 13 ? x : Math.max(13, x - 2);
+                        sheet.setRGB(28 * column + x, 32 * row + y, tab.getRGB(from, y));
+                    }
+                }
+            }
+        }
+        write("gui/container/creative_inventory/tabs", sheet);
+    }
+
+    /** Two halves below each other, 155 wide with a line between them, here with four pixels for every one. */
+    private static void logo() throws IOException {
+        BufferedImage logo = read("gui/title/minecraft");
+        BufferedImage sheet = new BufferedImage(1024, 1024, BufferedImage.TYPE_INT_ARGB);
+        // The one of 1.7.10 is 274 wide, the new one 256.
+        int margin = 9 * 4;
+        int half = 155 * 4;
+        blend(sheet, logo.getSubimage(0, 0, half - margin, 176), margin, 0);
+        blend(sheet, logo.getSubimage(half - margin, 0, 1024 - half + margin, 176), 0, 45 * 4);
+        write("gui/title/minecraft", sheet);
+    }
+
+    /** Hearts, armour, food, bars and the connection to a server. */
+    private static void hud() throws IOException {
+        BufferedImage sheet = readOld("gui/icons");
+        clear(sheet, 0, 0, 16, 16);
+        put(sheet, "hud/crosshair", 0, 0);
+        for (int hardcore = 0; hardcore < 2; hardcore++) {
+            int y = 45 * hardcore;
+            String kind = hardcore == 0 ? "" : "hardcore_";
+            String end = hardcore == 0 ? "" : "_hardcore";
+            put(sheet, "hud/heart/container" + end, 16, y);
+            put(sheet, "hud/heart/container" + end + "_blinking", 25, y);
+            String[] hearts = { "", "poisoned_", "withered_" };
+            for (int heart = 0; heart < hearts.length; heart++) {
+                String name = "hud/heart/" + hearts[heart] + kind;
+                put(sheet, name + "full", 52 + 36 * heart, y);
+                put(sheet, name + "half", 61 + 36 * heart, y);
+                put(sheet, name + "full_blinking", 70 + 36 * heart, y);
+                put(sheet, name + "half_blinking", 79 + 36 * heart, y);
+            }
+            put(sheet, "hud/heart/absorbing_" + kind + "full", 160, y);
+            put(sheet, "hud/heart/absorbing_" + kind + "half", 169, y);
+        }
+        put(sheet, "hud/armor_empty", 16, 9);
+        put(sheet, "hud/armor_half", 25, 9);
+        put(sheet, "hud/armor_full", 34, 9);
+        put(sheet, "hud/heart/vehicle_container", 52, 9);
+        put(sheet, "hud/heart/vehicle_full", 88, 9);
+        put(sheet, "hud/heart/vehicle_half", 97, 9);
+        put(sheet, "hud/air", 16, 18);
+        put(sheet, "hud/air_bursting", 25, 18);
+        put(sheet, "hud/food_empty", 16, 27);
+        put(sheet, "hud/food_full", 52, 27);
+        put(sheet, "hud/food_half", 61, 27);
+        put(sheet, "hud/food_full_hunger", 88, 27);
+        put(sheet, "hud/food_half_hunger", 97, 27);
+        put(sheet, "hud/food_empty_hunger", 133, 27);
+        put(sheet, "hud/experience_bar_background", 0, 64);
+        put(sheet, "hud/experience_bar_progress", 0, 69);
+        put(sheet, "boss_bar/pink_background", 0, 74);
+        put(sheet, "boss_bar/pink_progress", 0, 79);
+        put(sheet, "hud/jump_bar_background", 0, 84);
+        put(sheet, "hud/jump_bar_progress", 0, 89);
+        for (int bars = 1; bars <= 5; bars++) {
+            put(sheet, "icon/ping_" + bars, 0, 176 + 8 * (5 - bars));
+            put(sheet, "server_list/pinging_" + bars, 10, 176 + 8 * (bars - 1));
+        }
+        put(sheet, "icon/ping_unknown", 0, 216);
+        write("gui/icons", sheet);
+    }
+
+    private static void maps() throws IOException {
+        copy("map/map_background", "map/map_background");
+        BufferedImage sheet = readOld("map/map_icons");
+        String[] icons = { "player", "frame", "red_marker", "blue_marker", "target_x", "target_point",
+            "player_off_map" };
+        for (int index = 0; index < icons.length; index++) {
+            int x = 8 * (index % 4);
+            int y = 8 * (index / 4);
+            clear(sheet, x, y, 8, 8);
+            blend(sheet, read("map/decorations/" + icons[index]), x, y);
+        }
+        write("map/map_icons", sheet);
+    }
+
+    /** Puts a sprite of the interface into a sheet instead of what was there. */
+    private static void put(BufferedImage sheet, String sprite, int x, int y) throws IOException {
+        BufferedImage image = read("gui/sprites/" + sprite);
+        clear(sheet, x, y, image.getWidth(), image.getHeight());
+        blend(sheet, image, x, y);
+    }
+
+    private static void clear(BufferedImage sheet, int x, int y, int width, int height) {
+        for (int row = 0; row < height; row++) {
+            for (int column = 0; column < width; column++) sheet.setRGB(x + column, y + row, 0);
+        }
+    }
+
+    private static void blend(BufferedImage sheet, BufferedImage image, int x, int y) {
+        Graphics2D graphics = sheet.createGraphics();
+        graphics.drawImage(image, x, y, null);
+        graphics.dispose();
+    }
+
+    /** Another size of a sprite whose border keeps its width and whose middle is repeated. */
+    private static BufferedImage slice(BufferedImage image, int width, int height, int border) {
+        BufferedImage result = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                result.setRGB(
+                    x,
+                    y,
+                    image.getRGB(slice(x, width, image.getWidth(), border), slice(y, height, image.getHeight(), border)));
+            }
+        }
+        return result;
+    }
+
+    private static int slice(int position, int size, int from, int border) {
+        if (position < border) return position;
+        if (position >= size - border) return from - size + position;
+        return border + (position - border) % (from - 2 * border);
+    }
+
+    private static BufferedImage readOld(String name) throws IOException {
+        try (InputStream in = old.getInputStream(old.getEntry(ROOT + name + ".png"))) {
+            BufferedImage image = ImageIO.read(in);
+            BufferedImage result = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
+            blend(result, image, 0, 0);
+            return result;
+        }
+    }
+
+    /** 1.7.10 does not look into other packs for the file that belongs to a texture. */
+    private static void keepMeta(String name) throws IOException {
+        ZipEntry meta = old.getEntry(ROOT + name + ".png.mcmeta");
+        if (meta == null) return;
+        try (InputStream in = old.getInputStream(meta)) {
+            Files.copy(in, OUT.resolve(name + ".png.mcmeta"), StandardCopyOption.REPLACE_EXISTING);
+        }
     }
 
     private static BufferedImage rotate(BufferedImage image) {

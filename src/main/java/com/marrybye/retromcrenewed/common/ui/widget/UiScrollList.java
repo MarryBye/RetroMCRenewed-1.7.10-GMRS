@@ -92,9 +92,11 @@ public final class UiScrollList extends UiComponent {
         int scale = resolution.getScaleFactor();
         GL11.glEnable(GL11.GL_SCISSOR_TEST);
         GL11.glScissor(x * scale, mc.displayHeight - (y + height) * scale, width * scale, height * scale);
+        // The parts of rows that are cut off do not react to the mouse.
+        boolean hovered = contains(mouseX, mouseY);
         for (UiComponent child : new ArrayList<UiComponent>(children)) {
             if (child.y + child.height > y && child.y < y + height) {
-                child.render(mouseX, mouseY);
+                child.render(hovered ? mouseX : -1, hovered ? mouseY : -1);
             }
         }
         GL11.glDisable(GL11.GL_SCISSOR_TEST);

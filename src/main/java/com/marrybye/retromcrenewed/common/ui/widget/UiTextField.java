@@ -6,6 +6,9 @@ import java.util.function.Predicate;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiTextField;
 
+import com.marrybye.retromcrenewed.common.client.gui.CursorType;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 public final class UiTextField extends UiComponent {
 
     private final GuiTextField field;
@@ -83,15 +86,14 @@ public final class UiTextField extends UiComponent {
         if (!visible) {
             return;
         }
-        int border = !enabled ? UiTheme.TEXT_DISABLED
-            : field.isFocused() ? UiTheme.FIELD_BORDER_FOCUSED : UiTheme.FIELD_BORDER;
-        UiSprites.drawFieldBox(x, y, width, height, border);
+        UiSprites.drawFieldBox(x, y, width, height, enabled, field.isFocused());
 
         field.xPosition = x + 4;
         field.yPosition = y + (height - 8) / 2;
         field.width = Math.max(1, width - 8);
         UiSprites.enableBlend();
         field.drawTextBox();
+        if (contains(mouseX, mouseY)) Cursors.request(enabled ? CursorType.IBEAM : CursorType.NOT_ALLOWED);
     }
 
     @Override

@@ -62,7 +62,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `textures`, `text`, `menu` | - |
+| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `menu` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement` |
 | `wetlands` | `waterlogging`, `ocean` |
@@ -73,13 +73,15 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `combat` | `banners` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `combat` |
 | `weather` | `waterlogging` |
+| `textures` | `menu` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`textures`, `text` and `menu` exist only on the client. They have no common class, and only `ClientModuleManager` adds them.
+`text`, `menu` and `textures` exist only on the client. They have no common class, and only
+`ClientModuleManager` adds them.
 
 ### Shared systems in `common`
 
@@ -94,6 +96,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place `PlacedModels` with `IPlacedModel` |
 | Keyframe animations of a mob | `client.model.Keyframes`, `AnimatedPart` |
 | Particles | `client.particle` |
+| Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
+| Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Colours of dyes | `util.DyeColors` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
@@ -169,6 +173,7 @@ with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also 
 block and item textures with several frames that lack their `.mcmeta` file.
 
 `tools/ModernTextures.java` copies the textures of 26.4 for the content of 1.7.10 into `resources/modern_textures`, a
-resource pack that the `textures` module turns on, and the font and the spawn eggs into the assets of the mod. It needs both
-game jars: `java tools/ModernTextures.java <1.7.10 client.jar> <26.4 client.jar>`. Textures that only our own content uses
-stay in `assets/retromcrenewed`.
+resource pack that the `textures` module turns on, and the font and the spawn eggs into the assets of the mod. For
+screens it puts the sprites of 26.4 into the sheets of 1.7.10. It needs both game jars:
+`java tools/ModernTextures.java <1.7.10 client.jar> <26.4 client.jar>`. Textures that only our own content uses stay in
+`assets/retromcrenewed`.

@@ -8,6 +8,9 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 
+import com.marrybye.retromcrenewed.common.client.gui.CursorType;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 /**
  * Reusable right-click context menu. Actions are supplied by the screen that owns
  * the element; the component only positions, draws, highlights and dispatches the
@@ -130,6 +133,8 @@ public final class UiContextMenu extends UiComponent {
         Minecraft mc = Minecraft.getMinecraft();
         FontRenderer font = mc.fontRenderer;
         hoveredIndex = itemIndexAt(mouseX, mouseY);
+        if (hoveredIndex >= 0) Cursors.requestClickable(items.get(hoveredIndex).enabled);
+        else Cursors.request(CursorType.ARROW);
 
         Gui.drawRect(x - 1, y - 1, x + width + 1, y + height + 1, UiTheme.CONTEXT_MENU_BORDER);
         Gui.drawRect(x, y, x + width, y + height, UiTheme.CONTEXT_MENU_BG);

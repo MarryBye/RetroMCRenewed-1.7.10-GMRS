@@ -41,6 +41,7 @@ public final class UiToggle extends UiComponent {
         if (!visible) {
             return;
         }
+        requestCursor(mouseX, mouseY);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
         Gui.drawRect(x, y, x + width, y + height, 0xFF000000);
         Gui.drawRect(x + 1, y + 1, x + width - 1, y + height - 1, UiTheme.TRACK_BG);

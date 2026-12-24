@@ -7,6 +7,8 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.gui.ModernGui;
+
 /**
  * Low level texture drawing shared by the components. Component chrome uses
  * vanilla Minecraft textures; explicit icon pack assets live under this library's own
@@ -57,7 +59,8 @@ public final class UiSprites {
      * regardless of hover or drag state.
      */
     public static void drawSliderTrack(int x, int y, int width, int height) {
-        drawButtonSkin(x, y, width, height, 0);
+        if (ModernGui.hasWidgets()) ModernGui.SLIDER.draw(x, y, width, height);
+        else drawButtonSkin(x, y, width, height, 0);
     }
 
     private static void drawButtonSkin(int x, int y, int width, int height, int state) {
@@ -116,7 +119,13 @@ public final class UiSprites {
     }
 
     /** Draws the flat bordered box shared by text and number inputs. */
-    public static void drawFieldBox(int x, int y, int width, int height, int borderColor) {
+    public static void drawFieldBox(int x, int y, int width, int height, boolean enabled, boolean focused) {
+        if (ModernGui.hasWidgets()) {
+            ModernGui.drawTextField(x, y, width, height, focused);
+            return;
+        }
+        int borderColor = !enabled ? UiTheme.TEXT_DISABLED
+            : focused ? UiTheme.FIELD_BORDER_FOCUSED : UiTheme.FIELD_BORDER;
         Gui.drawRect(x, y, x + width, y + height, UiTheme.FIELD_BG);
         Gui.drawRect(x, y, x + width, y + 1, borderColor);
         Gui.drawRect(x, y + height - 1, x + width, y + height, borderColor);
@@ -125,7 +134,11 @@ public final class UiSprites {
     }
 
     /** Draws the vanilla slider handle, used by {@link UiSlider}. */
-    public static void drawSliderKnob(int x, int y) {
+    public static void drawSliderKnob(int x, int y, boolean highlighted) {
+        if (ModernGui.hasWidgets()) {
+            ModernGui.drawSliderHandle(x, y, 20, highlighted);
+            return;
+        }
         drawTexture(WIDGETS, x, y, 4, 20, 0, 66, 4, 20, 256, 256);
         drawTexture(WIDGETS, x + 4, y, 4, 20, 196, 66, 4, 20, 256, 256);
     }

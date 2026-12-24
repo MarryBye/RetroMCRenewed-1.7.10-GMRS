@@ -5,6 +5,9 @@ import java.util.List;
 
 import net.minecraft.client.gui.Gui;
 
+import com.marrybye.retromcrenewed.common.client.gui.CursorType;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 public final class UiModal extends UiComponent {
 
     private final UiText title = new UiText("").setCentered(true)
@@ -87,6 +90,7 @@ public final class UiModal extends UiComponent {
         if (!visible) {
             return;
         }
+        Cursors.request(CursorType.ARROW);
         Gui.drawRect(0, 0, width, height, UiTheme.OVERLAY);
         int panelX = (width - panelWidth) / 2;
         int panelY = (height - panelHeight) / 2;

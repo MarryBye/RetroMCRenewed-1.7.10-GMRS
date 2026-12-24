@@ -79,6 +79,7 @@ public final class UiListItem extends UiComponent {
         if (!visible) {
             return;
         }
+        requestCursor(mouseX, mouseY);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
         if (hovered) {
             Gui.drawRect(x, y + 1, x + width, y + height - 1, UiTheme.ROW_HOVER);

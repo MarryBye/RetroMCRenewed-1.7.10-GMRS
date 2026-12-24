@@ -59,6 +59,7 @@ public final class UiButton extends UiComponent {
         if (!visible) {
             return;
         }
+        requestCursor(mouseX, mouseY);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
         UiSprites.drawButton(x, y, width, height, hovered || pressed, enabled);
 

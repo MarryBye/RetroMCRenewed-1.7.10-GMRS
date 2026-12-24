@@ -50,6 +50,7 @@ public final class UiCheckbox extends UiComponent {
         if (!visible) {
             return;
         }
+        requestCursor(mouseX, mouseY);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
         if (hovered) {
             Gui.drawRect(x, y, x + width, y + height, UiTheme.ROW_HOVER);

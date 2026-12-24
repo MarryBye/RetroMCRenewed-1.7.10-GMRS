@@ -18,7 +18,6 @@ import com.marrybye.retromcrenewed.common.ui.config.MbConfigEntry;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigScreenBuilder;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.widget.UiAccordion;
-import com.marrybye.retromcrenewed.common.ui.widget.UiBackground;
 import com.marrybye.retromcrenewed.common.ui.widget.UiBreadcrumb;
 import com.marrybye.retromcrenewed.common.ui.widget.UiButton;
 import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
@@ -50,7 +49,6 @@ public class MbConfigScreen extends GuiScreen {
     private final Set<String> expandedCategoryIds = new HashSet<String>();
     private boolean categoriesBuilt;
 
-    private final UiBackground background = new UiBackground();
     private final UiBreadcrumb breadcrumb = new UiBreadcrumb();
     private final UiPanel leftPanel = new UiPanel();
     private final UiPanel rightPanel = new UiPanel();
@@ -83,11 +81,6 @@ public class MbConfigScreen extends GuiScreen {
             categoriesBuilt = false;
         }
         layout = UiConfigLayout.compute(width, height);
-
-        background.x = 0;
-        background.y = 0;
-        background.width = width;
-        background.height = height;
 
         breadcrumb.x = layout.margin;
         breadcrumb.y = layout.breadcrumbY;
@@ -499,7 +492,7 @@ public class MbConfigScreen extends GuiScreen {
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-        background.render(mouseX, mouseY);
+        drawBackground(0);
         breadcrumb.render(mouseX, mouseY);
         leftPanel.render(mouseX, mouseY);
         rightPanel.render(mouseX, mouseY);

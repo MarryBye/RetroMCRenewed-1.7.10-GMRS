@@ -16,7 +16,8 @@ public final class EarlyMixins {
 
     private static final List<MixinSet> SETS = Arrays.asList(
         new MixinSet("common", "EntityLivingBaseAccessor"),
-        new MixinSet("common.client", "MinecraftAccessor ModelBipedMixin").clientOnly(),
+        new MixinSet("common.client", "GuiButtonMixin GuiScreenAccessor MinecraftAccessor ModelBipedMixin")
+            .clientOnly(),
         new MixinSet(
             "movement",
             "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin " + "EntityThrowableMixin"),
@@ -92,7 +93,10 @@ public final class EarlyMixins {
                 + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
                 + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
         new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly(),
-        new MixinSet("textures.client", "ItemMonsterPlacerMixin").clientOnly(),
+        new MixinSet(
+            "textures.client",
+            "GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "
+                + "GuiSlotMixin GuiTextFieldMixin ItemMonsterPlacerMixin LoadingScreenRendererMixin").clientOnly(),
         new MixinSet("text.client", "GuiButtonMixin MinecraftMixin").clientOnly(),
         // It has a font renderer of its own, with an option for the modern font.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()

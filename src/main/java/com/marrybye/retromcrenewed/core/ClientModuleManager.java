@@ -33,9 +33,9 @@ public class ClientModuleManager extends ModuleManager {
         MinecraftForge.EVENT_BUS.register(new ParticleSprites());
         super.create();
         // These have nothing to do on a server.
-        add(new TexturesClientModule());
         add(new TextClientModule());
         add(new MenuClientModule());
+        add(new TexturesClientModule());
     }
 
     @Override

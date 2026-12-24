@@ -7,6 +7,8 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 /**
  * Breadcrumb navigation. Each segment carries an optional action; the last
  * segment is the current location and is not clickable.
@@ -85,6 +87,7 @@ public final class UiBreadcrumb extends UiComponent {
                 && mouseX < cursor + textWidth
                 && mouseY >= y
                 && mouseY < y + height;
+            if (hovered) Cursors.requestClickable(true);
             int color = current ? UiTheme.TEXT_SELECTED : hovered ? UiTheme.TEXT_SELECTED : UiTheme.TEXT_MUTED;
             font.drawStringWithShadow(segment.label, cursor, y + 2, color);
             if (clickable) {

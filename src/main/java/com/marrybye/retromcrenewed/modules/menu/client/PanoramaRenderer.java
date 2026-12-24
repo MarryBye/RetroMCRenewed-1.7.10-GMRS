@@ -31,6 +31,7 @@ public final class PanoramaRenderer {
 
     private PanoramaRenderer() {}
 
+    /** Whether the main menu shows it. The one of 1.7.10 is drawn by the game itself there. */
     public static boolean isActive() {
         return MenuConfig.background != MenuBackground.V1_7_10;
     }
@@ -92,12 +93,13 @@ public final class PanoramaRenderer {
         loaded = MenuConfig.background;
         for (int face = 0; face < FACES; face++) {
             if (!first) textures.deleteTexture(TEXTURES[face]);
-            textures.loadTexture(
-                TEXTURES[face],
-                new SimpleTexture(
-                    new ResourceLocation(
-                        RetroMCRenewed.MODID,
-                        "textures/gui/panorama/" + loaded + "/panorama_" + face + ".png")));
+            textures.loadTexture(TEXTURES[face], new SimpleTexture(picture(face)));
         }
+    }
+
+    private static ResourceLocation picture(int face) {
+        String name = "panorama_" + face + ".png";
+        return loaded == MenuBackground.V1_7_10 ? new ResourceLocation("textures/gui/title/background/" + name)
+            : new ResourceLocation(RetroMCRenewed.MODID, "textures/gui/panorama/" + loaded + "/" + name);
     }
 }

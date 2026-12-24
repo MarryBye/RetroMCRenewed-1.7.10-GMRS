@@ -70,9 +70,9 @@ public class ArchitectureTest {
         allow("skins");
         allow("ores");
         allow("tweaks");
-        allow("textures");
         allow("text");
         allow("menu");
+        allow("textures", "menu");
     }
 
     private static void allow(String module, String... used) {

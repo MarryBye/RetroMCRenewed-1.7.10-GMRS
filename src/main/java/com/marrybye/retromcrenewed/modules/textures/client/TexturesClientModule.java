@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.textures.client;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.resources.IResourcePack;
 import net.minecraft.init.Items;
 import net.minecraft.util.ResourceLocation;
@@ -14,6 +15,7 @@ import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.mixins.early.common.client.MinecraftAccessor;
 
@@ -21,8 +23,10 @@ import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/** The blocks and items of 1.7.10 with the textures of 26.4. */
+/** The blocks, items and screens of 1.7.10 with the textures of 26.4. */
 public class TexturesClientModule extends Module {
+
+    static final ModuleLogger LOG = new ModuleLogger("textures", () -> false);
 
     /** Nothing that a mod would replace. */
     private static final ResourceLocation FILE_OF_THE_GAME = new ResourceLocation("font/glyph_sizes.bin");
@@ -38,6 +42,8 @@ public class TexturesClientModule extends Module {
         TexturesConfig.FILE.load(event.getModConfigurationDirectory());
         this.shown = TexturesConfig.modernTextures;
         addPack(((MinecraftAccessor) Minecraft.getMinecraft()).retromc$getDefaultResourcePacks());
+        ((IReloadableResourceManager) Minecraft.getMinecraft()
+            .getResourceManager()).registerReloadListener(new ModernGuiSwitch());
         MinecraftForge.EVENT_BUS.register(this);
         MbUiRegistry.register(new OptionScreen(TexturesConfig.FILE, UiIcons.LAYERS).onSave(this::reload));
     }

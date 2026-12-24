@@ -57,6 +57,7 @@ public final class UiTextButton extends UiComponent {
         if (!visible) {
             return;
         }
+        requestCursor(mouseX, mouseY);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
 

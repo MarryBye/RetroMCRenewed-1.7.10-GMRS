@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.common.ui.widget;
 
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 /**
  * Dumb visual component. Components keep only their own visual state (hover,
  * focus, drag, scroll) and emit signals through callbacks. They never read or
@@ -42,6 +44,11 @@ public abstract class UiComponent {
     /** Natural height used by layout containers when no explicit height is set. */
     public int preferredHeight() {
         return height;
+    }
+
+    /** Asks for the cursor of something that can be clicked. */
+    protected final void requestCursor(int mouseX, int mouseY) {
+        if (contains(mouseX, mouseY)) Cursors.requestClickable(enabled);
     }
 
     protected static boolean inside(int mouseX, int mouseY, int x, int y, int width, int height) {

@@ -5,6 +5,9 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 
+import com.marrybye.retromcrenewed.common.client.gui.CursorType;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 /**
  * Vanilla-style slider: a recessed groove with the standard slider handle and
  * the current value drawn in the middle. The track uses the same dark disabled
@@ -46,11 +49,13 @@ public final class UiSlider extends UiComponent {
         if (!visible) {
             return;
         }
+        requestCursor(mouseX, mouseY);
+        if (dragging) Cursors.request(CursorType.RESIZE_EW);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
         UiSprites.drawSliderTrack(x, y, width, height);
 
         int knobX = x + Math.round((width - UiTheme.SLIDER_KNOB) * value);
-        UiSprites.drawSliderKnob(knobX, y);
+        UiSprites.drawSliderKnob(knobX, y, hovered || dragging);
 
         if (!valueLabel.isEmpty()) {
             FontRenderer font = Minecraft.getMinecraft().fontRenderer;

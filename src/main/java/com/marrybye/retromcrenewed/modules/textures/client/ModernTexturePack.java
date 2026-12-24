@@ -15,7 +15,7 @@ import net.minecraft.util.ResourceLocation;
 /** The textures of 26.4 under the names of 1.7.10, which tools/ModernTextures.java writes to modern_textures. */
 final class ModernTexturePack implements IResourcePack {
 
-    private static String path(ResourceLocation location) {
+    static String path(ResourceLocation location) {
         return "/modern_textures/assets/" + location.getResourceDomain() + "/" + location.getResourcePath();
     }
 

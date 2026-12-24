@@ -11,6 +11,8 @@ import net.minecraft.client.gui.ScaledResolution;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+
 /**
  * Expandable category tree: clicking a parent text button expands or collapses
  * its children indented underneath it. This is the shared replacement for
@@ -281,6 +283,7 @@ public final class UiAccordion extends UiComponent {
                 && mouseY >= rowY
                 && mouseY < rowY + rowHeight;
             if (hovered) {
+                Cursors.requestClickable(true);
                 Gui.drawRect(rowX, rowY + 1, rowX + rowWidth, rowY + rowHeight - 1, UiTheme.ROW_HOVER);
             }
             if (row.item.selected) {
