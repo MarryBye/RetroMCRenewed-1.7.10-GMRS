@@ -88,7 +88,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         super(worldIn);
     }
 
-    @Unique
     @Inject(method = "<init>", at = @At("RETURN"))
     private void aqua$onConstructed(CallbackInfo callbackInfo) {
         this.aqua$size = EntitySize.flexible(0.6F, 1.8F);
@@ -419,7 +418,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         return this.aqua$spinAttackTicks > 0 || this.getPose() == Pose.SPIN_ATTACK;
     }
 
-    @Unique
     @Inject(
         method = "onUpdate",
         at = @At(
@@ -486,7 +484,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         }
     }
 
-    @Unique
     @Inject(
         method = "onUpdate",
         at = @At(
@@ -658,7 +655,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         }
     }
 
-    @Unique
     @Inject(method = "moveEntityWithHeading", at = @At("HEAD"), cancellable = true)
     public void aqua$travel(float strafe, float forward, CallbackInfo callbackInfo) {
         // Leave land, flying and lava movement to vanilla; only override the water physics branch.
@@ -762,7 +758,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
     @Shadow
     public abstract void addMovementStat(double p_71000_1_, double p_71000_3_, double p_71000_5_);
 
-    @Unique
     @Inject(method = "onLivingUpdate", at = @At(value = "TAIL"))
     public void aqua$onLivingUpdate(CallbackInfo callbackInfo) {
 
@@ -779,7 +774,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
 
     }
 
-    @Unique
     @Redirect(
         method = "sleepInBedAt",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/player/EntityPlayer;setSize(FF)V"))

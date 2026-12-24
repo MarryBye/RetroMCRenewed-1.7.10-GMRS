@@ -63,7 +63,6 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
     @Unique
     private double aqua$bubbleBaseY;
 
-    @Unique
     @WrapOperation(
         method = "moveEntity",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;isSneaking()Z"))
@@ -82,7 +81,6 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
      * This is a bit of a hack, but it works
      * for some reason, the orignal value will make IsInWater return false even when the entity is in water
      */
-    @Unique
     @ModifyConstant(method = "handleWaterMovement", constant = @Constant(doubleValue = -0.4000000059604645D))
     private double aqua$adjustWaterMovementY(double original) {
         if (this instanceof IPlayerResizeable) {
@@ -94,7 +92,6 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
         return original;
     }
 
-    @Unique
     @Inject(method = "isInsideOfMaterial", at = @At("HEAD"), cancellable = true)
     private void aqua$insideWaterlogged(Material material,
         org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
@@ -161,7 +158,6 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
         } else this.motionY = Math.max(-0.9, this.motionY - 0.03);
     }
 
-    @Unique
     @ModifyVariable(method = "moveEntity", ordinal = 0, name = "block", at = @At("LOAD"))
     private Block aqua$getFakeClimbingBlock(Block original) {
         if (MovementConfig.newClimbingBehavior && original instanceof BlockVine) return Blocks.ladder;

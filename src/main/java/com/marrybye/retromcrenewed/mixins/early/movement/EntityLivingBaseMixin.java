@@ -33,7 +33,6 @@ public abstract class EntityLivingBaseMixin extends Entity {
     @Accessor(value = "isJumping")
     public abstract boolean aqua$isJumping();
 
-    @Unique
     @WrapOperation(
         method = "moveEntityWithHeading",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;isSneaking()Z"))
@@ -64,7 +63,6 @@ public abstract class EntityLivingBaseMixin extends Entity {
         return this.isInsideOfMaterial(Material.water) && !this.aqua$isEyeInBubbleColumn();
     }
 
-    @Unique
     @WrapOperation(
         method = "onEntityUpdate",
         at = @At(
@@ -77,7 +75,6 @@ public abstract class EntityLivingBaseMixin extends Entity {
         return result;
     }
 
-    @Unique
     @ModifyArg(
         method = "onEntityUpdate",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/EntityLivingBase;setAir(I)V"),
@@ -97,7 +94,6 @@ public abstract class EntityLivingBaseMixin extends Entity {
         return original;
     }
 
-    @Unique
     @Redirect(
         method = "moveEntityWithHeading",
         at = @At(

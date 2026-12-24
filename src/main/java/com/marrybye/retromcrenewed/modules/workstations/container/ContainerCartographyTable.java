@@ -9,6 +9,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 
+import com.marrybye.retromcrenewed.common.item.ICartographyMap;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 
 public class ContainerCartographyTable extends AbstractContainerStation {
@@ -18,6 +19,11 @@ public class ContainerCartographyTable extends AbstractContainerStation {
 
     public ContainerCartographyTable(InventoryPlayer playerInv, World world, int x, int y, int z) {
         super(playerInv, world, x, y, z);
+    }
+
+    /** Maps of other mods may store their picture elsewhere, so not every ItemMap will do. */
+    public static boolean isMap(ItemStack stack) {
+        return stack != null && (stack.getItem() == Items.filled_map || stack.getItem() instanceof ICartographyMap);
     }
 
     public static boolean isLockedMap(ItemStack stack) {
@@ -62,7 +68,7 @@ public class ContainerCartographyTable extends AbstractContainerStation {
             return false;
         }
         if (slot == 0) {
-            return stack.getItem() == Items.filled_map;
+            return isMap(stack);
         }
         return stack.getItem() == Items.paper || stack.getItem() == Items.map
             || stack.getItem() == net.minecraft.item.Item.getItemFromBlock(net.minecraft.init.Blocks.glass_pane);
@@ -72,7 +78,7 @@ public class ContainerCartographyTable extends AbstractContainerStation {
     public void updateResult() {
         ItemStack mapStack = this.getInput(0);
         ItemStack additional = this.getInput(1);
-        if (mapStack == null || additional == null || mapStack.getItem() != Items.filled_map) {
+        if (mapStack == null || additional == null || !isMap(mapStack)) {
             this.setResult(null);
             return;
         }

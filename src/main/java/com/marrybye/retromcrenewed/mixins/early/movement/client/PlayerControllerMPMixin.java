@@ -4,7 +4,6 @@ import net.minecraft.client.multiplayer.PlayerControllerMP;
 import net.minecraft.entity.player.EntityPlayer;
 
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -15,7 +14,6 @@ import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 @Mixin(PlayerControllerMP.class)
 public abstract class PlayerControllerMPMixin {
 
-    @Unique
     @WrapOperation(
         method = "onPlayerRightClick",
         at = @At(value = "INVOKE", target = "net/minecraft/entity/player/EntityPlayer.isSneaking()Z"))

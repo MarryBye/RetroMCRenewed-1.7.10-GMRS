@@ -12,6 +12,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.storage.MapData;
 
+import com.marrybye.retromcrenewed.common.item.ICartographyMap;
 import com.marrybye.retromcrenewed.common.registry.ModTabs;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
 
@@ -21,7 +22,7 @@ import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
  * coordinates stored in the stack NBT. The marker is re-applied every server tick so it also survives a save reload,
  * because 1.7.10 MapData does not serialize its decoration list.
  */
-public class ItemTreasureMap extends ItemMap {
+public class ItemTreasureMap extends ItemMap implements ICartographyMap {
 
     public static final String TAG_TARGET_X = "TreasureX";
     public static final String TAG_TARGET_Z = "TreasureZ";
