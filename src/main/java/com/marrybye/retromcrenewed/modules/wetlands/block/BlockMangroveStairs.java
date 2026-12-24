@@ -9,6 +9,7 @@ public class BlockMangroveStairs extends BlockStairs {
 
     public BlockMangroveStairs() {
         super(WetlandBlocks.mangrovePlanks, 0);
+        useNeighborBrightness = true;
         setBlockName("mangrove_stairs");
         setCreativeTab(CreativeTabs.tabBlock);
         setHardness(2.0F);

@@ -8,6 +8,7 @@ public class BlockPrismarineStairs extends BlockStairs {
 
     public BlockPrismarineStairs(Block base, int meta, String name) {
         super(base, meta);
+        useNeighborBrightness = true;
         setBlockName(name);
         setCreativeTab(CreativeTabs.tabBlock);
         setHardness(1.5F);

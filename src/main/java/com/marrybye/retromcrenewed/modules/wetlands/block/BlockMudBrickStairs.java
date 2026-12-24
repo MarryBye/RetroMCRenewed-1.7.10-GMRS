@@ -9,6 +9,7 @@ public class BlockMudBrickStairs extends BlockStairs {
 
     public BlockMudBrickStairs() {
         super(WetlandBlocks.mudBricks, 0);
+        useNeighborBrightness = true;
         setBlockName("mud_brick_stairs");
         setCreativeTab(CreativeTabs.tabBlock);
         setHardness(1.5F);
