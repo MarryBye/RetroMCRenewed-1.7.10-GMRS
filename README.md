@@ -38,7 +38,8 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `ores` | Ore generation, raw ores, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |
-| `text` | The font of 26.4 for all languages, also in books of other mods |
+| `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode and the menu of F3 + F4 |
+| `text` | The font of 26.4 for all languages, also in books of other mods; text in input fields is selected with the mouse |
 | `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
 | `menu` | Backgrounds of the main menu from different versions, chosen with a button in the menu or in the config |
 

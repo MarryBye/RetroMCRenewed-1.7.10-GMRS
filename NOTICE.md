@@ -8,6 +8,10 @@ RetroMC Renewed is under the [MIT licence](LICENSE). It contains code of these p
 - **Fortune Ores** by DemoXin and KurtusReto, continued as Fortune Ores Redropped by MarryBye. The `ores` module comes
   from there.
 
+- **[Brigadier](https://github.com/Mojang/brigadier)** 1.3.10 by Microsoft and Mojang, under the MIT licence, moved to the
+  package `common.brigadier` and slightly changed. The `commands` module parses with it. Copyright (c) Microsoft
+  Corporation. The conditions and the disclaimer in [LICENSE](LICENSE) are those of its licence as well.
+
 It contains **GNU Unifont** in the version that comes with Minecraft 26.4
 (`assets/retromcrenewed/font/unifont.zip`). Its licence is in the archive.
 

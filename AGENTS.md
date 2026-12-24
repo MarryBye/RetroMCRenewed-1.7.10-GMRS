@@ -74,6 +74,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `village` | `ocean`, `banners`, `workstations`, `building`, `combat` |
 | `weather` | `waterlogging` |
 | `textures` | `menu` |
+| `commands` | `text` (only on the client) |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
@@ -102,6 +103,10 @@ Look here before writing something new. If two modules need the same thing, it m
 | Colours of dyes | `util.DyeColors` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
+| Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
+| Structures that `/locate` finds | `world.StructurePlaces`; subclasses of `MapGenStructure` are found without it |
+| Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |
+| Spectator mode | `entity.GameModes` |
 | Mobs that the vanilla spawner cannot place | `entity.PlayerAreaSpawner` |
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |
 | Entities, GUIs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `item.SpawnEggs` |
@@ -140,6 +145,12 @@ place. If two modules need the same accessor, it goes to `mixins/early/common`.
 into the vanilla creative tab where 1.7.10 has similar things; the mod has no tab of its own. Mobs use
 `ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
 order.
+
+**Add a command.** Write it with Brigadier in `modules/commands/command` and list it in `AllCommands`. Every root becomes
+an ordinary `ICommand` (`ModernCommand`), so events, permissions and other mods see it as usual. A command of another mod
+with the same name stays. Texts use the keys of 26.4 through `Texts.tr`, which adds `retromcrenewed.`; `LanguageTest` finds
+the ones that are missing. New argument types go to the end of `ArgumentTypes`. Clickable text comes from
+`api.chat.ClickableText`.
 
 **Add a menu background.** Six pictures `panorama_0..5.png` in `textures/gui/panorama/<version>` and a value in
 `MenuBackground`.

@@ -10,6 +10,16 @@ this one or with a version from before the API. Declare `after:retromcrenewed` i
 | `init` | register professions and buildings, `VillageApi.excludeVillagers` (on both sides) |
 | running server | everything else in `VillageApi` |
 
+## Clickable chat
+
+`com.marrybye.retromcrenewed.api.chat.ClickableText` makes text for the chat that runs or suggests a command, copies a
+value, or leads to a place like the coordinates of `/locate`. Ordinary click events of Minecraft work as well.
+
+```java
+player.addChatMessage(ClickableText.run(new ChatComponentText("[Home]"), "/home", null));
+player.addChatMessage(ClickableText.coordinates(100, "~", -200));
+```
+
 ## Raids
 
 ```java
