@@ -65,8 +65,8 @@ public final class CommandTree {
 
     private static void write(ByteBuf out, CommandNode<CommandSource> node,
         Map<CommandNode<CommandSource>, Integer> numbers, CommandSource source) {
-        ArgumentCommandNode<CommandSource, ?> argument = node instanceof ArgumentCommandNode<CommandSource, ?>typed
-            ? typed
+        ArgumentCommandNode<CommandSource, ?> argument = node instanceof ArgumentCommandNode
+            ? (ArgumentCommandNode<CommandSource, ?>) node
             : null;
         boolean asksServer = argument != null && argument.getCustomSuggestions() != null;
         int flags = argument != null ? ARGUMENT : node instanceof LiteralCommandNode ? LITERAL : 0;
