@@ -10,6 +10,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
@@ -39,5 +40,11 @@ public abstract class GuiContainerCreativeMixin extends InventoryEffectRenderer 
             || !CursorAreas.inside(mouseX, mouseY, this.guiLeft + 175, this.guiTop + 18, 14, 112)) return;
         if (!needsScrollBars()) Cursors.request(CursorType.NOT_ALLOWED);
         else Cursors.request(this.isScrolling ? CursorType.RESIZE_NS : CursorType.POINTING_HAND);
+    }
+
+    /** CreativeModeInventoryScreen.checkTabHovering. */
+    @Inject(method = "renderCreativeInventoryHoveringText", at = @At("RETURN"))
+    private void cursor$requestTab(CreativeTabs tab, int mouseX, int mouseY, CallbackInfoReturnable<Boolean> cir) {
+        if (cir.getReturnValueZ()) Cursors.request(CursorType.POINTING_HAND);
     }
 }
