@@ -106,3 +106,4 @@ layout.json
 # Reference material: never published #
 /ref/
 /docs/legacy-mods/
+!/tools/*.ps1
