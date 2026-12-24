@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.movement.util;
+package com.marrybye.retromcrenewed.modules.movement.client;
 
 import net.minecraft.client.settings.KeyBinding;
 

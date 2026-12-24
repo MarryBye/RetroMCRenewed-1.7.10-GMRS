@@ -32,8 +32,8 @@ import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.Pose;
+import com.marrybye.retromcrenewed.modules.movement.client.MovementInputStorage;
 import com.marrybye.retromcrenewed.modules.movement.util.AxisAlignedBBSpliterator;
-import com.marrybye.retromcrenewed.modules.movement.util.MovementInputStorage;
 import com.mojang.authlib.GameProfile;
 
 @SuppressWarnings("unused")

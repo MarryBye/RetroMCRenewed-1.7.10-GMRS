@@ -35,6 +35,9 @@ comment when they differ.
 ./gradlew runServer        # needs run/server/eula.txt, which the developer accepts personally
 ```
 
+Do not build, or start `runClient`, with changed code while `runServer` is running: the server reads its classes and assets
+from the jar that the build replaces, and then fails to find them.
+
 Modern Java syntax (Jabel) compiles to Java 8 bytecode: `var`, `instanceof` patterns, switch expressions and text blocks
 work, but classes and methods newer than Java 8 do not exist at run time. Wildcard imports are forbidden.
 
@@ -154,4 +157,5 @@ being populated, otherwise generation cascades.
 numbers of ore patterns are saved in the configs of players, so new ones go to the end of the list in `OrePatterns`.
 
 Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses the transparency of grey and RGB files
-with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them.
+with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also finds
+block and item textures with several frames that lack their `.mcmeta` file.
