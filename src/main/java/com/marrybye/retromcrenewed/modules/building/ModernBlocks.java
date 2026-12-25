@@ -9,6 +9,7 @@ import java.util.Map;
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemFood;
@@ -25,16 +26,11 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockDirtPath;
 import com.marrybye.retromcrenewed.modules.building.block.BlockGlazedTerracotta;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernBed;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernButton;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernDoor;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFence;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFenceGate;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernPressurePlate;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernSign;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernSlab;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernStairs;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernStone;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernTrapdoor;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernWall;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSmoothStone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSweetBerryBush;
@@ -42,8 +38,6 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
 import com.marrybye.retromcrenewed.modules.building.block.TileEntityCampfire;
 import com.marrybye.retromcrenewed.modules.building.block.TileEntityModernSign;
 import com.marrybye.retromcrenewed.modules.building.item.ItemModernBed;
-import com.marrybye.retromcrenewed.modules.building.item.ItemModernDoor;
-import com.marrybye.retromcrenewed.modules.building.item.ItemModernSign;
 import com.marrybye.retromcrenewed.modules.building.item.ItemModernSlab;
 import com.marrybye.retromcrenewed.modules.building.item.ItemSweetBerries;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
@@ -62,7 +56,7 @@ public final class ModernBlocks {
         public final Block block;
         public final int meta;
 
-        Variant(Block block, int meta) {
+        public Variant(Block block, int meta) {
             this.block = block;
             this.meta = meta;
         }
@@ -166,8 +160,8 @@ public final class ModernBlocks {
         register("dirt_path", new BlockDirtPath());
         // Blocks of the ocean that villages use as well.
         OWN.put("blue_ice", new Variant(OceanBlocks.blueIce, 0));
-        register("lantern", new BlockLantern());
-        register("campfire", new BlockCampfire());
+        register("lantern", new BlockLantern("lantern", 15));
+        register("campfire", new BlockCampfire("campfire", 15, 1, new ItemStack(Items.coal, 2, 1)));
         GameRegistry.registerTileEntity(TileEntityCampfire.class, "vtb_campfire");
         OWN.put("sea_pickle", new Variant(OceanBlocks.seaPickle, 0));
         registerPlants();
@@ -192,26 +186,11 @@ public final class ModernBlocks {
     }
 
     private static void registerWoods() {
-        boolean hasSigns = false;
         for (int i = 1; i < WOODS.length; ++i) {
             String wood = WOODS[i];
-            register(wood + "_fence", new BlockModernFence(wood, i));
-            register(wood + "_fence_gate", new BlockModernFenceGate(wood, i));
-            BlockModernDoor door = new BlockModernDoor(wood);
-            registerWithItem(wood + "_door", door, new ItemModernDoor(wood, door));
-            register(wood + "_trapdoor", new BlockModernTrapdoor(wood));
-            register(wood + "_button", new BlockModernButton(wood, i));
-            register(wood + "_pressure_plate", new BlockModernPressurePlate(wood, i));
-            BlockModernSign standing = new BlockModernSign(wood, i, true);
-            BlockModernSign wall = new BlockModernSign(wood, i, false);
-            GameRegistry.registerBlock(wall, null, wood + "_wall_sign");
-            OWN.put(wood + "_wall_sign", new Variant(wall, 0));
-            registerWithItem(wood + "_sign", standing, new ItemModernSign(wood, standing, wall));
-            hasSigns = true;
+            BuildingParts.registerWood(wood, new Variant(Blocks.planks, i));
         }
-        if (hasSigns) {
-            GameRegistry.registerTileEntity(TileEntityModernSign.class, "vtb_sign");
-        }
+        GameRegistry.registerTileEntity(TileEntityModernSign.class, "vtb_sign");
         registerPillars("stripped_", "_log");
         registerPillars("stripped_", "_wood");
         registerPillars("", "_wood");
@@ -281,17 +260,22 @@ public final class ModernBlocks {
         }
     }
 
-    private static void register(String name, Block block) {
+    public static void register(String name, Block block) {
         register(name, block, ItemBlock.class);
     }
 
-    private static void register(String name, Block block, Class<? extends ItemBlock> item) {
+    public static void register(String name, Block block, Class<? extends ItemBlock> item) {
         GameRegistry.registerBlock(block, item, name);
         OWN.put(name, new Variant(block, 0));
     }
 
+    /** Lets {@link #find} know a block without an item. */
+    public static void add(String name, Block block) {
+        OWN.put(name, new Variant(block, 0));
+    }
+
     /** Registers a block that is placed by a separate item. */
-    private static void registerWithItem(String name, Block block, Item item) {
+    static void registerWithItem(String name, Block block, Item item) {
         GameRegistry.registerBlock(block, null, name);
         OWN.put(name, new Variant(block, 0));
         GameRegistry.registerItem(item, "item_" + name);
@@ -305,7 +289,7 @@ public final class ModernBlocks {
         }
     }
 
-    private static void addVariant(String name, Block block, int meta) {
+    static void addVariant(String name, Block block, int meta) {
         OWN.put(name, new Variant(block, meta));
     }
 

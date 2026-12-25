@@ -13,5 +13,8 @@ public final class NetherConfig {
     @Option(comment = "Ancient debris, the ore of netherite, in new chunks of the Nether.")
     public static boolean generateAncientDebris = true;
 
+    @Option(comment = "Netherrack, soul sand, quartz ore and nether bricks sound as in 26.4. Needs a restart.")
+    public static boolean modernSounds = true;
+
     private NetherConfig() {}
 }

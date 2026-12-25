@@ -4354,5 +4354,905 @@
       "retromcrenewed:block/netherite/step5",
       "retromcrenewed:block/netherite/step6"
     ]
+  },
+  "block.wart_block.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/netherwart/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break6",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.wart_block.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/netherwart/step1",
+      "retromcrenewed:block/netherwart/step2",
+      "retromcrenewed:block/netherwart/step3",
+      "retromcrenewed:block/netherwart/step4",
+      "retromcrenewed:block/netherwart/step5"
+    ]
+  },
+  "block.wart_block.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/netherwart/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/netherwart/break6",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.shroomlight.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shroomlight/break1",
+      "retromcrenewed:block/shroomlight/break2",
+      "retromcrenewed:block/shroomlight/break3",
+      "retromcrenewed:block/shroomlight/break4",
+      "retromcrenewed:block/shroomlight/break5"
+    ]
+  },
+  "block.shroomlight.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shroomlight/step1",
+      "retromcrenewed:block/shroomlight/step2",
+      "retromcrenewed:block/shroomlight/step3",
+      "retromcrenewed:block/shroomlight/step4",
+      "retromcrenewed:block/shroomlight/step5",
+      "retromcrenewed:block/shroomlight/step6"
+    ]
+  },
+  "block.shroomlight.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shroomlight/break1",
+      "retromcrenewed:block/shroomlight/break2",
+      "retromcrenewed:block/shroomlight/break3",
+      "retromcrenewed:block/shroomlight/break4",
+      "retromcrenewed:block/shroomlight/break5"
+    ]
+  },
+  "block.nylium.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nylium/break1",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break2",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break3",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break4",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break5",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break6",
+        "volume": 0.85
+      }
+    ]
+  },
+  "block.nylium.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nylium/step1",
+      "retromcrenewed:block/nylium/step2",
+      "retromcrenewed:block/nylium/step3",
+      "retromcrenewed:block/nylium/step4",
+      "retromcrenewed:block/nylium/step5",
+      "retromcrenewed:block/nylium/step6"
+    ]
+  },
+  "block.nylium.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nylium/break1",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break2",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break3",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break4",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break5",
+        "volume": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/nylium/break6",
+        "volume": 0.85
+      }
+    ]
+  },
+  "block.fungus.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/fungus/break1",
+      "retromcrenewed:block/fungus/break2",
+      "retromcrenewed:block/fungus/break3",
+      "retromcrenewed:block/fungus/break4",
+      "retromcrenewed:block/fungus/break5",
+      "retromcrenewed:block/fungus/break6"
+    ]
+  },
+  "block.fungus.step": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/plant/netherwart1",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart1",
+        "volume": 0.9,
+        "pitch": 1.12
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart2",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart2",
+        "volume": 0.9,
+        "pitch": 1.12
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart3",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart3",
+        "volume": 0.9,
+        "pitch": 1.12
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart4",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart4",
+        "volume": 0.9,
+        "pitch": 1.12
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart5",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart5",
+        "volume": 0.9,
+        "pitch": 1.12
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart6",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/plant/netherwart6",
+        "volume": 0.9,
+        "pitch": 1.12
+      }
+    ]
+  },
+  "block.fungus.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/fungus/break1",
+      "retromcrenewed:block/fungus/break2",
+      "retromcrenewed:block/fungus/break3",
+      "retromcrenewed:block/fungus/break4",
+      "retromcrenewed:block/fungus/break5",
+      "retromcrenewed:block/fungus/break6"
+    ]
+  },
+  "block.roots.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/roots/break1",
+      "retromcrenewed:block/roots/break2",
+      "retromcrenewed:block/roots/break3",
+      "retromcrenewed:block/roots/break4",
+      "retromcrenewed:block/roots/break5",
+      "retromcrenewed:block/roots/break6"
+    ]
+  },
+  "block.roots.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/roots/step1",
+      "retromcrenewed:block/roots/step2",
+      "retromcrenewed:block/roots/step3",
+      "retromcrenewed:block/roots/step4",
+      "retromcrenewed:block/roots/step5"
+    ]
+  },
+  "block.roots.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/roots/break1",
+      "retromcrenewed:block/roots/break2",
+      "retromcrenewed:block/roots/break3",
+      "retromcrenewed:block/roots/break4",
+      "retromcrenewed:block/roots/break5",
+      "retromcrenewed:block/roots/break6"
+    ]
+  },
+  "block.nether_sprouts.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.nether_sprouts.step": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nether_sprouts/step1",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/step2",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/step3",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/step4",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/step5",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.nether_sprouts.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break1",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break2",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break3",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/nether_sprouts/break4",
+        "volume": 0.7
+      }
+    ]
+  },
+  "block.weeping_vines.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/roots/break1",
+      "retromcrenewed:block/roots/break2",
+      "retromcrenewed:block/roots/break3",
+      "retromcrenewed:block/roots/break4",
+      "retromcrenewed:block/roots/break5",
+      "retromcrenewed:block/roots/break6"
+    ]
+  },
+  "block.weeping_vines.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/roots/step1",
+      "retromcrenewed:block/roots/step2",
+      "retromcrenewed:block/roots/step3",
+      "retromcrenewed:block/roots/step4",
+      "retromcrenewed:block/roots/step5"
+    ]
+  },
+  "block.weeping_vines.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/roots/break1",
+      "retromcrenewed:block/roots/break2",
+      "retromcrenewed:block/roots/break3",
+      "retromcrenewed:block/roots/break4",
+      "retromcrenewed:block/roots/break5",
+      "retromcrenewed:block/roots/break6"
+    ]
+  },
+  "block.stem.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/stem/break1",
+      "retromcrenewed:block/stem/break2",
+      "retromcrenewed:block/stem/break3",
+      "retromcrenewed:block/stem/break4",
+      "retromcrenewed:block/stem/break5",
+      "retromcrenewed:block/stem/break6"
+    ]
+  },
+  "block.stem.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/stem/step1",
+      "retromcrenewed:block/stem/step2",
+      "retromcrenewed:block/stem/step3",
+      "retromcrenewed:block/stem/step4",
+      "retromcrenewed:block/stem/step5",
+      "retromcrenewed:block/stem/step6"
+    ]
+  },
+  "block.stem.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/stem/break1",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/stem/break2",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/stem/break3",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/stem/break4",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/stem/break5",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/stem/break6",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.nether_wood.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood/break1",
+      "retromcrenewed:block/nether_wood/break2",
+      "retromcrenewed:block/nether_wood/break3",
+      "retromcrenewed:block/nether_wood/break4"
+    ]
+  },
+  "block.nether_wood.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood/step1",
+      "retromcrenewed:block/nether_wood/step2",
+      "retromcrenewed:block/nether_wood/step3",
+      "retromcrenewed:block/nether_wood/step4",
+      "retromcrenewed:block/nether_wood/step5"
+    ]
+  },
+  "block.nether_wood.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood/break1",
+      "retromcrenewed:block/nether_wood/break2",
+      "retromcrenewed:block/nether_wood/break3",
+      "retromcrenewed:block/nether_wood/break4"
+    ]
+  },
+  "block.gilded_blackstone.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_ore/break1",
+      "retromcrenewed:block/nether_ore/break2",
+      "retromcrenewed:block/nether_ore/break3",
+      "retromcrenewed:block/nether_ore/break4"
+    ]
+  },
+  "block.gilded_blackstone.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_ore/step1",
+      "retromcrenewed:block/nether_ore/step2",
+      "retromcrenewed:block/nether_ore/step3",
+      "retromcrenewed:block/nether_ore/step4",
+      "retromcrenewed:block/nether_ore/step5"
+    ]
+  },
+  "block.gilded_blackstone.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_ore/break1",
+      "retromcrenewed:block/nether_ore/break2",
+      "retromcrenewed:block/nether_ore/break3",
+      "retromcrenewed:block/nether_ore/break4"
+    ]
+  },
+  "block.basalt.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/basalt/break1",
+      "retromcrenewed:block/basalt/break2",
+      "retromcrenewed:block/basalt/break3",
+      "retromcrenewed:block/basalt/break4",
+      "retromcrenewed:block/basalt/break5"
+    ]
+  },
+  "block.basalt.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/basalt/step1",
+      "retromcrenewed:block/basalt/step2",
+      "retromcrenewed:block/basalt/step3",
+      "retromcrenewed:block/basalt/step4",
+      "retromcrenewed:block/basalt/step5",
+      "retromcrenewed:block/basalt/step6"
+    ]
+  },
+  "block.basalt.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/basalt/break1",
+      "retromcrenewed:block/basalt/break2",
+      "retromcrenewed:block/basalt/break3",
+      "retromcrenewed:block/basalt/break4",
+      "retromcrenewed:block/basalt/break5"
+    ]
+  },
+  "block.soul_soil.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/soul_soil/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break6",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.soul_soil.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/soul_soil/step1",
+      "retromcrenewed:block/soul_soil/step2",
+      "retromcrenewed:block/soul_soil/step3",
+      "retromcrenewed:block/soul_soil/step4",
+      "retromcrenewed:block/soul_soil/step5"
+    ]
+  },
+  "block.soul_soil.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/soul_soil/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/soul_soil/break6",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.soul_sand.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/soul_sand/break1",
+      "retromcrenewed:block/soul_sand/break2",
+      "retromcrenewed:block/soul_sand/break3",
+      "retromcrenewed:block/soul_sand/break4",
+      "retromcrenewed:block/soul_sand/break5",
+      "retromcrenewed:block/soul_sand/break6",
+      "retromcrenewed:block/soul_sand/break7",
+      "retromcrenewed:block/soul_sand/break8",
+      "retromcrenewed:block/soul_sand/break9"
+    ]
+  },
+  "block.soul_sand.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/soul_sand/step1",
+      "retromcrenewed:block/soul_sand/step2",
+      "retromcrenewed:block/soul_sand/step3",
+      "retromcrenewed:block/soul_sand/step4",
+      "retromcrenewed:block/soul_sand/step5"
+    ]
+  },
+  "block.soul_sand.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/soul_sand/break1",
+      "retromcrenewed:block/soul_sand/break2",
+      "retromcrenewed:block/soul_sand/break3",
+      "retromcrenewed:block/soul_sand/break4",
+      "retromcrenewed:block/soul_sand/break5",
+      "retromcrenewed:block/soul_sand/break6",
+      "retromcrenewed:block/soul_sand/break7",
+      "retromcrenewed:block/soul_sand/break8",
+      "retromcrenewed:block/soul_sand/break9"
+    ]
+  },
+  "block.chain.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/chain/break1",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/chain/break2",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/chain/break3",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/chain/break4",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.chain.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chain/step1",
+      "retromcrenewed:block/chain/step2",
+      "retromcrenewed:block/chain/step3",
+      "retromcrenewed:block/chain/step4",
+      "retromcrenewed:block/chain/step5",
+      "retromcrenewed:block/chain/step6"
+    ]
+  },
+  "block.chain.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/chain/break1",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/chain/break2",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/chain/break3",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:block/chain/break4",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.lodestone.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:dig/stone1",
+      "retromcrenewed:dig/stone2",
+      "retromcrenewed:dig/stone3",
+      "retromcrenewed:dig/stone4"
+    ]
+  },
+  "block.lodestone.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/stone1",
+      "retromcrenewed:step/stone2",
+      "retromcrenewed:step/stone3",
+      "retromcrenewed:step/stone4",
+      "retromcrenewed:step/stone5",
+      "retromcrenewed:step/stone6"
+    ]
+  },
+  "block.lodestone.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/lodestone/place1",
+      "retromcrenewed:block/lodestone/place2",
+      "retromcrenewed:block/lodestone/place3",
+      "retromcrenewed:block/lodestone/place4"
+    ]
+  },
+  "block.netherrack.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/netherrack/break1",
+      "retromcrenewed:block/netherrack/break2",
+      "retromcrenewed:block/netherrack/break3",
+      "retromcrenewed:block/netherrack/break4",
+      "retromcrenewed:block/netherrack/break5",
+      "retromcrenewed:block/netherrack/break6"
+    ]
+  },
+  "block.netherrack.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/netherrack/step1",
+      "retromcrenewed:block/netherrack/step2",
+      "retromcrenewed:block/netherrack/step3",
+      "retromcrenewed:block/netherrack/step4",
+      "retromcrenewed:block/netherrack/step5",
+      "retromcrenewed:block/netherrack/step6"
+    ]
+  },
+  "block.netherrack.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/netherrack/break1",
+      "retromcrenewed:block/netherrack/break2",
+      "retromcrenewed:block/netherrack/break3",
+      "retromcrenewed:block/netherrack/break4",
+      "retromcrenewed:block/netherrack/break5",
+      "retromcrenewed:block/netherrack/break6"
+    ]
+  },
+  "block.nether_ore.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_ore/break1",
+      "retromcrenewed:block/nether_ore/break2",
+      "retromcrenewed:block/nether_ore/break3",
+      "retromcrenewed:block/nether_ore/break4"
+    ]
+  },
+  "block.nether_ore.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_ore/step1",
+      "retromcrenewed:block/nether_ore/step2",
+      "retromcrenewed:block/nether_ore/step3",
+      "retromcrenewed:block/nether_ore/step4",
+      "retromcrenewed:block/nether_ore/step5"
+    ]
+  },
+  "block.nether_ore.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_ore/break1",
+      "retromcrenewed:block/nether_ore/break2",
+      "retromcrenewed:block/nether_ore/break3",
+      "retromcrenewed:block/nether_ore/break4"
+    ]
+  },
+  "block.nether_bricks.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nether_bricks/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break6",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.nether_bricks.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_bricks/step1",
+      "retromcrenewed:block/nether_bricks/step2",
+      "retromcrenewed:block/nether_bricks/step3",
+      "retromcrenewed:block/nether_bricks/step4",
+      "retromcrenewed:block/nether_bricks/step5",
+      "retromcrenewed:block/nether_bricks/step6"
+    ]
+  },
+  "block.nether_bricks.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nether_bricks/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_bricks/break6",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.respawn_anchor.charge": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/respawn_anchor/charge1",
+      "retromcrenewed:block/respawn_anchor/charge2",
+      "retromcrenewed:block/respawn_anchor/charge3"
+    ]
+  },
+  "block.respawn_anchor.set_spawn": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/respawn_anchor/set_spawn1",
+      "retromcrenewed:block/respawn_anchor/set_spawn2",
+      "retromcrenewed:block/respawn_anchor/set_spawn3"
+    ]
+  },
+  "block.respawn_anchor.deplete": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/respawn_anchor/deplete1",
+      "retromcrenewed:block/respawn_anchor/deplete2"
+    ]
+  },
+  "block.respawn_anchor.ambient": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/respawn_anchor/ambient1",
+      "retromcrenewed:block/respawn_anchor/ambient2",
+      "retromcrenewed:block/respawn_anchor/ambient3"
+    ]
+  },
+  "item.lodestone_compass.lock": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/lodestone/lock1",
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/lodestone/lock1",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:block/lodestone/lock2",
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/lodestone/lock2",
+        "pitch": 0.95
+      }
+    ]
   }
 }

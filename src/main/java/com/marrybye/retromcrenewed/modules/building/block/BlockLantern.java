@@ -23,12 +23,15 @@ public class BlockLantern extends Block implements IModelBlock {
 
     private static final int HANGING = 1;
 
-    public BlockLantern() {
+    private final String name;
+
+    public BlockLantern(String name, int light) {
         super(Material.iron);
         this.setHardness(3.5F);
-        this.setLightLevel(1.0F);
+        this.setLightLevel(light / 15.0F);
+        this.name = name;
         this.setStepSound(soundTypeMetal);
-        ModernBlocks.setup(this, "lantern", CreativeTabs.tabDecorations);
+        ModernBlocks.setup(this, name, CreativeTabs.tabDecorations);
         this.setShape(0);
     }
 
@@ -95,7 +98,7 @@ public class BlockLantern extends Block implements IModelBlock {
 
     @Override
     public String getModel(int meta) {
-        return (meta & HANGING) != 0 ? "lantern_hanging" : "lantern";
+        return (meta & HANGING) != 0 ? this.name + "_hanging" : this.name;
     }
 
     @Override
@@ -118,7 +121,7 @@ public class BlockLantern extends Block implements IModelBlock {
     @Override
     public void registerBlockIcons(IIconRegister register) {
         super.registerBlockIcons(register);
-        BlockModels.load(register, "lantern");
-        BlockModels.load(register, "lantern_hanging");
+        BlockModels.load(register, this.name);
+        BlockModels.load(register, this.name + "_hanging");
     }
 }

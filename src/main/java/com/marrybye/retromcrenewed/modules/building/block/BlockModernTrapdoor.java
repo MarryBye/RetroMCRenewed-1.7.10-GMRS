@@ -2,7 +2,6 @@ package com.marrybye.retromcrenewed.modules.building.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockTrapDoor;
-import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.item.ItemStack;
@@ -18,10 +17,10 @@ public class BlockModernTrapdoor extends BlockTrapDoor {
     private static final int[] FACING = { 0, 3, 1, 2 };
     private static final int PLACED_ON_FLOOR_OR_CEILING = 4;
 
-    public BlockModernTrapdoor(String wood) {
-        super(Material.wood);
+    public BlockModernTrapdoor(String wood, ModernBlocks.Variant planks) {
+        super(planks.block.getMaterial());
         this.setHardness(3.0F);
-        this.setStepSound(soundTypeWood);
+        this.setStepSound(planks.block.stepSound);
         this.disableStats();
         ModernBlocks.setup(this, wood + "_trapdoor", CreativeTabs.tabRedstone);
     }

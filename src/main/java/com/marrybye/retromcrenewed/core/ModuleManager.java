@@ -50,8 +50,8 @@ public class ModuleManager {
         add(armorstand());
         add(workstations());
         add(materials());
-        add(nether());
         add(building());
+        add(nether());
         add(combat());
         add(village());
         add(foliage());

@@ -1,5 +1,12 @@
 package com.marrybye.retromcrenewed.modules.nether.client;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.entity.Entity;
+import net.minecraft.world.World;
+
+import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -10,9 +17,68 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class NetherClientModule extends NetherModule {
 
+    private double spin;
+    private double spinSpeed;
+    private long spinTime;
+
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MbUiRegistry.register(new OptionScreen(NetherConfig.FILE, UiIcons.TERRAIN));
+        PlacedModels.add(
+            "crimson_fungus",
+            "warped_fungus",
+            "crimson_roots",
+            "warped_roots",
+            "nether_sprouts",
+            "weeping_vines",
+            "weeping_vines_plant",
+            "twisting_vines",
+            "twisting_vines_plant",
+            "iron_chain");
+    }
+
+    static void show(ParticleSprite particle) {
+        ParticleSpriteBatch.add(particle);
+    }
+
+    /** 0 all particles, 1 fewer, 2 hardly any. */
+    private static boolean isHidden(World world) {
+        int setting = Minecraft.getMinecraft().gameSettings.particleSetting;
+        return setting == 2 || setting == 1 && world.rand.nextInt(3) == 0;
+    }
+
+    @Override
+    public void showSoulFlame(World world, double x, double y, double z) {
+        if (!isHidden(world)) show(new NetherParticles.Flame(world, x, y, z));
+    }
+
+    @Override
+    public void showTear(World world, double x, double y, double z) {
+        if (!isHidden(world)) show(new NetherParticles.Tear(world, x, y, z));
+    }
+
+    @Override
+    public void showReversePortal(World world, double x, double y, double z, double speed) {
+        if (!isHidden(world)) show(new NetherParticles.ReversePortal(world, x, y, z, speed));
+    }
+
+    @Override
+    public Entity getViewer() {
+        return Minecraft.getMinecraft().thePlayer;
+    }
+
+    /** NeedleDirectionHelper: every tick the needle is pushed towards another random place. */
+    @Override
+    public double getSpin() {
+        World world = Minecraft.getMinecraft().theWorld;
+        if (world.getTotalWorldTime() != this.spinTime) {
+            this.spinTime = world.getTotalWorldTime();
+            double way = world.rand.nextDouble() - this.spin;
+            way = way - Math.floor(way + 0.5D);
+            this.spinSpeed = (this.spinSpeed + way * 0.1D) * 0.8D;
+            this.spin += this.spinSpeed;
+        }
+        return this.spin;
     }
 }

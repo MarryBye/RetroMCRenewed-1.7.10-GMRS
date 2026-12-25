@@ -12,7 +12,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
-import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemFlintAndSteel;
 import net.minecraft.item.ItemSpade;
@@ -23,6 +22,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.client.model.IModelBlock;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
@@ -34,14 +34,22 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockCampfire extends BlockContainer implements IModelBlock {
 
     static final int OUT = 4;
-    private static final int CHARCOAL = 1;
 
-    public BlockCampfire() {
+    private final String name;
+    private final int light;
+    private final int damage;
+    private final ItemStack drop;
+
+    public BlockCampfire(String name, int light, int damage, ItemStack drop) {
         super(Material.wood);
+        this.name = name;
+        this.light = light;
+        this.damage = damage;
+        this.drop = drop;
         this.setHardness(2.0F);
         this.setStepSound(soundTypeWood);
         this.setBlockBounds(0.0F, 0.0F, 0.0F, 1.0F, 0.4375F, 1.0F);
-        ModernBlocks.setup(this, "campfire", CreativeTabs.tabDecorations);
+        ModernBlocks.setup(this, name, CreativeTabs.tabDecorations);
     }
 
     static boolean isLit(int meta) {
@@ -55,7 +63,7 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
 
     @Override
     public int getLightValue(IBlockAccess world, int x, int y, int z) {
-        return world.getBlock(x, y, z) == this && isLit(world.getBlockMetadata(x, y, z)) ? 15 : 0;
+        return world.getBlock(x, y, z) == this && isLit(world.getBlockMetadata(x, y, z)) ? this.light : 0;
     }
 
     @Override
@@ -134,7 +142,7 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
         }
         boolean lit = isLit(world.getBlockMetadata(x, y, z));
         if (lit && entity instanceof EntityLivingBase) {
-            entity.attackEntityFrom(DamageSource.inFire, 1.0F);
+            entity.attackEntityFrom(DamageSource.inFire, this.damage);
         } else if (!lit && entity instanceof EntityArrow && entity.isBurning()) {
             ignite(world, x, y, z);
         }
@@ -155,17 +163,17 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
 
     @Override
     public Item getItemDropped(int meta, Random random, int fortune) {
-        return Items.coal;
+        return this.drop.getItem();
     }
 
     @Override
     public int damageDropped(int meta) {
-        return CHARCOAL;
+        return this.drop.getItemDamage();
     }
 
     @Override
     public int quantityDropped(Random random) {
-        return 2;
+        return this.drop.stackSize;
     }
 
     @Override
@@ -215,7 +223,8 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
                 random.nextFloat() * 0.7F + 0.6F,
                 false);
         }
-        if (random.nextInt(5) == 0) {
+        // The soul fire has no sparks.
+        if (this.damage == 1 && random.nextInt(5) == 0) {
             world.spawnParticle(
                 "lava",
                 x + 0.5D,
@@ -229,7 +238,7 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
 
     @Override
     public String getModel(int meta) {
-        return isLit(meta) ? "campfire" : "campfire_off";
+        return isLit(meta) ? this.name : "campfire_off";
     }
 
     @Override
@@ -251,8 +260,8 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
     @SideOnly(Side.CLIENT)
     @Override
     public void registerBlockIcons(IIconRegister register) {
-        this.blockIcon = register.registerIcon(this.getTextureName() + "_log");
-        BlockModels.load(register, "campfire");
+        this.blockIcon = register.registerIcon(RetroMCRenewed.MODID + ":campfire_log");
+        BlockModels.load(register, this.name);
         BlockModels.load(register, "campfire_off");
     }
 }

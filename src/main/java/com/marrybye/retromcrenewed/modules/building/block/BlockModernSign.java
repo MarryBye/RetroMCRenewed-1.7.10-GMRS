@@ -3,8 +3,8 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import java.util.Random;
 
 import net.minecraft.block.BlockSign;
+import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
-import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
@@ -29,18 +29,18 @@ public class BlockModernSign extends BlockSign implements IModelBlock, IWoodenSi
     private final String name;
     private final String item;
     private final String wallModel;
-    private final int wood;
+    private final ModernBlocks.Variant planks;
     public final boolean standing;
 
-    public BlockModernSign(String name, int wood, boolean standing) {
+    public BlockModernSign(String name, ModernBlocks.Variant planks, boolean standing) {
         super(TileEntityModernSign.class, standing);
         this.name = name;
         this.item = name + "_sign";
         this.wallModel = name + "_wall_sign";
-        this.wood = wood;
+        this.planks = planks;
         this.standing = standing;
         this.setHardness(1.0F);
-        this.setStepSound(soundTypeWood);
+        this.setStepSound(planks.block.stepSound);
         this.disableStats();
         ModernBlocks.setup(this, this.item, null);
     }
@@ -64,7 +64,7 @@ public class BlockModernSign extends BlockSign implements IModelBlock, IWoodenSi
     @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIcon(int side, int meta) {
-        return Blocks.planks.getIcon(side, this.wood);
+        return this.planks.block.getIcon(side, this.planks.meta);
     }
 
     @Override
@@ -84,5 +84,11 @@ public class BlockModernSign extends BlockSign implements IModelBlock, IWoodenSi
             BlockModels.load(register, this.item + "_rot_" + turn);
         }
         BlockModels.load(register, this.wallModel);
+    }
+
+    /** That of the planks: wood of the Nether does not burn. */
+    @Override
+    public Material getMaterial() {
+        return this.planks.block.getMaterial();
     }
 }

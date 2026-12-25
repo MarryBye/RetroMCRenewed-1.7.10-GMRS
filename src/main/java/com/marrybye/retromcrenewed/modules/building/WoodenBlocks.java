@@ -6,16 +6,24 @@ import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.BlockWall;
+import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
 
 /** 1.7.10 compares doors, gates and trapdoors with its own oak ones. This makes those of other woods equal to them. */
 public final class WoodenBlocks {
 
+    /** Crimson and warped wood neither burns nor is it fuel. */
+    public static final Material NETHER_WOOD = new Material(MapColor.netherrackColor);
+
     private WoodenBlocks() {}
 
+    private static boolean isWooden(Block block) {
+        return block.getMaterial() == Material.wood || block.getMaterial() == NETHER_WOOD;
+    }
+
     public static boolean isWoodenDoor(Block block) {
-        return block instanceof BlockDoor && block.getMaterial() == Material.wood;
+        return block instanceof BlockDoor && isWooden(block);
     }
 
     /** The block of 1.7.10 that behaves like the given one for walking creatures. */
@@ -26,13 +34,13 @@ public final class WoodenBlocks {
         if (block instanceof BlockFenceGate) {
             return Blocks.fence_gate;
         }
-        return block instanceof BlockTrapDoor && block.getMaterial() == Material.wood ? Blocks.trapdoor : block;
+        return block instanceof BlockTrapDoor && isWooden(block) ? Blocks.trapdoor : block;
     }
 
     /** Fences connect to gates and to fences of the same material. */
     public static boolean connectsToFence(Block fence, Block neighbor) {
-        return neighbor instanceof BlockFenceGate
-            || neighbor instanceof BlockFence && neighbor.getMaterial() == fence.getMaterial();
+        return neighbor instanceof BlockFenceGate || neighbor instanceof BlockFence
+            && (neighbor.getMaterial() == fence.getMaterial() || isWooden(neighbor) && isWooden(fence));
     }
 
     /** Walls connect to gates and to other walls. */

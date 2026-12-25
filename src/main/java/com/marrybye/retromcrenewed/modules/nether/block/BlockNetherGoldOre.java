@@ -12,7 +12,8 @@ public class BlockNetherGoldOre extends BlockNether {
     private final Random random = new Random();
 
     public BlockNetherGoldOre() {
-        super("nether_gold_ore", Material.rock, 3, 3, 0);
+        super("nether_gold_ore", Material.rock, 3, 3);
+        this.sound("nether_gold_ore");
     }
 
     @Override

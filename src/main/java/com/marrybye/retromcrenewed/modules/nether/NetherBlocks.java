@@ -2,20 +2,44 @@ package com.marrybye.retromcrenewed.modules.nether;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.init.Items;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
-import com.marrybye.retromcrenewed.modules.nether.block.BlockAncientDebris;
+import com.marrybye.retromcrenewed.modules.building.BuildingParts;
+import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.modules.building.WoodenBlocks;
+import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
+import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
+import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
+import com.marrybye.retromcrenewed.modules.building.block.BlockPlainWall;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockChain;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockCryingObsidian;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockGildedBlackstone;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockLodestone;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNether;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherGoldOre;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherPlant;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherVines;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockNylium;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockPolishedButton;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockPolishedPlate;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockRespawnAnchor;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulFire;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulTorch;
+import com.marrybye.retromcrenewed.modules.nether.item.ItemLodestoneCompass;
+import com.marrybye.retromcrenewed.modules.nether.world.HugeFungus;
+import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
+/** The blocks of the Nether since 1.10. The hardness and the resistance are those of 26.4. */
 public final class NetherBlocks {
 
     private static final int DIAMOND = 3;
@@ -24,36 +48,198 @@ public final class NetherBlocks {
     public static Block ancientDebris;
     public static Block netheriteBlock;
 
+    public static Block blackstone;
+    public static Block gildedBlackstone;
+    public static Block basalt;
+    public static Block smoothBasalt;
+    public static Block soulSoil;
+    public static Block soulFire;
+    public static Block soulTorch;
+    public static Block netherWartBlock;
+    public static Block warpedWartBlock;
+    public static Block shroomlight;
+    public static Block crimsonNylium;
+    public static Block warpedNylium;
+    public static Block crimsonPlanks;
+    public static Block warpedPlanks;
+    public static Block crimsonFungus;
+    public static Block warpedFungus;
+    public static Block crimsonRoots;
+    public static Block warpedRoots;
+    public static Block netherSprouts;
+    public static Block weepingVines;
+    public static Block weepingVinesPlant;
+    public static Block twistingVines;
+    public static Block twistingVinesPlant;
+    public static Block cryingObsidian;
+    public static Block respawnAnchor;
+    public static Block lodestone;
+    public static Block ironChain;
+    public static Item lodestoneCompass;
+
     private NetherBlocks() {}
 
     static void init() {
-        netherGoldOre = register("nether_gold_ore", new BlockNetherGoldOre());
-        ancientDebris = register("ancient_debris", new BlockAncientDebris());
-        netheriteBlock = register(
-            "netherite_block",
-            new BlockNether("netherite_block", Material.iron, 50, 1200, DIAMOND) {
+        netherGoldOre = add(new BlockNetherGoldOre());
+        ancientDebris = add(
+            stone("ancient_debris", 30, 1200).tool("pickaxe", DIAMOND)
+                .sound("ancient_debris")
+                .textures("ancient_debris_top", "ancient_debris_side", "ancient_debris_top"));
+        netheriteBlock = add(new BlockNether("netherite_block", Material.iron, 50, 1200) {
 
-                @Override
-                public boolean isBeaconBase(IBlockAccess world, int x, int y, int z, int beaconX, int beaconY,
-                    int beaconZ) {
-                    return true;
-                }
-            });
+            @Override
+            public boolean isBeaconBase(IBlockAccess world, int x, int y, int z, int beaconX, int beaconY,
+                int beaconZ) {
+                return true;
+            }
+        }.tool("pickaxe", DIAMOND));
         FireproofItems.add(Item.getItemFromBlock(ancientDebris), Item.getItemFromBlock(netheriteBlock));
         // Not oreGold: the ores module would replace it with its own gold ore, which does not drop nuggets.
         OreDictionary.registerOre("oreNetherGold", netherGoldOre);
         OreDictionary.registerOre("blockNetherite", netheriteBlock);
+
+        addStones();
+        addPlants();
+        addSoulBlocks();
+        ironChain = register("iron_chain", new BlockChain("iron_chain"));
+        cryingObsidian = add(new BlockCryingObsidian());
+        respawnAnchor = add(new BlockRespawnAnchor());
+        lodestone = add(new BlockLodestone());
+        lodestoneCompass = new ItemLodestoneCompass();
+        GameRegistry.registerItem(lodestoneCompass, "lodestone_compass");
     }
 
-    static void addRecipes() {
-        ItemStack ingot = new ItemStack(MaterialItems.netheriteIngot);
-        GameRegistry.addRecipe(new ItemStack(netheriteBlock), "###", "###", "###", '#', ingot);
-        GameRegistry.addShapelessRecipe(new ItemStack(MaterialItems.netheriteIngot, 9), netheriteBlock);
-        GameRegistry.addSmelting(ancientDebris, new ItemStack(MaterialItems.netheriteScrap), 2);
-        GameRegistry.addSmelting(netherGoldOre, new ItemStack(Items.gold_ingot), 1);
+    private static void addStones() {
+        blackstone = add(stone("blackstone", 1.5F, 6).textures("blackstone_top", "blackstone", "blackstone_top"));
+        BuildingParts.addStone("blackstone", full(blackstone));
+        gildedBlackstone = add(new BlockGildedBlackstone());
+        BuildingParts.addStone("polished_blackstone", full(add(stone("polished_blackstone", 2, 6))));
+        BuildingParts.addStone("polished_blackstone_brick", full(add(stone("polished_blackstone_bricks", 1.5F, 6))));
+        add(stone("cracked_polished_blackstone_bricks", 1.5F, 6));
+        add(stone("chiseled_polished_blackstone", 1.5F, 6));
+        register("polished_blackstone_button", new BlockPolishedButton());
+        register("polished_blackstone_pressure_plate", new BlockPolishedPlate());
+
+        basalt = pillar("basalt");
+        pillar("polished_basalt");
+        smoothBasalt = add(stone("smooth_basalt", 1.25F, 4.2F).sound("basalt"));
+
+        BuildingParts.addStone("red_nether_brick", full(add(stone("red_nether_bricks", 2, 6).sound("nether_bricks"))));
+        add(stone("chiseled_nether_bricks", 2, 6).sound("nether_bricks"));
+        add(stone("cracked_nether_bricks", 2, 6).sound("nether_bricks"));
+        ModernBlocks.register("nether_brick_wall", new BlockPlainWall("nether_brick_wall", full(Blocks.nether_brick)));
+
+        add(stone("quartz_bricks", 0.8F, 0.8F));
+        Block smooth = add(
+            stone("smooth_quartz", 2, 6).textures(
+                "minecraft:quartz_block_bottom",
+                "minecraft:quartz_block_bottom",
+                "minecraft:quartz_block_bottom"));
+        BuildingParts.addStairs("smooth_quartz", full(smooth));
+        BuildingParts.addSlab("smooth_quartz", full(smooth));
+    }
+
+    private static void addPlants() {
+        netherWartBlock = add(soft("nether_wart_block").sound("wart_block"));
+        warpedWartBlock = add(soft("warped_wart_block").sound("wart_block"));
+        shroomlight = add(
+            soft("shroomlight").sound("shroomlight")
+                .light(15));
+        crimsonNylium = add(new BlockNylium("crimson_nylium"));
+        warpedNylium = add(new BlockNylium("warped_nylium"));
+        crimsonPlanks = addWood("crimson");
+        warpedPlanks = addWood("warped");
+        crimsonFungus = register("crimson_fungus", new BlockNetherPlant.Fungus("crimson_fungus", true));
+        warpedFungus = register("warped_fungus", new BlockNetherPlant.Fungus("warped_fungus", false));
+        crimsonRoots = register("crimson_roots", new BlockNetherPlant("crimson_roots", "roots", 12, 13, 0.25D));
+        warpedRoots = register("warped_roots", new BlockNetherPlant("warped_roots", "roots", 12, 13, 0.25D));
+        netherSprouts = register("nether_sprouts", new BlockNetherPlant.Sprouts());
+        BlockNetherVines[] weeping = addVines("weeping_vines", -1);
+        weepingVines = weeping[0];
+        weepingVinesPlant = weeping[1];
+        BlockNetherVines[] twisting = addVines("twisting_vines", 1);
+        twistingVines = twisting[0];
+        twistingVinesPlant = twisting[1];
+    }
+
+    private static void addSoulBlocks() {
+        soulSoil = add(
+            new BlockNether("soul_soil", Material.ground, 0.5F, 0.5F).tool("shovel", 0)
+                .sound("soul_soil"));
+        soulFire = new BlockSoulFire();
+        GameRegistry.registerBlock(soulFire, null, "soul_fire");
+        ModernBlocks.add("soul_fire", soulFire);
+        soulTorch = register("soul_torch", new BlockSoulTorch());
+        register("soul_lantern", new BlockLantern("soul_lantern", 10));
+        register("soul_campfire", new BlockCampfire("soul_campfire", 10, 2, new ItemStack(soulSoil)));
+    }
+
+    private static Block addWood(String wood) {
+        BlockNether planks = new BlockNether(wood + "_planks", WoodenBlocks.NETHER_WOOD, 2, 3).tool("axe", 0)
+            .sound("nether_wood");
+        add(planks);
+        BuildingParts.addWood(wood, planks, "stem", "hyphae", new ModernSound("stem"));
+        return planks;
+    }
+
+    private static BlockNetherVines[] addVines(String name, int growth) {
+        BlockNetherVines tip = new BlockNetherVines(name, growth, true);
+        BlockNetherVines body = new BlockNetherVines(name, growth, false);
+        BlockNetherVines.link(tip, body);
+        register(name, tip);
+        GameRegistry.registerBlock(body, null, name + "_plant");
+        ModernBlocks.add(name + "_plant", body);
+        return new BlockNetherVines[] { tip, body };
+    }
+
+    private static Block pillar(String name) {
+        return register(
+            name,
+            new BlockPillar(
+                name,
+                Material.rock,
+                name + "_side",
+                name + "_top",
+                1.25F,
+                4.2F,
+                "pickaxe",
+                new ModernSound("basalt")));
+    }
+
+    private static BlockNether stone(String name, float hardness, float resistance) {
+        return new BlockNether(name, Material.rock, hardness, resistance);
+    }
+
+    private static BlockNether soft(String name) {
+        return new BlockNether(name, Material.sponge, 1, 1).tool("hoe", 0);
+    }
+
+    static ModernBlocks.Variant full(Block block) {
+        return new ModernBlocks.Variant(block, 0);
+    }
+
+    private static Block add(BlockNether block) {
+        return register(block.getName(), block);
     }
 
     private static Block register(String name, Block block) {
-        return GameRegistry.registerBlock(block, name);
+        ModernBlocks.register(name, block);
+        return block;
+    }
+
+    public static HugeFungus getHugeFungus(boolean crimson, boolean planted) {
+        return crimson
+            ? new HugeFungus(crimsonNylium, ModernBlocks.findBlock("crimson_stem"), netherWartBlock, true, planted)
+            : new HugeFungus(warpedNylium, ModernBlocks.findBlock("warped_stem"), warpedWartBlock, false, planted);
+    }
+
+    /** Beside or above. */
+    public static boolean touchesBlueIce(World world, int x, int y, int z) {
+        for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS) {
+            if (side != ForgeDirection.DOWN
+                && world.getBlock(x + side.offsetX, y + side.offsetY, z + side.offsetZ) == OceanBlocks.blueIce)
+                return true;
+        }
+        return false;
     }
 }

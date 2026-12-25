@@ -466,9 +466,47 @@ public class ModernTextures {
             "chest_boat/dark_oak", "chest_boat/mangrove" }) {
             write(assets, "entity/" + mob, read("entity/" + mob));
         }
-        for (String block : new String[] { "nether_gold_ore", "ancient_debris_side", "ancient_debris_top",
-            "netherite_block" }) {
-            write(assets, "blocks/" + block, read("block/" + block));
+        for (String block : ("nether_gold_ore ancient_debris_side ancient_debris_top netherite_block blackstone "
+            + "blackstone_top gilded_blackstone polished_blackstone polished_blackstone_bricks "
+            + "cracked_polished_blackstone_bricks chiseled_polished_blackstone basalt_side basalt_top "
+            + "polished_basalt_side polished_basalt_top smooth_basalt red_nether_bricks "
+            + "chiseled_nether_bricks cracked_nether_bricks quartz_bricks nether_wart_block "
+            + "warped_wart_block shroomlight crimson_planks crimson_stem crimson_stem_top "
+            + "stripped_crimson_stem stripped_crimson_stem_top "
+            + "crimson_trapdoor crimson_sign crimson_nylium crimson_nylium_side crimson_fungus "
+            + "crimson_roots warped_planks warped_stem warped_stem_top stripped_warped_stem "
+            + "stripped_warped_stem_top warped_trapdoor "
+            + "warped_sign warped_nylium warped_nylium_side warped_fungus warped_roots nether_sprouts "
+            + "weeping_vines weeping_vines_plant twisting_vines twisting_vines_plant soul_soil "
+            + "soul_fire_0 soul_fire_1 soul_torch soul_lantern soul_campfire_fire "
+            + "soul_campfire_log_lit crying_obsidian respawn_anchor_bottom respawn_anchor_side0 "
+            + "respawn_anchor_side1 respawn_anchor_side2 respawn_anchor_side3 respawn_anchor_side4 "
+            + "respawn_anchor_top respawn_anchor_top_off lodestone_side lodestone_top iron_chain").split(" ")) {
+            copyOwn(assets, "blocks/" + block, "block/" + block);
+        }
+        for (String wood : new String[] { "crimson", "warped" }) {
+            write(assets, "blocks/" + wood + "_door_upper", read("block/" + wood + "_door_top"));
+            write(assets, "blocks/" + wood + "_door_lower", read("block/" + wood + "_door_bottom"));
+        }
+        // Items that show the texture of their block.
+        for (String plant : "crimson_fungus warped_fungus crimson_roots warped_roots weeping_vines".split(" ")) {
+            write(assets, "items/" + plant, read("block/" + plant));
+        }
+        write(assets, "items/twisting_vines", read("block/twisting_vines_plant"));
+        for (String item : ("nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
+            + "crimson_sign warped_sign").split(" ")) {
+            write(assets, "items/" + item, read("item/" + item));
+        }
+        for (int i = 0; i < 32; ++i) {
+            String frame = "compass_" + (i < 10 ? "0" : "") + i;
+            write(assets, "items/" + frame, read("item/" + frame));
+        }
+        for (String sign : new String[] { "crimson", "warped" }) {
+            write(assets, "gui/signs/" + sign, read("gui/signs/" + sign));
+        }
+        for (String particle : ("soul_fire_flame drip_hang drip_fall drip_land generic_0 generic_1 generic_2 "
+            + "generic_3 generic_4 generic_5 generic_6 generic_7").split(" ")) {
+            write(assets, "blocks/particle/" + particle, read("particle/" + particle));
         }
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {
             write(assets, "mob_effect/" + effect, read("mob_effect/" + effect));
@@ -814,6 +852,17 @@ public class ModernTextures {
             String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
             // Other sections are unknown to 1.7.10.
             if (text.contains("\"animation\"")) Files.writeString(OUT.resolve(name + ".png.mcmeta"), text);
+        }
+    }
+
+    /** A texture of our own content, with its animation. */
+    private static void copyOwn(Path folder, String name, String source) throws IOException {
+        write(folder, name, read(source));
+        ZipEntry meta = modern.getEntry(ROOT + source + ".png.mcmeta");
+        if (meta == null) return;
+        try (InputStream in = modern.getInputStream(meta)) {
+            String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            if (text.contains("\"animation\"")) Files.writeString(folder.resolve(name + ".png.mcmeta"), text);
         }
     }
 

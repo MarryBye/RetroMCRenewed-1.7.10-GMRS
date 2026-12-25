@@ -3,7 +3,6 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import java.util.Random;
 
 import net.minecraft.block.BlockDoor;
-import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
@@ -17,11 +16,11 @@ public class BlockModernDoor extends BlockDoor {
 
     private final String name;
 
-    public BlockModernDoor(String wood) {
-        super(Material.wood);
+    public BlockModernDoor(String wood, ModernBlocks.Variant planks) {
+        super(planks.block.getMaterial());
         this.name = wood + "_door";
         this.setHardness(3.0F);
-        this.setStepSound(soundTypeWood);
+        this.setStepSound(planks.block.stepSound);
         this.disableStats();
         ModernBlocks.setup(this, this.name, null);
     }

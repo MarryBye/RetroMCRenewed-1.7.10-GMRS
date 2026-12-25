@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.modules.building;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -18,6 +21,12 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 public class ModernToolHandler {
 
     private static final int AXIS = 12;
+    private static final Map<Block, Block> STRIPPED = new HashMap<>();
+
+    /** A log of its own block, and what an axe makes of it. The bits of the axis are the same. */
+    public static void addStripped(Block log, Block stripped) {
+        STRIPPED.put(log, stripped);
+    }
 
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onInteract(PlayerInteractEvent event) {
@@ -65,6 +74,7 @@ public class ModernToolHandler {
 
     /** Only the own stripped logs: Et Futurum Requiem strips by itself. */
     private static ModernBlocks.Variant getStripped(Block block, int meta) {
+        if (STRIPPED.containsKey(block)) return new ModernBlocks.Variant(STRIPPED.get(block), meta);
         String kind;
         int wood;
         int axis = meta & AXIS;

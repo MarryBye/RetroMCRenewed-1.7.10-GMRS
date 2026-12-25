@@ -25,6 +25,14 @@ final class ModernRecipes {
     /** The recipes of 1.7.10 take any planks and any wool, so those for a certain one have to come first. */
     public static final class PreciseRecipe extends ShapedRecipes {
 
+        static {
+            RecipeSorter.register(
+                RetroMCRenewed.MODID + ":precise",
+                PreciseRecipe.class,
+                RecipeSorter.Category.SHAPED,
+                "before:minecraft:shaped");
+        }
+
         PreciseRecipe(int width, int height, ItemStack[] ingredients, ItemStack output) {
             super(width, height, ingredients, output);
         }
@@ -33,11 +41,6 @@ final class ModernRecipes {
     private ModernRecipes() {}
 
     static void init() {
-        RecipeSorter.register(
-            RetroMCRenewed.MODID + ":precise",
-            PreciseRecipe.class,
-            RecipeSorter.Category.SHAPED,
-            "before:minecraft:shaped");
         RecipeSorter.register(
             RetroMCRenewed.MODID + ":dye_bed",
             RecipeDyeBed.class,
@@ -65,14 +68,7 @@ final class ModernRecipes {
         for (int i = 0; i < ModernBlocks.WOODS.length; ++i) {
             String wood = ModernBlocks.WOODS[i];
             ItemStack planks = new ItemStack(Blocks.planks, 1, i);
-            ItemStack stick = new ItemStack(Items.stick);
-            addPrecise(wood + "_fence", 3, new String[] { "#X#", "#X#" }, planks, stick);
-            addPrecise(wood + "_fence_gate", 1, new String[] { "X#X", "X#X" }, planks, stick);
-            addPrecise(wood + "_door", 3, new String[] { "##", "##", "##" }, planks, null);
-            addPrecise(wood + "_trapdoor", 2, new String[] { "###", "###" }, planks, null);
-            addPrecise(wood + "_button", 1, new String[] { "#" }, planks, null);
-            addPrecise(wood + "_pressure_plate", 1, new String[] { "##" }, planks, null);
-            addPrecise(wood + "_sign", 3, new String[] { "###", "###", " X " }, planks, stick);
+            addWoodParts(wood, planks);
 
             ItemStack log = new ItemStack(
                 i < ModernBlocks.FIRST_LOGS ? Blocks.log : Blocks.log2,
@@ -90,6 +86,20 @@ final class ModernRecipes {
                 }
             }
         }
+    }
+
+    /** What is made of planks. */
+    static void addWoodParts(String wood, ItemStack planks) {
+        ItemStack stick = new ItemStack(Items.stick);
+        addPrecise(wood + "_fence", 3, new String[] { "#X#", "#X#" }, planks, stick);
+        addPrecise(wood + "_fence_gate", 1, new String[] { "X#X", "X#X" }, planks, stick);
+        addPrecise(wood + "_door", 3, new String[] { "##", "##", "##" }, planks, null);
+        addPrecise(wood + "_trapdoor", 2, new String[] { "###", "###" }, planks, null);
+        addPrecise(wood + "_button", 1, new String[] { "#" }, planks, null);
+        addPrecise(wood + "_pressure_plate", 1, new String[] { "##" }, planks, null);
+        addPrecise(wood + "_sign", 3, new String[] { "###", "###", " X " }, planks, stick);
+        addPrecise(wood + "_stairs", 4, new String[] { "#  ", "## ", "###" }, planks, null);
+        addPrecise(wood + "_slab", 6, new String[] { "###" }, planks, null);
     }
 
     private static void addStones() {
@@ -179,7 +189,7 @@ final class ModernRecipes {
     }
 
     /** Four blocks in a square. */
-    private static void addSquare(ItemStack input, String output, int count) {
+    static void addSquare(ItemStack input, String output, int count) {
         if (input != null) {
             add(ModernBlocks.getStack(output, count), "##", "##", '#', input);
         }

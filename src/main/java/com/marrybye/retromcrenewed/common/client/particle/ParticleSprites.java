@@ -15,6 +15,12 @@ public final class ParticleSprites {
     public static final IIcon[] GEYSER_PLUME = new IIcon[8];
     public static final IIcon[] NOXIOUS_GAS = new IIcon[8];
     public static final IIcon[] BUBBLE = new IIcon[1];
+    public static final IIcon[] SOUL_FLAME = new IIcon[1];
+    public static final IIcon[] DRIP_HANG = new IIcon[1];
+    public static final IIcon[] DRIP_FALL = new IIcon[1];
+    public static final IIcon[] DRIP_LAND = new IIcon[1];
+    /** Single pictures, of which one is taken by chance. */
+    public static final IIcon[][] GENERIC = new IIcon[8][1];
 
     @SubscribeEvent
     public void onTextures(TextureStitchEvent.Pre event) {
@@ -27,6 +33,11 @@ public final class ParticleSprites {
             NOXIOUS_GAS[i] = register(event, "noxious_gas" + frame);
         }
         BUBBLE[0] = register(event, "bubble_white");
+        SOUL_FLAME[0] = register(event, "soul_fire_flame");
+        DRIP_HANG[0] = register(event, "drip_hang");
+        DRIP_FALL[0] = register(event, "drip_fall");
+        DRIP_LAND[0] = register(event, "drip_land");
+        for (int i = 0; i < GENERIC.length; i++) GENERIC[i][0] = register(event, "generic_" + i);
     }
 
     private static IIcon register(TextureStitchEvent.Pre event, String name) {
