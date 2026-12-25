@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 
+import com.marrybye.retromcrenewed.common.world.NormalNoise;
 import com.marrybye.retromcrenewed.modules.caves.CavesConfig;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
 
@@ -48,12 +49,12 @@ public final class CaveBiomes {
     private static final ThreadLocal<Cache> CACHE = ThreadLocal.withInitial(Cache::new);
 
     private static long seed;
-    private static CaveNoise vegetation;
-    private static CaveNoise continentalness;
-    private static CaveNoise edge;
-    private static CaveNoise iceBands;
+    private static NormalNoise vegetation;
+    private static NormalNoise continentalness;
+    private static NormalNoise edge;
+    private static NormalNoise iceBands;
     private static SulfurFields sulfur;
-    private static CaveNoise sulfurBands;
+    private static NormalNoise sulfurBands;
 
     private CaveBiomes() {}
 
@@ -79,12 +80,12 @@ public final class CaveBiomes {
 
     private static synchronized void createNoises(long worldSeed) {
         seed = worldSeed;
-        vegetation = new CaveNoise(seed, "cave_vegetation", -7, 1.0D, 1, 1);
-        continentalness = new CaveNoise(seed, "cave_continentalness", -7, 1.0D, 1, 1);
-        edge = new CaveNoise(seed, "cave_edge", -4, 1.0D, 1);
-        iceBands = new CaveNoise(seed, "ice_cave_gradient", -4, 1.1817507833955654D, 1, 0, 1);
+        vegetation = new NormalNoise(seed, "cave_vegetation", -7, 1.0D, 1, 1);
+        continentalness = new NormalNoise(seed, "cave_continentalness", -7, 1.0D, 1, 1);
+        edge = new NormalNoise(seed, "cave_edge", -4, 1.0D, 1);
+        iceBands = new NormalNoise(seed, "ice_cave_gradient", -4, 1.1817507833955654D, 1, 0, 1);
         sulfur = new SulfurFields(seed);
-        sulfurBands = new CaveNoise(seed, "sulfur_cave_gradient", -5, 1.1817507833955654D, 1, 0, 1);
+        sulfurBands = new NormalNoise(seed, "sulfur_cave_gradient", -5, 1.1817507833955654D, 1, 0, 1);
     }
 
     /** 26.4 noise {@code ice_cave_gradient}, which builds the walls of the ice caves in bands. */

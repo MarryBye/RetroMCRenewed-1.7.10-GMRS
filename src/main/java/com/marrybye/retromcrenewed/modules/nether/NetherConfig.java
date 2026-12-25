@@ -16,5 +16,21 @@ public final class NetherConfig {
     @Option(comment = "Netherrack, soul sand, quartz ore and nether bricks sound as in 26.4. Needs a restart.")
     public static boolean modernSounds = true;
 
+    @Option(
+        comment = "The biomes of 1.16 in new chunks of the Nether: crimson and warped forest, soul sand valley, basalt deltas. Worlds have to be loaded again after a change.")
+    public static boolean modernBiomes = true;
+
+    @Option(category = "ids", comment = "Biome id of the Soul Sand Valley. -1 takes a free one.", min = -1, max = 254)
+    public static int soulSandValleyId = -1;
+
+    @Option(category = "ids", comment = "Biome id of the Crimson Forest. -1 takes a free one.", min = -1, max = 254)
+    public static int crimsonForestId = -1;
+
+    @Option(category = "ids", comment = "Biome id of the Warped Forest. -1 takes a free one.", min = -1, max = 254)
+    public static int warpedForestId = -1;
+
+    @Option(category = "ids", comment = "Biome id of the Basalt Deltas. -1 takes a free one.", min = -1, max = 254)
+    public static int basaltDeltasId = -1;
+
     private NetherConfig() {}
 }

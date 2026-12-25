@@ -2499,6 +2499,16 @@ jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
 
 ## Nether
+config.retromcrenewed.nether.modernBiomes=Biomes of 1.16
+config.retromcrenewed.nether.modernBiomes.tooltip=Crimson and warped forest, soul sand valley and basalt deltas in new chunks of the Nether. Load the world again after a change.
+config.retromcrenewed.nether.soulSandValleyId=Biome id: Soul Sand Valley
+config.retromcrenewed.nether.soulSandValleyId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.nether.crimsonForestId=Biome id: Crimson Forest
+config.retromcrenewed.nether.crimsonForestId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.nether.warpedForestId=Biome id: Warped Forest
+config.retromcrenewed.nether.warpedForestId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.nether.basaltDeltasId=Biome id: Basalt Deltas
+config.retromcrenewed.nether.basaltDeltasId.tooltip=-1 takes a free one. Needs a restart.
 item.retromcrenewed.crimson_door.name=Crimson Door
 item.retromcrenewed.warped_door.name=Warped Door
 item.retromcrenewed.crimson_sign.name=Crimson Sign

@@ -5,9 +5,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.modules.nether.world.NetherOres;
+import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
+import com.marrybye.retromcrenewed.modules.nether.world.NetherFeatures;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -29,15 +31,21 @@ public class NetherModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         NetherConfig.FILE.load(event.getModConfigurationDirectory());
         NetherBlocks.init();
+        NetherBiomes.init();
         VanillaSounds.init();
         MinecraftForge.EVENT_BUS.register(new AnchorRespawn());
         MinecraftForge.EVENT_BUS.register(new NetherrackBonemeal());
     }
 
     @Override
+    public void postInit(FMLPostInitializationEvent event) {
+        NetherBiomes.checkIds();
+    }
+
+    @Override
     public void init(FMLInitializationEvent event) {
         NetherRecipes.init();
-        GameRegistry.registerWorldGenerator(new NetherOres(), 0);
+        GameRegistry.registerWorldGenerator(new NetherFeatures(), 0);
     }
 
     /** The particle soul_fire_flame; like the others only on the client. */

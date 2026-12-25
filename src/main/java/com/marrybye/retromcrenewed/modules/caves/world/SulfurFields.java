@@ -6,6 +6,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.WorldChunkManager;
 
+import com.marrybye.retromcrenewed.common.world.NormalNoise;
+
 /**
  * The areas of the sulfur caves. The map is divided into large cells and some of them hold one field: a round area with
  * a ragged border, a few big chambers with tunnels between them, and exits above the chambers. Everything depends only
@@ -24,8 +26,8 @@ final class SulfurFields {
     private static final int OUTER_CHAMBERS = 5;
 
     private final long seed;
-    private final CaveNoise border;
-    private final CaveNoise shape;
+    private final NormalNoise border;
+    private final NormalNoise shape;
     /** The last fields, a direct mapped cache. */
     private final long[] keys = new long[64];
     private final boolean[] known = new boolean[64];
@@ -33,8 +35,8 @@ final class SulfurFields {
 
     SulfurFields(long seed) {
         this.seed = seed;
-        this.border = new CaveNoise(seed, "sulfur_border", -6, 1.0D, 1, 1);
-        this.shape = new CaveNoise(seed, "sulfur_chambers", -4, 1.0D, 1, 1);
+        this.border = new NormalNoise(seed, "sulfur_border", -6, 1.0D, 1, 1);
+        this.shape = new NormalNoise(seed, "sulfur_chambers", -4, 1.0D, 1, 1);
     }
 
     static final class Field {

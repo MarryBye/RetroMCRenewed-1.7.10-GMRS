@@ -2499,6 +2499,16 @@ jukebox_song.retromcrenewed.bounce=fingerspit — Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions — Flurry
 
 ## Nether
+config.retromcrenewed.nether.modernBiomes=Биомы из 1.16
+config.retromcrenewed.nether.modernBiomes.tooltip=Багровый и искажённый лес, долина песка душ и базальтовые дельты в новых чанках Незера. После изменения загрузите мир заново.
+config.retromcrenewed.nether.soulSandValleyId=Id биома: долина песка душ
+config.retromcrenewed.nether.soulSandValleyId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.nether.crimsonForestId=Id биома: багровый лес
+config.retromcrenewed.nether.crimsonForestId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.nether.warpedForestId=Id биома: искажённый лес
+config.retromcrenewed.nether.warpedForestId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.nether.basaltDeltasId=Id биома: базальтовые дельты
+config.retromcrenewed.nether.basaltDeltasId.tooltip=-1 — взять свободный. Нужен перезапуск.
 item.retromcrenewed.crimson_door.name=Багровая дверь
 item.retromcrenewed.warped_door.name=Искажённая дверь
 item.retromcrenewed.crimson_sign.name=Багровая табличка

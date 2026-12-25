@@ -216,6 +216,16 @@ jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
 
 ## Nether
+config.retromcrenewed.nether.modernBiomes=1.16 的生物群系
+config.retromcrenewed.nether.modernBiomes.tooltip=在下界的新区块中生成绯红森林、诡异森林、灵魂沙峡谷和玄武岩三角洲。更改后请重新载入世界。
+config.retromcrenewed.nether.soulSandValleyId=生物群系 id：灵魂沙峡谷
+config.retromcrenewed.nether.soulSandValleyId.tooltip=-1 表示使用空闲的 id。需要重启。
+config.retromcrenewed.nether.crimsonForestId=生物群系 id：绯红森林
+config.retromcrenewed.nether.crimsonForestId.tooltip=-1 表示使用空闲的 id。需要重启。
+config.retromcrenewed.nether.warpedForestId=生物群系 id：诡异森林
+config.retromcrenewed.nether.warpedForestId.tooltip=-1 表示使用空闲的 id。需要重启。
+config.retromcrenewed.nether.basaltDeltasId=生物群系 id：玄武岩三角洲
+config.retromcrenewed.nether.basaltDeltasId.tooltip=-1 表示使用空闲的 id。需要重启。
 item.retromcrenewed.crimson_door.name=绯红木门
 item.retromcrenewed.warped_door.name=诡异木门
 item.retromcrenewed.crimson_sign.name=绯红木告示牌

@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.nether.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
@@ -13,6 +14,7 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.nether.NetherConfig;
 import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class NetherClientModule extends NetherModule {
@@ -25,6 +27,11 @@ public class NetherClientModule extends NetherModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MbUiRegistry.register(new OptionScreen(NetherConfig.FILE, UiIcons.TERRAIN));
+        NetherAtmosphere atmosphere = new NetherAtmosphere();
+        MinecraftForge.EVENT_BUS.register(atmosphere);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(atmosphere);
         PlacedModels.add(
             "crimson_fungus",
             "warped_fungus",

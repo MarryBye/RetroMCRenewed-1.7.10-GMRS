@@ -109,6 +109,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Colours of dyes, the colour of a dye item | `util.DyeColors` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
+| The noise of 26.4 | `world.NormalNoise` |
 | Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
 | Structures that `/locate` finds | `world.StructurePlaces`; subclasses of `MapGenStructure` are found without it |
 | Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |

@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.caves.world;
 
+import com.marrybye.retromcrenewed.common.world.NormalNoise;
+
 /**
  * The cave part of the 26.4 overworld density ({@code density_function/overworld/caves}): cheese caves with pillars,
  * spaghetti tunnels, noodles and entrances. A negative value is air.
@@ -17,36 +19,36 @@ final class CaveDensity {
     /** Height around which the flat tunnels lie; 0 in 26.4, halfway between bedrock and the surface. */
     private static final double TUNNEL_CENTER = 32.0D;
 
-    private final CaveNoise cheese;
-    private final CaveNoise entrance;
-    private final CaveNoise layer;
-    private final CaveNoise noodle;
-    private final CaveNoise noodleThickness;
-    private final CaveNoise noodleRidgeA;
-    private final CaveNoise noodleRidgeB;
-    private final CaveNoise pillar;
-    private final CaveNoise pillarRareness;
-    private final CaveNoise pillarThickness;
-    private final CaveNoise spaghetti2d;
-    private final CaveNoise spaghetti2dElevation;
-    private final CaveNoise spaghetti2dModulator;
-    private final CaveNoise spaghetti2dThickness;
-    private final CaveNoise spaghetti3d1;
-    private final CaveNoise spaghetti3d2;
-    private final CaveNoise spaghetti3dRarity;
-    private final CaveNoise spaghetti3dThickness;
-    private final CaveNoise roughness;
-    private final CaveNoise roughnessModulator;
+    private final NormalNoise cheese;
+    private final NormalNoise entrance;
+    private final NormalNoise layer;
+    private final NormalNoise noodle;
+    private final NormalNoise noodleThickness;
+    private final NormalNoise noodleRidgeA;
+    private final NormalNoise noodleRidgeB;
+    private final NormalNoise pillar;
+    private final NormalNoise pillarRareness;
+    private final NormalNoise pillarThickness;
+    private final NormalNoise spaghetti2d;
+    private final NormalNoise spaghetti2dElevation;
+    private final NormalNoise spaghetti2dModulator;
+    private final NormalNoise spaghetti2dThickness;
+    private final NormalNoise spaghetti3d1;
+    private final NormalNoise spaghetti3d2;
+    private final NormalNoise spaghetti3dRarity;
+    private final NormalNoise spaghetti3dThickness;
+    private final NormalNoise roughness;
+    private final NormalNoise roughnessModulator;
 
     CaveDensity(long seed) {
-        this.cheese = new CaveNoise(seed, "cave_cheese", -8, 0.8361300524356068D, 0.5, 1, 2, 1, 2, 1, 0, 2, 0);
-        this.entrance = new CaveNoise(seed, "cave_entrance", -7, 0.8500634887071167D, 0.4, 0.5, 1);
+        this.cheese = new NormalNoise(seed, "cave_cheese", -8, 0.8361300524356068D, 0.5, 1, 2, 1, 2, 1, 0, 2, 0);
+        this.entrance = new NormalNoise(seed, "cave_entrance", -7, 0.8500634887071167D, 0.4, 0.5, 1);
         this.layer = single(seed, "cave_layer", -8);
         this.noodle = single(seed, "noodle", -8);
         this.noodleThickness = single(seed, "noodle_thickness", -8);
         this.noodleRidgeA = single(seed, "noodle_ridge_a", -7);
         this.noodleRidgeB = single(seed, "noodle_ridge_b", -7);
-        this.pillar = new CaveNoise(seed, "pillar", -7, 0.9494731054427981D, 1, 1);
+        this.pillar = new NormalNoise(seed, "pillar", -7, 0.9494731054427981D, 1, 1);
         this.pillarRareness = single(seed, "pillar_rareness", -8);
         this.pillarThickness = single(seed, "pillar_thickness", -8);
         this.spaghetti2d = single(seed, "spaghetti_2d", -7);
@@ -61,8 +63,8 @@ final class CaveDensity {
         this.roughnessModulator = single(seed, "spaghetti_roughness_modulator", -8);
     }
 
-    private static CaveNoise single(long seed, String name, int octave) {
-        return new CaveNoise(seed, name, octave, 0.955388882960065D, 1.0D);
+    private static NormalNoise single(long seed, String name, int octave) {
+        return new NormalNoise(seed, name, octave, 0.955388882960065D, 1.0D);
     }
 
     /** Cheese caves without the part that depends on the depth. */

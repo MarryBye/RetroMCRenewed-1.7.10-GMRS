@@ -1,11 +1,11 @@
-package com.marrybye.retromcrenewed.modules.caves.world;
+package com.marrybye.retromcrenewed.common.world;
 
 import java.util.Random;
 
 import net.minecraft.util.MathHelper;
 
 /** 26.4 {@code NormalNoise}: two stacks of Perlin octaves, the second one slightly stretched. */
-final class CaveNoise {
+public final class NormalNoise {
 
     private static final double INPUT_FACTOR = 1.0181268882175227D;
     private static final double PERLIN_DEVIATION = 0.2702247831245211D;
@@ -17,7 +17,7 @@ final class CaveNoise {
     private final double[] amplitudes;
 
     /** @param modifiers amplitude of every octave, starting at {@code baseOctave}; 0 leaves an octave out */
-    CaveNoise(long seed, String name, int baseOctave, double baseAmplitude, double... modifiers) {
+    public NormalNoise(long seed, String name, int baseOctave, double baseAmplitude, double... modifiers) {
         Random random = new Random(seed ^ name.hashCode() * 341873128712L);
         int octaves = modifiers.length;
         this.first = new Perlin[octaves];
@@ -45,7 +45,7 @@ final class CaveNoise {
         for (int i = 0; i < octaves; i++) this.amplitudes[i] *= normalization;
     }
 
-    double get(double x, double y, double z) {
+    public double get(double x, double y, double z) {
         double value = 0.0D;
         for (int i = 0; i < this.first.length; i++) {
             if (this.first[i] == null) continue;
