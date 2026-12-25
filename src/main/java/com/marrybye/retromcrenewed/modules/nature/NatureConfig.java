@@ -19,6 +19,9 @@ public final class NatureConfig {
     public static boolean generateBamboo = true;
     @Option(comment = "Amethyst geodes in new chunks.")
     public static boolean generateGeodes = true;
+    @Option(
+        comment = "A right click harvests a grown plant and plants it again, also crops of other mods. Client and server need the same value.")
+    public static boolean harvestByClick = true;
     @Option(category = "ids", comment = "Biome id of the Cherry Grove. -1 takes a free one.", min = -1, max = 254)
     public static int cherryGroveId = -1;
     @Option(category = "ids", comment = "Biome id of the Bamboo Jungle. -1 takes a free one.", min = -1, max = 254)

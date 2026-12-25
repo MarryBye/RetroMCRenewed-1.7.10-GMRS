@@ -24,6 +24,9 @@ public final class HudConfig {
         comment = "Effects are small tiles to the left of the inventory that open under the mouse, and the inventory stays in the middle.")
     public static boolean compactInventoryEffects = true;
 
+    @Option(comment = "Screenshots are copied to the clipboard as well.")
+    public static boolean copyScreenshots = true;
+
     public enum EffectIcons {
         LEFT,
         RIGHT,

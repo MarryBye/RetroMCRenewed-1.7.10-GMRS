@@ -25,13 +25,14 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
+import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingAccessor;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
 import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.animals.block.TileEntityBeehive;
 
 /** Bee of 26.4. */
-public class EntityBee extends EntityAnimal {
+public class EntityBee extends EntityAnimal implements ILeashable {
 
     static final int TOO_FAR = 48;
     private static final int FLAGS = 18;
@@ -89,6 +90,11 @@ public class EntityBee extends EntityAnimal {
         this.tasks.addTask(9, new EntityAISwimming(this));
         this.targetTasks.addTask(1, new BeeGoals.HurtByOther(this));
         this.targetTasks.addTask(2, new BeeGoals.Remember(this));
+    }
+
+    @Override
+    public Vec3 getLeashOffset(float partialTicks) {
+        return Vec3.createVectorHelper(0, 0.5D * this.getEyeHeight(), 0.2D * this.width);
     }
 
     @Override

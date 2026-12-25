@@ -29,16 +29,18 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
+import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 
 /**
  * Strider of 26.4. It stands on lava, which 1.7.10 neither lets a mob do nor finds ways over, so the lava counts as
  * ground in {@link #moveEntity} and the wandering is a task of its own.
  */
-public class EntityStrider extends EntityAnimal {
+public class EntityStrider extends EntityAnimal implements ILeashable {
 
     private static final int DATA_FLAGS = 16;
     private static final int SADDLED = 1;
@@ -74,6 +76,11 @@ public class EntityStrider extends EntityAnimal {
             .setBaseValue(20);
         this.getEntityAttribute(SharedMonsterAttributes.movementSpeed)
             .setBaseValue(0.175D);
+    }
+
+    @Override
+    public Vec3 getLeashOffset(float partialTicks) {
+        return Vec3.createVectorHelper(0, 0.6D * this.getEyeHeight(), 0.4D * this.width);
     }
 
     @Override

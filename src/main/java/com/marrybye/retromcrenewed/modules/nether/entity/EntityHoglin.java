@@ -30,10 +30,11 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
+import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 
 /** Hoglin and HoglinAi of 26.4: a monster that can be bred with crimson fungi. */
-public class EntityHoglin extends EntityAnimal implements IMob, IHeadbutting {
+public class EntityHoglin extends EntityAnimal implements IMob, IHeadbutting, ILeashable {
 
     private static final int ATTACK_TICKS = 200;
     private static final int PACIFY_TICKS = 200;

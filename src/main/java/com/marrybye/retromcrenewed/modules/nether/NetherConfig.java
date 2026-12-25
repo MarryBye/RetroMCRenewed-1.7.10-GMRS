@@ -30,6 +30,10 @@ public final class NetherConfig {
     @Option(comment = "Nether fossils in new chunks of the soul sand valley.")
     public static boolean generateFossils = true;
 
+    @Option(
+        comment = "Players who go back through a portal come out of the one they went into. Portals look for others in the Nether as far as in 26.4.")
+    public static boolean linkPortals = true;
+
     @Option(category = "ids", comment = "Id of the enchantment Soul Speed. -1 takes a free one.", min = -1, max = 255)
     public static int soulSpeedId = -1;
 

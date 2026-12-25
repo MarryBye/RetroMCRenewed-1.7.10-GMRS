@@ -13,6 +13,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 
@@ -20,7 +21,7 @@ import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
  * Turtle of 26.4: it swims, comes back to its home beach and buries its eggs there. Unlike in 26.4 it also comes ashore
  * without eggs to lie in the sun, so that the beaches are not empty.
  */
-public class EntityTurtle extends EntityAmphibian {
+public class EntityTurtle extends EntityAmphibian implements ILeashable {
 
     private static final int DATA_FLAGS = 20;
     private static final int HAS_EGG = 1;
@@ -51,6 +52,11 @@ public class EntityTurtle extends EntityAmphibian {
         super(world);
         setSize(1.2F, 0.4F);
         this.moodTicks = MIN_ASHORE + this.rand.nextInt(MIN_ASHORE);
+    }
+
+    @Override
+    public boolean canBeLeashed() {
+        return false;
     }
 
     @Override

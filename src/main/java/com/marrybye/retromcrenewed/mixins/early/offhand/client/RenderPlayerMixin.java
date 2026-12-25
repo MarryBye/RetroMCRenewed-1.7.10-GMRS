@@ -41,6 +41,16 @@ public class RenderPlayerMixin {
     @Unique
     private boolean offhand$showItem;
 
+    /**
+     * The model keeps the pose of the player it was drawn for last, which may have been sitting, sneaking or shooting.
+     * 26.4 resets the arm too.
+     */
+    @Inject(method = "renderFirstPersonArm", at = @At("HEAD"))
+    private void offhand$resetArm(EntityPlayer player, CallbackInfo ci) {
+        this.modelBipedMain.isRiding = this.modelBipedMain.isSneak = this.modelBipedMain.aimedBow = false;
+        this.modelBipedMain.heldItemRight = this.modelBipedMain.heldItemLeft = 0;
+    }
+
     /** The flags of the model are those of the hand that does something. ModelBipedMixin gives them to its arm. */
     @ModifyExpressionValue(
         method = offhand$RENDER,
