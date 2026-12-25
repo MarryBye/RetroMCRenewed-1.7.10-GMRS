@@ -25,6 +25,8 @@ public class LanguageTest {
     private static final Path LANGUAGES = Paths.get("src/main/resources/assets/retromcrenewed/lang");
     private static final Path COMMANDS = Paths.get("src/main/java/com/marrybye/retromcrenewed/modules/commands");
     private static final Path API = Paths.get("src/main/java/com/marrybye/retromcrenewed/api/chat");
+    private static final Path MODULES = Paths.get("src/main/java/com/marrybye/retromcrenewed/modules");
+    private static final Pattern CATEGORY = Pattern.compile("category = \"(\\w+)\"");
     private static final Pattern KEY = Pattern
         .compile("(?:tr|message|simple|dynamic\\w*|I18n\\.format)\\(\\s*\"((?:[a-zA-Z_]+\\.)+[a-zA-Z_0-9]+)\"\\s*[,)]");
 
@@ -50,6 +52,29 @@ public class LanguageTest {
                 String key = matcher.group(1);
                 used.add(key.startsWith("retromcrenewed.") ? key : "retromcrenewed." + key);
             }
+        }
+        for (String language : new String[] { "en_US", "ru_RU", "zh_CN" }) {
+            Set<String> missing = new TreeSet<>(used);
+            missing.removeAll(keys(language));
+            assertEquals(language, Collections.emptySet(), missing);
+        }
+    }
+
+    @Test
+    public void optionGroupsHaveNames() throws IOException {
+        List<Path> files;
+        try (Stream<Path> stream = Files.walk(MODULES)) {
+            files = stream.filter(Files::isRegularFile)
+                .collect(Collectors.toList());
+        }
+        Set<String> used = new TreeSet<>();
+        for (Path file : files) {
+            String text = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
+            if (!text.contains("@Option(")) continue;
+            Matcher matcher = CATEGORY.matcher(text);
+            while (matcher.find()) used.add(
+                "config.retromcrenewed." + MODULES.relativize(file)
+                    .getName(0) + ".category." + matcher.group(1));
         }
         for (String language : new String[] { "en_US", "ru_RU", "zh_CN" }) {
             Set<String> missing = new TreeSet<>(used);
