@@ -12,6 +12,7 @@ import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
 import com.marrybye.retromcrenewed.modules.commands.client.CommandsClientModule;
 import com.marrybye.retromcrenewed.modules.cursor.client.CursorClientModule;
+import com.marrybye.retromcrenewed.modules.end.client.EndClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
 import com.marrybye.retromcrenewed.modules.hud.client.HudClientModule;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
@@ -156,5 +157,10 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module nether() {
         return new NetherClientModule();
+    }
+
+    @Override
+    protected Module end() {
+        return new EndClientModule();
     }
 }

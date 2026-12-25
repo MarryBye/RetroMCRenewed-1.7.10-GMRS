@@ -2617,6 +2617,16 @@ config.retromcrenewed.nether.generateGold=Золотая руда в Незер�
 config.retromcrenewed.nether.generateGold.tooltip=Только в новых чанках.
 config.retromcrenewed.nether.generateAncientDebris=Древние обломки
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в новых чанках.
+config.retromcrenewed.end.generateOuterIslands=Внешние острова
+config.retromcrenewed.end.generateOuterIslands.tooltip=Внешние острова Энда с хорусом в новых чанках. После изменения загрузите мир заново.
+config.retromcrenewed.end.endHighlandsId=Id биома: Возвышенности Энда
+config.retromcrenewed.end.endHighlandsId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.end.endMidlandsId=Id биома: Равнины Энда
+config.retromcrenewed.end.endMidlandsId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.end.smallEndIslandsId=Id биома: Островки Энда
+config.retromcrenewed.end.smallEndIslandsId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.end.endBarrensId=Id биома: Окраины Энда
+config.retromcrenewed.end.endBarrensId.tooltip=-1 — взять свободный. Нужен перезапуск.
 tile.retromcrenewed.nether_gold_ore.name=Незерская золотая руда
 tile.retromcrenewed.ancient_debris.name=Древние обломки
 tile.retromcrenewed.netherite_block.name=Незеритовый блок
@@ -2628,6 +2638,22 @@ tile.retromcrenewed.brick_wall.name=Кирпичная ограда
 tile.retromcrenewed.mossy_stone_brick_slab.name=Плита из замшелого каменного кирпича
 tile.retromcrenewed.mossy_stone_brick_stairs.name=Ступеньки из замшелого каменного кирпича
 tile.retromcrenewed.mossy_stone_brick_wall.name=Ограда из замшелого каменного кирпича
+
+## The End since 1.9
+tile.retromcrenewed.end_gateway.name=Врата Энда
+tile.retromcrenewed.end_stone_bricks.name=Эндерняковые кирпичи
+tile.retromcrenewed.end_stone_brick_stairs.name=Ступеньки из эндернякового кирпича
+tile.retromcrenewed.end_stone_brick_slab.name=Плита из эндернякового кирпича
+tile.retromcrenewed.end_stone_brick_wall.name=Ограда из эндернякового кирпича
+tile.retromcrenewed.purpur_block.name=Пурпур
+tile.retromcrenewed.purpur_pillar.name=Пурпуровый пилон
+tile.retromcrenewed.purpur_stairs.name=Пурпуровые ступеньки
+tile.retromcrenewed.purpur_slab.name=Пурпуровая плита
+tile.retromcrenewed.chorus_plant.name=Хорус
+tile.retromcrenewed.chorus_flower.name=Цветок хоруса
+tile.retromcrenewed.end_rod.name=Стержень Энда
+item.retromcrenewed.chorus_fruit.name=Плод хоруса
+item.retromcrenewed.popped_chorus_fruit.name=Прожаренный плод хоруса
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

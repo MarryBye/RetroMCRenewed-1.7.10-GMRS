@@ -481,7 +481,8 @@ public class ModernTextures {
             + "crimson_roots warped_planks warped_stem warped_stem_top stripped_warped_stem "
             + "stripped_warped_stem_top warped_trapdoor "
             + "warped_sign warped_nylium warped_nylium_side warped_fungus warped_roots nether_sprouts "
-            + "weeping_vines weeping_vines_plant twisting_vines twisting_vines_plant soul_soil "
+            + "end_stone_bricks purpur_block purpur_pillar_side purpur_pillar_top chorus_plant chorus_flower "
+            + "chorus_flower_dead end_rod weeping_vines weeping_vines_plant twisting_vines twisting_vines_plant soul_soil "
             + "soul_fire_0 soul_fire_1 soul_torch soul_lantern soul_campfire_fire "
             + "soul_campfire_log_lit crying_obsidian respawn_anchor_bottom respawn_anchor_side0 "
             + "respawn_anchor_side1 respawn_anchor_side2 respawn_anchor_side3 respawn_anchor_side4 "
@@ -497,7 +498,7 @@ public class ModernTextures {
             write(assets, "items/" + plant, read("block/" + plant));
         }
         write(assets, "items/twisting_vines", read("block/twisting_vines_plant"));
-        for (String item : ("nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
+        for (String item : ("chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
             + "crimson_sign warped_sign warped_fungus_on_a_stick").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }
@@ -508,10 +509,12 @@ public class ModernTextures {
         for (String sign : new String[] { "crimson", "warped" }) {
             write(assets, "gui/signs/" + sign, read("gui/signs/" + sign));
         }
-        for (String particle : ("soul_fire_flame drip_hang drip_fall drip_land generic_0 generic_1 generic_2 "
+        for (String particle : ("glitter_0 glitter_1 glitter_2 glitter_3 glitter_4 glitter_5 glitter_6 "
+            + "glitter_7 soul_fire_flame drip_hang drip_fall drip_land generic_0 generic_1 generic_2 "
             + "generic_3 generic_4 generic_5 generic_6 generic_7").split(" ")) {
             write(assets, "blocks/particle/" + particle, read("particle/" + particle));
         }
+        write(assets, "entity/end_gateway_beam", read("entity/end_portal/end_gateway_beam"));
         write(assets, "entity/strider/strider_saddle", read("entity/equipment/strider_saddle/saddle"));
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {
             write(assets, "mob_effect/" + effect, read("mob_effect/" + effect));

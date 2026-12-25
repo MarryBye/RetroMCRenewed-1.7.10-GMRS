@@ -1,18 +1,12 @@
 package com.marrybye.retromcrenewed.modules.nether.world;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Random;
-
-import net.minecraft.world.ChunkPosition;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraft.world.biome.WorldChunkManager;
 
 import com.marrybye.retromcrenewed.common.world.NormalNoise;
+import com.marrybye.retromcrenewed.common.world.PlacedBiomeSource;
 
 /** Places the biomes of the Nether by temperature and vegetation: MultiNoiseBiomeSourceParameterList of 26.4. */
-public class NetherBiomeSource extends WorldChunkManager {
+public class NetherBiomeSource extends PlacedBiomeSource {
 
     private static final double SCALE = 0.25D;
     private static final double AMPLITUDE = 0.9494731054427981D;
@@ -26,7 +20,8 @@ public class NetherBiomeSource extends WorldChunkManager {
         this.vegetation = new NormalNoise(seed, "nether/vegetation", OCTAVE, AMPLITUDE, 1, 1);
     }
 
-    private BiomeGenBase find(int x, int z) {
+    @Override
+    protected BiomeGenBase find(int x, int z) {
         double heat = this.temperature.get(x * SCALE, 0, z * SCALE);
         double plants = this.vegetation.get(x * SCALE, 0, z * SCALE);
         BiomeGenBase biome = BiomeGenBase.hell;
@@ -53,59 +48,5 @@ public class NetherBiomeSource extends WorldChunkManager {
         double x = heat - atHeat;
         double z = plants - atPlants;
         return x * x + z * z + offset * offset;
-    }
-
-    private BiomeGenBase[] fill(BiomeGenBase[] biomes, int x, int z, int width, int length, int step) {
-        if (biomes == null || biomes.length < width * length) biomes = new BiomeGenBase[width * length];
-        for (int atZ = 0; atZ < length; ++atZ) {
-            for (int atX = 0; atX < width; ++atX) {
-                biomes[atX + atZ * width] = this.find((x + atX) * step, (z + atZ) * step);
-            }
-        }
-        return biomes;
-    }
-
-    /** In steps of four blocks. */
-    @Override
-    public BiomeGenBase[] getBiomesForGeneration(BiomeGenBase[] biomes, int x, int z, int width, int length) {
-        return this.fill(biomes, x, z, width, length, 4);
-    }
-
-    @Override
-    public BiomeGenBase[] loadBlockGeneratorData(BiomeGenBase[] biomes, int x, int z, int width, int length) {
-        return this.fill(biomes, x, z, width, length, 1);
-    }
-
-    @Override
-    public BiomeGenBase[] getBiomeGenAt(BiomeGenBase[] biomes, int x, int z, int width, int length, boolean cached) {
-        return this.fill(biomes, x, z, width, length, 1);
-    }
-
-    @Override
-    public float[] getRainfall(float[] rainfall, int x, int z, int width, int length) {
-        if (rainfall == null || rainfall.length < width * length) rainfall = new float[width * length];
-        Arrays.fill(rainfall, 0);
-        return rainfall;
-    }
-
-    @Override
-    public boolean areBiomesViable(int x, int z, int radius, List<BiomeGenBase> allowed) {
-        for (int atX = x - radius; atX <= x + radius; atX += 4) {
-            for (int atZ = z - radius; atZ <= z + radius; atZ += 4) {
-                if (!allowed.contains(this.find(atX, atZ))) return false;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public ChunkPosition findBiomePosition(int x, int z, int radius, List<BiomeGenBase> wanted, Random random) {
-        List<ChunkPosition> found = new ArrayList<>();
-        for (int atX = x - radius; atX <= x + radius; atX += 4) {
-            for (int atZ = z - radius; atZ <= z + radius; atZ += 4) {
-                if (wanted.contains(this.find(atX, atZ))) found.add(new ChunkPosition(atX, 0, atZ));
-            }
-        }
-        return found.isEmpty() ? null : found.get(random.nextInt(found.size()));
     }
 }

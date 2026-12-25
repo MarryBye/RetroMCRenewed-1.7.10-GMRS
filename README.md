@@ -35,6 +35,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
 | `materials` | Copper and netherite with tools and armour, nuggets and dyes of modern Minecraft |
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils |
+| `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |

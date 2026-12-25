@@ -65,25 +65,19 @@ public class NetherClientModule extends NetherModule {
         ParticleSpriteBatch.add(particle);
     }
 
-    /** 0 all particles, 1 fewer, 2 hardly any. */
-    private static boolean isHidden(World world) {
-        int setting = Minecraft.getMinecraft().gameSettings.particleSetting;
-        return setting == 2 || setting == 1 && world.rand.nextInt(3) == 0;
-    }
-
     @Override
     public void showSoulFlame(World world, double x, double y, double z) {
-        if (!isHidden(world)) show(new NetherParticles.Flame(world, x, y, z));
+        if (!ParticleSpriteBatch.isHidden(world)) show(new NetherParticles.Flame(world, x, y, z));
     }
 
     @Override
     public void showTear(World world, double x, double y, double z) {
-        if (!isHidden(world)) show(new NetherParticles.Tear(world, x, y, z));
+        if (!ParticleSpriteBatch.isHidden(world)) show(new NetherParticles.Tear(world, x, y, z));
     }
 
     @Override
     public void showReversePortal(World world, double x, double y, double z, double speed) {
-        if (!isHidden(world)) show(new NetherParticles.ReversePortal(world, x, y, z, speed));
+        if (!ParticleSpriteBatch.isHidden(world)) show(new NetherParticles.ReversePortal(world, x, y, z, speed));
     }
 
     @Override

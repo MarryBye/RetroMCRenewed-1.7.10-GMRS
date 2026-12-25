@@ -39,6 +39,12 @@ public final class ParticleSpriteBatch extends EntityFX {
         current.sprites.add(sprite);
     }
 
+    /** Whether the setting for particles leaves this one out: 0 shows all, 1 fewer, 2 hardly any. */
+    public static boolean isHidden(World world) {
+        int setting = Minecraft.getMinecraft().gameSettings.particleSetting;
+        return setting == 2 || setting == 1 && world.rand.nextInt(3) == 0;
+    }
+
     @Override
     public int getFXLayer() {
         return 3;

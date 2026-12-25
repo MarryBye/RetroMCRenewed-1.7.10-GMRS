@@ -12,6 +12,7 @@ import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
 import com.marrybye.retromcrenewed.modules.discs.DiscsModule;
+import com.marrybye.retromcrenewed.modules.end.EndModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.materials.MaterialsModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
@@ -54,6 +55,7 @@ public class ModuleManager {
         add(combat());
         add(village());
         add(nether());
+        add(end());
         add(foliage());
         add(weather());
         add(skins());
@@ -164,5 +166,9 @@ public class ModuleManager {
 
     protected Module nether() {
         return new NetherModule();
+    }
+
+    protected Module end() {
+        return new EndModule();
     }
 }

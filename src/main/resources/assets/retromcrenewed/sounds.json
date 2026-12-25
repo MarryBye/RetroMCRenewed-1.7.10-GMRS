@@ -6862,5 +6862,29 @@
       "retromcrenewed:block/bone_block/step4",
       "retromcrenewed:block/bone_block/step5"
     ]
+  },
+  "block.chorus_flower.grow": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chorus_flower/grow1",
+      "retromcrenewed:block/chorus_flower/grow2",
+      "retromcrenewed:block/chorus_flower/grow3",
+      "retromcrenewed:block/chorus_flower/grow4"
+    ]
+  },
+  "block.chorus_flower.death": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chorus_flower/death1",
+      "retromcrenewed:block/chorus_flower/death2",
+      "retromcrenewed:block/chorus_flower/death3"
+    ]
+  },
+  "item.chorus_fruit.teleport": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:mob/endermen/portal",
+      "retromcrenewed:mob/endermen/portal2"
+    ]
   }
 }

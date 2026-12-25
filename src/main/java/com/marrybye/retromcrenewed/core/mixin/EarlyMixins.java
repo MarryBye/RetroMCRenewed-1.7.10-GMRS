@@ -141,6 +141,8 @@ public final class EarlyMixins {
             "nether",
             "BlockFireMixin BlockLiquidMixin BlockSoulSandMixin ChunkProviderHellMixin MapGenNetherBridgeMixin ServerConfigurationManagerMixin WorldMixin WorldProviderHellMixin"),
         new MixinSet("nether.client", "WorldProviderHellMixin").clientOnly(),
+        new MixinSet("end", "ChunkProviderEndMixin EntityThrowableMixin WorldProviderEndMixin"),
+        new MixinSet("end.client", "WorldProviderEndMixin").clientOnly(),
         new MixinSet("discs", "BlockJukeboxMixin"),
         new MixinSet("materials", "EntityItemMixin EntityLivingBaseMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
         new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());

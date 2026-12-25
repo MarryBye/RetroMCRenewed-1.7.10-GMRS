@@ -33,8 +33,20 @@ public class PlacedModelRenderer implements ISimpleBlockRenderingHandler {
         RenderBlocks renderer) {
         if (!(block instanceof IPlacedModel model)) return false;
         int meta = world.getBlockMetadata(x, y, z);
-        PlacedModels.Quad[] quads = PlacedModels
-            .get(model.getModel(world, x, y, z, meta), model.getModelRotation(meta));
+        boolean[] rendered = { false };
+        model.forEachModel(
+            world,
+            x,
+            y,
+            z,
+            meta,
+            (name, rotation) -> rendered[0] |= renderModel(world, x, y, z, block, model, name, rotation, renderer));
+        return rendered[0];
+    }
+
+    private static boolean renderModel(IBlockAccess world, int x, int y, int z, Block block, IPlacedModel model,
+        String name, int rotation, RenderBlocks renderer) {
+        PlacedModels.Quad[] quads = PlacedModels.get(name, rotation);
         if (quads == null) return false;
         Tessellator tessellator = TessellatorAccess.current();
         double left = x + model.getOffsetX(x, z);

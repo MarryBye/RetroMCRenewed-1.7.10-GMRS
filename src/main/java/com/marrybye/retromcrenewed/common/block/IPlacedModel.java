@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.common.block;
 
+import java.util.function.ObjIntConsumer;
+
 import net.minecraft.world.IBlockAccess;
 
 /** A block drawn from a 26.4 JSON model in {@code assets/retromcrenewed/models/block}. */
@@ -37,5 +39,10 @@ public interface IPlacedModel {
     default double getOffsetZ(int x, int z) {
         double max = getMaxOffset();
         return Math.max(-max, Math.min(max, ((offsetSeed(x, z) >> 8 & 15L) / 15.0D - 0.5D) * 0.5D));
+    }
+
+    /** Gives every model of this place, for blocks that consist of several like a multipart blockstate. */
+    default void forEachModel(IBlockAccess world, int x, int y, int z, int meta, ObjIntConsumer<String> models) {
+        models.accept(getModel(world, x, y, z, meta), getModelRotation(meta));
     }
 }

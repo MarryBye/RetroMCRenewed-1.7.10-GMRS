@@ -2617,6 +2617,16 @@ config.retromcrenewed.nether.generateGold=Gold ore in the Nether
 config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
 config.retromcrenewed.nether.generateAncientDebris=Ancient debris
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+config.retromcrenewed.end.generateOuterIslands=Outer islands
+config.retromcrenewed.end.generateOuterIslands.tooltip=The outer islands of the End with chorus plants in new chunks. Load worlds again after a change.
+config.retromcrenewed.end.endHighlandsId=Biome id: End Highlands
+config.retromcrenewed.end.endHighlandsId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.end.endMidlandsId=Biome id: End Midlands
+config.retromcrenewed.end.endMidlandsId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.end.smallEndIslandsId=Biome id: Small End Islands
+config.retromcrenewed.end.smallEndIslandsId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.end.endBarrensId=Biome id: End Barrens
+config.retromcrenewed.end.endBarrensId.tooltip=-1 takes a free one. Needs a restart.
 tile.retromcrenewed.nether_gold_ore.name=Nether Gold Ore
 tile.retromcrenewed.ancient_debris.name=Ancient Debris
 tile.retromcrenewed.netherite_block.name=Block of Netherite
@@ -2628,6 +2638,22 @@ tile.retromcrenewed.brick_wall.name=Brick Wall
 tile.retromcrenewed.mossy_stone_brick_slab.name=Mossy Stone Brick Slab
 tile.retromcrenewed.mossy_stone_brick_stairs.name=Mossy Stone Brick Stairs
 tile.retromcrenewed.mossy_stone_brick_wall.name=Mossy Stone Brick Wall
+
+## The End since 1.9
+tile.retromcrenewed.end_gateway.name=End Gateway
+tile.retromcrenewed.end_stone_bricks.name=End Stone Bricks
+tile.retromcrenewed.end_stone_brick_stairs.name=End Stone Brick Stairs
+tile.retromcrenewed.end_stone_brick_slab.name=End Stone Brick Slab
+tile.retromcrenewed.end_stone_brick_wall.name=End Stone Brick Wall
+tile.retromcrenewed.purpur_block.name=Purpur Block
+tile.retromcrenewed.purpur_pillar.name=Purpur Pillar
+tile.retromcrenewed.purpur_stairs.name=Purpur Stairs
+tile.retromcrenewed.purpur_slab.name=Purpur Slab
+tile.retromcrenewed.chorus_plant.name=Chorus Plant
+tile.retromcrenewed.chorus_flower.name=Chorus Flower
+tile.retromcrenewed.end_rod.name=End Rod
+item.retromcrenewed.chorus_fruit.name=Chorus Fruit
+item.retromcrenewed.popped_chorus_fruit.name=Popped Chorus Fruit
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

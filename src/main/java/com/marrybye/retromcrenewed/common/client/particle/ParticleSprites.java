@@ -19,6 +19,8 @@ public final class ParticleSprites {
     public static final IIcon[] DRIP_HANG = new IIcon[1];
     public static final IIcon[] DRIP_FALL = new IIcon[1];
     public static final IIcon[] DRIP_LAND = new IIcon[1];
+    /** From the last to the first, as the particles use them. */
+    public static final IIcon[] GLITTER = new IIcon[8];
     /** Single pictures, of which one is taken by chance. */
     public static final IIcon[][] GENERIC = new IIcon[8][1];
 
@@ -30,6 +32,7 @@ public final class ParticleSprites {
             GEYSER_BASE[i] = register(event, "geyser_base" + frame);
             GEYSER_POOF[i] = register(event, "geyser_poof" + frame);
             GEYSER_PLUME[i] = register(event, "geyser_plume" + frame);
+            GLITTER[i] = register(event, "glitter_" + (7 - i));
             NOXIOUS_GAS[i] = register(event, "noxious_gas" + frame);
         }
         BUBBLE[0] = register(event, "bubble_white");
