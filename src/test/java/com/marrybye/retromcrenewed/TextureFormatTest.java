@@ -23,6 +23,7 @@ public class TextureFormatTest {
     private static final int COLOR_TYPE = 25;
     private static final int GREY = 0;
     private static final int RGB = 2;
+    private static final int GREY_WITH_ALPHA = 4;
 
     /** Offset of the width, which the height follows. */
     private static final int WIDTH = 16;
@@ -40,6 +41,17 @@ public class TextureFormatTest {
             if ((type == GREY || type == RGB) && new String(data, StandardCharsets.ISO_8859_1).contains("tRNS")) {
                 wrong.add(texture.toString());
             }
+        }
+        assertEquals(Collections.emptySet(), wrong);
+    }
+
+    /** Java draws the pixels of grey images brighter than they are saved, 26.4 does not. */
+    @Test
+    public void greysKeepTheirBrightness() throws IOException {
+        TreeSet<String> wrong = new TreeSet<>();
+        for (Path texture : textures("")) {
+            int type = Files.readAllBytes(texture)[COLOR_TYPE];
+            if (type == GREY || type == GREY_WITH_ALPHA) wrong.add(texture.toString());
         }
         assertEquals(Collections.emptySet(), wrong);
     }

@@ -239,7 +239,8 @@ being populated, otherwise generation cascades.
 numbers of ore patterns are saved in the configs of players, so new ones go to the end of the list in `OrePatterns`.
 
 Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses the transparency of grey and RGB files
-with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also finds
+with a `tRNS` chunk and draws it black. Java also brightens the pixels of grey files, both in the game and in
+`BufferedImage.getRGB`; convert them from their raster. `TextureFormatTest` finds them. It also finds
 block and item textures with several frames that lack their `.mcmeta` file.
 
 `tools/SawmillTextures.java` makes the sawmill out of the stonecutter.
