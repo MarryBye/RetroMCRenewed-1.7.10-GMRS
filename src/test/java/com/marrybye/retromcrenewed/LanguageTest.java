@@ -61,6 +61,32 @@ public class LanguageTest {
     }
 
     @Test
+    public void optionsHaveAScreen() throws IOException {
+        String source = readSources();
+        Matcher matcher = Pattern.compile("new OptionFile\\(\\s*\"\\w+\",\\s*(\\w+)\\.class")
+            .matcher(source);
+        Set<String> missing = new TreeSet<>();
+        while (matcher.find()) {
+            String config = matcher.group(1);
+            if (!Pattern.compile("new OptionScreen\\(\\s*" + config + "\\.FILE")
+                .matcher(source)
+                .find()) missing.add(config);
+        }
+        assertEquals(Collections.emptySet(), missing);
+    }
+
+    private static String readSources() throws IOException {
+        StringBuilder source = new StringBuilder();
+        try (Stream<Path> stream = Files.walk(MODULES)) {
+            for (Path file : stream.filter(Files::isRegularFile)
+                .collect(Collectors.toList())) {
+                source.append(new String(Files.readAllBytes(file), StandardCharsets.UTF_8));
+            }
+        }
+        return source.toString();
+    }
+
+    @Test
     public void optionGroupsHaveNames() throws IOException {
         List<Path> files;
         try (Stream<Path> stream = Files.walk(MODULES)) {
@@ -71,10 +97,18 @@ public class LanguageTest {
         for (Path file : files) {
             String text = new String(Files.readAllBytes(file), StandardCharsets.UTF_8);
             if (!text.contains("@Option(")) continue;
-            Matcher matcher = CATEGORY.matcher(text);
-            while (matcher.find()) used.add(
-                "config.retromcrenewed." + MODULES.relativize(file)
-                    .getName(0) + ".category." + matcher.group(1));
+            String module = "config.retromcrenewed." + MODULES.relativize(file)
+                .getName(0);
+            used.add(module + ".title");
+            Set<String> groups = new TreeSet<>();
+            for (String option : text.split("@Option\\(")) {
+                Matcher matcher = CATEGORY.matcher(option);
+                if (option.contains("public static") && option.contains("comment =")) {
+                    groups.add(matcher.find() ? matcher.group(1) : "general");
+                }
+            }
+            // A module with one group shows its options without it.
+            if (groups.size() > 1) for (String group : groups) used.add(module + ".category." + group);
         }
         for (String language : new String[] { "en_US", "ru_RU", "zh_CN" }) {
             Set<String> missing = new TreeSet<>(used);

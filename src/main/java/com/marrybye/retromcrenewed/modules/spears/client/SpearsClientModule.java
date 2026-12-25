@@ -10,14 +10,25 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
+import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.spears.ItemSpear;
 import com.marrybye.retromcrenewed.modules.spears.Lunge;
+import com.marrybye.retromcrenewed.modules.spears.SpearsConfig;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class SpearsClientModule extends SpearsModule {
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        super.preInit(event);
+        MbUiRegistry.register(new OptionScreen(SpearsConfig.FILE, UiIcons.DIAMOND_SWORD));
+    }
 
     @Override
     public void init(FMLInitializationEvent event) {

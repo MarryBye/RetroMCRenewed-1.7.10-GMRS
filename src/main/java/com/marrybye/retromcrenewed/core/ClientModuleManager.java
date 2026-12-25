@@ -20,6 +20,7 @@ import com.marrybye.retromcrenewed.modules.depths.client.DepthsClientModule;
 import com.marrybye.retromcrenewed.modules.end.client.EndClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
 import com.marrybye.retromcrenewed.modules.hud.client.HudClientModule;
+import com.marrybye.retromcrenewed.modules.materials.client.MaterialsClientModule;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
 import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
@@ -92,6 +93,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module mobs() {
         return new MobsClientModule();
+    }
+
+    @Override
+    protected Module materials() {
+        return new MaterialsClientModule();
     }
 
     @Override
