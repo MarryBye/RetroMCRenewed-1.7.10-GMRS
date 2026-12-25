@@ -1,5 +1,9 @@
 package com.marrybye.retromcrenewed.modules.village.item;
 
+import net.minecraft.util.EnumChatFormatting;
+import net.minecraft.util.StatCollector;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
@@ -117,6 +121,21 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
     @Override
     public EnumAction getItemUseAction(ItemStack stack) {
         return EnumAction.none;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void addInformation(ItemStack stack, EntityPlayer player, List<String> lines, boolean advanced) {
+        ItemStack projectile = CrossbowShooting.isCharged(stack) ? CrossbowShooting.getProjectile(stack) : null;
+        if (projectile == null) return;
+        lines.add(
+            StatCollector.translateToLocalFormatted(
+                "item.retromcrenewed.crossbow.projectile",
+                "[" + projectile.getDisplayName() + "]"));
+        List<String> details = new ArrayList<>();
+        projectile.getItem()
+            .addInformation(projectile, player, details, advanced);
+        for (String detail : details) lines.add("  " + EnumChatFormatting.GRAY + detail);
     }
 
     @Override

@@ -2625,6 +2625,9 @@ config.retromcrenewed.nether.generateGold=Золотая руда в Незер�
 config.retromcrenewed.nether.generateGold.tooltip=Только в новых чанках.
 config.retromcrenewed.nether.generateAncientDebris=Древние обломки
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в новых чанках.
+config.retromcrenewed.materials=Материалы
+config.retromcrenewed.materials.swapArmor=Обмен брони
+config.retromcrenewed.materials.swapArmor.tooltip=Правая кнопка с бронёй в руке меняет её с надетой.
 config.retromcrenewed.nature=Природа
 config.retromcrenewed.nature.fallingLeaves=Падающие листья
 config.retromcrenewed.nature.fallingLeaves.tooltip=С деревьев падают листья.
@@ -3024,6 +3027,24 @@ retromcrenewed.multiplayer.status.cannot_connect=Невозможно подкл
 retromcrenewed.multiplayer.status.incompatible=Несовместимая версия!
 retromcrenewed.multiplayer.status.no_connection=(нет соединения)
 retromcrenewed.multiplayer.status.pinging=Соединение...
+
+## Blocks of 26.4
+tile.retromcrenewed.iron_trapdoor.name=Железный люк
+tile.retromcrenewed.prismarine_wall.name=Призмариновая ограда
+tile.retromcrenewed.red_sandstone.name=Красный песчаник
+tile.retromcrenewed.chiseled_red_sandstone.name=Резной красный песчаник
+tile.retromcrenewed.cut_red_sandstone.name=Пиленый красный песчаник
+tile.retromcrenewed.smooth_red_sandstone.name=Гладкий красный песчаник
+tile.retromcrenewed.red_sandstone_slab.name=Плита из красного песчаника
+tile.retromcrenewed.red_sandstone_stairs.name=Ступеньки из красного песчаника
+tile.retromcrenewed.red_sandstone_wall.name=Ограда из красного песчаника
+tile.retromcrenewed.cut_red_sandstone_slab.name=Плита из пиленого красного песчаника
+tile.retromcrenewed.smooth_red_sandstone_slab.name=Плита из гладкого красного песчаника
+tile.retromcrenewed.smooth_red_sandstone_stairs.name=Ступеньки из гладкого красного песчаника
+tile.retromcrenewed.cut_sandstone_slab.name=Плита из пиленого песчаника
+
+## Items of 26.4
+item.retromcrenewed.crossbow.projectile=Снаряд: %s
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

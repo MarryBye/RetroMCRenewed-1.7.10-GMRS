@@ -338,6 +338,9 @@ config.retromcrenewed.nether.generateGold=下界金矿石
 config.retromcrenewed.nether.generateGold.tooltip=仅在新区块中生成。
 config.retromcrenewed.nether.generateAncientDebris=远古残骸
 config.retromcrenewed.nether.generateAncientDebris.tooltip=仅在新区块中生成。
+config.retromcrenewed.materials=材料
+config.retromcrenewed.materials.swapArmor=交换盔甲
+config.retromcrenewed.materials.swapArmor.tooltip=使用盔甲时与已穿戴的盔甲交换。
 config.retromcrenewed.building.bouncyBeds=弹性床
 config.retromcrenewed.building.bouncyBeds.tooltip=床会弹起落在上面的实体并使伤害减半，潜行时除外。
 config.retromcrenewed.building.modernHoes=26.4 的锄
@@ -741,6 +744,24 @@ retromcrenewed.multiplayer.status.cannot_connect=无法连接至服务器
 retromcrenewed.multiplayer.status.incompatible=版本不兼容！
 retromcrenewed.multiplayer.status.no_connection=（无连接）
 retromcrenewed.multiplayer.status.pinging=检测中…
+
+## Blocks of 26.4
+tile.retromcrenewed.iron_trapdoor.name=铁活板门
+tile.retromcrenewed.prismarine_wall.name=海晶石墙
+tile.retromcrenewed.red_sandstone.name=红砂岩
+tile.retromcrenewed.chiseled_red_sandstone.name=雕纹红砂岩
+tile.retromcrenewed.cut_red_sandstone.name=切制红砂岩
+tile.retromcrenewed.smooth_red_sandstone.name=平滑红砂岩
+tile.retromcrenewed.red_sandstone_slab.name=红砂岩台阶
+tile.retromcrenewed.red_sandstone_stairs.name=红砂岩楼梯
+tile.retromcrenewed.red_sandstone_wall.name=红砂岩墙
+tile.retromcrenewed.cut_red_sandstone_slab.name=切制红砂岩台阶
+tile.retromcrenewed.smooth_red_sandstone_slab.name=平滑红砂岩台阶
+tile.retromcrenewed.smooth_red_sandstone_stairs.name=平滑红砂岩楼梯
+tile.retromcrenewed.cut_sandstone_slab.name=切制砂岩台阶
+
+## Items of 26.4
+item.retromcrenewed.crossbow.projectile=弹射物：%s
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.building;
 
+import com.marrybye.retromcrenewed.modules.building.block.BlockIronTrapdoor;
+import com.marrybye.retromcrenewed.modules.building.block.BlockRedSandstone;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -96,6 +98,9 @@ public final class ModernBlocks {
     private static final Map<String, Item> ITEMS = new HashMap<String, Item>();
 
     private static final int BONE_MEAL = 15;
+    static final int RED_SAND = 1;
+    /** Metadata of cut sandstone, which 1.7.10 calls smooth. */
+    static final int CUT = 2;
 
     private ModernBlocks() {}
 
@@ -250,6 +255,10 @@ public final class ModernBlocks {
             register(wall, new BlockPlainWall(wall, new Variant(brick, 0)));
             GameRegistry.addShapedRecipe(getStack(wall, 6), "###", "###", '#', new ItemStack(brick, 1, 0));
         }
+        registerRedSandstone();
+        BuildingParts.addWall("prismarine", new Variant(OceanBlocks.prismarine, 0));
+        register("iron_trapdoor", new BlockIronTrapdoor());
+        ModernRecipes.addSquare(new ItemStack(Items.iron_ingot), "iron_trapdoor", 1);
         Block bone = new BlockPillar(
             "bone_block",
             Material.rock,
@@ -264,6 +273,16 @@ public final class ModernBlocks {
             .addShapedRecipe(new ItemStack(bone), "###", "###", "###", '#', new ItemStack(Items.dye, 1, BONE_MEAL));
         GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 9, BONE_MEAL), bone);
         registerVariants("stone_wall", new BlockModernWall(names), ItemBlockVariants.class, names);
+    }
+
+    private static void registerRedSandstone() {
+        registerVariants("red_sandstone", new BlockRedSandstone(), ItemBlockVariants.class, BlockRedSandstone.NAMES);
+        register("smooth_red_sandstone", new BlockSmoothStone("smooth_red_sandstone"));
+        BuildingParts.addStone("red_sandstone", find("red_sandstone"));
+        BuildingParts.addSlab("cut_red_sandstone", find("cut_red_sandstone"));
+        BuildingParts.addSlab("cut_sandstone", new Variant(Blocks.sandstone, CUT));
+        BuildingParts.addSlab("smooth_red_sandstone", find("smooth_red_sandstone"));
+        BuildingParts.addStairs("smooth_red_sandstone", find("smooth_red_sandstone"));
     }
 
     private static void registerPlants() {

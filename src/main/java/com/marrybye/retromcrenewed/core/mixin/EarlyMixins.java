@@ -165,7 +165,10 @@ public final class EarlyMixins {
             "EntityFireworkRocketMixin ItemFireworkMixin ModelDragonMixin RenderEnderCrystalMixin "
                 + "WorldProviderEndMixin").clientOnly(),
         new MixinSet("discs", "BlockJukeboxMixin"),
-        new MixinSet("materials", "EntityItemMixin EntityLivingBaseMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
+        new MixinSet("armorstand", "ArmoredMobMixin"),
+        new MixinSet(
+            "materials",
+            "EntityItemMixin EntityLivingBaseMixin ItemArmorMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
         new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());
 
     private EarlyMixins() {}

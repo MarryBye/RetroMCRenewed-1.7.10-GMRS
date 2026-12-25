@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.building;
 
+import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
@@ -24,6 +25,19 @@ final class ModernStonecutting {
             }
         }
         StonecutterRecipes.add(new ItemStack(Blocks.sandstone), ModernBlocks.getStack("sandstone_wall", 1));
+        ItemStack red = ModernBlocks.getStack("red_sandstone", 1);
+        for (String name : new String[] { "chiseled_red_sandstone", "cut_red_sandstone" }) {
+            StonecutterRecipes.add(red, ModernBlocks.getStack(name, 1));
+        }
+        for (ItemStack input : new ItemStack[] { red, ModernBlocks.getStack("cut_red_sandstone", 1) }) {
+            StonecutterRecipes.add(input, ModernBlocks.getStack("cut_red_sandstone_slab", 2));
+        }
+        for (int meta : new int[] { 0, ModernBlocks.CUT }) {
+            StonecutterRecipes
+                .add(new ItemStack(Blocks.sandstone, 1, meta), ModernBlocks.getStack("cut_sandstone_slab", 2));
+        }
+        BuildingParts.cut(ModernBlocks.getStack("smooth_red_sandstone", 1), "smooth_red_sandstone");
+        StonecutterRecipes.add(new ItemStack(OceanBlocks.prismarine), ModernBlocks.getStack("prismarine_wall", 1));
         ItemStack smoothSandstone = ModernBlocks.getStack("smooth_sandstone", 1);
         StonecutterRecipes.add(smoothSandstone, ModernBlocks.getStack("smooth_sandstone_slab", 2));
         StonecutterRecipes.add(smoothSandstone, ModernBlocks.getStack("smooth_sandstone_stairs", 1));

@@ -37,7 +37,8 @@ public final class DoorSounds {
         String kind = block instanceof BlockDoor ? "door"
             : block instanceof BlockTrapDoor ? "trapdoor" : block instanceof BlockFenceGate ? "fence_gate" : null;
         if (kind == null) return null;
-        String material = name.contains("copper") ? "copper_"
+        String material = name.contains("iron") ? "iron_"
+            : name.contains("copper") ? "copper_"
             : name.contains("crimson") || name.contains("warped") ? "nether_wood_"
                 : name.contains("cherry") ? "cherry_wood_"
                     : name.contains("bamboo") ? "bamboo_wood_" : "fence_gate".equals(kind) ? "" : "wooden_";

@@ -16,6 +16,7 @@ public class MaterialsModule extends Module {
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
+        MaterialsConfig.FILE.load(event.getModConfigurationDirectory());
         MaterialItems.init();
         MinecraftForge.EVENT_BUS.register(new DyeHandler());
     }

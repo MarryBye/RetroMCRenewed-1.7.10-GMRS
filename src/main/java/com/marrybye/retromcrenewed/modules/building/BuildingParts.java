@@ -119,12 +119,17 @@ public final class BuildingParts {
     public static void addStone(String name, Variant full) {
         addStairs(name, full);
         addSlab(name, full);
-        ModernBlocks.register(name + "_wall", new BlockPlainWall(name + "_wall", full));
         ItemStack stack = full.toStack(1);
         GameRegistry.addRecipe(ModernBlocks.getStack(name + "_stairs", 4), "#  ", "## ", "###", '#', stack);
         GameRegistry.addRecipe(ModernBlocks.getStack(name + "_slab", 6), "###", '#', stack);
-        GameRegistry.addRecipe(ModernBlocks.getStack(name + "_wall", 6), "###", "###", '#', stack);
+        addWall(name, full);
         cut(stack, name);
+    }
+
+    /** With its recipe. */
+    static void addWall(String name, Variant full) {
+        ModernBlocks.register(name + "_wall", new BlockPlainWall(name + "_wall", full));
+        GameRegistry.addRecipe(ModernBlocks.getStack(name + "_wall", 6), "###", "###", '#', full.toStack(1));
     }
 
     /** Lets the stonecutter make the parts of another stone, such as polished ones from the raw one. */

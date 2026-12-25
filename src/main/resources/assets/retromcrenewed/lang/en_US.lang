@@ -2625,6 +2625,9 @@ config.retromcrenewed.nether.generateGold=Gold ore in the Nether
 config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
 config.retromcrenewed.nether.generateAncientDebris=Ancient debris
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+config.retromcrenewed.materials=Materials
+config.retromcrenewed.materials.swapArmor=Swap armour by using it
+config.retromcrenewed.materials.swapArmor.tooltip=Using armour swaps it with the piece that is worn.
 config.retromcrenewed.nature=Nature
 config.retromcrenewed.nature.fallingLeaves=Falling Leaves
 config.retromcrenewed.nature.fallingLeaves.tooltip=Leaves fall from trees.
@@ -3024,6 +3027,24 @@ retromcrenewed.multiplayer.status.cannot_connect=Can't connect to server
 retromcrenewed.multiplayer.status.incompatible=Incompatible version!
 retromcrenewed.multiplayer.status.no_connection=(no connection)
 retromcrenewed.multiplayer.status.pinging=Pinging...
+
+## Blocks of 26.4
+tile.retromcrenewed.iron_trapdoor.name=Iron Trapdoor
+tile.retromcrenewed.prismarine_wall.name=Prismarine Wall
+tile.retromcrenewed.red_sandstone.name=Red Sandstone
+tile.retromcrenewed.chiseled_red_sandstone.name=Chiseled Red Sandstone
+tile.retromcrenewed.cut_red_sandstone.name=Cut Red Sandstone
+tile.retromcrenewed.smooth_red_sandstone.name=Smooth Red Sandstone
+tile.retromcrenewed.red_sandstone_slab.name=Red Sandstone Slab
+tile.retromcrenewed.red_sandstone_stairs.name=Red Sandstone Stairs
+tile.retromcrenewed.red_sandstone_wall.name=Red Sandstone Wall
+tile.retromcrenewed.cut_red_sandstone_slab.name=Cut Red Sandstone Slab
+tile.retromcrenewed.smooth_red_sandstone_slab.name=Smooth Red Sandstone Slab
+tile.retromcrenewed.smooth_red_sandstone_stairs.name=Smooth Red Sandstone Stairs
+tile.retromcrenewed.cut_sandstone_slab.name=Cut Sandstone Slab
+
+## Items of 26.4
+item.retromcrenewed.crossbow.projectile=Projectile: %s
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

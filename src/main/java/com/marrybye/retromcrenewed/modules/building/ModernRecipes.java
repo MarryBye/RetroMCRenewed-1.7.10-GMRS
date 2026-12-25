@@ -133,8 +133,36 @@ final class ModernRecipes {
                 add(ModernBlocks.getStack(name + "_wall", 6), "###", "###", '#', full);
             }
         }
+        addRedSandstone();
         smelt(new ItemStack(Blocks.stone), "smooth_stone");
         smelt(new ItemStack(Blocks.sandstone), "smooth_sandstone");
+    }
+
+    private static void addRedSandstone() {
+        ItemStack stone = ModernBlocks.getStack("red_sandstone", 1);
+        ItemStack smooth = ModernBlocks.getStack("smooth_red_sandstone", 1);
+        String[] square = { "##", "##" };
+        String[] row = { "###" };
+        String[] steps = { "#  ", "## ", "###" };
+        // The recipe of sandstone takes red sand as well.
+        addPrecise("red_sandstone", 1, square, new ItemStack(Blocks.sand, 1, ModernBlocks.RED_SAND), null);
+        addSquare(stone, "cut_red_sandstone", 4);
+        add(
+            ModernBlocks.getStack("chiseled_red_sandstone", 1),
+            "#",
+            "#",
+            '#',
+            ModernBlocks.getStack("red_sandstone_slab", 1));
+        ItemStack chiseled = ModernBlocks.getStack("chiseled_red_sandstone", 1);
+        ItemStack cut = ModernBlocks.getStack("cut_red_sandstone", 1);
+        addPrecise("red_sandstone_slab", 6, row, chiseled, null);
+        addPrecise("red_sandstone_stairs", 4, steps, chiseled, null);
+        addPrecise("red_sandstone_stairs", 4, steps, cut, null);
+        addPrecise("cut_red_sandstone_slab", 6, row, cut, null);
+        addPrecise("cut_sandstone_slab", 6, row, new ItemStack(Blocks.sandstone, 1, ModernBlocks.CUT), null);
+        addPrecise("smooth_red_sandstone_slab", 6, row, smooth, null);
+        addPrecise("smooth_red_sandstone_stairs", 4, steps, smooth, null);
+        smelt(stone, "smooth_red_sandstone");
     }
 
     private static ItemStack getFull(String name) {

@@ -9491,5 +9491,47 @@
       "retromcrenewed:mob/zombie/step4",
       "retromcrenewed:mob/zombie/step5"
     ]
+  },
+  "block.iron_trapdoor.close": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/close1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/close2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/close3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/close4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.iron_trapdoor.open": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/open1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/open2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/open3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/iron_trapdoor/open4",
+        "volume": 0.9
+      }
+    ]
   }
 }
