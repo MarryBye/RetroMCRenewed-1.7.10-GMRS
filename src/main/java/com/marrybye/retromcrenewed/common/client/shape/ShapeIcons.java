@@ -51,6 +51,8 @@ public final class ShapeIcons {
         final IIcon[] door = new IIcon[4];
         IIcon doorItem;
         IIcon signItem;
+        IIcon hangingSign;
+        IIcon hangingSignItem;
     }
 
     private static final Map<ShapeMaterial, Icons> ICONS = new HashMap<>();
@@ -74,6 +76,7 @@ public final class ShapeIcons {
                 }
                 if (material.has(Shape.TRAPDOOR)) icons.trapdoor = getPart(event.map, material, "_trapdoor");
                 if (material.has(Shape.SIGN)) icons.sign = getPart(event.map, material, "_sign");
+                if (material.has(Shape.HANGING_SIGN)) icons.hangingSign = getPart(event.map, material, "_hanging_sign");
                 if (material.has(Shape.DOOR)) {
                     icons.door[0] = getPart(event.map, material, "_door_lower");
                     icons.door[1] = new IconFlipped(icons.door[0], true, false);
@@ -83,6 +86,9 @@ public final class ShapeIcons {
             } else {
                 if (material.has(Shape.DOOR)) icons.doorItem = getPart(event.map, material, "_door");
                 if (material.has(Shape.SIGN)) icons.signItem = getPart(event.map, material, "_sign");
+                if (material.has(Shape.HANGING_SIGN)) {
+                    icons.hangingSignItem = getPart(event.map, material, "_hanging_sign");
+                }
             }
         }
     }
@@ -178,14 +184,17 @@ public final class ShapeIcons {
         return ((meta & UPPER) != 0 ? 2 : 0) + (flipped ? 1 : 0);
     }
 
-    static IIcon getSign(ShapeMaterial material) {
+    /** The texture of the model of a sign. */
+    public static IIcon getSign(ShapeMaterial material, Shape shape) {
         Icons icons = ICONS.get(material);
-        return icons != null && icons.sign != null ? icons.sign : getFull(material, 2);
+        IIcon icon = icons == null ? null : shape == Shape.HANGING_SIGN ? icons.hangingSign : icons.sign;
+        return icon != null ? icon : getFull(material, 2);
     }
 
     /** Icon of a door or a sign as an item. */
     public static IIcon getItem(Shape shape, ShapeMaterial material) {
         Icons icons = ICONS.get(material);
-        return icons == null ? null : shape == Shape.DOOR ? icons.doorItem : icons.signItem;
+        if (icons == null) return null;
+        return shape == Shape.DOOR ? icons.doorItem : shape == Shape.SIGN ? icons.signItem : icons.hangingSignItem;
     }
 }

@@ -10740,5 +10740,224 @@
     "sounds": [
       "retromcrenewed:mob/irongolem/repair"
     ]
+  },
+  "block.hanging_sign.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/hanging_sign/break1",
+      "retromcrenewed:block/hanging_sign/break2",
+      "retromcrenewed:block/hanging_sign/break3",
+      "retromcrenewed:block/hanging_sign/break4"
+    ]
+  },
+  "block.hanging_sign.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/hanging_sign/step1",
+      "retromcrenewed:block/hanging_sign/step2",
+      "retromcrenewed:block/hanging_sign/step3",
+      "retromcrenewed:block/hanging_sign/step4"
+    ]
+  },
+  "block.hanging_sign.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/hanging_sign/step1",
+      "retromcrenewed:block/hanging_sign/step2",
+      "retromcrenewed:block/hanging_sign/step3",
+      "retromcrenewed:block/hanging_sign/step4"
+    ]
+  },
+  "block.hanging_sign.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/hanging_sign/break1",
+      "retromcrenewed:block/hanging_sign/break2",
+      "retromcrenewed:block/hanging_sign/break3",
+      "retromcrenewed:block/hanging_sign/break4"
+    ]
+  },
+  "block.hanging_sign.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/hanging_sign/step1",
+      "retromcrenewed:block/hanging_sign/step2",
+      "retromcrenewed:block/hanging_sign/step3",
+      "retromcrenewed:block/hanging_sign/step4"
+    ]
+  },
+  "block.nether_wood_hanging_sign.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_hanging_sign/break1",
+      "retromcrenewed:block/nether_wood_hanging_sign/break2",
+      "retromcrenewed:block/nether_wood_hanging_sign/break3",
+      "retromcrenewed:block/nether_wood_hanging_sign/break4"
+    ]
+  },
+  "block.nether_wood_hanging_sign.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_hanging_sign/step1",
+      "retromcrenewed:block/nether_wood_hanging_sign/step2",
+      "retromcrenewed:block/nether_wood_hanging_sign/step3",
+      "retromcrenewed:block/nether_wood_hanging_sign/step4"
+    ]
+  },
+  "block.nether_wood_hanging_sign.hit": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/nether_wood_hanging_sign/step1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_wood_hanging_sign/step2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_wood_hanging_sign/step3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/nether_wood_hanging_sign/step4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.nether_wood_hanging_sign.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_hanging_sign/break1",
+      "retromcrenewed:block/nether_wood_hanging_sign/break2",
+      "retromcrenewed:block/nether_wood_hanging_sign/break3",
+      "retromcrenewed:block/nether_wood_hanging_sign/break4"
+    ]
+  },
+  "block.nether_wood_hanging_sign.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_hanging_sign/step1",
+      "retromcrenewed:block/nether_wood_hanging_sign/step2",
+      "retromcrenewed:block/nether_wood_hanging_sign/step3",
+      "retromcrenewed:block/nether_wood_hanging_sign/step4"
+    ]
+  },
+  "block.sign.waxed_interact_fail": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/sign/waxed_interact_fail1",
+      {
+        "name": "retromcrenewed:block/sign/waxed_interact_fail1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/sign/waxed_interact_fail2",
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sign/waxed_interact_fail2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/sign/waxed_interact_fail3",
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sign/waxed_interact_fail3",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "item.dye.use": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/dye/dye",
+      {
+        "name": "retromcrenewed:item/dye/dye",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/dye/dye",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/dye/dye",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "item.ink_sac.use": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac1",
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac1",
+        "pitch": 0.88
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac2",
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac2",
+        "pitch": 0.88
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac3",
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac3",
+        "pitch": 0.88
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac3",
+        "pitch": 0.9
+      }
+    ]
+  },
+  "item.glow_ink_sac.use": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/ink_sac/ink_sac1",
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac1",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac1",
+        "pitch": 1.05
+      },
+      "retromcrenewed:item/ink_sac/ink_sac2",
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac2",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac2",
+        "pitch": 1.05
+      },
+      "retromcrenewed:item/ink_sac/ink_sac3",
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac3",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/ink_sac/ink_sac3",
+        "pitch": 1.05
+      }
+    ]
   }
 }

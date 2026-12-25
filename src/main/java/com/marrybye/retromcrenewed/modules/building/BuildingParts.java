@@ -40,7 +40,7 @@ public final class BuildingParts {
     }
 
     private static void registerSmallParts(ShapeMaterial wood) {
-        addShapes(wood, Shape.BUTTON, Shape.PRESSURE_PLATE, Shape.SIGN, Shape.WALL_SIGN);
+        addShapes(wood, Shape.BUTTON, Shape.PRESSURE_PLATE, Shape.SIGN, Shape.WALL_SIGN, Shape.HANGING_SIGN);
     }
 
     /** Button, pressure plate and sign with their recipes, for a wood that has everything else. */

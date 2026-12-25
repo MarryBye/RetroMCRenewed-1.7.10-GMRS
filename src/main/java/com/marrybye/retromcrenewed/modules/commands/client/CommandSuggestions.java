@@ -37,11 +37,11 @@ import com.marrybye.retromcrenewed.common.brigadier.tree.LiteralCommandNode;
 import com.marrybye.retromcrenewed.common.chat.Texts;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+import com.marrybye.retromcrenewed.common.client.text.ModernTextField;
 import com.marrybye.retromcrenewed.modules.commands.Commands;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.SuggestionContext;
 import com.marrybye.retromcrenewed.modules.commands.arguments.LegacyArgument;
-import com.marrybye.retromcrenewed.modules.text.client.ModernTextField;
 
 /** Suggestions, arguments, errors and colours of a command while it is typed: CommandSuggestions in 26.4. */
 public final class CommandSuggestions {

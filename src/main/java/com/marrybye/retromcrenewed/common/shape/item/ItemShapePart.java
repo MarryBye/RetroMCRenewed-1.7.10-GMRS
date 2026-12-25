@@ -2,9 +2,11 @@ package com.marrybye.retromcrenewed.common.shape.item;
 
 import java.util.List;
 
+import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.shape.Shape;
@@ -30,6 +32,17 @@ public abstract class ItemShapePart extends Item {
 
     static ShapeMaterial getMaterial(ItemStack stack) {
         return ShapeMaterials.byNumber(stack.getItemDamage());
+    }
+
+    static void playPlaceSound(World world, int x, int y, int z) {
+        Block.SoundType sound = world.getBlock(x, y, z).stepSound;
+        world.playSoundEffect(
+            x + 0.5F,
+            y + 0.5F,
+            z + 0.5F,
+            sound.func_150496_b(),
+            (sound.getVolume() + 1.0F) / 2.0F,
+            sound.getPitch() * 0.8F);
     }
 
     @Override

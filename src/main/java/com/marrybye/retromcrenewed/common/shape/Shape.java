@@ -16,7 +16,9 @@ public enum Shape {
     BUTTON("_button", 0.5F),
     PRESSURE_PLATE("_pressure_plate", 0.5F),
     SIGN("_sign", 1),
-    WALL_SIGN("_wall_sign", 1);
+    WALL_SIGN("_wall_sign", 1),
+    /** Under a block or on a wall. */
+    HANGING_SIGN("_hanging_sign", 1);
 
     public final String suffix;
     /** 0 for that of the full block. */
@@ -30,7 +32,7 @@ public enum Shape {
     boolean fits(ShapeKind kind) {
         return switch (this) {
             case WALL -> !kind.isWooden();
-            case FENCE, FENCE_GATE, DOOR, TRAPDOOR, SIGN, WALL_SIGN -> kind.isWooden();
+            case FENCE, FENCE_GATE, DOOR, TRAPDOOR, SIGN, WALL_SIGN, HANGING_SIGN -> kind.isWooden();
             default -> true;
         };
     }
@@ -42,7 +44,7 @@ public enum Shape {
 
     /** Doors and signs are items without a block, as in 1.7.10. */
     boolean hasBlockItem() {
-        return this == getItemShape() && this != DOOR && this != SIGN;
+        return this == getItemShape() && this != DOOR && this != SIGN && this != HANGING_SIGN;
     }
 
     boolean burns() {

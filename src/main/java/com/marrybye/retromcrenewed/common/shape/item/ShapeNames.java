@@ -17,7 +17,7 @@ final class ShapeNames {
 
     /** Without the ending {@code .name}. */
     static String getKey(ShapeMaterial material, Shape shape) {
-        String kind = shape == Shape.DOOR || shape == Shape.SIGN ? "item." : "tile.";
+        String kind = shape == Shape.DOOR || shape == Shape.SIGN || shape == Shape.HANGING_SIGN ? "item." : "tile.";
         return kind + RetroMCRenewed.MODID
             + "."
             + material.getName(shape)

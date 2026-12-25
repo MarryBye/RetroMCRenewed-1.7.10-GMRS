@@ -19,7 +19,7 @@ public class CopperModule extends Module {
         WAX_OFF("retromcrenewed:item.axe.wax_off"),
         SCRAPE("retromcrenewed:item.axe.scrape");
 
-        final String sound;
+        public final String sound;
 
         Change(String sound) {
             this.sound = sound;

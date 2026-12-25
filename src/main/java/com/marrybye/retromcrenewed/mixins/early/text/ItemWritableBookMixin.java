@@ -10,9 +10,9 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 @Mixin(ItemWritableBook.class)
 public abstract class ItemWritableBookMixin {
 
-    /** WritableBookContent.PAGE_EDIT_LENGTH */
+    /** WritableBookContent.PAGE_EDIT_LENGTH is 1024 letters; the codes of their styles need room as well. */
     @ModifyExpressionValue(method = "func_150930_a", at = @At(value = "CONSTANT", args = "intValue=256"))
     private static int text$longerPages(int limit) {
-        return 1024;
+        return 8192;
     }
 }

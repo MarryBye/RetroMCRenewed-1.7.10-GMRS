@@ -14,7 +14,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
-import com.marrybye.retromcrenewed.modules.text.client.ModernFont;
+import com.marrybye.retromcrenewed.common.client.text.ModernFont;
 
 /** The books of Mantle, for example those of Tinkers' Construct, have a copy of the font renderer of the game. */
 @Pseudo

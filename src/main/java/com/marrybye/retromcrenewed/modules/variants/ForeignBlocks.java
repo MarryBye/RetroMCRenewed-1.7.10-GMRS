@@ -140,7 +140,8 @@ final class ForeignBlocks {
                 Shape.TRAPDOOR,
                 Shape.BUTTON,
                 Shape.PRESSURE_PLATE,
-                Shape.SIGN);
+                Shape.SIGN,
+                Shape.HANGING_SIGN);
             WoodVariants.addPatterns(material);
         } else {
             this.stones++;

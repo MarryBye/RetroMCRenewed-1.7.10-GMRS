@@ -2,16 +2,15 @@ package com.marrybye.retromcrenewed.modules.text.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreenBook;
-import net.minecraft.client.gui.inventory.GuiEditSign;
 import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.client.text.ModernFont;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.mixins.early.text.client.GuiEditSignAccessor;
 import com.marrybye.retromcrenewed.mixins.early.text.client.GuiScreenBookAccessor;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -30,25 +29,24 @@ public class TextClientModule extends Module {
         ((IReloadableResourceManager) Minecraft.getMinecraft()
             .getResourceManager()).registerReloadListener(ModernFont.INSTANCE);
         MinecraftForge.EVENT_BUS.register(this);
-        updateUnicodeFlag();
+        applyOptions();
         MbUiRegistry
-            .register(new OptionScreen(TextConfig.FILE, UiIcons.LANGUAGE).onSave(TextClientModule::updateUnicodeFlag));
+            .register(new OptionScreen(TextConfig.FILE, UiIcons.LANGUAGE).onSave(TextClientModule::applyOptions));
     }
 
-    /** Mods that have a screen of their own for books or signs keep it. */
+    /** Mods that have a screen of their own for books keep it. */
     @SubscribeEvent
     public void onOpen(GuiOpenEvent event) {
         if (!TextConfig.textSelection || event.gui == null) return;
-        if (event.gui.getClass() == GuiEditSign.class) {
-            event.gui = new SignScreen(((GuiEditSignAccessor) event.gui).text$getSign());
-        } else if (event.gui.getClass() == GuiScreenBook.class) {
+        if (event.gui.getClass() == GuiScreenBook.class) {
             GuiScreenBookAccessor book = (GuiScreenBookAccessor) event.gui;
             event.gui = new BookScreen(book.text$getOwner(), book.text$getStack(), book.text$isEditable());
         }
     }
 
-    /** The game only asks for the small font when the language changes. */
-    private static void updateUnicodeFlag() {
+    private static void applyOptions() {
+        ModernFont.setEnabled(TextConfig.modernFont);
+        // The game only asks for the small font when the language changes.
         Minecraft minecraft = Minecraft.getMinecraft();
         if (minecraft.fontRenderer != null) minecraft.fontRenderer.setUnicodeFlag(minecraft.func_152349_b());
     }

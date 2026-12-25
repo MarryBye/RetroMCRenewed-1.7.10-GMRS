@@ -105,6 +105,7 @@ public class ArchitectureTest {
         allow("ores");
         allow("depths", "building", "caves", "ores", "workstations");
         allow("variants", "building", "caves", "ocean", "wetlands", "workstations");
+        allow("signs", "animals", "building", "copper");
         allow("text");
         allow("commands", "text");
         allow("cursor");

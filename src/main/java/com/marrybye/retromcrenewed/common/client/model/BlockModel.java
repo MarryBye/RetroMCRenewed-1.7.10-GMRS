@@ -166,19 +166,29 @@ public final class BlockModel {
         }
     }
 
-    /** Turns a point around the axis of an element. */
+    /** Turns a point around the axis of an element, or around several: CuboidRotation of 26.4. */
     private static void rotate(double[] position, JsonObject rotation) {
         double[] origin = readNumbers(rotation.get("origin"));
-        double angle = Math.toRadians(
-            rotation.get("angle")
-                .getAsDouble());
-        int axis = "xyz".indexOf(
-            rotation.get("axis")
-                .getAsString());
+        boolean rescale = rotation.has("rescale") && rotation.get("rescale")
+            .getAsBoolean();
+        if (rotation.has("axis")) {
+            int axis = "xyz".indexOf(
+                rotation.get("axis")
+                    .getAsString());
+            rotate(position, origin, axis, rotation.get("angle"), rescale);
+            return;
+        }
+        for (int axis = 0; axis < 3; ++axis) {
+            rotate(position, origin, axis, rotation.get("xyz".substring(axis, axis + 1)), rescale);
+        }
+    }
+
+    private static void rotate(double[] position, double[] origin, int axis, JsonElement degrees, boolean rescale) {
+        if (degrees == null) return;
+        double angle = Math.toRadians(degrees.getAsDouble());
         int first = (axis + 1) % 3;
         int second = (axis + 2) % 3;
-        double scale = rotation.has("rescale") && rotation.get("rescale")
-            .getAsBoolean() ? 1.0D / Math.cos(angle) : 1.0D;
+        double scale = rescale ? 1.0D / Math.cos(angle) : 1.0D;
         double a = position[first] - origin[first] / 16.0D;
         double b = position[second] - origin[second] / 16.0D;
         position[first] = origin[first] / 16.0D + (a * Math.cos(angle) - b * Math.sin(angle)) * scale;

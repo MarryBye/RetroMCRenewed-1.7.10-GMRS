@@ -18,11 +18,12 @@ public final class EarlyMixins {
         new MixinSet(
             "common",
             "AnvilChunkLoaderMixin ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
-                + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin"),
+                + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
             "EntityDiggingFXMixin GuiButtonMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
-                + "PlayerControllerMPMixin RenderGlobalMixin ShapeBlockMixin ShapeItemMixin").clientOnly(),
+                + "PlayerControllerMPMixin RenderGlobalMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
+                + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
             "movement",
             "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin "
@@ -139,10 +140,11 @@ public final class EarlyMixins {
             "cursor.client",
             "GuiAchievementsMixin GuiButtonMixin GuiChatMixin GuiContainerCreativeMixin GuiScrollingListMixin "
                 + "GuiSlotMixin GuiTextFieldMixin ResourcePackListEntryMixin TessellatorMixin").clientOnly(),
-        new MixinSet("text", "ItemWritableBookMixin NetHandlerPlayServerMixin SignPacketMixin TileEntitySignMixin"),
-        new MixinSet(
-            "text.client",
-            "GuiButtonMixin GuiEditSignAccessor GuiScreenBookAccessor GuiTextFieldMixin MinecraftMixin").clientOnly(),
+        new MixinSet("signs", "BlockSignMixin EntityPlayerMPMixin NetHandlerPlayServerMixin SignPacketMixin"),
+        new MixinSet("signs.client", "GuiEditSignAccessor").clientOnly(),
+        new MixinSet("text", "ItemWritableBookMixin"),
+        new MixinSet("text.client", "GuiButtonMixin GuiScreenBookAccessor GuiTextFieldMixin MinecraftMixin")
+            .clientOnly(),
         // It has a font renderer of its own, with an option for the modern font.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()
             .without(ANGELICA),

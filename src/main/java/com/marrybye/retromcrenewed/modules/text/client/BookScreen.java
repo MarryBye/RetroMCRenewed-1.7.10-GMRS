@@ -13,6 +13,8 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.text.FormatBar;
+import com.marrybye.retromcrenewed.common.client.text.TextEditor;
 import com.marrybye.retromcrenewed.mixins.early.text.client.GuiScreenBookAccessor;
 
 /** BookEditScreen, BookSignScreen and BookViewScreen of 26.4. */
@@ -28,6 +30,7 @@ final class BookScreen extends GuiScreenBook {
     private static final int CHARACTER_LIMIT = 1024;
     private static final int TITLE_LIMIT = 15;
     private static final int PAGE_LIMIT = 100;
+    private static final int MIN_BAR_WIDTH = 78;
 
     private static final int FORWARD = 1;
     private static final int BACK = 2;
@@ -38,6 +41,7 @@ final class BookScreen extends GuiScreenBook {
     private final GuiScreenBookAccessor book = (GuiScreenBookAccessor) (Object) this;
     private TextEditor page;
     private TextEditor title;
+    private FormatBar bar;
     private int shownPage;
 
     BookScreen(EntityPlayer owner, ItemStack stack, boolean editable) {
@@ -61,7 +65,9 @@ final class BookScreen extends GuiScreenBook {
             LINE_LIMIT,
             CHARACTER_LIMIT,
             false,
-            this::setPage).at(left + (this.editable ? 35 : 36), TEXT_TOP);
+            this::setPage).at(left + (this.editable ? 35 : 36), TEXT_TOP)
+                .styled();
+        this.bar = new FormatBar(this.fontRendererObj, () -> this.page).arrange(4, TEXT_TOP, left - 8);
         this.title = new TextEditor(this.fontRendererObj, TEXT_WIDTH, LINE_HEIGHT, 1, TITLE_LIMIT, true, this::setTitle)
             .at(left + 36, 50)
             .setValue(this.book.text$getTitle());
@@ -106,6 +112,11 @@ final class BookScreen extends GuiScreenBook {
         return !this.editable ? null : this.book.text$isSigning() ? this.title : this.page;
     }
 
+    /** Next to the page, if there is room. */
+    private boolean hasBar() {
+        return this.editable && !this.book.text$isSigning() && this.left() >= MIN_BAR_WIDTH;
+    }
+
     @Override
     protected void actionPerformed(GuiButton button) {
         int pages = this.book.text$getPageCount();
@@ -122,6 +133,7 @@ final class BookScreen extends GuiScreenBook {
 
     @Override
     protected void keyTyped(char typed, int key) {
+        if (this.hasBar() && this.bar.keyTyped(typed, key)) return;
         boolean signing = this.book.text$isSigning();
         if (key == Keyboard.KEY_ESCAPE) {
             this.mc.displayGuiScreen(null);
@@ -139,6 +151,7 @@ final class BookScreen extends GuiScreenBook {
     @Override
     protected void mouseClicked(int mouseX, int mouseY, int button) {
         super.mouseClicked(mouseX, mouseY, button);
+        if (this.hasBar() && this.bar.click(mouseX, mouseY, button)) return;
         TextEditor editor = this.editor();
         if (button == 0 && editor != null) editor.click(mouseX, mouseY);
     }
@@ -168,9 +181,14 @@ final class BookScreen extends GuiScreenBook {
             String number = I18n.format("book.pageIndicator", this.shownPage + 1, this.book.text$getPageCount());
             this.fontRendererObj
                 .drawString(number, left + 148 - this.fontRendererObj.getStringWidth(number), TOP + 16, 0);
-            this.page.draw(this.editable, mouseX, mouseY);
+            this.page.draw(this.editable && !this.bar.isTyping(), mouseX, mouseY);
         }
         for (Object button : this.buttonList) ((GuiButton) button).drawButton(this.mc, mouseX, mouseY);
+        if (!this.hasBar()) return;
+        this.bar.draw(mouseX, mouseY);
+        String tooltip = this.bar.getTooltip(mouseX, mouseY);
+        if (tooltip != null) this.drawCreativeTabHoveringText(tooltip, mouseX, mouseY);
+        GL11.glDisable(GL11.GL_LIGHTING);
     }
 
     private void drawCentered(String text, int y) {

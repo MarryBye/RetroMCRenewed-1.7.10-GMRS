@@ -30,6 +30,7 @@ import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
 import com.marrybye.retromcrenewed.modules.potions.PotionsModule;
+import com.marrybye.retromcrenewed.modules.signs.SignsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 import com.marrybye.retromcrenewed.modules.trims.TrimsModule;
@@ -81,6 +82,7 @@ public class ModuleManager {
         add(ores());
         add(depths());
         add(variants());
+        add(signs());
         add(commands());
         add(trims());
     }
@@ -95,6 +97,10 @@ public class ModuleManager {
 
     protected Module offhand() {
         return new OffhandModule();
+    }
+
+    protected Module signs() {
+        return new SignsModule();
     }
 
     protected Module variants() {

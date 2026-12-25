@@ -19,9 +19,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.marrybye.retromcrenewed.modules.text.client.ModernTextField;
+import com.marrybye.retromcrenewed.common.client.text.ModernTextField;
+import com.marrybye.retromcrenewed.common.client.text.TextSelection;
 import com.marrybye.retromcrenewed.modules.text.client.TextConfig;
-import com.marrybye.retromcrenewed.modules.text.client.TextSelection;
 
 /**
  * Lets text fields behave like the {@code EditBox} of 26.4. In 1.7.10 {@code cursorPosition} is the fixed end of the

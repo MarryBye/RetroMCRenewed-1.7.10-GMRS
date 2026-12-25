@@ -91,6 +91,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `boats` | `waterlogging` |
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
+| `signs` | `animals`, `building`, `copper` |
 | `spears` | `combat`, `materials`, `movement`, `workstations` |
 | `trims` | `building`, `materials`, `ocean`, `workstations` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `animals`, `combat`, `potions` |
@@ -104,8 +105,8 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu`, `hud` and `textures` exist only on the client. They have no common class (limits that a server
-checks are common mixins of `text`), and only
+`text`, `cursor`, `menu`, `hud` and `textures` exist only on the client. They have no common class (the limit of book
+pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
 ### Shared systems in `common`
@@ -145,6 +146,10 @@ Look here before writing something new. If two modules need the same thing, it m
 | The noise of 26.4 | `world.NormalNoise` |
 | Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
 | Structures that `/locate` finds | `world.StructurePlaces`; subclasses of `MapGenStructure` are found without it |
+| Text with a style and colour for every letter, also colours outside of the palette | `text.StyledText`, `text.TextStyle` |
+| Several lines of text that can be edited, with styles, selection and undo | `client.text.TextEditor`; its buttons are a `FormatBar` |
+| The font of 26.4 | `client.text.ModernFont`; letters are drawn together by `GlyphBatch` |
+| Text, dye, glow and wax on both sides of any sign | `sign.SignData`, `sign.SignKind`, drawn by `client.sign.SignTexts` |
 | Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |
 | The second hand of players: its item, whether it is used, doing something with it | `entity.Offhand`; drawing it: `client.render.HandMirror` |
 | Spectator mode | `entity.GameModes` |

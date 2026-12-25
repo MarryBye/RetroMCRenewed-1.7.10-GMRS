@@ -391,7 +391,7 @@ public final class ModernBlocks {
     }
 
     /** A shape of a material under its name of 26.4, which old worlds and commands know as well. */
-    static void addShape(ShapeMaterial material, Shape shape) {
+    public static void addShape(ShapeMaterial material, Shape shape) {
         material.add(shape);
         OWN.put(material.getName(shape), new Variant(material, shape));
         MergedBlocks.add(material, shape);

@@ -21,6 +21,7 @@ import com.marrybye.retromcrenewed.common.shape.block.BlockShapeCube;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeDoor;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeFence;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeFenceGate;
+import com.marrybye.retromcrenewed.common.shape.block.BlockShapeHangingSign;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapePressurePlate;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeSign;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeSlab;
@@ -29,6 +30,7 @@ import com.marrybye.retromcrenewed.common.shape.block.BlockShapeTrapdoor;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeWall;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShape;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeDoor;
+import com.marrybye.retromcrenewed.common.shape.item.ItemShapeHangingSign;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeSign;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeSlab;
 
@@ -43,6 +45,7 @@ public final class ShapeBlocks {
     private static final Map<ShapeKind, Map<Shape, Block>> BLOCKS = new EnumMap<>(ShapeKind.class);
     private static Item door;
     private static Item sign;
+    private static Item hangingSign;
     /** Whether the creative tabs also list what is made of the blocks of other mods. */
     public static boolean showForeign;
 
@@ -65,6 +68,8 @@ public final class ShapeBlocks {
         GameRegistry.registerItem(door, "shape_door");
         sign = new ItemShapeSign();
         GameRegistry.registerItem(sign, "shape_sign");
+        hangingSign = new ItemShapeHangingSign();
+        GameRegistry.registerItem(hangingSign, "shape_hanging_sign");
         GameRegistry.registerTileEntity(TileEntityShape.class, RetroMCRenewed.MODID + ":" + TILE);
         GameRegistry.registerTileEntity(TileEntityShapeSign.class, SIGN_TILE);
         ShapeNetwork.register();
@@ -95,13 +100,16 @@ public final class ShapeBlocks {
             case BUTTON -> new BlockShapeButton(kind);
             case PRESSURE_PLATE -> new BlockShapePressurePlate(kind);
             case SIGN, WALL_SIGN -> new BlockShapeSign(kind, shape == Shape.SIGN);
+            case HANGING_SIGN -> new BlockShapeHangingSign(kind);
         };
         block.setBlockName(RetroMCRenewed.MODID + "." + getId(kind, shape))
             .setBlockTextureName("stone")
             .setHardness(shape.hardness > 0 ? shape.hardness : 2)
-            .setStepSound(kind.isWooden() ? Block.soundTypeWood : Block.soundTypeStone)
             .setCreativeTab(shape.hasBlockItem() ? getTab(shape) : null)
             .setHarvestLevel(kind.tool, 0);
+        // They have sounds of their own.
+        if (shape != Shape.HANGING_SIGN)
+            block.setStepSound(kind.isWooden() ? Block.soundTypeWood : Block.soundTypeStone);
         return block;
     }
 
@@ -120,7 +128,12 @@ public final class ShapeBlocks {
     }
 
     public static Item getItem(ShapeKind kind, Shape shape) {
-        return shape == Shape.DOOR ? door : shape == Shape.SIGN ? sign : Item.getItemFromBlock(getBlock(kind, shape));
+        return switch (shape) {
+            case DOOR -> door;
+            case SIGN -> sign;
+            case HANGING_SIGN -> hangingSign;
+            default -> Item.getItemFromBlock(getBlock(kind, shape));
+        };
     }
 
     /** What the block at the place is made of. */
@@ -165,7 +178,9 @@ public final class ShapeBlocks {
     // What ShapeBlockMixin adds to every block
 
     public static TileEntity createTile(Shape shape) {
-        return shape == Shape.SIGN || shape == Shape.WALL_SIGN ? new TileEntityShapeSign() : new TileEntityShape();
+        return shape == Shape.SIGN || shape == Shape.WALL_SIGN || shape == Shape.HANGING_SIGN
+            ? new TileEntityShapeSign()
+            : new TileEntityShape();
     }
 
     private static ShapeMaterial getMaterialOfDrop(World world, int x, int y, int z) {

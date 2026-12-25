@@ -44,6 +44,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `animals` | Rabbits, bees with their nests, hives and honey, mutton |
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
+| `signs` | Signs with text on both sides that can be edited later, with styles, any colour, gradients, dyes, glow and wax; hanging signs of all woods, also of other mods |
 | `spears` | Spears of seven materials: stabs, charges with the speed of the player or the horse, the enchantment Lunge; zombies and piglins with spears |
 | `trims` | Armour trims with the templates of 26.4 and where they are found |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |

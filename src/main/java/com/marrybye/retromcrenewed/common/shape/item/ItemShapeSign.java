@@ -43,6 +43,7 @@ public class ItemShapeSign extends ItemShapePart {
         } else {
             ShapeBlocks.place(world, x, y, z, material, Shape.WALL_SIGN, side, 3);
         }
+        playPlaceSound(world, x, y, z);
         --stack.stackSize;
         if (world.getTileEntity(x, y, z) instanceof TileEntitySign sign) player.func_146100_a(sign);
         return true;
