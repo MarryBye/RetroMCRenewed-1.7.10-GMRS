@@ -99,6 +99,7 @@ public final class VillageEntities {
             EntityRavager.Snow.class,
             EntityRavager.Swamp.class,
             EntityRavager.Taiga.class);
+        ModEntityRegistry.registerMob(EntityWanderingTrader.class, "wandering_trader");
     }
 
     /** One kind for every style of clothes but PLAINS, in the order of {@link VillagerBiomeType}. */

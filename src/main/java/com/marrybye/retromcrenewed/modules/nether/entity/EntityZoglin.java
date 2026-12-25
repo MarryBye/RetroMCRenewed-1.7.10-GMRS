@@ -20,9 +20,10 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
+import com.marrybye.retromcrenewed.common.leash.ILeashable;
 
 /** Zoglin of 26.4: attacks everything that lives, except creepers. */
-public class EntityZoglin extends EntityMob implements IHeadbutting {
+public class EntityZoglin extends EntityMob implements IHeadbutting, ILeashable {
 
     private static final int DATA_BABY = 16;
     private static final int ATTACK_TICKS = 200;

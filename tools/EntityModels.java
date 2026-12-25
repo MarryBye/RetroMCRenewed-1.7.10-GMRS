@@ -22,7 +22,7 @@ public class EntityModels {
         "donkey_saddle", "horse", "horse_armor", "horse_baby", "horse_saddle", "mule", "mule_saddle",
         "skeleton_horse", "skeleton_horse_saddle", "undead_horse_armor", "zombie_horse", "zombie_horse_saddle",
         "ocelot_baby", "pig_baby", "cold_pig", "pig_saddle", "sheep", "sheep_baby", "sheep_wool", "sheep_baby_wool",
-        "villager_baby", "wolf_baby", "zombie_baby", "zombie_villager_baby", "drowned_baby",
+        "camel", "camel_baby", "camel_saddle", "villager_baby", "wandering_trader", "wolf_baby", "zombie_baby", "zombie_villager_baby", "drowned_baby",
         "drowned_baby_outer", "zombie_baby_helmet", "zombie_baby_chestplate", "zombie_baby_leggings",
         "zombie_baby_boots", "zombie_villager_baby_helmet", "zombie_villager_baby_chestplate",
         "zombie_villager_baby_leggings", "zombie_villager_baby_boots", "drowned_baby_helmet",

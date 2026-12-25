@@ -7058,113 +7058,6 @@
       }
     ]
   },
-  "entity.phantom.ambient": {
-    "category": "neutral",
-    "sounds": [
-      {
-        "name": "retromcrenewed:mob/phantom/idle1",
-        "volume": 0.8
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/idle2",
-        "volume": 0.8
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/idle3",
-        "volume": 0.8
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/idle4",
-        "volume": 0.8
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/idle5",
-        "volume": 0.8
-      }
-    ]
-  },
-  "entity.phantom.bite": {
-    "category": "neutral",
-    "sounds": [
-      "retromcrenewed:mob/phantom/bite1",
-      "retromcrenewed:mob/phantom/bite2"
-    ]
-  },
-  "entity.phantom.death": {
-    "category": "neutral",
-    "sounds": [
-      "retromcrenewed:mob/phantom/death1",
-      "retromcrenewed:mob/phantom/death2",
-      "retromcrenewed:mob/phantom/death3"
-    ]
-  },
-  "entity.phantom.flap": {
-    "category": "neutral",
-    "sounds": [
-      {
-        "name": "retromcrenewed:mob/phantom/flap1",
-        "volume": 0.9
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/flap2",
-        "volume": 0.9
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/flap3",
-        "volume": 0.9
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/flap4",
-        "volume": 0.9
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/flap5",
-        "volume": 0.9
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/flap6",
-        "volume": 0.9
-      }
-    ]
-  },
-  "entity.phantom.hurt": {
-    "category": "neutral",
-    "sounds": [
-      {
-        "name": "retromcrenewed:mob/phantom/hurt1",
-        "volume": 0.75
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/hurt2",
-        "volume": 0.75
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/hurt3",
-        "volume": 0.75
-      }
-    ]
-  },
-  "entity.phantom.swoop": {
-    "category": "neutral",
-    "sounds": [
-      {
-        "name": "retromcrenewed:mob/phantom/swoop1",
-        "volume": 0.7
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/swoop2",
-        "volume": 0.7
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/swoop3",
-        "volume": 0.7
-      },
-      {
-        "name": "retromcrenewed:mob/phantom/swoop4",
-        "volume": 0.7
-      }
-    ]
-  },
   "entity.rabbit.ambient": {
     "category": "neutral",
     "sounds": [
@@ -11827,6 +11720,411 @@
       "retromcrenewed:block/decorated_pot/step3",
       "retromcrenewed:block/decorated_pot/step4",
       "retromcrenewed:block/decorated_pot/step5"
+    ]
+  },
+  "item.bundle.insert": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bundle/insert1",
+      {
+        "name": "retromcrenewed:item/bundle/insert1",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/bundle/insert1",
+        "pitch": 1.05
+      },
+      "retromcrenewed:item/bundle/insert2",
+      {
+        "name": "retromcrenewed:item/bundle/insert2",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/bundle/insert2",
+        "pitch": 1.05
+      },
+      "retromcrenewed:item/bundle/insert3",
+      {
+        "name": "retromcrenewed:item/bundle/insert3",
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:item/bundle/insert3",
+        "pitch": 1.05
+      }
+    ]
+  },
+  "item.bundle.insert_fail": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bundle/insert_fail"
+    ]
+  },
+  "item.bundle.remove_one": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bundle/remove_one1",
+      {
+        "name": "retromcrenewed:item/bundle/remove_one1",
+        "pitch": 1.05
+      },
+      {
+        "name": "retromcrenewed:item/bundle/remove_one1",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/bundle/remove_one2",
+      {
+        "name": "retromcrenewed:item/bundle/remove_one2",
+        "pitch": 1.05
+      },
+      {
+        "name": "retromcrenewed:item/bundle/remove_one2",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/bundle/remove_one3",
+      {
+        "name": "retromcrenewed:item/bundle/remove_one3",
+        "pitch": 1.05
+      },
+      {
+        "name": "retromcrenewed:item/bundle/remove_one3",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "item.lead.tied": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:entity/leashknot/leash1",
+      "retromcrenewed:entity/leashknot/leash2",
+      "retromcrenewed:entity/leashknot/leash3"
+    ]
+  },
+  "item.lead.untied": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:entity/leashknot/unleash1",
+      "retromcrenewed:entity/leashknot/unleash2",
+      "retromcrenewed:entity/leashknot/unleash3"
+    ]
+  },
+  "item.lead.break": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:entity/leashknot/break"
+    ]
+  },
+  "entity.camel.ambient": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/ambient1",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient2",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient3",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient4",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient5",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient6",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient7",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/ambient8",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.camel.dash": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/camel/dash1",
+      "retromcrenewed:mob/camel/dash2",
+      "retromcrenewed:mob/camel/dash3",
+      "retromcrenewed:mob/camel/dash4",
+      "retromcrenewed:mob/camel/dash5",
+      "retromcrenewed:mob/camel/dash6"
+    ]
+  },
+  "entity.camel.dash_ready": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/dash_ready1",
+        "volume": 0.25
+      }
+    ]
+  },
+  "entity.camel.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/camel/death1",
+      "retromcrenewed:mob/camel/death2"
+    ]
+  },
+  "entity.camel.eat": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/eat1",
+        "volume": 0.2
+      },
+      {
+        "name": "retromcrenewed:mob/camel/eat2",
+        "volume": 0.2
+      },
+      {
+        "name": "retromcrenewed:mob/camel/eat3",
+        "volume": 0.2
+      },
+      {
+        "name": "retromcrenewed:mob/camel/eat4",
+        "volume": 0.2
+      },
+      {
+        "name": "retromcrenewed:mob/camel/eat5",
+        "volume": 0.2
+      }
+    ]
+  },
+  "entity.camel.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/camel/hurt1",
+      "retromcrenewed:mob/camel/hurt2",
+      "retromcrenewed:mob/camel/hurt3",
+      "retromcrenewed:mob/camel/hurt4"
+    ]
+  },
+  "entity.camel.saddle": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:entity.horse.saddle",
+        "volume": 0.5,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.camel.sit": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/sit1",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/sit2",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/sit3",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/sit4",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.camel.stand": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/stand1",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/stand2",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/stand3",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/stand4",
+        "volume": 0.3
+      },
+      {
+        "name": "retromcrenewed:mob/camel/stand5",
+        "volume": 0.3
+      }
+    ]
+  },
+  "entity.camel.step": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/step1",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step2",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step3",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step4",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step5",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step6",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.camel.step_sand": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/camel/step_sand1",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step_sand2",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step_sand3",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step_sand4",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step_sand5",
+        "volume": 0.45
+      },
+      {
+        "name": "retromcrenewed:mob/camel/step_sand6",
+        "volume": 0.45
+      }
+    ]
+  },
+  "entity.wandering_trader.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/idle1",
+      "retromcrenewed:mob/wandering_trader/idle2",
+      "retromcrenewed:mob/wandering_trader/idle3",
+      "retromcrenewed:mob/wandering_trader/idle4",
+      "retromcrenewed:mob/wandering_trader/idle5"
+    ]
+  },
+  "entity.wandering_trader.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/death"
+    ]
+  },
+  "entity.wandering_trader.disappeared": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/wandering_trader/disappeared1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/wandering_trader/disappeared2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.wandering_trader.drink_milk": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/drink_milk1",
+      "retromcrenewed:mob/wandering_trader/drink_milk2",
+      "retromcrenewed:mob/wandering_trader/drink_milk3",
+      "retromcrenewed:mob/wandering_trader/drink_milk4",
+      "retromcrenewed:mob/wandering_trader/drink_milk5"
+    ]
+  },
+  "entity.wandering_trader.drink_potion": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/wandering_trader/drink_potion",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:random/drink",
+        "volume": 0.65
+      }
+    ]
+  },
+  "entity.wandering_trader.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/hurt1",
+      "retromcrenewed:mob/wandering_trader/hurt2",
+      "retromcrenewed:mob/wandering_trader/hurt3",
+      "retromcrenewed:mob/wandering_trader/hurt4"
+    ]
+  },
+  "entity.wandering_trader.no": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/no1",
+      "retromcrenewed:mob/wandering_trader/no2",
+      "retromcrenewed:mob/wandering_trader/no3",
+      "retromcrenewed:mob/wandering_trader/no4",
+      "retromcrenewed:mob/wandering_trader/no5"
+    ]
+  },
+  "entity.wandering_trader.reappeared": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/wandering_trader/reappeared1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/wandering_trader/reappeared2",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.wandering_trader.trade": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/haggle1",
+      "retromcrenewed:mob/wandering_trader/haggle2",
+      "retromcrenewed:mob/wandering_trader/haggle3"
+    ]
+  },
+  "entity.wandering_trader.yes": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/wandering_trader/yes1",
+      "retromcrenewed:mob/wandering_trader/yes2",
+      "retromcrenewed:mob/wandering_trader/yes3",
+      "retromcrenewed:mob/wandering_trader/yes4"
     ]
   }
 }

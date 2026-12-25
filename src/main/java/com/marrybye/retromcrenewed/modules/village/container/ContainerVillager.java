@@ -19,6 +19,7 @@ import net.minecraft.world.World;
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
 import com.marrybye.retromcrenewed.mixins.early.village.AccessorMerchantRecipe;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
+import com.marrybye.retromcrenewed.modules.village.entity.EntityWanderingTrader;
 import com.marrybye.retromcrenewed.modules.village.network.PacketSyncTradeState;
 import com.marrybye.retromcrenewed.modules.village.network.VillageNetwork;
 import com.marrybye.retromcrenewed.modules.village.trade.ITradeOffer;
@@ -167,7 +168,7 @@ public class ContainerVillager extends ContainerMerchant {
             }
         } else {
             this.customName = "";
-            this.villagerLevel = estimateLevel(recipes);
+            this.villagerLevel = this.merchant instanceof EntityWanderingTrader ? 0 : estimateLevel(recipes);
             this.villagerXp = 0;
             this.minXp = 0;
             this.maxXp = 10;

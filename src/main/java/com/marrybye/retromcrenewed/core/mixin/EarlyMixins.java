@@ -17,12 +17,12 @@ public final class EarlyMixins {
     private static final List<MixinSet> SETS = Arrays.asList(
         new MixinSet(
             "common",
-            "AnvilChunkLoaderMixin ClickActionAccessor EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
+            "TileEntityChestAccessor AnvilChunkLoaderMixin ClickActionAccessor ContainerMixin EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
                 + "EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
                 + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
-            "EntityDiggingFXMixin GuiButtonMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
+            "EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
                 + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
@@ -64,17 +64,22 @@ public final class EarlyMixins {
             "ocean.client",
             "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlockFluidMixin RenderBlocksMixin "
                 + "RenderBoatMixin").clientOnly(),
-        new MixinSet("animals", "BlockSaplingMixin"),
+        new MixinSet(
+            "animals",
+            "BlockSaplingMixin EntityAITemptMixin EntityCreatureMixin EntityHorseAccessor EntityLeashKnotMixin EntityLivingMixin EntityPigMixin "
+                + "ItemLeadMixin"),
+        new MixinSet("animals.client", "EntityPlayerSPMixin NetHandlerPlayClientMixin RenderLivingMixin").clientOnly(),
         new MixinSet("accessories", "ContainerPlayerMixin InventoryPlayerMixin NetHandlerPlayServerMixin"),
-        new MixinSet("accessories.client", "GuiContainerCreativeMixin GuiContainerMixin RenderPlayerMixin")
-            .clientOnly(),
+        new MixinSet("accessories.client", "GuiContainerCreativeMixin RenderPlayerMixin").clientOnly(),
         new MixinSet("redstone", "BlockPistonBaseAccessor BlockPistonBaseMixin TileEntityPistonMixin WorldMixin"),
         new MixinSet("copper", "EntityLightningBoltMixin TileEntityChestMixin WorldServerMixin"),
         new MixinSet(
             "depths",
             "MineshaftCorridorMixin MineshaftCrossMixin MineshaftRoomAccessor StructureMineshaftStartMixin WorldGenLiquidsMixin"),
-        new MixinSet("nature", "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin"),
-        new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin").clientOnly(),
+        new MixinSet(
+            "nature",
+            "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin ItemInWorldManagerMixin"),
+        new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin PlayerControllerMPMixin").clientOnly(),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet(
@@ -169,8 +174,8 @@ public final class EarlyMixins {
         new MixinSet("boats.client", "ItemRendererMixin MinecraftMixin").clientOnly(),
         new MixinSet(
             "nether",
-            "BlockFireMixin BlockLiquidMixin BlockSoulSandMixin ChunkProviderHellMixin MapGenNetherBridgeMixin "
-                + "NetHandlerPlayServerMixin ServerConfigurationManagerMixin WorldMixin WorldProviderHellMixin"),
+            "BlockFireMixin BlockLiquidMixin BlockPortalMixin BlockSoulSandMixin ChunkProviderHellMixin MapGenNetherBridgeMixin "
+                + "NetHandlerPlayServerMixin ServerConfigurationManagerMixin TeleporterMixin WorldMixin WorldProviderHellMixin"),
         new MixinSet("nether.client", "EntityRendererMixin WorldProviderHellMixin").clientOnly(),
         new MixinSet(
             "end",
@@ -189,7 +194,9 @@ public final class EarlyMixins {
             "EntityHorseMixin EntityItemMixin EntityLivingBaseMixin ItemArmorMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
         new MixinSet("materials.client", "EntityHorseMixin").clientOnly(),
         new MixinSet("trims.client", "ItemArmorMixin RenderBipedMixin RendererLivingEntityMixin").clientOnly(),
-        new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());
+        new MixinSet(
+            "hud.client",
+            "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin ScreenShotHelperMixin").clientOnly());
 
     private EarlyMixins() {}
 

@@ -20,6 +20,10 @@ public class RenderHappyGhast extends RenderLiving {
     private static final float SCALE = 4;
     private static final float BABY_SCALE = 0.2375F;
 
+    private static final ResourceLocation ROPES = texture("happy_ghast_ropes");
+
+    private final ModelHarness harness = new ModelHarness();
+    private final ModelHappyGhast ropes = new ModelHappyGhast(false, 0.2F);
     private final ModelHappyGhast adult;
     private final ModelHappyGhast baby = new ModelHappyGhast(true);
     private final ResourceLocation[] harnesses = new ResourceLocation[DyeColors.COUNT];
@@ -31,7 +35,6 @@ public class RenderHappyGhast extends RenderLiving {
     private RenderHappyGhast(ModelHappyGhast adult) {
         super(adult, 2);
         this.adult = adult;
-        this.setRenderPassModel(new ModelHarness());
         for (int i = 0; i < this.harnesses.length; ++i) this.harnesses[i] = texture(DyeColors.getName(i) + "_harness");
     }
 
@@ -55,8 +58,10 @@ public class RenderHappyGhast extends RenderLiving {
     @Override
     protected int shouldRenderPass(EntityLivingBase entity, int pass, float partialTicks) {
         int color = ((EntityHappyGhast) entity).getHarness();
-        if (pass != 0 || color < 0 || entity.isChild()) return -1;
-        this.bindTexture(this.harnesses[color & 15]);
+        if (pass > 1 || color < 0 || entity.isChild()) return -1;
+        if (pass == 1 && !((EntityHappyGhast) entity).holdsLeash()) return -1;
+        this.setRenderPassModel(pass == 0 ? this.harness : this.ropes);
+        this.bindTexture(pass == 0 ? this.harnesses[color & 15] : ROPES);
         return 1;
     }
 

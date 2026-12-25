@@ -25,6 +25,7 @@ import com.marrybye.retromcrenewed.modules.village.client.render.illager.RenderI
 import com.marrybye.retromcrenewed.modules.village.client.render.illager.RenderRavager;
 import com.marrybye.retromcrenewed.modules.village.client.render.illager.RenderVex;
 import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderModernVillager;
+import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderWanderingTrader;
 import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderZombieVillager;
 import com.marrybye.retromcrenewed.modules.village.container.ContainerVillager;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityEvoker;
@@ -33,6 +34,7 @@ import com.marrybye.retromcrenewed.modules.village.entity.EntityPillager;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityRavager;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityVex;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityVindicator;
+import com.marrybye.retromcrenewed.modules.village.entity.EntityWanderingTrader;
 import com.marrybye.retromcrenewed.modules.village.item.VillageItems;
 import com.marrybye.retromcrenewed.modules.village.network.PacketSyncRaidBar;
 import com.marrybye.retromcrenewed.modules.village.network.PacketSyncTradeState;
@@ -75,6 +77,7 @@ public class VillageClientModule extends VillageModule {
         RenderingRegistry.registerEntityRenderingHandler(EntityVex.class, new RenderVex());
         RenderingRegistry.registerEntityRenderingHandler(EntityRavager.class, new RenderRavager());
         RenderingRegistry.registerEntityRenderingHandler(EntityEvokerFangs.class, new RenderEvokerFangs());
+        RenderingRegistry.registerEntityRenderingHandler(EntityWanderingTrader.class, new RenderWanderingTrader());
 
         ItemRenderCrossbow crossbowRenderer = new ItemRenderCrossbow();
         MinecraftForgeClient.registerItemRenderer(VillageItems.getCrossbow(), crossbowRenderer);

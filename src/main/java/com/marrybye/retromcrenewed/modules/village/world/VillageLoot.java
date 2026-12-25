@@ -19,6 +19,7 @@ import net.minecraft.item.ItemStack;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.village.trade.TradeItems;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 
@@ -61,10 +62,6 @@ public final class VillageLoot {
     static {
         RENAMED.put("dandelion", new ItemStack(Blocks.yellow_flower));
         RENAMED.put("poppy", new ItemStack(Blocks.red_flower));
-        RENAMED.put("oak_sapling", new ItemStack(Blocks.sapling));
-        RENAMED.put("spruce_sapling", new ItemStack(Blocks.sapling, 1, 1));
-        RENAMED.put("acacia_sapling", new ItemStack(Blocks.sapling, 1, 4));
-        RENAMED.put("spruce_log", new ItemStack(Blocks.log, 1, 1));
         RENAMED.put("spruce_sign", new ItemStack(Items.sign));
         RENAMED.put("short_grass", new ItemStack(Blocks.tallgrass, 1, 1));
         RENAMED.put("fern", new ItemStack(Blocks.tallgrass, 1, 2));
@@ -76,9 +73,7 @@ public final class VillageLoot {
         RENAMED.put("light_gray_wool", new ItemStack(Blocks.wool, 1, 8));
         RENAMED.put("brown_wool", new ItemStack(Blocks.wool, 1, 12));
         RENAMED.put("black_wool", new ItemStack(Blocks.wool, 1, 15));
-        RENAMED.put("green_dye", new ItemStack(Items.dye, 1, 2));
         RENAMED.put("lapis_lazuli", new ItemStack(Items.dye, 1, 4));
-        RENAMED.put("yellow_dye", new ItemStack(Items.dye, 1, 11));
         RENAMED.put("cod", new ItemStack(Items.fish));
         RENAMED.put("salmon", new ItemStack(Items.fish, 1, 1));
         RENAMED.put("stone_bricks", new ItemStack(Blocks.stonebrick));
@@ -86,6 +81,20 @@ public final class VillageLoot {
         RENAMED.put("map", new ItemStack(Items.map));
         RENAMED.put("enchanted_golden_apple", new ItemStack(Items.golden_apple, 1, 1));
         RENAMED.put("glistering_melon_slice", new ItemStack(Items.speckled_melon));
+        String[] flowers = { "blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip", "white_tulip",
+            "pink_tulip", "oxeye_daisy" };
+        for (int i = 0; i < flowers.length; i++) RENAMED.put(flowers[i], new ItemStack(Blocks.red_flower, 1, i + 1));
+        String[] woods = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak" };
+        for (int i = 0; i < woods.length; i++) {
+            RENAMED.put(woods[i] + "_sapling", new ItemStack(Blocks.sapling, 1, i));
+            RENAMED.put(woods[i] + "_log", new ItemStack(i < 4 ? Blocks.log : Blocks.log2, 1, i & 3));
+        }
+        for (int i = 0; i < DyeColors.COUNT; i++)
+            RENAMED.put(DyeColors.getName(i) + "_dye", new ItemStack(Items.dye, 1, 15 - i));
+        RENAMED.put("podzol", new ItemStack(Blocks.dirt, 1, 2));
+        RENAMED.put("red_sand", new ItemStack(Blocks.sand, 1, 1));
+        RENAMED.put("lily_pad", new ItemStack(Blocks.waterlily));
+        RENAMED.put("sugar_cane", new ItemStack(Items.reeds));
     }
 
     private VillageLoot() {}
@@ -247,7 +256,7 @@ public final class VillageLoot {
                 .getAsInt() };
     }
 
-    private static ItemStack findItem(String name) {
+    public static ItemStack findItem(String name) {
         ItemStack renamed = RENAMED.get(name);
         if (renamed != null) {
             return renamed;

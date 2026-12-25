@@ -14,6 +14,7 @@ import com.marrybye.retromcrenewed.modules.banners.BannersModule;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
+import com.marrybye.retromcrenewed.modules.chests.ChestsModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
 import com.marrybye.retromcrenewed.modules.copper.CopperModule;
@@ -89,6 +90,7 @@ public class ModuleManager {
         add(signs());
         add(commands());
         add(trims());
+        add(chests());
     }
 
     protected final void add(Module module) {
@@ -229,6 +231,10 @@ public class ModuleManager {
 
     protected Module redstone() {
         return new RedstoneModule();
+    }
+
+    protected Module chests() {
+        return new ChestsModule();
     }
 
     protected Module copper() {

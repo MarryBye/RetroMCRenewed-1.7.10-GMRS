@@ -84,6 +84,7 @@ public class VillageConfig {
     /** Average distance between woodland mansions in chunks. */
     public static int mansionSpacing = 80;
     public static boolean enableOutposts = true;
+    public static boolean enableWanderingTraders = true;
     /** Average distance between pillager outposts in chunks. */
     public static int outpostSpacing = 16;
     /** Pillagers around an outpost at which no further ones spawn. */
@@ -231,6 +232,11 @@ public class VillageConfig {
             30,
             500,
             "Average distance between woodland mansions in chunks.");
+        enableWanderingTraders = configuration.getBoolean(
+            "enableWanderingTraders",
+            CATEGORY_STRUCTURES,
+            enableWanderingTraders,
+            "Wandering traders visit villages and players.");
         enableOutposts = configuration
             .getBoolean("enableOutposts", CATEGORY_STRUCTURES, enableOutposts, "Generate pillager outposts.");
         outpostSpacing = configuration.getInt(
@@ -391,6 +397,8 @@ public class VillageConfig {
             .set(enableMansions);
         configuration.get(CATEGORY_STRUCTURES, "mansionSpacing", 80)
             .set(mansionSpacing);
+        configuration.get(CATEGORY_STRUCTURES, "enableWanderingTraders", true)
+            .set(enableWanderingTraders);
         configuration.get(CATEGORY_STRUCTURES, "enableOutposts", true)
             .set(enableOutposts);
         configuration.get(CATEGORY_STRUCTURES, "outpostSpacing", 16)

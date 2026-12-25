@@ -2,7 +2,10 @@ package com.marrybye.retromcrenewed.modules.village;
 
 import java.util.UUID;
 
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.ai.EntityAINearestAttackableTarget;
+import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.entity.monster.EntityWitch;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
@@ -20,6 +23,7 @@ import com.marrybye.retromcrenewed.api.village.GossipType;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAIWitchHeal;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityIllager;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityRaider;
+import com.marrybye.retromcrenewed.modules.village.entity.EntityWanderingTrader;
 import com.marrybye.retromcrenewed.modules.village.entity.RaiderAbilities;
 import com.marrybye.retromcrenewed.modules.village.entity.RaiderData;
 import com.marrybye.retromcrenewed.modules.village.poi.PoiEntry;
@@ -32,6 +36,7 @@ import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
 import com.marrybye.retromcrenewed.modules.village.trade.WorkstationRegistry;
 import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 import com.marrybye.retromcrenewed.modules.village.world.IllagerStructures;
+import com.marrybye.retromcrenewed.modules.village.world.WanderingTraderSpawner;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -61,7 +66,13 @@ public class VillagerEventHandler {
             EntityWitch witch = (EntityWitch) event.entity;
             EntityRaider.addRaidTasks(witch, 1);
             witch.tasks.addTask(1, new EntityAIWitchHeal(witch));
-        }
+        } else if (!event.world.isRemote && (event.entity instanceof EntityRaider
+            || event.entity instanceof EntityZombie && !(event.entity instanceof EntityPigZombie))) {
+                // In 26.4 they hunt every AbstractVillager.
+                EntityCreature hunter = (EntityCreature) event.entity;
+                hunter.targetTasks
+                    .addTask(3, new EntityAINearestAttackableTarget(hunter, EntityWanderingTrader.class, 0, false));
+            }
     }
 
     @SubscribeEvent
@@ -298,6 +309,7 @@ public class VillagerEventHandler {
         }
         VillageRaids.tick(event.world);
         IllagerStructures.tick(event.world);
+        WanderingTraderSpawner.tick(event.world);
     }
 
     @SubscribeEvent

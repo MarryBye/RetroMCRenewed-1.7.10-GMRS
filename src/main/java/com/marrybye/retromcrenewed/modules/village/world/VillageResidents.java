@@ -15,6 +15,7 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
 import com.marrybye.retromcrenewed.mixins.early.village.AccessorEntityLiving;
+import com.marrybye.retromcrenewed.modules.animals.entity.EntityCamel;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
@@ -63,6 +64,7 @@ final class VillageResidents {
             case "sheep":
                 return new EntitySheep(world);
             case "camel":
+                return new EntityCamel(world);
             case "armor_stand":
                 // Not in 1.7.10.
                 return null;
@@ -91,7 +93,7 @@ final class VillageResidents {
             zombie.setVillager(true);
             zombie.setChild(false);
             ((AccessorEntityLiving) zombie).setPersistenceRequired(true);
-        } else if (entity instanceof EntityHorse) {
+        } else if (entity instanceof EntityHorse && !(entity instanceof EntityCamel)) {
             ((EntityHorse) entity).setHorseType(0);
         } else if (entity instanceof EntityOcelot) {
             String variant = JsonData.stripDomain(tag.getString("variant"));

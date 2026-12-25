@@ -17,6 +17,7 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsConfig;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityBee;
+import com.marrybye.retromcrenewed.modules.animals.entity.EntityCamel;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -36,10 +37,19 @@ public class AnimalsClientModule extends AnimalsModule {
         MbUiRegistry.register(new OptionScreen(AnimalsConfig.FILE, UiIcons.RESTAURANT));
         RenderingRegistry.registerEntityRenderingHandler(EntityRabbit.class, new RenderRabbit());
         RenderingRegistry.registerEntityRenderingHandler(EntityBee.class, new RenderBee());
+        RenderingRegistry.registerEntityRenderingHandler(EntityCamel.class, new RenderCamel());
+        CamelRiding riding = new CamelRiding();
+        MinecraftForge.EVENT_BUS.register(riding);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(riding);
         MinecraftForge.EVENT_BUS.register(this);
         FMLCommonHandler.instance()
             .bus()
             .register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new ClientLeashes());
     }
 
     static void play(ISound sound) {

@@ -93,6 +93,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
 | `accessories` | `building`, `nature`, `potions` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
+| `chests` | `copper`, `materials`, `tweaks`, `workstations` |
 | `redstone` | `animals`, `building`, `waterlogging`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
 | `storage` | `building`, `waterlogging`, `wetlands` |
@@ -182,11 +183,20 @@ Look here before writing something new. If two modules need the same thing, it m
 | Outline of glowing entities | `entity.Glowing`, `client.render.GlowRenderer` |
 | An item in the hand or on the head of an entity that is no mob | `client.render.HeldItemLayer`, `HeadItemLayer` |
 | Bed as an item | `client.render.BedItemRenderer` |
+| Item that holds others: a slot for each opens beside it while the mouse is over it | `slots.IItemWithSlots`, `HeldSlots`; other panels beside slots are `client.gui.slots.SlotPanels` |
+| Grey outline of the item that belongs into an empty slot | `client.gui.slots.SlotOutline` |
+| Leashes: what can be leashed, ends that hold others, the rope | `leash.ILeashable`, `leash.Leashes`, `client.render.LeashRenderer` |
+| Mount whose rider can sprint | `entity.ISprintingMount` |
+| Chest of any size and its screen | `inventory.ContainerWideChest.open` |
+| Chest with another texture, as block and item | `client.render.ChestSkinRenderer` |
 | Messages | `network.ModuleChannel` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
 | Widgets for screens | `ui.widget` |
 | Another place where bows find arrows | `modules.potions.Arrows.setStore` |
 | Maps that the cartography table accepts | `item.ICartographyMap` |
+
+What animals follow is `modules.animals.Temptation`. Chests that form pairs only with some neighbours are a
+`modules.tweaks.chest.IPairedChest`.
 
 Flowers that attract bees are added with `modules.animals.BeeFlowers.add`, doors get their sounds from
 `modules.building.DoorSounds`, copper of all ages is a `modules.copper.CopperFamily`.
@@ -269,6 +279,9 @@ libraries on the class path; the names are those of `ModelLayers`. A layer with 
 its own: two copies of one shape flicker.
 
 `tools/SawmillTextures.java` makes the sawmill out of the stonecutter.
+
+`tools/ChestTextures.java <26.4 client.jar>` paints the chests of gold, iron, diamond and netherite and the templates for them
+from the copper chest.
 
 `tools/HorseArmorTextures.java <1.7.10 client.jar> <26.4 client.jar>` gives the horse armour of 1.7.10 the colours of
 copper and netherite.

@@ -2,9 +2,11 @@ package com.marrybye.retromcrenewed.modules.ocean;
 
 import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.item.ItemBlockMetadata;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBlueIce;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockConduit;
@@ -81,6 +83,8 @@ public final class OceanBlocks {
         coralBlock = new BlockCoral().setBlockName("coral_block")
             .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(coralBlock, ItemBlockCoral.class, "coral_block");
+        for (int i = 0; i < BlockCoral.COLOUR_NAMES.length; i++)
+            ModernItems.add(BlockCoral.COLOUR_NAMES[i] + "_coral_block", new ItemStack(coralBlock, 1, i));
 
         coralPlant = new BlockCoralPlant().setBlockName("coral_plant")
             .setCreativeTab(CreativeTabs.tabDecorations);

@@ -427,6 +427,7 @@ entity	bog_creeper
 entity	bog_enderman
 entity	bogged
 entity	calcified
+entity	camel
 entity	canyon_creeper
 entity	canyon_enderman
 entity	canyon_spider
@@ -524,6 +525,7 @@ entity	vine_enderman
 entity	vine_slime
 entity	vine_spider
 entity	vinebound
+entity	wandering_trader
 entity	zoglin
 item	acacia_button	retromcrenewed:wooden_shape_button	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	acacia_door	retromcrenewed:shape_door	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
@@ -1105,6 +1107,7 @@ known	bretromcrenewed:mangrove_stairs
 known	bretromcrenewed:mangrove_trapdoor
 known	bretromcrenewed:mangrove_wood
 known	bretromcrenewed:medium_amethyst_bud
+known	bretromcrenewed:metal_chest
 known	bretromcrenewed:moss_block
 known	bretromcrenewed:moss_carpet
 known	bretromcrenewed:mud
@@ -1308,6 +1311,7 @@ known	iretromcrenewed:brown_dye
 known	iretromcrenewed:brown_glazed_terracotta
 known	iretromcrenewed:bubble_column
 known	iretromcrenewed:budding_amethyst
+known	iretromcrenewed:bundle
 known	iretromcrenewed:bush
 known	iretromcrenewed:cactus_flower
 known	iretromcrenewed:calcite
@@ -1320,6 +1324,7 @@ known	iretromcrenewed:cherry_leaves
 known	iretromcrenewed:cherry_log
 known	iretromcrenewed:cherry_planks
 known	iretromcrenewed:cherry_sapling
+known	iretromcrenewed:chest_smithing_template
 known	iretromcrenewed:chiseled_bookshelf
 known	iretromcrenewed:chiseled_copper
 known	iretromcrenewed:chorus_flower
@@ -1472,6 +1477,7 @@ known	iretromcrenewed:mangrove_stairs
 known	iretromcrenewed:mangrove_trapdoor
 known	iretromcrenewed:mangrove_wood
 known	iretromcrenewed:medium_amethyst_bud
+known	iretromcrenewed:metal_chest
 known	iretromcrenewed:mojang_banner_pattern
 known	iretromcrenewed:moss_block
 known	iretromcrenewed:moss_carpet
@@ -1530,7 +1536,6 @@ known	iretromcrenewed:oxidized_copper_trapdoor
 known	iretromcrenewed:oxidized_cut_copper_stairs
 known	iretromcrenewed:oxidized_lightning_rod
 known	iretromcrenewed:packed_mud
-known	iretromcrenewed:phantom_membrane
 known	iretromcrenewed:piglin_head
 known	iretromcrenewed:pink_petals
 known	iretromcrenewed:pointed_dripstone
@@ -1539,7 +1544,6 @@ known	iretromcrenewed:polished_blackstone_button
 known	iretromcrenewed:polished_blackstone_pressure_plate
 known	iretromcrenewed:popped_chorus_fruit
 known	iretromcrenewed:potent_sulfur
-known	iretromcrenewed:pottery_sherd
 known	iretromcrenewed:powder_snow
 known	iretromcrenewed:powder_snow_bucket
 known	iretromcrenewed:prismarine

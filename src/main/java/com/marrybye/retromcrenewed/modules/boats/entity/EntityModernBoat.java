@@ -25,6 +25,10 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
+import com.marrybye.retromcrenewed.common.leash.FourLeashes;
+import com.marrybye.retromcrenewed.common.leash.ILeashed;
+import com.marrybye.retromcrenewed.common.leash.Leash;
+import com.marrybye.retromcrenewed.common.leash.Leashes;
 import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.boats.network.BoatsNetwork;
@@ -32,12 +36,15 @@ import com.marrybye.retromcrenewed.modules.boats.network.MoveBoat;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IBubbleColumnInteractable;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * AbstractBoat of 26.4. It is a boat of 1.7.10 only for other mods; nothing of the old movement is left. The player in
  * front moves it on their side and tells the server. 1.7.10 knows only one rider, so the second one sits on an
- * {@link EntitySeat}. Boats cannot be leashed: the leash of 1.7.10 only holds mobs.
+ * {@link EntitySeat}.
  */
-public class EntityModernBoat extends EntityBoat implements IBubbleColumnInteractable, ISeatVehicle {
+public class EntityModernBoat extends EntityBoat implements IBubbleColumnInteractable, ISeatVehicle, ILeashed {
 
     public static final float WIDTH = 1.375F;
     public static final float HEIGHT = 0.5625F;
@@ -60,6 +67,9 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
         IN_AIR
     }
 
+    private static final FourLeashes LEASHES = new FourLeashes(0, 0.64D, 0.382D, 0.88D);
+
+    private final Leash leash = new Leash();
     private final float[] paddlePositions = new float[2];
     private float outOfControlTicks;
     private float deltaRotation;
@@ -113,6 +123,31 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
         return new ItemStack(this.getItem());
+    }
+
+    // Leash
+
+    @Override
+    public Leash getLeash() {
+        return this.leash;
+    }
+
+    @Override
+    public Vec3 getLeashOffset(float partialTicks) {
+        return Vec3.createVectorHelper(0, 0.88D * this.height, 0.64D * this.width);
+    }
+
+    @Override
+    public FourLeashes getFourLeashes() {
+        return LEASHES;
+    }
+
+    /** Otherwise the leash disappears together with the boat. */
+    @SideOnly(Side.CLIENT)
+    @Override
+    public boolean isInRangeToRender3d(double x, double y, double z) {
+        this.ignoreFrustumCheck = Leashes.getHolder(this) != null;
+        return super.isInRangeToRender3d(x, y, z);
     }
 
     // Riders
@@ -227,7 +262,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
 
     /** Where somebody lands who gets out: beside the boat, in the direction they look. */
     @Override
-    public void dismount(EntityLivingBase rider) {
+    public boolean dismount(EntityLivingBase rider) {
         float yaw = rider.rotationYaw * (float) Math.PI / 180;
         double x = -MathHelper.sin(yaw);
         double z = MathHelper.cos(yaw);
@@ -247,11 +282,12 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
                 if (floor < 1 && this.worldObj.func_147461_a(box)
                     .isEmpty()) {
                     rider.setPositionAndUpdate(x, y + floor, z);
-                    return;
+                    return true;
                 }
             }
         }
         rider.setPositionAndUpdate(this.posX, this.boundingBox.maxY, this.posZ);
+        return true;
     }
 
     /** Height of the ground in a block, from 0 to 1; more if there is none. */
@@ -317,6 +353,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
         boolean creative = source.getEntity() instanceof EntityPlayer player && player.capabilities.isCreativeMode;
         if (creative || this.getDamageTaken() > 40) {
             this.ejectPassengers();
+            Leashes.detach(this, true);
             if (!creative) this.func_145778_a(this.getItem(), 1, 0);
             this.setDead();
         }
@@ -344,6 +381,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
             this.getSecondPassenger()
                 .mountEntity(this);
 
+        if (!this.worldObj.isRemote) Leashes.tick(this);
         boolean driven = this.riddenByEntity instanceof EntityPlayer;
         if (this.worldObj.isRemote ? this.isLocal(this.riddenByEntity) : !driven) {
             if (!driven) this.setPaddles((byte) 0);
@@ -706,11 +744,13 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
     @Override
     protected void writeEntityToNBT(NBTTagCompound tag) {
         tag.setString("Type", this.getWood().name);
+        this.leash.write(tag);
     }
 
     @Override
     protected void readEntityFromNBT(NBTTagCompound tag) {
         if (tag.hasKey("Type")) this.dataWatcher.updateObject(DATA_WOOD, tag.getString("Type"));
+        this.leash.read(tag);
     }
 
     @Override

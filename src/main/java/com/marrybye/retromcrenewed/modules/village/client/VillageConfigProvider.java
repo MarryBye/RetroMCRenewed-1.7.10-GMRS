@@ -271,6 +271,13 @@ public class VillageConfigProvider implements MbConfigScreenProvider {
             () -> VillageConfig.enableOutposts,
             value -> VillageConfig.enableOutposts = value,
             true);
+        builder.bool(
+            structures,
+            "config.retromcrenewed.village.enableWanderingTraders",
+            "config.retromcrenewed.village.enableWanderingTraders.tooltip",
+            () -> VillageConfig.enableWanderingTraders,
+            value -> VillageConfig.enableWanderingTraders = value,
+            true);
         builder.integer(
             structures,
             "config.retromcrenewed.village.outpostSpacing",

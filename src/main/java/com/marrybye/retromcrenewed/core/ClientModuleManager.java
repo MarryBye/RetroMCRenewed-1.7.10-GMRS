@@ -12,6 +12,7 @@ import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.boats.client.BoatsClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
+import com.marrybye.retromcrenewed.modules.chests.client.ChestsClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
 import com.marrybye.retromcrenewed.modules.commands.client.CommandsClientModule;
 import com.marrybye.retromcrenewed.modules.copper.client.CopperClientModule;
@@ -206,6 +207,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module redstone() {
         return new RedstoneClientModule();
+    }
+
+    @Override
+    protected Module chests() {
+        return new ChestsClientModule();
     }
 
     @Override

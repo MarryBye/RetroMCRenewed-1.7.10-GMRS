@@ -7,6 +7,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.render.LeashRenderer;
 import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 
@@ -49,6 +50,7 @@ public class RenderModernBoat extends Render {
             GL11.glColorMask(true, true, true, true);
         }
         GL11.glPopMatrix();
+        LeashRenderer.draw(entity, x, y, z, partialTicks);
     }
 
     @Override

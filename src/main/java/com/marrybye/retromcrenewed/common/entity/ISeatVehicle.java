@@ -15,6 +15,6 @@ public interface ISeatVehicle {
     /** @param seat number of the seat, from 1; 0 is the vehicle itself */
     void placePassenger(Entity rider, int seat);
 
-    /** Puts a rider who has left somewhere. */
-    void dismount(EntityLivingBase rider);
+    /** Puts a rider who has left somewhere. False leaves that to the game. */
+    boolean dismount(EntityLivingBase rider);
 }

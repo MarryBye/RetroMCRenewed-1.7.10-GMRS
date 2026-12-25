@@ -27,6 +27,8 @@ final class AnimalRecipes {
                 Items.bowl,
                 Items.carrot,
                 mushroom);
+        // The recipe with a slime ball stays.
+        GameRegistry.addShapedRecipe(new ItemStack(Items.lead, 2), "~~ ", "~~ ", "  ~", '~', Items.string);
         square(Items.leather, AnimalItems.rabbitHide);
         square(AnimalItems.honeyBlock, AnimalItems.honeyBottle);
         square(AnimalItems.honeycombBlock, AnimalItems.honeycomb);

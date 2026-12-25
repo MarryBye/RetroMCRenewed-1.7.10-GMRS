@@ -21,20 +21,24 @@ public class ModelHappyGhast extends ModelBase {
     private final ModelRenderer[] tentacles = new ModelRenderer[TENTACLES.length];
 
     public ModelHappyGhast(boolean baby) {
+        this(baby, 0);
+    }
+
+    public ModelHappyGhast(boolean baby, float grow) {
         this.textureWidth = 64;
         this.textureHeight = 64;
         this.body = new ModelRenderer(this, 0, 0);
-        this.body.addBox(-8, -8, -8, 16, 16, 16);
+        this.body.addBox(-8, -8, -8, 16, 16, 16, grow);
         this.body.setRotationPoint(0, 16, 0);
         if (baby) {
             ModelRenderer inner = new ModelRenderer(this, 0, 32);
-            inner.addBox(-8, -16, -8, 16, 16, 16, -0.5F);
+            inner.addBox(-8, -16, -8, 16, 16, 16, grow - 0.5F);
             inner.setRotationPoint(0, 8, 0);
             this.body.addChild(inner);
         }
         for (int i = 0; i < TENTACLES.length; ++i) {
             ModelRenderer tentacle = new ModelRenderer(this, 0, 0);
-            tentacle.addBox(-1, 0, -1, 2, (int) TENTACLES[i][2], 2);
+            tentacle.addBox(-1, 0, -1, 2, (int) TENTACLES[i][2], 2, grow);
             tentacle.setRotationPoint(TENTACLES[i][0], 7, TENTACLES[i][1]);
             this.body.addChild(tentacle);
             this.tentacles[i] = tentacle;

@@ -31,6 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.marrybye.retromcrenewed.common.entity.ISprintingMount;
 import com.marrybye.retromcrenewed.common.item.IFreeUse;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
@@ -445,7 +446,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
             boolean movingFastOnGround = this.movementInput.moveForward >= 0.8F || sidewaysSprinting;
             boolean shouldStop = isNotMoving || this.isCollidedHorizontally
                 || this.aqua$isSlowedByItem()
-                || this.isRiding()
+                || this.isRiding() && !(this.ridingEntity instanceof ISprintingMount)
                 || this.isPotionActive(Potion.blindness)
                 || (this.onGround && (!movingFastOnGround || this.movementInput.sneak));
             // don't stop sprint flying when breaching water surface

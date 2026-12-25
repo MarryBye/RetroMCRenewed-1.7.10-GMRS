@@ -39,17 +39,18 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `variants` | Sawmill recipes, all shapes and patterns for every stone and wood, also for those of other mods |
 | `nature` | Bamboo, cherry groves, new flowers and plants, amethyst geodes, spyglass, leaf litter, falling leaves, light and barrier blocks, candles, scaffolding |
 | `redstone` | Observers, targets, crafters, slime blocks and the pistons that move with them |
-| `storage` | Shelves, chiseled bookshelves, decorated pots with their sherds |
-| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern, quiver, and everything made for Baubles |
+| `storage` | Shelves, chiseled bookshelves, decorated pots |
+| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and bundles, quiver, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
-| `animals` | Rabbits, bees with their nests, hives and honey, mutton |
+| `animals` | Rabbits, bees with their nests, hives and honey, camels, mutton, the leashes of 26.4 |
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
+| `chests` | Chests that become larger at the smithing table: copper, gold, iron, diamond and netherite with 36 to 70 slots, twice as many in pairs |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `signs` | Signs with text on both sides that can be edited later, with styles, any colour, gradients, dyes, glow and wax; hanging signs of all woods, also of other mods |
 | `spears` | Spears of seven materials: stabs, charges with the speed of the player or the horse, the enchantment Lunge; zombies and piglins with spears |
 | `trims` | Armour trims with the templates of 26.4 and where they are found |
-| `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |
+| `village` | Modern trading, levels, reputation, villages, raids and illagers, wandering traders, mansions, outposts, crossbows, totems |
 | `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |

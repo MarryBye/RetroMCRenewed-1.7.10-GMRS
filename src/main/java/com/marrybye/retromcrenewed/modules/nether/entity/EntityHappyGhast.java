@@ -18,6 +18,7 @@ import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
@@ -25,6 +26,9 @@ import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
+import com.marrybye.retromcrenewed.common.leash.FourLeashes;
+import com.marrybye.retromcrenewed.common.leash.ILeashable;
+import com.marrybye.retromcrenewed.common.leash.Leashes;
 import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingBaseAccessor;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
@@ -32,13 +36,13 @@ import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 
 /**
  * HappyGhast of 26.4: the adult carries four players in its harness and can be stood on, the ghastling follows whoever
- * is near. As with all mounts of 1.7.10 the server moves it. It cannot pull boats on leashes, 1.7.10 has only those of
- * mobs.
+ * is near. As with all mounts of 1.7.10 the server moves it.
  */
-public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle {
+public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILeashable {
 
     private static final int DATA_HARNESS = 16;
     private static final int DATA_STILL = 17;
+    private static final int DATA_HOLDS_LEASH = 18;
     private static final int SEATS = 4;
     private static final float BABY_SCALE = 0.2375F;
     private static final double FLYING_SPEED = 0.05D;
@@ -54,6 +58,10 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle {
     private static final double TEMPT_RANGE = 16;
 
     private final EntitySeat[] seats = new EntitySeat[SEATS];
+    private static final FourLeashes LEASHES = new FourLeashes(-0.03125D, 0.4375D, 0.46875D, 0.03125D);
+    private static final int HOLDING_TICKS = 5;
+
+    private int holdingTicks;
     private int stillTicks;
     private int passengers;
 
@@ -86,6 +94,7 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle {
         super.entityInit();
         this.dataWatcher.addObject(DATA_HARNESS, (byte) 0);
         this.dataWatcher.addObject(DATA_STILL, (byte) 0);
+        this.dataWatcher.addObject(DATA_HOLDS_LEASH, (byte) 0);
     }
 
     @Override
@@ -252,8 +261,9 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle {
     }
 
     @Override
-    public void dismount(EntityLivingBase rider) {
+    public boolean dismount(EntityLivingBase rider) {
         rider.setPositionAndUpdate(this.posX, this.boundingBox.maxY + 0.1D, this.posZ);
+        return true;
     }
 
     /** Whoever sits in front flies it. */
@@ -335,6 +345,8 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle {
         super.onUpdate();
         if (!this.worldObj.isRemote) {
             this.tickPassengers();
+            if (this.holdingTicks > 0) --this.holdingTicks;
+            this.dataWatcher.updateObject(DATA_HOLDS_LEASH, (byte) (this.holdingTicks > 0 ? 1 : 0));
             if (this.stillTicks > 0 && this.ticksExisted > GRACE_TICKS) --this.stillTicks;
             if (!this.isChild() && this.isPlayerAbove()) this.stillTicks = STILL_TICKS;
             this.dataWatcher.updateObject(DATA_STILL, (byte) (this.stillTicks > 0 && !this.isChild() ? 1 : 0));
@@ -644,31 +656,45 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle {
         return false;
     }
 
-    /**
-     * The leash pulls from 10 blocks on and tears after 16, instead of 6 and 10, and only gently: nothing slows it down
-     * in the air.
-     */
     @Override
-    protected void updateLeashedState() {
-        double x = this.motionX;
-        double y = this.motionY;
-        double z = this.motionZ;
-        this.leashing = true;
-        super.updateLeashedState();
-        this.leashing = false;
-        this.getNavigator()
-            .clearPathEntity();
-        this.motionX = x + (this.motionX - x) * 0.1D;
-        this.motionY = y + (this.motionY - y) * 0.1D;
-        this.motionZ = z + (this.motionZ - z) * 0.1D;
+    public double getElasticDistance() {
+        return 10;
     }
 
-    private boolean leashing;
+    @Override
+    public double getSnapDistance() {
+        return 16;
+    }
 
     @Override
-    public float getDistanceToEntity(Entity entity) {
-        float distance = super.getDistanceToEntity(entity);
-        return this.leashing ? distance * 10 / 16 : distance;
+    public boolean staysNearHolder() {
+        return false;
+    }
+
+    /** It does not fly on against the leash. */
+    @Override
+    public void onLeashPull() {
+        this.hasTarget = false;
+    }
+
+    @Override
+    public void onHolding(Entity leashed) {
+        if (Leashes.getFourLeashes(leashed) != null) this.holdingTicks = HOLDING_TICKS;
+    }
+
+    /** Whether the ropes are out that carry a boat or a horse. */
+    public boolean holdsLeash() {
+        return this.dataWatcher.getWatchableObjectByte(DATA_HOLDS_LEASH) != 0;
+    }
+
+    @Override
+    public Vec3 getLeashOffset(float partialTicks) {
+        return Vec3.createVectorHelper(0, 0, 0);
+    }
+
+    @Override
+    public FourLeashes getFourLeashesAsHolder() {
+        return LEASHES;
     }
 
     @Override

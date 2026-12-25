@@ -17,8 +17,6 @@ public abstract class EntityLivingBaseMixin {
     @Inject(method = "dismountEntity", at = @At("HEAD"), cancellable = true)
     private void common$dismount(Entity vehicle, CallbackInfo ci) {
         if (vehicle instanceof EntitySeat seat) vehicle = seat.getVehicle();
-        if (!(vehicle instanceof ISeatVehicle seats)) return;
-        seats.dismount((EntityLivingBase) (Object) this);
-        ci.cancel();
+        if (vehicle instanceof ISeatVehicle seats && seats.dismount((EntityLivingBase) (Object) this)) ci.cancel();
     }
 }

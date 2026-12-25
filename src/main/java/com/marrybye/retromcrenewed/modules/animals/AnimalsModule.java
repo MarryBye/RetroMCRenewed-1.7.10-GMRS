@@ -10,10 +10,12 @@ import net.minecraft.world.biome.BiomeGenSnow;
 import net.minecraft.world.biome.BiomeGenTaiga;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.leash.Leashes;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityBee;
+import com.marrybye.retromcrenewed.modules.animals.entity.EntityCamel;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
 import com.marrybye.retromcrenewed.modules.animals.world.BeeNests;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSweetBerryBush;
@@ -43,7 +45,10 @@ public class AnimalsModule extends Module {
         AnimalItems.init();
         ModEntityRegistry.registerMob(EntityRabbit.class, "rabbit");
         ModEntityRegistry.registerMob(EntityBee.class, "bee");
+        ModEntityRegistry.registerMob(EntityCamel.class, "camel");
         MinecraftForge.EVENT_BUS.register(new AnimalEvents());
+        Leashes.setEnabled(AnimalsConfig.modernLeashes);
+        MinecraftForge.EVENT_BUS.register(new LeashEvents());
     }
 
     @Override
@@ -58,6 +63,14 @@ public class AnimalsModule extends Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         if (AnimalsConfig.spawnRabbits) addRabbits();
+        if (AnimalsConfig.spawnCamels) EntityRegistry.addSpawn(
+            EntityCamel.class,
+            1,
+            1,
+            1,
+            EnumCreatureType.creature,
+            BiomeGenBase.desert,
+            BiomeGenBase.desertHills);
     }
 
     /** The weights and group sizes of the biome files of 26.4. */
