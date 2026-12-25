@@ -39,8 +39,8 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
             + "sulfur_bricks chiseled_sulfur polished_cinnabar cinnabar_bricks chiseled_cinnabar packed_ice_bricks "
             + "chiseled_packed_ice scorched_stone_bricks chiseled_scorched_stone cobbled_deepslate polished_deepslate "
             + "deepslate_bricks cracked_deepslate_bricks deepslate_tiles cracked_deepslate_tiles chiseled_deepslate "
-            + "polished_tuff tuff_bricks chiseled_tuff chiseled_tuff_bricks polished_calcite polished_calcite_bricks")
-                .split(" "));
+            + "polished_tuff tuff_bricks chiseled_tuff chiseled_tuff_bricks polished_calcite polished_calcite_bricks "
+            + "raw_iron_block raw_copper_block raw_gold_block").split(" "));
     private static final BlockCubes[] BLOCKS = new BlockCubes[(NUMBERS.size() + PER_BLOCK - 1) / PER_BLOCK];
 
     public static boolean has(String name) {

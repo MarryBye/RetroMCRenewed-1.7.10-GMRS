@@ -31,5 +31,6 @@ public class OresModule extends Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         Ores.postInit();
+        if (Ores.itemChunk != null) RawBlocks.addRecipes();
     }
 }

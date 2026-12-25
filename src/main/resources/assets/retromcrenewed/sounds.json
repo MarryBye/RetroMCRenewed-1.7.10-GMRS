@@ -10959,5 +10959,53 @@
         "pitch": 1.05
       }
     ]
+  },
+  "block.slime_block.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:mob/slime/big1",
+      "retromcrenewed:mob/slime/big2",
+      "retromcrenewed:mob/slime/big3",
+      "retromcrenewed:mob/slime/big4"
+    ]
+  },
+  "block.slime_block.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:mob/slime/small1",
+      "retromcrenewed:mob/slime/small2",
+      "retromcrenewed:mob/slime/small3",
+      "retromcrenewed:mob/slime/small4",
+      "retromcrenewed:mob/slime/small5"
+    ]
+  },
+  "block.slime_block.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:mob/slime/small1",
+      "retromcrenewed:mob/slime/small2",
+      "retromcrenewed:mob/slime/small3",
+      "retromcrenewed:mob/slime/small4",
+      "retromcrenewed:mob/slime/small5"
+    ]
+  },
+  "block.slime_block.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:mob/slime/big1",
+      "retromcrenewed:mob/slime/big2",
+      "retromcrenewed:mob/slime/big3",
+      "retromcrenewed:mob/slime/big4"
+    ]
+  },
+  "block.slime_block.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:mob/slime/small1",
+      "retromcrenewed:mob/slime/small2",
+      "retromcrenewed:mob/slime/small3",
+      "retromcrenewed:mob/slime/small4",
+      "retromcrenewed:mob/slime/small5"
+    ]
   }
 }

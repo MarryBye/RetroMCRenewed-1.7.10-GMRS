@@ -86,6 +86,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
 | `accessories` | `building`, `nature`, `potions` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
+| `redstone` | `animals`, `building`, `waterlogging`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
 | `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `animals`, `village`, `nether` |
 | `boats` | `waterlogging` |

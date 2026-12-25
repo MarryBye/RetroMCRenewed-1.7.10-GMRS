@@ -17,7 +17,8 @@ public final class EarlyMixins {
     private static final List<MixinSet> SETS = Arrays.asList(
         new MixinSet(
             "common",
-            "AnvilChunkLoaderMixin ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
+            "AnvilChunkLoaderMixin ClickActionAccessor EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
+                + "EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
                 + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
@@ -67,6 +68,7 @@ public final class EarlyMixins {
         new MixinSet("accessories", "ContainerPlayerMixin InventoryPlayerMixin NetHandlerPlayServerMixin"),
         new MixinSet("accessories.client", "GuiContainerCreativeMixin GuiContainerMixin RenderPlayerMixin")
             .clientOnly(),
+        new MixinSet("redstone", "BlockPistonBaseAccessor BlockPistonBaseMixin TileEntityPistonMixin WorldMixin"),
         new MixinSet("copper", "EntityLightningBoltMixin TileEntityChestMixin WorldServerMixin"),
         new MixinSet(
             "depths",
@@ -88,7 +90,7 @@ public final class EarlyMixins {
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),
         new MixinSet(
             "building",
-            "EntityMixin ItemHoeMixin MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
+            "EntityFallingBlockMixin EntityMixin ItemHoeMixin MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
                 + "MixinPathFinder MixinVillage MixinVillageCollection WorldMixin"),
         new MixinSet("building.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet("workstations", "MixinItemMap"),

@@ -30,6 +30,7 @@ import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
 import com.marrybye.retromcrenewed.modules.potions.PotionsModule;
+import com.marrybye.retromcrenewed.modules.redstone.RedstoneModule;
 import com.marrybye.retromcrenewed.modules.signs.SignsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
@@ -68,6 +69,7 @@ public class ModuleManager {
         add(building());
         add(animals());
         add(tweaks());
+        add(redstone());
         add(copper());
         add(combat());
         add(spears());
@@ -217,6 +219,10 @@ public class ModuleManager {
 
     protected Module animals() {
         return new AnimalsModule();
+    }
+
+    protected Module redstone() {
+        return new RedstoneModule();
     }
 
     protected Module copper() {

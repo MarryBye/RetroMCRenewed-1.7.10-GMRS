@@ -29,6 +29,8 @@ import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.modules.building.block.BlockBeetroots;
 import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
+import com.marrybye.retromcrenewed.modules.building.block.BlockConcrete;
+import com.marrybye.retromcrenewed.modules.building.block.BlockConcretePowder;
 import com.marrybye.retromcrenewed.modules.building.block.BlockDirtPath;
 import com.marrybye.retromcrenewed.modules.building.block.BlockGlazedTerracotta;
 import com.marrybye.retromcrenewed.modules.building.block.BlockIronTrapdoor;
@@ -181,6 +183,8 @@ public final class ModernBlocks {
                 if (meta > 0) MergedBlocks.add(block.getVariantName(meta), block, meta, 3);
             }
         }
+        registerColored("concrete", new BlockConcrete(), ItemBlockVariants.class);
+        registerColored("concrete_powder", new BlockConcretePowder(), BlockConcretePowder.ItemPowder.class);
         register("dirt_path", new BlockDirtPath());
         // Blocks of the ocean that villages use as well.
         OWN.put("blue_ice", new Variant(OceanBlocks.blueIce, 0));
@@ -194,6 +198,15 @@ public final class ModernBlocks {
         MinecraftForge.EVENT_BUS.register(new ModernToolHandler());
         MinecraftForge.EVENT_BUS.register(new BouncyBeds());
         BuildingModule.LOG.debug("Registered {} blocks of newer versions", OWN.size());
+    }
+
+    /** A block whose metadata is the colour. */
+    private static void registerColored(String name, Block block, Class<? extends ItemBlock> item) {
+        GameRegistry.registerBlock(block, item, name);
+        for (int color = 0; color < COLORS.length; color++) {
+            addVariant(COLORS[color] + "_" + name, block, color);
+            MergedBlocks.add(COLORS[color] + "_" + name, block, color, 0);
+        }
     }
 
     private static void registerBeds() {

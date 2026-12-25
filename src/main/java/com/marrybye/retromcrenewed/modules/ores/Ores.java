@@ -80,6 +80,7 @@ public final class Ores {
 
         itemChunk = new ItemChunk();
         GameRegistry.registerItem(itemChunk, "oreChunk");
+        RawBlocks.init();
         pages = HostRock.initPages();
     }
 

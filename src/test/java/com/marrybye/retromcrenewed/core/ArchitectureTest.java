@@ -70,6 +70,7 @@ public class ArchitectureTest {
         allow("building", "ocean", "workstations");
         allow("animals", "potions", "building", "caves", "wetlands");
         allow("tweaks");
+        allow("redstone", "animals", "building", "waterlogging", "workstations");
         allow("copper", "animals", "building", "materials", "tweaks", "workstations");
         allow("combat", "banners");
         allow("spears", "combat", "materials", "movement", "workstations");

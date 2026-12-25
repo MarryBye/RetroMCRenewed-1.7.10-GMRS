@@ -9,8 +9,10 @@ import net.minecraft.item.crafting.ShapedRecipes;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -59,6 +61,22 @@ final class ModernRecipes {
             smelt(
                 new ItemStack(Blocks.stained_hardened_clay, 1, color),
                 ModernBlocks.COLORS[color] + "_glazed_terracotta");
+        }
+        for (int color = 0; color < DyeColors.COUNT; color++) {
+            ItemStack powder = ModernBlocks.getStack(DyeColors.getName(color) + "_concrete_powder", 8);
+            ItemStack sand = new ItemStack(Blocks.sand);
+            GameRegistry.addRecipe(
+                new ShapelessOreRecipe(
+                    powder,
+                    DyeColors.getOre(color),
+                    sand,
+                    sand,
+                    sand,
+                    sand,
+                    Blocks.gravel,
+                    Blocks.gravel,
+                    Blocks.gravel,
+                    Blocks.gravel));
         }
         GameRegistry.addRecipe(new RecipeDyeBed());
         addOthers();

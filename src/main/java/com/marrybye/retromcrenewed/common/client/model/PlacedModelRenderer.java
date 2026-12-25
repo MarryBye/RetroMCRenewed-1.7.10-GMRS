@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.common.client.model;
 
 import net.minecraft.block.Block;
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.IIcon;
@@ -52,6 +53,8 @@ public class PlacedModelRenderer implements ISimpleBlockRenderingHandler {
         double left = x + model.getOffsetX(x, z);
         double front = z + model.getOffsetZ(x, z);
         int brightness = block.getMixedBrightnessForBlock(world, x, y, z);
+        boolean smooth = Minecraft.isAmbientOcclusionEnabled() && block.getLightValue() == 0;
+        SmoothLight[] sides = smooth ? new SmoothLight[6] : null;
         boolean rendered = false;
         for (PlacedModels.Quad quad : quads) {
             int light = brightness;
@@ -64,9 +67,16 @@ public class PlacedModelRenderer implements ISimpleBlockRenderingHandler {
                     .isOpaqueCube()) continue;
                 light = block.getMixedBrightnessForBlock(world, nx, ny, nz);
             }
+            int tint = quad.tint < 0 ? 0xFFFFFF : model.getTint(world, x, y, z, quad.tint);
+            if (smooth && quad.cull >= 0 && quad.emission == 0) {
+                if (sides[quad.cull] == null)
+                    sides[quad.cull] = new SmoothLight(world, block, x, y, z, ForgeDirection.getOrientation(quad.cull));
+                drawSmooth(tessellator, quad, left, y, front, renderer.overrideBlockTexture, sides[quad.cull], tint);
+                rendered = true;
+                continue;
+            }
             if (quad.emission > 0) light = light & 0xFF0000 | Math.max(light & 255, quad.emission << 4);
             tessellator.setBrightness(light);
-            int tint = quad.tint < 0 ? 0xFFFFFF : model.getTint(world, x, y, z, quad.tint);
             tessellator.setColorOpaque_F(
                 quad.shade * (tint >> 16 & 255) / 255,
                 quad.shade * (tint >> 8 & 255) / 255,
@@ -75,6 +85,22 @@ public class PlacedModelRenderer implements ISimpleBlockRenderingHandler {
             rendered = true;
         }
         return rendered;
+    }
+
+    private static void drawSmooth(Tessellator tessellator, PlacedModels.Quad quad, double x, double y, double z,
+        IIcon override, SmoothLight side, int tint) {
+        IIcon icon = override != null ? override : quad.icon;
+        for (int i = 0; i < 4; i++) {
+            float shade = quad.shade * side.getShade(quad.x[i], quad.y[i], quad.z[i]) / 255;
+            tessellator.setBrightness(side.getLight(quad.x[i], quad.y[i], quad.z[i]));
+            tessellator.setColorOpaque_F(shade * (tint >> 16 & 255), shade * (tint >> 8 & 255), shade * (tint & 255));
+            tessellator.addVertexWithUV(
+                x + quad.x[i],
+                y + quad.y[i],
+                z + quad.z[i],
+                icon.getInterpolatedU(quad.u[i]),
+                icon.getInterpolatedV(quad.v[i]));
+        }
     }
 
     private static void draw(Tessellator tessellator, PlacedModels.Quad quad, double x, double y, double z,
