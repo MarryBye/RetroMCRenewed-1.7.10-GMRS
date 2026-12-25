@@ -30,7 +30,7 @@ public class RecipeDyeShulkerBox implements IRecipe {
         }
         if (box == null || color < 0) return null;
         ItemStack result = ItemShulkerBox.recolor(box, color);
-        return result.getItem() == box.getItem() ? null : result;
+        return result.getItemDamage() == box.getItemDamage() ? null : result;
     }
 
     @Override

@@ -6,6 +6,7 @@ import java.util.function.Consumer;
 import net.minecraft.block.Block;
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.brigadier.StringReader;
 import com.marrybye.retromcrenewed.common.brigadier.context.CommandContext;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxException;
@@ -15,6 +16,7 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExc
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.SimpleCommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
 import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
@@ -80,15 +82,21 @@ public final class BlockParser {
 
     @SuppressWarnings("unchecked")
     private void parse() throws CommandSyntaxException {
-        this.suggestions = builder -> Suggest.ids(Block.blockRegistry.getKeys(), builder);
+        this.suggestions = builder -> {
+            Suggest.ids(MergedBlocks.getNames(true), builder);
+            Suggest.ids(Block.blockRegistry.getKeys(), builder);
+        };
         int start = this.reader.getCursor();
         String id = Ids.read(this.reader);
         String name = Ids.withNamespace(id);
-        if (!Block.blockRegistry.containsKey(name)) {
+        String prefix = RetroMCRenewed.MODID + ":";
+        MergedBlocks.Target merged = name.startsWith(prefix) ? MergedBlocks.findBlock(name.substring(prefix.length()))
+            : null;
+        if (merged == null && !Block.blockRegistry.containsKey(name)) {
             this.reader.setCursor(start);
             throw ERROR_UNKNOWN.createWithContext(this.reader, name);
         }
-        this.block = (Block) Block.blockRegistry.getObject(name);
+        this.block = merged != null ? merged.block : (Block) Block.blockRegistry.getObject(name);
         this.suggestions = builder -> {
             suggestSymbol(builder, "[");
             suggestNbt(builder);
@@ -103,6 +111,16 @@ public final class BlockParser {
             this.tag = this.openNbt.readCompound();
             this.openNbt = null;
         }
+        if (merged != null) applyMerged(merged);
+    }
+
+    /** A block that shares its id with others is the metadata or the tile entity as well. */
+    private void applyMerged(MergedBlocks.Target merged) {
+        int given = Math.max(this.metadata, 0);
+        this.metadata = merged.getMeta(given);
+        if (merged.getTile() == null) return;
+        if (this.tag == null) this.tag = new NBTTagCompound();
+        merged.write(this.tag, given);
     }
 
     private void readProperties(String name) throws CommandSyntaxException {

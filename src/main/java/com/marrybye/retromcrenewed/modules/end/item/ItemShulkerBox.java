@@ -34,7 +34,19 @@ public class ItemShulkerBox extends ItemBlock {
     public ItemShulkerBox(Block block) {
         super(block);
         this.setMaxStackSize(1);
+        this.setHasSubtypes(true);
         BlockDispenser.dispenseBehaviorRegistry.putObject(this, new Dispense());
+    }
+
+    /** The metadata is the side of the lid, which {@code onBlockPlaced} finds. */
+    @Override
+    public int getMetadata(int damage) {
+        return 0;
+    }
+
+    @Override
+    public String getUnlocalizedName(ItemStack stack) {
+        return "tile.retromcrenewed." + BlockShulkerBox.getName(stack.getItemDamage());
     }
 
     public static NBTTagList getContents(ItemStack stack) {
@@ -111,7 +123,7 @@ public class ItemShulkerBox extends ItemBlock {
         int water = world.getBlockMetadata(x, y, z);
         if (world.isRemote || world.getBlock(x, y, z) != Blocks.cauldron
             || water == 0
-            || ((BlockShulkerBox) this.field_150939_a).getColor() == BlockShulkerBox.NO_COLOR) return false;
+            || BlockShulkerBox.getColor(stack) == BlockShulkerBox.NO_COLOR) return false;
         ItemStack washed = recolor(stack, BlockShulkerBox.NO_COLOR);
         player.inventory.setInventorySlotContents(player.inventory.currentItem, washed);
         Blocks.cauldron.func_150024_a(world, x, y, z, water - 1);
@@ -120,7 +132,7 @@ public class ItemShulkerBox extends ItemBlock {
     }
 
     public static ItemStack recolor(ItemStack stack, int color) {
-        ItemStack result = new ItemStack(EndBlocks.getShulkerBox(color));
+        ItemStack result = EndBlocks.getShulkerBox(color);
         if (stack.hasTagCompound()) result.setTagCompound(
             (NBTTagCompound) stack.getTagCompound()
                 .copy());

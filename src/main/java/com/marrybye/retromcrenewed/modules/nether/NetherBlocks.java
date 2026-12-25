@@ -10,6 +10,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
@@ -19,7 +20,6 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
 import com.marrybye.retromcrenewed.modules.building.block.BlockChain;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
-import com.marrybye.retromcrenewed.modules.building.block.BlockPlainWall;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockCryingObsidian;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockGildedBlackstone;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockLodestone;
@@ -117,30 +117,36 @@ public final class NetherBlocks {
         blackstone = add(stone("blackstone", 1.5F, 6).textures("blackstone_top", "blackstone", "blackstone_top"));
         BuildingParts.addStone("blackstone", full(blackstone));
         gildedBlackstone = add(new BlockGildedBlackstone());
-        BuildingParts.addStone("polished_blackstone", full(add(stone("polished_blackstone", 2, 6))));
-        BuildingParts.addStone("polished_blackstone_brick", full(add(stone("polished_blackstone_bricks", 1.5F, 6))));
-        add(stone("cracked_polished_blackstone_bricks", 1.5F, 6));
-        add(stone("chiseled_polished_blackstone", 1.5F, 6));
+        BuildingParts.addStone("polished_blackstone", cube("polished_blackstone", 2, 6, Block.soundTypeStone));
+        BuildingParts
+            .addStone("polished_blackstone_brick", cube("polished_blackstone_bricks", 1.5F, 6, Block.soundTypeStone));
+        cube("cracked_polished_blackstone_bricks", 1.5F, 6, Block.soundTypeStone);
+        cube("chiseled_polished_blackstone", 1.5F, 6, Block.soundTypeStone);
         register("polished_blackstone_button", new BlockPolishedButton());
         register("polished_blackstone_pressure_plate", new BlockPolishedPlate());
 
-        basalt = pillar("basalt");
-        pillar("polished_basalt");
+        basalt = ModernBlocks.registerPillar(
+            new BlockPillar(
+                Material.rock,
+                1.25F,
+                4.2F,
+                "pickaxe",
+                new ModernSound("basalt"),
+                new String[] { "basalt", "basalt_side", "basalt_top" },
+                new String[] { "polished_basalt", "polished_basalt_side", "polished_basalt_top" }));
         smoothBasalt = add(stone("smooth_basalt", 1.25F, 4.2F).sound("basalt"));
 
-        BuildingParts.addStone("red_nether_brick", full(add(stone("red_nether_bricks", 2, 6).sound("nether_bricks"))));
-        add(stone("chiseled_nether_bricks", 2, 6).sound("nether_bricks"));
-        add(stone("cracked_nether_bricks", 2, 6).sound("nether_bricks"));
-        ModernBlocks.register("nether_brick_wall", new BlockPlainWall("nether_brick_wall", full(Blocks.nether_brick)));
+        ModernSound bricks = new ModernSound("nether_bricks");
+        BuildingParts.addStone("red_nether_brick", cube("red_nether_bricks", 2, 6, bricks));
+        cube("chiseled_nether_bricks", 2, 6, bricks);
+        cube("cracked_nether_bricks", 2, 6, bricks);
+        BuildingParts.addWall("nether_brick", full(Blocks.nether_brick));
 
-        add(stone("quartz_bricks", 0.8F, 0.8F));
-        Block smooth = add(
-            stone("smooth_quartz", 2, 6).textures(
-                "minecraft:quartz_block_bottom",
-                "minecraft:quartz_block_bottom",
-                "minecraft:quartz_block_bottom"));
-        BuildingParts.addStairs("smooth_quartz", full(smooth));
-        BuildingParts.addSlab("smooth_quartz", full(smooth));
+        cube("quartz_bricks", 0.8F, 0.8F, Block.soundTypeStone);
+        ModernBlocks.Variant smooth = ModernBlocks
+            .addCube(BlockCubes.add("smooth_quartz", 2, 6, Block.soundTypeStone, "quartz_block_bottom"));
+        BuildingParts.addStairs("smooth_quartz", smooth);
+        BuildingParts.addSlab("smooth_quartz", smooth);
     }
 
     private static void addPlants() {
@@ -196,18 +202,8 @@ public final class NetherBlocks {
         return new BlockNetherVines[] { tip, body };
     }
 
-    private static Block pillar(String name) {
-        return register(
-            name,
-            new BlockPillar(
-                name,
-                Material.rock,
-                name + "_side",
-                name + "_top",
-                1.25F,
-                4.2F,
-                "pickaxe",
-                new ModernSound("basalt")));
+    private static ModernBlocks.Variant cube(String name, float hardness, float resistance, Block.SoundType sound) {
+        return ModernBlocks.addCube(BlockCubes.add(name, hardness, resistance, sound));
     }
 
     private static BlockNether stone(String name, float hardness, float resistance) {

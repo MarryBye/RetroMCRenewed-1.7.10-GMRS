@@ -20,6 +20,7 @@ import net.minecraftforge.event.entity.player.UseHoeEvent;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.IGrowingTip;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
+import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -131,6 +132,10 @@ public class ModernToolHandler {
 
     private static ModernBlocks.Variant getStripped(Block block, int meta) {
         if (STRIPPED.containsKey(block)) return new ModernBlocks.Variant(STRIPPED.get(block), meta);
+        if (block instanceof BlockPillar pillar) {
+            int stripped = pillar.getStripped(meta);
+            return stripped < 0 ? null : new ModernBlocks.Variant(block, stripped);
+        }
         String kind;
         int wood;
         int axis = meta & AXIS;

@@ -6,15 +6,16 @@ import net.minecraft.block.BlockFence;
 import net.minecraft.block.BlockFenceGate;
 import net.minecraft.block.BlockTrapDoor;
 import net.minecraft.block.BlockWall;
-import net.minecraft.block.material.MapColor;
 import net.minecraft.block.material.Material;
 import net.minecraft.init.Blocks;
+
+import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 
 /** 1.7.10 compares doors, gates and trapdoors with its own oak ones. This makes those of other woods equal to them. */
 public final class WoodenBlocks {
 
     /** Crimson and warped wood neither burns nor is it fuel. */
-    public static final Material NETHER_WOOD = new Material(MapColor.netherrackColor);
+    public static final Material NETHER_WOOD = ShapeKind.FIREPROOF_WOOD.material;
 
     private WoodenBlocks() {}
 

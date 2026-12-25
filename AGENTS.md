@@ -19,12 +19,20 @@ comment when they differ.
 3. **Never rename what is saved in worlds**: block, item and entity names, tile entity ids (`vtb_*`,
    `snowfall.snow_cover`, `oceansandcaves:potent_sulfur`, ...), NBT keys, structure ids and the names of world data. Old
    prefixes in them are intended. If a rename is unavoidable, extend `core/LegacyIds`.
-4. **No client classes in common code.** A dedicated server crashes when it loads one.
-5. There is no integration with Et Futurum Requiem and Neorism for now. Do not add one without being asked.
-6. `docs/` is reference material for ports. `docs/legacy-mods/` (clones of the old mods) and `ref/` (Mojang jars) are not
+4. **Save block ids.** The game has 4096 of them for all mods, and it has to run without mods that raise the limit. A new
+   block that only looks different never gets an id of its own:
+   - stairs, slabs, walls, fences, gates, doors, trapdoors, buttons, plates and signs are a `ShapeMaterial`;
+   - decorative full stones are `BlockCubes`, pillars are variants of one `BlockPillar`;
+   - other families use the metadata, or a tile entity if that is not enough (beds, shulker boxes).
+
+   An own id is for blocks that do something, or that world generation compares by identity. Whoever merges blocks that
+   exist in worlds adds the old names to `MergedBlocks`.
+5. **No client classes in common code.** A dedicated server crashes when it loads one.
+6. There is no integration with Et Futurum Requiem and Neorism for now. Do not add one without being asked.
+7. `docs/` is reference material for ports. `docs/legacy-mods/` (clones of the old mods) and `ref/` (Mojang jars) are not
    committed.
 
-`ArchitectureTest`, `ServerSideTest` and `MixinListsTest` check 1, 2, 4 and the mixin lists. `ServerSideTest` finds calls of
+`ArchitectureTest`, `ServerSideTest` and `MixinListsTest` check 1, 2, 5 and the mixin lists. `ServerSideTest` finds calls of
 methods that Minecraft marks as client only, which compile and work in single player but fail on a dedicated server.
 
 ## Commands
@@ -102,6 +110,12 @@ Look here before writing something new. If two modules need the same thing, it m
 
 | Task | Use |
 | --- | --- |
+| Stairs, slab, wall, fence, door, sign... of any material | `shape.ShapeMaterials`, `shape.ShapeMaterial.add`; in recipes and structures `ModernBlocks.find` |
+| Bricks, tiles and other patterns of a material | `shape.ShapePattern`, painted by `client.shape.ShapeTexture` |
+| Decorative full block | `block.BlockCubes` |
+| Old name of a block that shares its id now | `registry.MergedBlocks`, used by old worlds and commands |
+| Sound that depends on the place, or splinters | `shape.IPlacedSound`, `block.IPlacedLook` |
+| Tile entity of a block that is already gone, for its drops | `block.BrokenTiles` |
 | Pose of a player or another biped | `client.animation.BipedAnimation`, registered in `BipedAnimations` with an `Order` |
 | Another texture over a mob: clothes, patterns, glowing eyes | `client.render.layer.TextureLayer` and `TextureLayers` |
 | Second skin layer of one body part | `client.render.layer.OverlayPart` |

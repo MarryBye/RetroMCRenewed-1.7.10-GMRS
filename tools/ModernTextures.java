@@ -530,6 +530,7 @@ public class ModernTextures {
         write(assets, "entity/shulker/spark", read("entity/shulker/spark"));
         copper(assets);
         nature(assets);
+        shapePatterns(assets);
         for (String item : ("rabbit cooked_rabbit rabbit_stew rabbit_foot rabbit_hide mutton cooked_mutton honeycomb "
             + "honey_bottle").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
@@ -940,6 +941,15 @@ public class ModernTextures {
         try (InputStream in = modern.getInputStream(meta)) {
             String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
             if (text.contains("\"animation\"")) Files.writeString(folder.resolve(name + ".png.mcmeta"), text);
+        }
+    }
+
+    /** What {@code ShapePattern} paints in the colours of other materials. */
+    private static void shapePatterns(Path assets) throws IOException {
+        for (String block : ("stone_bricks cracked_stone_bricks chiseled_stone_bricks polished_andesite smooth_stone "
+            + "deepslate_tiles cobblestone bamboo_mosaic chiseled_bookshelf_top chiseled_bookshelf_side "
+            + "dark_oak_trapdoor chiseled_tuff").split(" ")) {
+            write(assets, "blocks/shape_pattern/" + block, read("block/" + block));
         }
     }
 

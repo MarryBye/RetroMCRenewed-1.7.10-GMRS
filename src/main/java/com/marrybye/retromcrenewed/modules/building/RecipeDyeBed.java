@@ -2,7 +2,6 @@ package com.marrybye.retromcrenewed.modules.building;
 
 import net.minecraft.init.Items;
 import net.minecraft.inventory.InventoryCrafting;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.World;
@@ -20,7 +19,7 @@ public class RecipeDyeBed implements IRecipe {
 
     @Override
     public ItemStack getCraftingResult(InventoryCrafting grid) {
-        Item bed = null;
+        ItemStack bed = null;
         int color = -1;
         for (int i = 0; i < grid.getSizeInventory(); ++i) {
             ItemStack stack = grid.getStackInSlot(i);
@@ -28,7 +27,7 @@ public class RecipeDyeBed implements IRecipe {
                 continue;
             }
             if (bed == null && (stack.getItem() == Items.bed || stack.getItem() instanceof ItemModernBed)) {
-                bed = stack.getItem();
+                bed = stack;
             } else if (color < 0 && DyeColors.ofDye(stack) >= 0) {
                 color = DyeColors.ofDye(stack);
             } else {
@@ -38,9 +37,9 @@ public class RecipeDyeBed implements IRecipe {
         if (bed == null || color < 0) {
             return null;
         }
-        String name = ModernBlocks.COLORS[color] + "_bed";
-        Item result = "red_bed".equals(name) ? Items.bed : ModernBlocks.getItem(name);
-        return result != null && result != bed ? new ItemStack(result) : null;
+        ItemStack result = color == ModernBlocks.RED ? new ItemStack(Items.bed)
+            : ModernBlocks.getStack(ModernBlocks.COLORS[color] + "_bed", 1);
+        return result == null || result.isItemEqual(bed) ? null : result;
     }
 
     @Override

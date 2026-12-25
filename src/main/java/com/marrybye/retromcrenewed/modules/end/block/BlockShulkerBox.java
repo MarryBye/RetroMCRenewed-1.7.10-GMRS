@@ -13,15 +13,19 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
+import net.minecraft.util.IIcon;
 import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.IPlacedLook;
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.end.EndGuis;
 import com.marrybye.retromcrenewed.modules.end.ShulkerShape;
 import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
@@ -31,30 +35,38 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** ShulkerBoxBlock of 26.4: a chest that keeps its content when it is broken. The metadata is the side of the lid. */
-public class BlockShulkerBox extends BlockContainer {
+public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
 
     public static final int NO_COLOR = -1;
     /** Every tool and the hand get it, but only pickaxes are fast. */
     private static final Material SHELL = new Material(MapColor.purpleColor);
 
-    private final int color;
-    private final String name;
+    @SideOnly(Side.CLIENT)
+    private IIcon[] icons;
 
-    public BlockShulkerBox(String name, int color) {
+    public BlockShulkerBox() {
         super(SHELL);
-        this.name = name;
-        this.color = color;
         this.setHardness(2);
         this.setStepSound(soundTypeStone);
         this.setLightOpacity(1);
         this.setHarvestLevel("pickaxe", 0);
-        this.setBlockName("retromcrenewed." + name);
+        this.setBlockName("retromcrenewed.shulker_box");
         this.setCreativeTab(CreativeTabs.tabDecorations);
     }
 
     /** The colour of wool or {@link #NO_COLOR}. */
-    public int getColor() {
-        return this.color;
+    public static int getColor(ItemStack stack) {
+        return stack.getItemDamage() - 1;
+    }
+
+    private static int getColor(IBlockAccess world, int x, int y, int z) {
+        return world.getTileEntity(x, y, z) instanceof TileEntityShulkerBox box ? box.getColor() : NO_COLOR;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
+        for (int damage = 0; damage <= DyeColors.COUNT; damage++) list.add(new ItemStack(item, 1, damage));
     }
 
     public static ForgeDirection getFacing(int meta) {
@@ -92,7 +104,7 @@ public class BlockShulkerBox extends BlockContainer {
     }
 
     private ItemStack createStack(TileEntityShulkerBox box) {
-        ItemStack stack = new ItemStack(this);
+        ItemStack stack = new ItemStack(this, 1, box == null ? 0 : box.getColor() + 1);
         if (box != null) box.writeToItem(stack);
         return stack;
     }
@@ -136,7 +148,7 @@ public class BlockShulkerBox extends BlockContainer {
 
     @Override
     public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player) {
-        return new ItemStack(this);
+        return new ItemStack(this, 1, getColor(world, x, y, z) + 1);
     }
 
     @Override
@@ -224,7 +236,21 @@ public class BlockShulkerBox extends BlockContainer {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister register) {
-        this.blockIcon = register.registerIcon("retromcrenewed:" + this.name);
+        this.icons = new IIcon[DyeColors.COUNT + 1];
+        for (int i = 0; i < this.icons.length; i++)
+            this.icons[i] = register.registerIcon("retromcrenewed:" + getName(i));
+        this.blockIcon = this.icons[0];
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side) {
+        return this.icons[getColor(world, x, y, z) + 1];
+    }
+
+    /** By the damage of the item. */
+    public static String getName(int damage) {
+        return damage > 0 && damage <= DyeColors.COUNT ? DyeColors.getName(damage - 1) + "_shulker_box" : "shulker_box";
     }
 
     public static boolean isBox(ItemStack stack) {

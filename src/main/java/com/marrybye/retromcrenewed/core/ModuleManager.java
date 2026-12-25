@@ -4,6 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import net.minecraftforge.common.MinecraftForge;
+
+import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoriesModule;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
 import com.marrybye.retromcrenewed.modules.armorstand.ArmorStandModule;
@@ -41,6 +44,8 @@ public class ModuleManager {
 
     /** A module comes after the ones whose content it uses. */
     public void create() {
+        ShapeBlocks.register();
+        MinecraftForge.EVENT_BUS.register(new WorldIds.Loader());
         add(offhand());
         add(waterlogging());
         add(boats());

@@ -51,27 +51,28 @@ public class CaveInteractions {
 
     private static void addStoneRecipes() {
         CaveShapes.addRecipes();
-        square(CaveBlocks.sulfur, 1, CaveBlocks.sulfurSpike);
+        square(new ItemStack(CaveBlocks.sulfur), 1, CaveBlocks.sulfurSpike);
         square(CaveBlocks.polishedSulfur, 4, CaveBlocks.sulfur);
         square(CaveBlocks.sulfurBricks, 4, CaveBlocks.polishedSulfur);
-        chiseled(CaveBlocks.chiseledSulfur, CaveBlocks.sulfur);
+        chiseled(CaveBlocks.chiseledSulfur, new ItemStack(CaveBlocks.sulfur));
         GameRegistry.addRecipe(new ItemStack(CaveBlocks.potentSulfur), "###", "###", "###", '#', CaveBlocks.sulfur);
         square(CaveBlocks.polishedCinnabar, 4, CaveBlocks.cinnabar);
         square(CaveBlocks.cinnabarBricks, 4, CaveBlocks.polishedCinnabar);
-        chiseled(CaveBlocks.chiseledCinnabar, CaveBlocks.cinnabar);
+        chiseled(CaveBlocks.chiseledCinnabar, new ItemStack(CaveBlocks.cinnabar));
         square(CaveBlocks.packedIceBricks, 4, Blocks.packed_ice);
         chiseled(CaveBlocks.chiseledPackedIce, CaveBlocks.packedIceBricks);
-        square(CaveBlocks.snowBricks, 4, Blocks.snow);
+        square(new ItemStack(CaveBlocks.snowBricks), 4, Blocks.snow);
         square(CaveBlocks.scorchedStoneBricks, 4, CaveBlocks.scorchedStone);
         chiseled(CaveBlocks.chiseledScorchedStone, CaveBlocks.scorchedStoneBricks);
     }
 
-    private static void square(Block result, int count, Block ingredient) {
-        GameRegistry.addRecipe(new ItemStack(result, count), "##", "##", '#', ingredient);
+    private static void square(ItemStack result, int count, Object ingredient) {
+        GameRegistry
+            .addRecipe(new ItemStack(result.getItem(), count, result.getItemDamage()), "##", "##", '#', ingredient);
     }
 
-    private static void chiseled(Block result, Block base) {
-        GameRegistry.addRecipe(new ItemStack(result), "#", "#", '#', CaveShapes.slabOf(base));
+    private static void chiseled(ItemStack result, ItemStack base) {
+        GameRegistry.addRecipe(result.copy(), "#", "#", '#', CaveShapes.slabOf(base));
     }
 
     private static void burns(Block block, int spread, int burn) {

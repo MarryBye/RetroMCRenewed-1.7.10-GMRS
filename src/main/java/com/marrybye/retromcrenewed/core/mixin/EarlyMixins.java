@@ -17,9 +17,12 @@ public final class EarlyMixins {
     private static final List<MixinSet> SETS = Arrays.asList(
         new MixinSet(
             "common",
-            "ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityTrackerAccessor"),
-        new MixinSet("common.client", "GuiButtonMixin GuiScreenAccessor MinecraftAccessor ModelBipedMixin")
-            .clientOnly(),
+            "AnvilChunkLoaderMixin ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityMixin EntityTrackerAccessor "
+                + "ItemBlockMixin ItemStackMixin ShapeBlockMixin"),
+        new MixinSet(
+            "common.client",
+            "EntityDiggingFXMixin GuiButtonMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
+                + "PlayerControllerMPMixin RenderGlobalMixin ShapeBlockMixin").clientOnly(),
         new MixinSet(
             "movement",
             "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin "

@@ -15,7 +15,8 @@ import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.block.IWoodenSign;
+import com.marrybye.retromcrenewed.common.shape.IShapeTile;
+import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 
 /** SignEditScreen of 26.4. */
 final class SignScreen extends GuiEditSign {
@@ -116,11 +117,16 @@ final class SignScreen extends GuiEditSign {
         block.setBlockBoundsBasedOnState(this.sign.getWorldObj(), this.sign.xCoord, this.sign.yCoord, this.sign.zCoord);
         boolean wall = block.getBlockBoundsMaxY() < 1.0D;
         String wood = block == Blocks.standing_sign || block == Blocks.wall_sign ? "oak"
-            : block instanceof IWoodenSign wooden ? wooden.getWood() : null;
+            : this.sign instanceof IShapeTile tile ? getPicture(tile.getShapeMaterial()) : null;
         if (wood == null) this.drawSignOfMod(wall);
         else this.drawPicture(wood, wall);
         for (int i = 0; i < LINES; i++) this.lines[i].draw(i == this.focused, mouseX, mouseY);
         for (Object button : this.buttonList) ((GuiButton) button).drawButton(this.mc, mouseX, mouseY);
+    }
+
+    /** Null for woods of other mods. */
+    private static String getPicture(ShapeMaterial material) {
+        return material.isForeign() ? null : material.name;
     }
 
     private void drawPicture(String wood, boolean wall) {

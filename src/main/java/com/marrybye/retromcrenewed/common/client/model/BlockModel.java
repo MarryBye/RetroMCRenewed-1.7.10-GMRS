@@ -225,13 +225,18 @@ public final class BlockModel {
 
     /** Draws the model with the light of items and entities. The texture of the blocks has to be bound. */
     public void render(int turns) {
+        render(turns, null);
+    }
+
+    /** With another texture on all sides unless it is null. */
+    public void render(int turns, IIcon override) {
         Tessellator tessellator = Tessellator.instance;
         tessellator.startDrawingQuads();
         for (Quad quad : this.quads[turns & 3]) {
             int side = quad.shade == SHADES[quad.side] ? quad.side : UP;
             tessellator
                 .setNormal(Facing.offsetsXForSide[side], Facing.offsetsYForSide[side], Facing.offsetsZForSide[side]);
-            addCorners(tessellator, quad, 0.0D, 0.0D, 0.0D, quad.icon);
+            addCorners(tessellator, quad, 0.0D, 0.0D, 0.0D, override != null ? override : quad.icon);
         }
         tessellator.draw();
     }

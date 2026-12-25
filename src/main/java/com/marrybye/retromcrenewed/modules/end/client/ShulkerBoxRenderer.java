@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.modules.end.client;
 
-import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.tileentity.TileEntitySpecialRenderer;
 import net.minecraft.item.ItemStack;
@@ -26,20 +25,20 @@ final class ShulkerBoxRenderer extends TileEntitySpecialRenderer implements IIte
     @Override
     public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTicks) {
         TileEntityShulkerBox box = (TileEntityShulkerBox) tile;
-        if (!(box.getBlockType() instanceof BlockShulkerBox block)) return;
+        if (!(box.getBlockType() instanceof BlockShulkerBox)) return;
         GL11.glPushMatrix();
         GL11.glTranslated(x + 0.5D, y + 0.5D, z + 0.5D);
-        this.draw(block, BlockShulkerBox.getFacing(box.getBlockMetadata()), box.getProgress(partialTicks));
+        this.draw(box.getColor(), BlockShulkerBox.getFacing(box.getBlockMetadata()), box.getProgress(partialTicks));
         // Not after icons: those that follow would become dark.
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         GL11.glPopMatrix();
     }
 
     /** Around the origin. */
-    private void draw(BlockShulkerBox block, ForgeDirection facing, float progress) {
+    private void draw(int color, ForgeDirection facing, float progress) {
         Minecraft.getMinecraft()
             .getTextureManager()
-            .bindTexture(ModelShulker.getTexture(block.getColor()));
+            .bindTexture(ModelShulker.getTexture(color));
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
         // The head end of the shell is hollow.
         GL11.glDisable(GL11.GL_CULL_FACE);
@@ -63,12 +62,11 @@ final class ShulkerBoxRenderer extends TileEntitySpecialRenderer implements IIte
 
     @Override
     public void renderItem(ItemRenderType type, ItemStack item, Object... data) {
-        if (!(Block.getBlockFromItem(item.getItem()) instanceof BlockShulkerBox block)) return;
         GL11.glPushMatrix();
         GL11.glColor4f(1, 1, 1, 1);
         if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON)
             GL11.glTranslatef(0.5F, 0.5F, 0.5F);
-        this.draw(block, ForgeDirection.UP, 0);
+        this.draw(BlockShulkerBox.getColor(item), ForgeDirection.UP, 0);
         GL11.glPopMatrix();
     }
 }

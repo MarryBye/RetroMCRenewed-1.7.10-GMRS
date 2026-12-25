@@ -4,6 +4,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
+import com.marrybye.retromcrenewed.common.client.shape.ShapeClient;
 import com.marrybye.retromcrenewed.modules.accessories.client.AccessoriesClientModule;
 import com.marrybye.retromcrenewed.modules.animals.client.AnimalsClientModule;
 import com.marrybye.retromcrenewed.modules.armorstand.client.ArmorStandClientModule;
@@ -43,6 +44,7 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     public void create() {
         PlacedModels.init();
+        ShapeClient.init();
         MinecraftForge.EVENT_BUS.register(new ParticleSprites());
         super.create();
         // These have nothing to do on a server.

@@ -27,8 +27,8 @@ final class EndRecipes {
         GameRegistry.addSmelting(EndBlocks.chorusFruit, new ItemStack(EndBlocks.poppedChorusFruit), 0.1F);
         add("purpur_block", 4, "##", "##", '#', EndBlocks.poppedChorusFruit);
         add("purpur_pillar", 1, "#", "#", '#', get("purpur_slab"));
-        add("purpur_stairs", 4, "#  ", "## ", "###", '#', EndBlocks.purpurBlock);
-        add("purpur_slab", 6, "###", '#', EndBlocks.purpurBlock);
+        add("purpur_stairs", 4, "#  ", "## ", "###", '#', get("purpur_block"));
+        add("purpur_slab", 6, "###", '#', get("purpur_block"));
         StonecutterRecipes.add(get("purpur_block"), get("purpur_pillar"));
         BuildingParts.cut(get("purpur_block"), "purpur");
         GameRegistry.addShapedRecipe(
@@ -43,7 +43,7 @@ final class EndRecipes {
             'T',
             Items.ghast_tear);
         GameRegistry.addShapedRecipe(
-            new ItemStack(EndBlocks.getShulkerBox(BlockShulkerBox.NO_COLOR)),
+            EndBlocks.getShulkerBox(BlockShulkerBox.NO_COLOR),
             "-",
             "#",
             "-",

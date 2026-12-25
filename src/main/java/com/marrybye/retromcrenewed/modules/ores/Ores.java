@@ -36,6 +36,8 @@ public final class Ores {
     public static ItemChunk itemChunk;
 
     public static int nextMeta;
+    /** Blocks per ore. */
+    private static int pages;
 
     /** Reads the catalogue; the blocks and items of the game have to exist. */
     static void create() {
@@ -50,6 +52,11 @@ public final class Ores {
     public static void debug(String format, Object... args) {
         if (!OresConfig.debugLogging) return;
         FMLLog.info("[RetroMC Renewed/ores] [debug] " + format, args);
+    }
+
+    /** Whether an old world means the block of an ore, whose material may be missing now. */
+    public static boolean isOreBlock(String name) {
+        return name.startsWith("ore_");
     }
 
     /** Looks up a registered ore by (case-insensitive) name; used by the ore blocks and the world generator. */
@@ -73,8 +80,7 @@ public final class Ores {
 
         itemChunk = new ItemChunk();
         GameRegistry.registerItem(itemChunk, "oreChunk");
-
-        registerOreBlocks();
+        pages = HostRock.initPages();
     }
 
     /** True when at least one ore survived the config, i.e. the mod has any content to register at all. */
@@ -86,20 +92,19 @@ public final class Ores {
     }
 
     /**
-     * Registers the block of every ore that generates. The pack's materials are only known later, so an ore without
-     * one gets its block as well; it then stays out of the world, the creative tab and the texture atlas.
+     * Registers the block of every ore that generates and has a material in the pack. That is only known in init; the
+     * hundred ores of other mods would take most of the free ids otherwise. Called again for materials that come late.
      *
      * <p>
      * A block that is not registered cannot be loaded from a save, so switching an ore off in an existing world drops
      * the ore blocks already generated there, exactly like removing a mod would.
      */
     private static void registerOreBlocks() {
-        int pages = HostRock.initPages();
         int registered = 0;
 
         for (Ore ore : oreStorage) {
             if (!ore.mode()
-                .usesOwnBlock()) continue;
+                .usesOwnBlock() || !ore.materialFound || ore.blocks().length > 0) continue;
 
             Block[] blocks = new Block[pages];
             for (int page = 0; page < pages; page++) {
@@ -144,6 +149,7 @@ public final class Ores {
         // Which materials the pack actually has can only be answered now: the ore dictionary is filled during every
         // mod's pre-init, and everything below - ore-dicting, drops, world generation - depends on the answer.
         resolveMaterials();
+        registerOreBlocks();
         // Every mod has registered its blocks by now, so rocks and foreign ores can be looked up by id.
         HostRock.resolve();
         HostRock.log();
@@ -204,6 +210,7 @@ public final class Ores {
         // A mod may only have registered its ingots and gems in init, so the ores that found nothing get a second
         // chance before the smelting recipes, the drop tables and the icons are built on the answer.
         if (resolveMaterials() > 0) {
+            registerOreBlocks();
             addOreDicting();
             addBlockOreDicting();
             resolveForeignBlocks();

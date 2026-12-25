@@ -48,8 +48,6 @@ final class NatureRecipes {
                 GameRegistry.addSmelting(get(prefix + burnt, 1), new ItemStack(Items.coal, 1, CHARCOAL), 0.15F);
         }
         ModernToolHandler.addEarth(CaveBlocks.rootedDirt);
-        ModernToolHandler
-            .addStripped(ModernBlocks.findBlock("mangrove_wood"), ModernBlocks.findBlock("stripped_mangrove_wood"));
 
         for (Block leaves : new Block[] { Blocks.leaves, Blocks.leaves2, NatureBlocks.cherryLeaves,
             WetlandBlocks.mangroveLeaves })

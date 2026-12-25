@@ -4,6 +4,9 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
+
+import com.marrybye.retromcrenewed.common.block.BlockCubes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -34,22 +37,22 @@ public final class CaveBlocks {
     public static Block emberCrystal;
     public static Block brittleCrust;
     public static Block sulfur;
-    public static Block polishedSulfur;
-    public static Block sulfurBricks;
-    public static Block chiseledSulfur;
+    public static ItemStack polishedSulfur;
+    public static ItemStack sulfurBricks;
+    public static ItemStack chiseledSulfur;
     public static Block potentSulfur;
     public static Block sulfurSpike;
     public static Block sulfurCrystal;
     public static Block cinnabar;
-    public static Block polishedCinnabar;
-    public static Block cinnabarBricks;
-    public static Block chiseledCinnabar;
+    public static ItemStack polishedCinnabar;
+    public static ItemStack cinnabarBricks;
+    public static ItemStack chiseledCinnabar;
     public static Block tuff;
-    public static Block packedIceBricks;
-    public static Block chiseledPackedIce;
+    public static ItemStack packedIceBricks;
+    public static ItemStack chiseledPackedIce;
     public static Block snowBricks;
-    public static Block scorchedStoneBricks;
-    public static Block chiseledScorchedStone;
+    public static ItemStack scorchedStoneBricks;
+    public static ItemStack chiseledScorchedStone;
 
     private CaveBlocks() {}
 
@@ -99,46 +102,38 @@ public final class CaveBlocks {
 
     private static void initSulfur() {
         sulfur = stone("sulfur", CaveSound.SULFUR);
-        polishedSulfur = stone("polished_sulfur", CaveSound.SULFUR);
-        sulfurBricks = stone("sulfur_bricks", CaveSound.SULFUR);
-        chiseledSulfur = stone("chiseled_sulfur", CaveSound.SULFUR);
+        polishedSulfur = cube("polished_sulfur", CaveSound.SULFUR);
+        sulfurBricks = cube("sulfur_bricks", CaveSound.SULFUR);
+        chiseledSulfur = cube("chiseled_sulfur", CaveSound.SULFUR);
         potentSulfur = register(new BlockPotentSulfur(), "potent_sulfur", ItemBlock.class);
         sulfurSpike = decoration(new BlockSulfurSpike(), "sulfur_spike", ItemBlockSpeleothem.class);
         sulfurCrystal = decoration(new BlockIceCrystal("sulfur_crystal", 6), "sulfur_crystal", ItemBlock.class);
         cinnabar = stone("cinnabar", CaveSound.CINNABAR);
-        polishedCinnabar = stone("polished_cinnabar", CaveSound.CINNABAR);
-        cinnabarBricks = stone("cinnabar_bricks", CaveSound.CINNABAR);
-        chiseledCinnabar = stone("chiseled_cinnabar", CaveSound.CINNABAR);
+        polishedCinnabar = cube("polished_cinnabar", CaveSound.CINNABAR);
+        cinnabarBricks = cube("cinnabar_bricks", CaveSound.CINNABAR);
+        chiseledCinnabar = cube("chiseled_cinnabar", CaveSound.CINNABAR);
         tuff = stone("tuff", CaveSound.TUFF);
-        CaveShapes.register("sulfur", sulfur, polishedSulfur, sulfurBricks);
-        CaveShapes.register("cinnabar", cinnabar, polishedCinnabar, cinnabarBricks);
+        CaveShapes.register("sulfur", new ItemStack(sulfur), polishedSulfur, sulfurBricks);
+        CaveShapes.register("cinnabar", new ItemStack(cinnabar), polishedCinnabar, cinnabarBricks);
     }
 
     /** Building blocks of the ice caves from 26.4 and their counterparts for the hot caves. */
     private static void initBricks() {
-        packedIceBricks = register(
-            new BlockCaveStone("packed_ice_bricks", CaveSound.PACKED_ICE, 0.5F, 0.5F),
-            "packed_ice_bricks",
-            ItemBlock.class);
-        chiseledPackedIce = register(
-            new BlockCaveStone("chiseled_packed_ice", CaveSound.PACKED_ICE, 0.5F, 0.5F),
-            "chiseled_packed_ice",
-            ItemBlock.class);
+        packedIceBricks = BlockCubes.add("packed_ice_bricks", 0.5F, 0.5F, CaveSound.PACKED_ICE);
+        chiseledPackedIce = BlockCubes.add("chiseled_packed_ice", 0.5F, 0.5F, CaveSound.PACKED_ICE);
         snowBricks = register(
             new BlockCaveStone(Material.craftedSnow, "shovel", "snow_bricks", Block.soundTypeSnow, 0.6F, 0.6F),
             "snow_bricks",
             ItemBlock.class);
-        scorchedStoneBricks = register(
-            new BlockCaveStone("scorched_stone_bricks", Block.soundTypeStone, 1.25F, 4.2F),
-            "scorched_stone_bricks",
-            ItemBlock.class);
-        chiseledScorchedStone = register(
-            new BlockCaveStone("chiseled_scorched_stone", Block.soundTypeStone, 1.25F, 4.2F),
-            "chiseled_scorched_stone",
-            ItemBlock.class);
+        scorchedStoneBricks = BlockCubes.add("scorched_stone_bricks", 1.25F, 4.2F, Block.soundTypeStone);
+        chiseledScorchedStone = BlockCubes.add("chiseled_scorched_stone", 1.25F, 4.2F, Block.soundTypeStone);
         CaveShapes.register("packed_ice_brick", packedIceBricks);
-        CaveShapes.register("snow_brick", snowBricks);
-        CaveShapes.register("scorched_stone", scorchedStone, scorchedStoneBricks);
+        CaveShapes.register("snow_brick", new ItemStack(snowBricks));
+        CaveShapes.register("scorched_stone", new ItemStack(scorchedStone), scorchedStoneBricks);
+    }
+
+    private static ItemStack cube(String name, Block.SoundType sound) {
+        return BlockCubes.add(name, 1.5F, 6, sound);
     }
 
     private static Block stone(String name, Block.SoundType sound) {

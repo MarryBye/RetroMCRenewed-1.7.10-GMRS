@@ -13,6 +13,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTBase;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.brigadier.StringReader;
 import com.marrybye.retromcrenewed.common.brigadier.context.CommandContext;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxException;
@@ -20,6 +21,7 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExc
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.SimpleCommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
 import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
@@ -55,6 +57,8 @@ public final class ItemParser {
     private final List<Predicate<ItemStack>> tests = new ArrayList<>();
     private Suggester suggestions = NOTHING;
     private Item item;
+    /** Of an item that shares its id with others. */
+    private int damage;
     private ItemStack stack;
 
     private ItemParser(StringReader reader, boolean predicate) {
@@ -116,7 +120,7 @@ public final class ItemParser {
                 .isEmpty()) builder.suggest("[");
             return builder.buildFuture();
         };
-        this.stack = new ItemStack(this.item == null ? Item.getItemFromBlock(Blocks.stone) : this.item);
+        this.stack = new ItemStack(this.item == null ? Item.getItemFromBlock(Blocks.stone) : this.item, 1, this.damage);
         if (this.reader.canRead() && this.reader.peek() == '[') readComponents();
         if (this.reader.canRead() && this.reader.peek() == '{') {
             readValue(ItemComponents.get("custom_data"), true);
@@ -126,13 +130,26 @@ public final class ItemParser {
 
     @SuppressWarnings("unchecked")
     private static Set<String> itemIds() {
-        return Item.itemRegistry.getKeys();
+        Set<String> ids = new HashSet<>(Item.itemRegistry.getKeys());
+        ids.addAll(MergedBlocks.getNames(false));
+        return ids;
     }
 
     private void readItem() throws CommandSyntaxException {
         int start = this.reader.getCursor();
         String id = Ids.read(this.reader);
         // The registry gives air for names of blocks that it does not know.
+        String name = Ids.withNamespace(id);
+        String prefix = RetroMCRenewed.MODID + ":";
+        MergedBlocks.Target merged = name.startsWith(prefix) ? MergedBlocks.findItem(name.substring(prefix.length()))
+            : null;
+        if (merged != null) {
+            int damage = merged.getDamage(0);
+            this.item = merged.item;
+            this.damage = damage;
+            if (this.predicate) this.tests.add(stack -> stack.getItemDamage() == damage);
+            return;
+        }
         this.item = Item.itemRegistry.containsKey(Ids.withNamespace(id)) ? (Item) Item.itemRegistry.getObject(id)
             : null;
         if (this.item == null) {

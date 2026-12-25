@@ -20,7 +20,7 @@ public class BlockPolishedButton extends BlockButtonStone {
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        return ModernBlocks.findBlock("polished_blackstone")
-            .getIcon(side, 0);
+        ModernBlocks.Variant full = ModernBlocks.find("polished_blackstone");
+        return full.block.getIcon(side, full.meta);
     }
 }

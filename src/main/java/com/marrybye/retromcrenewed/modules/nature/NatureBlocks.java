@@ -139,31 +139,24 @@ public final class NatureBlocks {
 
         // What the mangrove of the wetlands lacks.
         BuildingParts.addSmallParts("mangrove", new ModernBlocks.Variant(WetlandBlocks.mangrovePlanks, 0));
-        for (String prefix : new String[] { "", "stripped_" }) {
-            String log = prefix + "mangrove_log";
-            add(
-                prefix + "mangrove_wood",
-                new BlockPillar(
-                    prefix + "mangrove_wood",
-                    Material.wood,
-                    log,
-                    log,
-                    2,
-                    2,
-                    "axe",
-                    WetlandBlocks.mangroveLog.stepSound));
-        }
+        ModernBlocks.registerPillar(
+            new BlockPillar(
+                Material.wood,
+                2,
+                2,
+                "axe",
+                WetlandBlocks.mangroveLog.stepSound,
+                new String[] { "mangrove_wood", "mangrove_log", "mangrove_log" },
+                new String[] { "stripped_mangrove_wood", "stripped_mangrove_log", "stripped_mangrove_log" }));
     }
 
     /** FireBlock.bootStrap. */
     private static void setFireInfo() {
         for (String wood : new String[] { "cherry", "bamboo" })
-            for (String part : new String[] { "planks", "stairs", "slab", "double_slab", "fence", "fence_gate" })
-                Blocks.fire.setFireInfo(findBlock(wood + "_" + part), 5, 20);
-        for (String part : new String[] { "bamboo_mosaic", "bamboo_mosaic_stairs", "bamboo_mosaic_slab",
-            "bamboo_mosaic_double_slab" }) Blocks.fire.setFireInfo(findBlock(part), 5, 20);
-        for (String log : new String[] { "cherry_log", "cherry_wood", "stripped_cherry_log", "stripped_cherry_wood",
-            "bamboo_block", "stripped_bamboo_block", "mangrove_wood", "stripped_mangrove_wood" })
+            Blocks.fire.setFireInfo(findBlock(wood + "_planks"), 5, 20);
+        for (String part : new String[] { "bamboo_mosaic", "bamboo_fence", "bamboo_fence_gate" })
+            Blocks.fire.setFireInfo(findBlock(part), 5, 20);
+        for (String log : new String[] { "cherry_log", "bamboo_block", "mangrove_wood" })
             Blocks.fire.setFireInfo(findBlock(log), 5, 5);
         Blocks.fire.setFireInfo(cherryLeaves, 30, 60);
         Blocks.fire.setFireInfo(bamboo, 60, 60);

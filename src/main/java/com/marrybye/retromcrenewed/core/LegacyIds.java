@@ -13,7 +13,9 @@ import net.minecraft.item.Item;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.registry.LegacyNames;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
+import com.marrybye.retromcrenewed.modules.ores.Ores;
 
 import cpw.mods.fml.common.event.FMLMissingMappingsEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -45,6 +47,10 @@ public final class LegacyIds {
 
     public static void remap(FMLMissingMappingsEvent event) {
         List<FMLMissingMappingsEvent.MissingMapping> mappings = event.getAll();
+        WorldIds.startWorld();
+        for (FMLMissingMappingsEvent.MissingMapping mapping : mappings) {
+            if (mapping.name.startsWith(RetroMCRenewed.MODID + ":")) remapOwn(mapping);
+        }
         for (String modId : LegacyNames.MOD_IDS) {
             for (FMLMissingMappingsEvent.MissingMapping mapping : mappings) {
                 if (mapping.name.startsWith(modId + ":")) remap(mapping, modId);
@@ -52,8 +58,20 @@ public final class LegacyIds {
         }
     }
 
+    private static void remapOwn(FMLMissingMappingsEvent.MissingMapping mapping) {
+        if (remapMerged(mapping, RetroMCRenewed.MODID)) return;
+        // Every ore had a block once, whether the pack has its material or not.
+        if (Ores.isOreBlock(mapping.name.substring(RetroMCRenewed.MODID.length() + 1))) mapping.ignore();
+    }
+
     private static void remap(FMLMissingMappingsEvent.MissingMapping mapping, String modId) {
         if (REMOVED.contains(mapping.name)) {
+            mapping.ignore();
+            return;
+        }
+        if (remapMerged(mapping, modId)) return;
+        String own = mapping.name.substring(modId.length() + 1);
+        if (Ores.isOreBlock(own) && GameRegistry.findBlock(RetroMCRenewed.MODID, own) == null) {
             mapping.ignore();
             return;
         }
@@ -65,5 +83,15 @@ public final class LegacyIds {
             Item item = GameRegistry.findItem(RetroMCRenewed.MODID, name);
             if (item != null) mapping.remap(item);
         }
+    }
+
+    /** Blocks that now share an id with others. The world keeps the old id until every chunk has been converted. */
+    private static boolean remapMerged(FMLMissingMappingsEvent.MissingMapping mapping, String modId) {
+        boolean isBlock = mapping.type == GameRegistry.Type.BLOCK;
+        String name = mapping.name.substring(modId.length() + 1);
+        if ((isBlock ? MergedBlocks.findBlock(name) : MergedBlocks.findItem(name)) == null) return false;
+        WorldIds.addFound(isBlock, mapping.id, name);
+        mapping.ignore();
+        return true;
     }
 }

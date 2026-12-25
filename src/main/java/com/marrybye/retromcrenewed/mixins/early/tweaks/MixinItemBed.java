@@ -14,6 +14,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.marrybye.retromcrenewed.common.item.IBedItem;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
@@ -32,6 +35,17 @@ public class MixinItemBed {
         at = @At(value = "FIELD", target = "Lnet/minecraft/init/Blocks;bed:Lnet/minecraft/block/Block;"))
     private Block tweaks$getBed(Block red) {
         return this instanceof IBedItem item ? item.getBed() : red;
+    }
+
+    /** Tells beds that were placed by 1.7.10 their colour. */
+    @WrapOperation(
+        method = "onItemUse",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/world/World;setBlock(IIILnet/minecraft/block/Block;II)Z"))
+    private boolean tweaks$placeHalf(World world, int x, int y, int z, Block block, int meta, int flags,
+        Operation<Boolean> original, @Local(argsOnly = true) ItemStack stack) {
+        boolean placed = original.call(world, x, y, z, block, meta, flags);
+        if (placed && this instanceof IBedItem item) item.onPlaced(stack, world, x, y, z);
+        return placed;
     }
 
     @Inject(method = "onItemUse", at = @At("HEAD"), cancellable = true)
@@ -141,6 +155,10 @@ public class MixinItemBed {
             return;
         }
 
+        if (this instanceof IBedItem item) {
+            item.onPlaced(stack, world, targetX, targetY, targetZ);
+            item.onPlaced(stack, world, headX, targetY, headZ);
+        }
         world.playSoundEffect(
             targetX + 0.5D,
             targetY + 0.5D,

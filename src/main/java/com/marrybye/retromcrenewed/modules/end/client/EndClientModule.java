@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.modules.end.client;
 
-import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.player.InventoryPlayer;
@@ -52,8 +51,7 @@ public class EndClientModule extends EndModule {
         RenderingRegistry.registerEntityRenderingHandler(EntityShulkerBullet.class, new RenderShulkerBullet());
         ShulkerBoxRenderer boxes = new ShulkerBoxRenderer();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityShulkerBox.class, boxes);
-        for (Block box : EndBlocks.SHULKER_BOXES)
-            MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(box), boxes);
+        MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(EndBlocks.shulkerBox), boxes);
         MobHeadRenderer heads = new MobHeadRenderer();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMobHead.class, heads);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(EndBlocks.dragonHead), heads);

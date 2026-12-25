@@ -271,6 +271,7 @@ public final class TemplateBlock {
             return false;
         }
         set(world, x, y, z, modern.block, modern.meta | bits);
+        modern.finish(world, x, y, z);
         return true;
     }
 
@@ -314,6 +315,7 @@ public final class TemplateBlock {
             return;
         }
         this.placeWithMetadata(world, x, y, z, mirror, rotation);
+        this.finish(world, x, y, z);
     }
 
     /** What a spawner of a template makes; the ones of mansions leave it out. */
@@ -323,6 +325,12 @@ public final class TemplateBlock {
                 .getCompoundTag("entity")
                 .getString("id");
         return "minecraft:magma_cube".equals(id) ? "LavaSlime" : "Spider";
+    }
+
+    /** Doors, beds and others are placed without their material or colour first. */
+    private void finish(World world, int x, int y, int z) {
+        ModernBlocks.Variant modern = ModernBlocks.find(this.name);
+        if (modern != null && world.getBlock(x, y, z) == modern.block) modern.finish(world, x, y, z);
     }
 
     private void placeWithMetadata(World world, int x, int y, int z, int mirror, int rotation) {
@@ -813,6 +821,7 @@ public final class TemplateBlock {
         ModernBlocks.Variant modern = isDouble ? ModernBlocks.findDoubleSlab(this.name) : ModernBlocks.find(this.name);
         if (modern != null) {
             set(world, x, y, z, modern.block, modern.meta | (isDouble ? 0 : half));
+            modern.finish(world, x, y, z);
             return;
         }
         int kind = type.endsWith("sandstone") ? 1 : STONE_SLABS.indexOf(type);

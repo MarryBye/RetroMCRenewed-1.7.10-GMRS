@@ -4,8 +4,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
@@ -24,7 +27,6 @@ import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityEndGateway;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityMobHead;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityShulkerBox;
-import com.marrybye.retromcrenewed.modules.nether.block.BlockNether;
 import com.marrybye.retromcrenewed.modules.nether.entity.PiglinItems;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -32,8 +34,6 @@ import cpw.mods.fml.common.registry.GameRegistry;
 /** Blocks and items of the End since 1.9. The hardness and the resistance are those of 26.4. */
 public final class EndBlocks {
 
-    public static Block endStoneBricks;
-    public static Block purpurBlock;
     public static Block chorusPlant;
     public static Block chorusFlower;
     public static Block endRod;
@@ -45,28 +45,27 @@ public final class EndBlocks {
     public static Item elytra;
     public static Block dragonHead;
     public static Block piglinHead;
-    /** In the order of wool, and the last one without a dye. */
-    public static final BlockShulkerBox[] SHULKER_BOXES = new BlockShulkerBox[17];
+    private static final String SHULKER_BOX_TILE = "RMC_ShulkerBox";
+    public static Block shulkerBox;
 
     private EndBlocks() {}
 
     static void init() {
-        endStoneBricks = register("end_stone_bricks", new BlockNether("end_stone_bricks", Material.rock, 3, 9));
-        BuildingParts.addStone("end_stone_brick", new ModernBlocks.Variant(endStoneBricks, 0));
-        purpurBlock = register("purpur_block", new BlockNether("purpur_block", Material.rock, 1.5F, 6));
-        BuildingParts.addStairs("purpur", new ModernBlocks.Variant(purpurBlock, 0));
-        BuildingParts.addSlab("purpur", new ModernBlocks.Variant(purpurBlock, 0));
-        register(
-            "purpur_pillar",
+        BuildingParts.addStone(
+            "end_stone_brick",
+            ModernBlocks.addCube(BlockCubes.add("end_stone_bricks", 3, 9, Block.soundTypeStone)));
+        ModernBlocks.Variant purpur = ModernBlocks
+            .addCube(BlockCubes.add("purpur_block", 1.5F, 6, Block.soundTypeStone));
+        BuildingParts.addStairs("purpur", purpur);
+        BuildingParts.addSlab("purpur", purpur);
+        ModernBlocks.registerPillar(
             new BlockPillar(
-                "purpur_pillar",
                 Material.rock,
-                "purpur_pillar_side",
-                "purpur_pillar_top",
                 1.5F,
                 6,
                 "pickaxe",
-                Block.soundTypeStone));
+                Block.soundTypeStone,
+                new String[] { "purpur_pillar", "purpur_pillar_side", "purpur_pillar_top" }));
         chorusPlant = register("chorus_plant", new BlockChorusPlant());
         chorusFlower = register("chorus_flower", new BlockChorusFlower());
         endRod = register("end_rod", new BlockEndRod());
@@ -84,10 +83,15 @@ public final class EndBlocks {
         dragonHead = registerHead("dragon_head", false);
         piglinHead = registerHead("piglin_head", true);
         GameRegistry.registerTileEntity(TileEntityMobHead.class, "RMC_MobHead");
-        registerShulkerBox(SHULKER_BOXES.length - 1, "shulker_box", BlockShulkerBox.NO_COLOR);
-        for (int color = 0; color < SHULKER_BOXES.length - 1; color++)
-            registerShulkerBox(color, DyeColors.getName(color) + "_shulker_box", color);
-        GameRegistry.registerTileEntity(TileEntityShulkerBox.class, "RMC_ShulkerBox");
+        shulkerBox = new BlockShulkerBox();
+        ModernBlocks.register("shulker_box", shulkerBox, ItemShulkerBox.class);
+        PiglinItems.addGuarded(shulkerBox);
+        for (int color = 0; color < DyeColors.COUNT; color++) {
+            String name = DyeColors.getName(color) + "_shulker_box";
+            MergedBlocks
+                .addColored(name, name, shulkerBox, Item.getItemFromBlock(shulkerBox), SHULKER_BOX_TILE, color + 1);
+        }
+        GameRegistry.registerTileEntity(TileEntityShulkerBox.class, SHULKER_BOX_TILE);
     }
 
     private static Block registerHead(String name, boolean piglin) {
@@ -96,15 +100,9 @@ public final class EndBlocks {
         return head;
     }
 
-    private static void registerShulkerBox(int index, String name, int color) {
-        SHULKER_BOXES[index] = new BlockShulkerBox(name, color);
-        ModernBlocks.register(name, SHULKER_BOXES[index], ItemShulkerBox.class);
-        PiglinItems.addGuarded(SHULKER_BOXES[index]);
-    }
-
     /** The box of a wool colour or the one without a dye. */
-    public static Block getShulkerBox(int color) {
-        return SHULKER_BOXES[color == BlockShulkerBox.NO_COLOR ? SHULKER_BOXES.length - 1 : color];
+    public static ItemStack getShulkerBox(int color) {
+        return new ItemStack(shulkerBox, 1, color + 1);
     }
 
     private static Block register(String name, Block block) {

@@ -5,6 +5,9 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -31,6 +34,8 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
 
     private final ItemStack[] items = new ItemStack[SIZE];
     private String customName;
+    /** Of wool, or {@link BlockShulkerBox#NO_COLOR}. */
+    private int color = BlockShulkerBox.NO_COLOR;
     private int users;
     private State state = State.CLOSED;
     private float progress;
@@ -128,7 +133,29 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
         return true;
     }
 
+    public int getColor() {
+        return this.color;
+    }
+
+    /** For the picture on the client. */
+    @Override
+    public Packet getDescriptionPacket() {
+        return new S35PacketUpdateTileEntity(
+            this.xCoord,
+            this.yCoord,
+            this.zCoord,
+            this.color + 1,
+            new NBTTagCompound());
+    }
+
+    @Override
+    public void onDataPacket(NetworkManager manager, S35PacketUpdateTileEntity packet) {
+        this.color = packet.func_148853_f() - 1;
+    }
+
     public void readFromItem(ItemStack stack) {
+        this.color = BlockShulkerBox.getColor(stack);
+        if (!this.worldObj.isRemote) this.worldObj.markBlockForUpdate(this.xCoord, this.yCoord, this.zCoord);
         ItemShulkerBox.readItems(ItemShulkerBox.getContents(stack), this.items);
         if (stack.hasDisplayName()) this.customName = stack.getDisplayName();
         this.markDirty();
@@ -142,6 +169,8 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        // Without a colour it is 0.
+        this.color = tag.getByte("Color") - 1;
         ItemShulkerBox.readItems(tag.getTagList("Items", 10), this.items);
         this.customName = tag.hasKey("CustomName") ? tag.getString("CustomName") : null;
     }
@@ -149,6 +178,7 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
+        tag.setByte("Color", (byte) (this.color + 1));
         NBTTagList list = ItemShulkerBox.writeItems(this.items);
         tag.setTag("Items", list);
         if (this.customName != null) tag.setString("CustomName", this.customName);

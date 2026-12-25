@@ -19,6 +19,9 @@ public final class DyeColors {
         "dyeLime", "dyePink", "dyeGray", "dyeLightGray", "dyeCyan", "dyePurple", "dyeBlue", "dyeBrown", "dyeGreen",
         "dyeRed", "dyeBlack" };
 
+    /** How many there are. */
+    public static final int COUNT = 16;
+
     private DyeColors() {}
 
     public static String getName(int color) {

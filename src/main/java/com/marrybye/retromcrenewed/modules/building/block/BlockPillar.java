@@ -1,43 +1,73 @@
 package com.marrybye.retromcrenewed.modules.building.block;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockRotatedPillar;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.item.IVariantNames;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** A block with an axis, such as a trunk or basalt. The axis is in the metadata as in logs. */
-public class BlockPillar extends BlockRotatedPillar {
+/** Up to four blocks with an axis, such as trunks or basalt. Metadata as in logs: the variant and the axis. */
+public class BlockPillar extends BlockRotatedPillar implements IVariantNames {
 
     private static final int LEAVES = 4;
 
-    private final String side;
-    private final String end;
+    /** Name, side and end of each variant. */
+    private final String[][] variants;
     private final boolean wood;
     @SideOnly(Side.CLIENT)
-    private IIcon endIcon;
+    private IIcon[] sides;
+    @SideOnly(Side.CLIENT)
+    private IIcon[] ends;
 
-    /** @param resistance that of 26.4 */
-    public BlockPillar(String name, Material material, String side, String end, float hardness, float resistance,
-        String tool, SoundType sound) {
+    /**
+     * @param resistance that of 26.4
+     * @param variants   the name and the textures of the side and the end of each; a stripped trunk comes after the one
+     *                   that it is made of
+     */
+    public BlockPillar(Material material, float hardness, float resistance, String tool, SoundType sound,
+        String[]... variants) {
         super(material);
-        this.side = side;
-        this.end = end;
+        this.variants = variants;
         this.wood = tool.equals("axe");
         this.setHardness(hardness);
         this.setResistance(resistance * 5 / 3);
         this.setHarvestLevel(tool, 0);
         this.setStepSound(sound);
-        ModernBlocks.setup(this, name, CreativeTabs.tabBlock);
+        ModernBlocks.setup(this, variants[0][0], CreativeTabs.tabBlock);
+    }
+
+    @Override
+    public String getVariantName(int meta) {
+        return this.variants[(meta & 3) % this.variants.length][0];
+    }
+
+    public int getVariantCount() {
+        return this.variants.length;
+    }
+
+    /** What an axe makes of the metadata, or -1. */
+    public int getStripped(int meta) {
+        return this.wood && (meta & 1) == 0 ? meta | 1 : -1;
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
+        for (int meta = 0; meta < this.variants.length; meta++) list.add(new ItemStack(item, 1, meta));
     }
 
     @Override
@@ -72,19 +102,24 @@ public class BlockPillar extends BlockRotatedPillar {
     @Override
     @SideOnly(Side.CLIENT)
     protected IIcon getSideIcon(int meta) {
-        return this.blockIcon;
+        return this.sides[(meta & 3) % this.sides.length];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     protected IIcon getTopIcon(int meta) {
-        return this.endIcon;
+        return this.ends[(meta & 3) % this.ends.length];
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister register) {
-        this.blockIcon = register.registerIcon(RetroMCRenewed.MODID + ":" + this.side);
-        this.endIcon = register.registerIcon(RetroMCRenewed.MODID + ":" + this.end);
+        this.sides = new IIcon[this.variants.length];
+        this.ends = new IIcon[this.variants.length];
+        for (int i = 0; i < this.variants.length; i++) {
+            this.sides[i] = register.registerIcon(RetroMCRenewed.MODID + ":" + this.variants[i][1]);
+            this.ends[i] = register.registerIcon(RetroMCRenewed.MODID + ":" + this.variants[i][2]);
+        }
+        this.blockIcon = this.sides[0];
     }
 }

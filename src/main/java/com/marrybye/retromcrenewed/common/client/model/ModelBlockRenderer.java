@@ -30,7 +30,7 @@ public class ModelBlockRenderer implements ISimpleBlockRenderingHandler {
         RenderBlocks renderer) {
         int meta = world.getBlockMetadata(x, y, z);
         IModelBlock modelBlock = (IModelBlock) block;
-        BlockModels.get(modelBlock.getModel(meta))
+        BlockModels.get(modelBlock.getModel(world, x, y, z, meta))
             .renderBlock(world, block, x, y, z, modelBlock.getModelRotation(meta), renderer.overrideBlockTexture);
         return true;
     }
