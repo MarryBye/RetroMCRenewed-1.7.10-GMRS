@@ -3,7 +3,9 @@ package com.marrybye.retromcrenewed.modules.nature.client;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockOldLeaf;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
@@ -13,8 +15,10 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
+import com.marrybye.retromcrenewed.common.client.particle.FlameParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -22,6 +26,7 @@ import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
 import com.marrybye.retromcrenewed.modules.nature.NatureItems;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockCandle;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -32,6 +37,7 @@ public class NatureClientModule extends NatureModule {
     private static final float CHERRY_CHANCE = 0.1F;
     private static final float LEAF_CHANCE = 0.01F;
     private static final int SPRUCE = 1;
+    private static final float SMALL_FLAME = 0.5F;
     private static final int NO_TINT = 0xFFFFFF;
 
     private final DryFoliage dryFoliage = new DryFoliage();
@@ -69,6 +75,14 @@ public class NatureClientModule extends NatureModule {
             "medium_amethyst_bud",
             "large_amethyst_bud",
             "amethyst_cluster");
+        PlacedModels.add("scaffolding_stable", "scaffolding_unstable");
+        for (int color = 0; color < BlockCandle.COLORS; color++) {
+            for (String model : new String[] { "_one_candle", "_two_candles", "_three_candles", "_four_candles",
+                "_cake" }) {
+                String name = BlockCandle.getCandleName(color) + model;
+                PlacedModels.add(name, name + "_lit");
+            }
+        }
         MinecraftForge.EVENT_BUS.register(new Scope());
         BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new SpyglassAnimation());
         for (int i = 1; i <= 4; i++) PlacedModels.add(
@@ -88,8 +102,20 @@ public class NatureClientModule extends NatureModule {
     @Override
     public boolean holds(Block block) {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
-        return player != null && player.capabilities.isCreativeMode
-            && player.getHeldItem() != null
+        return player != null && player.capabilities.isCreativeMode && this.isHolding(block);
+    }
+
+    @Override
+    public boolean isDescending(Entity entity) {
+        EntityPlayerSP player = Minecraft.getMinecraft().thePlayer;
+        return entity == player && player.movementInput != null ? player.movementInput.sneak
+            : super.isDescending(entity);
+    }
+
+    @Override
+    public boolean isHolding(Block block) {
+        EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+        return player != null && player.getHeldItem() != null
             && player.getHeldItem()
                 .getItem() == Item.getItemFromBlock(block);
     }
@@ -112,6 +138,12 @@ public class NatureClientModule extends NatureModule {
                 y + 0.5D,
                 z + 0.5D,
                 block.getIcon(0, world.getBlockMetadata(x, y, z))));
+    }
+
+    @Override
+    public void showSmallFlame(World world, double x, double y, double z) {
+        if (!ParticleSpriteBatch.isHidden(world))
+            show(new FlameParticle(world, x, y, z, ParticleSprites.FLAME, SMALL_FLAME));
     }
 
     @Override

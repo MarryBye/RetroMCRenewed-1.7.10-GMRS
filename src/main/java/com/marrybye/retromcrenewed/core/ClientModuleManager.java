@@ -34,6 +34,7 @@ import com.marrybye.retromcrenewed.modules.redstone.client.RedstoneClientModule;
 import com.marrybye.retromcrenewed.modules.signs.client.SignsClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.spears.client.SpearsClientModule;
+import com.marrybye.retromcrenewed.modules.storage.client.StorageClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
 import com.marrybye.retromcrenewed.modules.trims.client.TrimsClientModule;
@@ -195,6 +196,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module animals() {
         return new AnimalsClientModule();
+    }
+
+    @Override
+    protected Module storage() {
+        return new StorageClientModule();
     }
 
     @Override

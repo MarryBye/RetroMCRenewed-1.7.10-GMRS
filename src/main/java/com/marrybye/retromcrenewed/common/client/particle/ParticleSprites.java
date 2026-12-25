@@ -15,6 +15,7 @@ public final class ParticleSprites {
     public static final IIcon[] GEYSER_PLUME = new IIcon[8];
     public static final IIcon[] NOXIOUS_GAS = new IIcon[8];
     public static final IIcon[] BUBBLE = new IIcon[1];
+    public static final IIcon[] FLAME = new IIcon[1];
     public static final IIcon[] SOUL_FLAME = new IIcon[1];
     public static final IIcon[] COPPER_FLAME = new IIcon[1];
     public static final IIcon[] GLOW = new IIcon[1];
@@ -43,6 +44,7 @@ public final class ParticleSprites {
             NOXIOUS_GAS[i] = register(event, "noxious_gas" + frame);
         }
         BUBBLE[0] = register(event, "bubble_white");
+        FLAME[0] = register(event, "flame");
         SOUL_FLAME[0] = register(event, "soul_fire_flame");
         COPPER_FLAME[0] = register(event, "copper_fire_flame");
         GLOW[0] = register(event, "glow");

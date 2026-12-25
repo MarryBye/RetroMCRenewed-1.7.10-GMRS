@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.nature;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
@@ -59,12 +60,24 @@ public class NatureModule extends Module {
         return false;
     }
 
+    /** Whether an entity wants to go down. The client knows the key of its player, who may crouch for other reasons. */
+    public boolean isDescending(Entity entity) {
+        return entity.isSneaking();
+    }
+
+    /** Whether the player of this client holds the block. */
+    public boolean isHolding(Block block) {
+        return false;
+    }
+
     public int getDryFoliageColor(IBlockAccess world, int x, int z) {
         return DRY_FOLIAGE;
     }
 
     /** The particle block_marker; only on the client, like the others. */
     public void showMarker(World world, int x, int y, int z, Block block) {}
+
+    public void showSmallFlame(World world, double x, double y, double z) {}
 
     public void showFirefly(World world, double x, double y, double z) {}
 

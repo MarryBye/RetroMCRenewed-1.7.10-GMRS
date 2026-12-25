@@ -4,10 +4,13 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
@@ -19,14 +22,20 @@ import com.marrybye.retromcrenewed.modules.nature.block.BlockBamboo;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockBambooFence;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockBambooFenceGate;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockBarrier;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockCandle;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockCandleCake;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockCherryLeaves;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockCherrySapling;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockLight;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockNaturePlant;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockScaffolding;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockSegments;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockTintedGlass;
+import com.marrybye.retromcrenewed.modules.nature.block.TileEntityCandle;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemBamboo;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemCandle;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemLight;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemScaffolding;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemTinted;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
@@ -64,6 +73,9 @@ public final class NatureBlocks {
     public static Block cactusFlower;
     public static Block amethystBlock;
     public static Block buddingAmethyst;
+    public static Block candle;
+    public static Block candleCake;
+    public static Block scaffolding;
     /** From the small bud to the cluster. */
     public static Block[] amethystCrystals;
 
@@ -97,12 +109,26 @@ public final class NatureBlocks {
             add("medium_amethyst_bud", new BlockAmethystCrystal("medium_amethyst_bud", 2, 4, 10)),
             add("large_amethyst_bud", new BlockAmethystCrystal("large_amethyst_bud", 4, 5, 10)),
             add("amethyst_cluster", new BlockAmethystCrystal("amethyst_cluster", 5, 7, 10)) };
+        addCandles();
+        scaffolding = add("scaffolding", new BlockScaffolding(), ItemScaffolding.class);
         add("tinted_glass", new BlockTintedGlass());
         add("light", new BlockLight(), ItemLight.class);
         add("barrier", new BlockBarrier());
         for (Block flower : new Block[] { cherryLeaves, pinkPetals, wildflowers, witherRose, cornflower,
             lilyOfTheValley, cactusFlower }) BeeFlowers.add(flower);
         setFireInfo();
+    }
+
+    private static void addCandles() {
+        candle = add("candle", new BlockCandle(), ItemCandle.class);
+        candleCake = add("candle_cake", new BlockCandleCake(), null);
+        String tile = RetroMCRenewed.MODID + ":candle";
+        GameRegistry.registerTileEntity(TileEntityCandle.class, tile);
+        for (int color = 1; color < BlockCandle.COLORS; color++) {
+            String name = BlockCandle.getCandleName(color);
+            MergedBlocks.addColored(name, name, candle, Item.getItemFromBlock(candle), tile, color);
+            MergedBlocks.addColored(name + "_cake", name + "_cake", candleCake, null, tile, color);
+        }
     }
 
     private static Block add(String name, Block block) {
@@ -160,6 +186,7 @@ public final class NatureBlocks {
             Blocks.fire.setFireInfo(findBlock(log), 5, 5);
         Blocks.fire.setFireInfo(cherryLeaves, 30, 60);
         Blocks.fire.setFireInfo(bamboo, 60, 60);
+        Blocks.fire.setFireInfo(scaffolding, 60, 60);
         for (Block plant : new Block[] { pinkPetals, wildflowers, leafLitter, witherRose, cornflower, lilyOfTheValley,
             bush, fireflyBush, shortDryGrass, tallDryGrass, cactusFlower }) Blocks.fire.setFireInfo(plant, 60, 100);
     }

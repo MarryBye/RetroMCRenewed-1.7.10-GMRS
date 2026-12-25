@@ -108,7 +108,7 @@ public abstract class EntityLivingBaseMixin extends Entity {
             value = "FIELD",
             opcode = Opcodes.GETFIELD,
             target = "net/minecraft/entity/EntityLivingBase.isCollidedHorizontally:Z",
-            ordinal = 1))
+            ordinal = 2))
     private boolean aqua$isJumpingOnLadder(EntityLivingBase instance) {
         if (MovementConfig.newClimbingBehavior)
             return instance.isCollidedHorizontally || ((EntityLivingBaseMixin) (Object) instance).aqua$isJumping();

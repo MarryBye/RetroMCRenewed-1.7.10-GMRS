@@ -73,7 +73,7 @@ public final class EarlyMixins {
         new MixinSet(
             "depths",
             "MineshaftCorridorMixin MineshaftCrossMixin MineshaftRoomAccessor StructureMineshaftStartMixin WorldGenLiquidsMixin"),
-        new MixinSet("nature", "BlockCactusMixin GenLayerBiomeMixin"),
+        new MixinSet("nature", "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin"),
         new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin").clientOnly(),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),

@@ -11007,5 +11007,826 @@
       "retromcrenewed:mob/slime/small4",
       "retromcrenewed:mob/slime/small5"
     ]
+  },
+  "block.candle.ambient": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/ambient1",
+      {
+        "name": "retromcrenewed:block/candle/ambient1",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient1",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient2",
+      {
+        "name": "retromcrenewed:block/candle/ambient2",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient2",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient3",
+      {
+        "name": "retromcrenewed:block/candle/ambient3",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient3",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient4",
+      {
+        "name": "retromcrenewed:block/candle/ambient4",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient4",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient5",
+      {
+        "name": "retromcrenewed:block/candle/ambient5",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient5",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient6",
+      {
+        "name": "retromcrenewed:block/candle/ambient6",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient6",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient7",
+      {
+        "name": "retromcrenewed:block/candle/ambient7",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient7",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient8",
+      {
+        "name": "retromcrenewed:block/candle/ambient8",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient8",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      "retromcrenewed:block/candle/ambient9",
+      {
+        "name": "retromcrenewed:block/candle/ambient9",
+        "volume": 0.7,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/candle/ambient9",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "block.candle.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/break1",
+      "retromcrenewed:block/candle/break2",
+      "retromcrenewed:block/candle/break3",
+      "retromcrenewed:block/candle/break4",
+      "retromcrenewed:block/candle/break5"
+    ]
+  },
+  "block.candle.extinguish": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/extinguish1",
+      {
+        "name": "retromcrenewed:block/candle/extinguish1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish1",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish1",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish1",
+        "volume": 0.9,
+        "pitch": 1.1
+      },
+      "retromcrenewed:block/candle/extinguish2",
+      {
+        "name": "retromcrenewed:block/candle/extinguish2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish2",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish2",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish2",
+        "volume": 0.9,
+        "pitch": 1.1
+      },
+      "retromcrenewed:block/candle/extinguish3",
+      {
+        "name": "retromcrenewed:block/candle/extinguish3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish3",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish3",
+        "volume": 0.9,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish3",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/candle/extinguish3",
+        "volume": 0.9,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.candle.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/step1",
+      "retromcrenewed:block/candle/step2",
+      "retromcrenewed:block/candle/step3",
+      "retromcrenewed:block/candle/step4",
+      "retromcrenewed:block/candle/step5"
+    ]
+  },
+  "block.candle.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/step1",
+      "retromcrenewed:block/candle/step2",
+      "retromcrenewed:block/candle/step3",
+      "retromcrenewed:block/candle/step4",
+      "retromcrenewed:block/candle/step5"
+    ]
+  },
+  "block.candle.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/break1",
+      "retromcrenewed:block/candle/break2",
+      "retromcrenewed:block/candle/break3",
+      "retromcrenewed:block/candle/break4",
+      "retromcrenewed:block/candle/break5"
+    ]
+  },
+  "block.candle.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/candle/step1",
+      "retromcrenewed:block/candle/step2",
+      "retromcrenewed:block/candle/step3",
+      "retromcrenewed:block/candle/step4",
+      "retromcrenewed:block/candle/step5"
+    ]
+  },
+  "block.scaffolding.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/scaffold/place1",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "retromcrenewed:block/scaffold/place2",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "retromcrenewed:block/scaffold/place3",
+        "volume": 0.8,
+        "pitch": 1.4
+      },
+      {
+        "name": "retromcrenewed:block/scaffold/place4",
+        "volume": 0.8,
+        "pitch": 1.4
+      }
+    ]
+  },
+  "block.scaffolding.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/scaffold1",
+      "retromcrenewed:step/scaffold2",
+      "retromcrenewed:step/scaffold3",
+      "retromcrenewed:step/scaffold4",
+      "retromcrenewed:step/scaffold5",
+      "retromcrenewed:step/scaffold6",
+      "retromcrenewed:step/scaffold7"
+    ]
+  },
+  "block.scaffolding.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/scaffold1",
+      "retromcrenewed:step/scaffold2",
+      "retromcrenewed:step/scaffold3",
+      "retromcrenewed:step/scaffold4",
+      "retromcrenewed:step/scaffold5",
+      "retromcrenewed:step/scaffold6",
+      "retromcrenewed:step/scaffold7"
+    ]
+  },
+  "block.scaffolding.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/scaffold/place1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/scaffold/place2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/scaffold/place3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/scaffold/place4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.scaffolding.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/scaffold1",
+      "retromcrenewed:step/scaffold2",
+      "retromcrenewed:step/scaffold3",
+      "retromcrenewed:step/scaffold4",
+      "retromcrenewed:step/scaffold5",
+      "retromcrenewed:step/scaffold6",
+      "retromcrenewed:step/scaffold7"
+    ]
+  },
+  "block.cake.add_candle": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/cake/add_candle1",
+      "retromcrenewed:block/cake/add_candle2",
+      "retromcrenewed:block/cake/add_candle3"
+    ]
+  },
+  "block.crafter.craft": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/crafter/craft",
+      {
+        "name": "retromcrenewed:block/crafter/craft",
+        "pitch": 0.96
+      },
+      {
+        "name": "retromcrenewed:block/crafter/craft",
+        "pitch": 1.04
+      }
+    ]
+  },
+  "block.crafter.fail": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/crafter/fail",
+      {
+        "name": "retromcrenewed:block/crafter/fail",
+        "pitch": 0.96
+      },
+      {
+        "name": "retromcrenewed:block/crafter/fail",
+        "pitch": 1.04
+      }
+    ]
+  },
+  "block.shelf.activate": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shelf/activate1",
+      "retromcrenewed:block/shelf/activate2",
+      "retromcrenewed:block/shelf/activate3"
+    ]
+  },
+  "block.shelf.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/break1",
+      "retromcrenewed:block/chiseled_bookshelf/break2",
+      "retromcrenewed:block/chiseled_bookshelf/break3",
+      "retromcrenewed:block/chiseled_bookshelf/break4",
+      "retromcrenewed:block/chiseled_bookshelf/break5",
+      "retromcrenewed:block/chiseled_bookshelf/break6"
+    ]
+  },
+  "block.shelf.deactivate": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shelf/deactivate1",
+      "retromcrenewed:block/shelf/deactivate2",
+      "retromcrenewed:block/shelf/deactivate3"
+    ]
+  },
+  "block.shelf.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/step1",
+      "retromcrenewed:block/chiseled_bookshelf/step2",
+      "retromcrenewed:block/chiseled_bookshelf/step3",
+      "retromcrenewed:block/chiseled_bookshelf/step4",
+      "retromcrenewed:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.shelf.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/step1",
+      "retromcrenewed:block/chiseled_bookshelf/step2",
+      "retromcrenewed:block/chiseled_bookshelf/step3",
+      "retromcrenewed:block/chiseled_bookshelf/step4",
+      "retromcrenewed:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.shelf.multi_swap": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shelf/multi_swap1",
+      "retromcrenewed:block/shelf/multi_swap2",
+      "retromcrenewed:block/shelf/multi_swap3"
+    ]
+  },
+  "block.shelf.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/break1",
+      "retromcrenewed:block/chiseled_bookshelf/break2",
+      "retromcrenewed:block/chiseled_bookshelf/break3",
+      "retromcrenewed:block/chiseled_bookshelf/break4",
+      "retromcrenewed:block/chiseled_bookshelf/break5",
+      "retromcrenewed:block/chiseled_bookshelf/break6"
+    ]
+  },
+  "block.shelf.place_item": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shelf/place_item1",
+      "retromcrenewed:block/shelf/place_item2",
+      "retromcrenewed:block/shelf/place_item3",
+      "retromcrenewed:block/shelf/place_item4"
+    ]
+  },
+  "block.shelf.single_swap": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shelf/single_swap1",
+      "retromcrenewed:block/shelf/single_swap2",
+      "retromcrenewed:block/shelf/single_swap3",
+      "retromcrenewed:block/shelf/single_swap4"
+    ]
+  },
+  "block.shelf.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/step1",
+      "retromcrenewed:block/chiseled_bookshelf/step2",
+      "retromcrenewed:block/chiseled_bookshelf/step3",
+      "retromcrenewed:block/chiseled_bookshelf/step4",
+      "retromcrenewed:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.shelf.take_item": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shelf/single_swap1",
+      "retromcrenewed:block/shelf/single_swap2",
+      "retromcrenewed:block/shelf/single_swap3",
+      "retromcrenewed:block/shelf/single_swap4"
+    ]
+  },
+  "block.chiseled_bookshelf.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/break1",
+      "retromcrenewed:block/chiseled_bookshelf/break2",
+      "retromcrenewed:block/chiseled_bookshelf/break3",
+      "retromcrenewed:block/chiseled_bookshelf/break4",
+      "retromcrenewed:block/chiseled_bookshelf/break5",
+      "retromcrenewed:block/chiseled_bookshelf/break6"
+    ]
+  },
+  "block.chiseled_bookshelf.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/step1",
+      "retromcrenewed:block/chiseled_bookshelf/step2",
+      "retromcrenewed:block/chiseled_bookshelf/step3",
+      "retromcrenewed:block/chiseled_bookshelf/step4",
+      "retromcrenewed:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.chiseled_bookshelf.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/step1",
+      "retromcrenewed:block/chiseled_bookshelf/step2",
+      "retromcrenewed:block/chiseled_bookshelf/step3",
+      "retromcrenewed:block/chiseled_bookshelf/step4",
+      "retromcrenewed:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.chiseled_bookshelf.insert": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert1",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert1",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert2",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert2",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert3",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert3",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert4",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert4",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.chiseled_bookshelf.insert.enchanted": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted1",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted1",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted2",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted2",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted3",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted3",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted4",
+        "volume": 0.8,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/insert_enchanted4",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.chiseled_bookshelf.pickup": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup1",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup2",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup2",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup3",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup3",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.chiseled_bookshelf.pickup.enchanted": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted1",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted2",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted2",
+        "volume": 0.8,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted3",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/chiseled_bookshelf/pickup_enchanted3",
+        "volume": 0.8,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.chiseled_bookshelf.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/break1",
+      "retromcrenewed:block/chiseled_bookshelf/break2",
+      "retromcrenewed:block/chiseled_bookshelf/break3",
+      "retromcrenewed:block/chiseled_bookshelf/break4",
+      "retromcrenewed:block/chiseled_bookshelf/break5",
+      "retromcrenewed:block/chiseled_bookshelf/break6"
+    ]
+  },
+  "block.chiseled_bookshelf.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/chiseled_bookshelf/step1",
+      "retromcrenewed:block/chiseled_bookshelf/step2",
+      "retromcrenewed:block/chiseled_bookshelf/step3",
+      "retromcrenewed:block/chiseled_bookshelf/step4",
+      "retromcrenewed:block/chiseled_bookshelf/step5"
+    ]
+  },
+  "block.decorated_pot.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/decorated_pot/break1",
+      "retromcrenewed:block/decorated_pot/break2",
+      "retromcrenewed:block/decorated_pot/break3",
+      "retromcrenewed:block/decorated_pot/break4"
+    ]
+  },
+  "block.decorated_pot.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/decorated_pot/step1",
+      "retromcrenewed:block/decorated_pot/step2",
+      "retromcrenewed:block/decorated_pot/step3",
+      "retromcrenewed:block/decorated_pot/step4",
+      "retromcrenewed:block/decorated_pot/step5"
+    ]
+  },
+  "block.decorated_pot.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/decorated_pot/step1",
+      "retromcrenewed:block/decorated_pot/step2",
+      "retromcrenewed:block/decorated_pot/step3",
+      "retromcrenewed:block/decorated_pot/step4",
+      "retromcrenewed:block/decorated_pot/step5"
+    ]
+  },
+  "block.decorated_pot.insert": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.decorated_pot.insert_fail": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert_fail1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert_fail2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert_fail3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert_fail4",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/decorated_pot/insert_fail5",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.decorated_pot.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/decorated_pot/break1",
+      "retromcrenewed:block/decorated_pot/break2",
+      "retromcrenewed:block/decorated_pot/break3",
+      "retromcrenewed:block/decorated_pot/break4"
+    ]
+  },
+  "block.decorated_pot.shatter": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/decorated_pot/shatter1",
+      "retromcrenewed:block/decorated_pot/shatter2",
+      "retromcrenewed:block/decorated_pot/shatter3",
+      "retromcrenewed:block/decorated_pot/shatter4",
+      "retromcrenewed:block/decorated_pot/shatter5"
+    ]
+  },
+  "block.decorated_pot.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/decorated_pot/step1",
+      "retromcrenewed:block/decorated_pot/step2",
+      "retromcrenewed:block/decorated_pot/step3",
+      "retromcrenewed:block/decorated_pot/step4",
+      "retromcrenewed:block/decorated_pot/step5"
+    ]
   }
 }

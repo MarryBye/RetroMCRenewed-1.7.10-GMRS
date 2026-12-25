@@ -9,13 +9,18 @@ public final class FlameParticle extends ParticleSprite {
     private final float fullSize;
 
     public FlameParticle(World world, double x, double y, double z, IIcon[] flame) {
+        this(world, x, y, z, flame, 1);
+    }
+
+    public FlameParticle(World world, double x, double y, double z, IIcon[] flame, float scale) {
         super(world, x, y, z, flame);
         this.motionX *= 0.01D;
         this.motionY *= 0.01D;
         this.motionZ *= 0.01D;
         this.friction = 0.96F;
         this.noClip = true;
-        this.fullSize = this.size;
+        this.fullSize = this.size * scale;
+        this.size = this.fullSize;
         this.particleMaxAge = (int) (8 / (this.rand.nextFloat() * 0.8D + 0.2D)) + 4;
     }
 

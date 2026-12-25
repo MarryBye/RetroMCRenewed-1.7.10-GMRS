@@ -88,6 +88,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
 | `redstone` | `animals`, `building`, `waterlogging`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
+| `storage` | `building`, `waterlogging`, `wetlands` |
 | `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `animals`, `village`, `nether` |
 | `boats` | `waterlogging` |
 | `building` | `ocean`, `workstations` |
@@ -123,6 +124,10 @@ Look here before writing something new. If two modules need the same thing, it m
 | Old name of a block that shares its id now | `registry.MergedBlocks`, used by old worlds and commands |
 | Sound that depends on the place, or splinters | `shape.IPlacedSound`, `block.IPlacedLook` |
 | Tile entity of a block that is already gone, for its drops | `block.BrokenTiles` |
+| Items in a block that clients see | `block.TileEntityItems` |
+| Front of a block in two bits of the metadata, the place on it that was clicked | `block.HorizontalFacing` |
+| A block that notices arrows and other projectiles | `block.IProjectileTarget` |
+| A block that throws back what falls on it | `block.IBouncyBlock` |
 | Pose of a player or another biped | `client.animation.BipedAnimation`, registered in `BipedAnimations` with an `Order` |
 | Another texture over a mob: clothes, patterns, glowing eyes | `client.render.layer.TextureLayer` and `TextureLayers` |
 | Another model of 26.4 for a mob of 1.7.10 | `client.render.look.MobLook`, registered in `MobLooks` for the class of the renderer; our own renderers are a `MobLooks.Source`. The renderer, its events and the layers of other mods stay |

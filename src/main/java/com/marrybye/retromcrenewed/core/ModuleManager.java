@@ -34,6 +34,7 @@ import com.marrybye.retromcrenewed.modules.redstone.RedstoneModule;
 import com.marrybye.retromcrenewed.modules.signs.SignsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
+import com.marrybye.retromcrenewed.modules.storage.StorageModule;
 import com.marrybye.retromcrenewed.modules.trims.TrimsModule;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 import com.marrybye.retromcrenewed.modules.variants.VariantsModule;
@@ -76,6 +77,7 @@ public class ModuleManager {
         add(village());
         add(nether());
         add(nature());
+        add(storage());
         add(accessories());
         add(end());
         add(foliage());
@@ -219,6 +221,10 @@ public class ModuleManager {
 
     protected Module animals() {
         return new AnimalsModule();
+    }
+
+    protected Module storage() {
+        return new StorageModule();
     }
 
     protected Module redstone() {

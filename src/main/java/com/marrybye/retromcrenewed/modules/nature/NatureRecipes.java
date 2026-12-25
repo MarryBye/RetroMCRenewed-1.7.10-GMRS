@@ -7,8 +7,11 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.util.DyeColors;
+import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
@@ -63,7 +66,27 @@ final class NatureRecipes {
         OreDictionary.registerOre("treeSapling", NatureBlocks.cherrySapling);
         OreDictionary.registerOre("treeLeaves", NatureBlocks.cherryLeaves);
         addAmethyst();
+        addCandles();
         addCompost();
+    }
+
+    private static void addCandles() {
+        GameRegistry
+            .addRecipe(new ItemStack(NatureBlocks.candle), "S", "H", 'S', Items.string, 'H', AnimalItems.honeycomb);
+        for (int color = 0; color < DyeColors.COUNT; color++) GameRegistry.addRecipe(
+            new ShapelessOreRecipe(
+                new ItemStack(NatureBlocks.candle, 1, color + 1),
+                new ItemStack(NatureBlocks.candle),
+                DyeColors.getOre(color)));
+        GameRegistry.addRecipe(
+            new ItemStack(NatureBlocks.scaffolding, 6),
+            "I~I",
+            "I I",
+            "I I",
+            'I',
+            NatureBlocks.bamboo,
+            '~',
+            Items.string);
     }
 
     private static void addAmethyst() {
@@ -109,7 +132,8 @@ final class NatureRecipes {
 
     /** FuelValues. */
     static int getBurnTime(Item item) {
-        if (item == Item.getItemFromBlock(NatureBlocks.bamboo)) return 50;
+        if (item == Item.getItemFromBlock(NatureBlocks.bamboo)
+            || item == Item.getItemFromBlock(NatureBlocks.scaffolding)) return 50;
         if (item == Item.getItemFromBlock(NatureBlocks.leafLitter)
             || item == Item.getItemFromBlock(NatureBlocks.shortDryGrass)
             || item == Item.getItemFromBlock(NatureBlocks.tallDryGrass)
