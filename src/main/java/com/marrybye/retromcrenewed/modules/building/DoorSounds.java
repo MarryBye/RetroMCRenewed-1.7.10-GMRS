@@ -39,9 +39,9 @@ public final class DoorSounds {
         if (kind == null) return null;
         String material = name.contains("iron") ? "iron_"
             : name.contains("copper") ? "copper_"
-            : name.contains("crimson") || name.contains("warped") ? "nether_wood_"
-                : name.contains("cherry") ? "cherry_wood_"
-                    : name.contains("bamboo") ? "bamboo_wood_" : "fence_gate".equals(kind) ? "" : "wooden_";
+                : name.contains("crimson") || name.contains("warped") ? "nether_wood_"
+                    : name.contains("cherry") ? "cherry_wood_"
+                        : name.contains("bamboo") ? "bamboo_wood_" : "fence_gate".equals(kind) ? "" : "wooden_";
         return "retromcrenewed:block." + material + kind + (open ? ".open" : ".close");
     }
 }

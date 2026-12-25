@@ -1,11 +1,10 @@
 package com.marrybye.retromcrenewed.modules.village;
 
-import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
-import net.minecraft.entity.monster.EntityZombie;
 import java.util.UUID;
 
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityWitch;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
@@ -31,6 +30,7 @@ import com.marrybye.retromcrenewed.modules.village.raid.VillageRaids;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerDataIEEP;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
 import com.marrybye.retromcrenewed.modules.village.trade.WorkstationRegistry;
+import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 import com.marrybye.retromcrenewed.modules.village.world.IllagerStructures;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;

@@ -1,7 +1,5 @@
 package com.marrybye.retromcrenewed.modules.building;
 
-import com.marrybye.retromcrenewed.modules.building.block.BlockIronTrapdoor;
-import com.marrybye.retromcrenewed.modules.building.block.BlockRedSandstone;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -28,6 +26,7 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockBeetroots;
 import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
 import com.marrybye.retromcrenewed.modules.building.block.BlockDirtPath;
 import com.marrybye.retromcrenewed.modules.building.block.BlockGlazedTerracotta;
+import com.marrybye.retromcrenewed.modules.building.block.BlockIronTrapdoor;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernBed;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFence;
@@ -38,6 +37,7 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockModernStone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernWall;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPlainWall;
+import com.marrybye.retromcrenewed.modules.building.block.BlockRedSandstone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSmoothStone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSweetBerryBush;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;

@@ -25,18 +25,20 @@ public class RenderZombieVillager extends RenderBiped {
     private final ModelModernZombieVillager clothes = new ModelModernZombieVillager();
     private final TextureLayers<EntityZombie> layers = new TextureLayers<EntityZombie>()
         .add(
-            TextureLayer.<EntityZombie>of(
-                zombie -> VillagerTextureResolver.ofZombie(
-                    VillagerTextureResolver.getBiomeTexture(ZombieVillagers.getBiome(zombie))))
+            TextureLayer
+                .<EntityZombie>of(
+                    zombie -> VillagerTextureResolver
+                        .ofZombie(VillagerTextureResolver.getBiomeTexture(ZombieVillagers.getBiome(zombie))))
                 .model(this.clothes)
                 .prepare(
                     zombie -> this.clothes.setHatVisible(
                         VillagerTextureResolver
                             .isBiomeHatVisible(ZombieVillagers.getBiome(zombie), getProfession(zombie)))))
         .add(
-            TextureLayer.<EntityZombie>of(
-                zombie -> VillagerTextureResolver
-                    .ofZombie(VillagerTextureResolver.getProfessionTexture(getProfession(zombie))))
+            TextureLayer
+                .<EntityZombie>of(
+                    zombie -> VillagerTextureResolver
+                        .ofZombie(VillagerTextureResolver.getProfessionTexture(getProfession(zombie))))
                 .model(this.clothes)
                 .prepare(zombie -> this.clothes.setHatVisible(true)))
         .add(

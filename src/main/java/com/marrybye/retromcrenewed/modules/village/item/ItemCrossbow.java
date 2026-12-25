@@ -1,16 +1,17 @@
 package com.marrybye.retromcrenewed.modules.village.item;
 
-import net.minecraft.util.EnumChatFormatting;
-import net.minecraft.util.StatCollector;
 import java.util.ArrayList;
 import java.util.List;
+
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.entity.Offhand;

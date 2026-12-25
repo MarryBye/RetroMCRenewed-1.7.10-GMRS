@@ -18,7 +18,6 @@ public class BlockSmoothStone extends Block {
         ModernBlocks.setup(this, name, CreativeTabs.tabBlock)
             .setBlockTextureName(
                 "smooth_stone".equals(name) ? "stone_slab_top"
-                    : "smooth_sandstone".equals(name) ? "sandstone_top"
-                        : RetroMCRenewed.MODID + ":red_sandstone_top");
+                    : "smooth_sandstone".equals(name) ? "sandstone_top" : RetroMCRenewed.MODID + ":red_sandstone_top");
     }
 }

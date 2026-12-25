@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.mixins.early.village;
 
-import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityZombie;
@@ -20,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
+import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 
 @Mixin(EntityZombie.class)
 public abstract class MixinEntityZombie {

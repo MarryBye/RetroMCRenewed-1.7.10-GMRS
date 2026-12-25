@@ -1,9 +1,9 @@
 package com.marrybye.retromcrenewed.modules.building;
 
-import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
 
 /** Recipes of the stonecutter for the blocks of this module. */

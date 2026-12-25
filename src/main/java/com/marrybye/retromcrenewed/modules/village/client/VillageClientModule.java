@@ -1,12 +1,10 @@
 package com.marrybye.retromcrenewed.modules.village.client;
 
-import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
-import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderZombieVillager;
-import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
@@ -27,6 +25,7 @@ import com.marrybye.retromcrenewed.modules.village.client.render.illager.RenderI
 import com.marrybye.retromcrenewed.modules.village.client.render.illager.RenderRavager;
 import com.marrybye.retromcrenewed.modules.village.client.render.illager.RenderVex;
 import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderModernVillager;
+import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderZombieVillager;
 import com.marrybye.retromcrenewed.modules.village.container.ContainerVillager;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityEvoker;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityEvokerFangs;
@@ -41,6 +40,7 @@ import com.marrybye.retromcrenewed.modules.village.network.PacketSyncVillagerDat
 import com.marrybye.retromcrenewed.modules.village.network.PacketTotemUsed;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerDataIEEP;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
+import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
