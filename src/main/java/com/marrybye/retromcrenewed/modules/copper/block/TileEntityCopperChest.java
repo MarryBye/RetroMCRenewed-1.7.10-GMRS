@@ -7,6 +7,13 @@ import com.marrybye.retromcrenewed.modules.copper.CopperFamily;
 public class TileEntityCopperChest extends TileEntityChest {
 
     private static final int WEATHERED = 2;
+    private static final int SLOTS = 36;
+
+    /** 26.4 gives it the 27 slots of a normal chest; here it is the first step to larger ones, see modules.chests. */
+    @Override
+    public int getSizeInventory() {
+        return SLOTS;
+    }
 
     @Override
     public int func_145980_j() {

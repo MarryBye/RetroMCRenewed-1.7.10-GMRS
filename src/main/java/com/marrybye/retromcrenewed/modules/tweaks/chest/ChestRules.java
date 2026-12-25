@@ -29,9 +29,19 @@ public final class ChestRules {
     private static final int SIDE_X_POS = 2;
     private static final int SIDE_Z_NEG = 3;
     private static final int SIDE_Z_POS = 4;
-    private static final String PARTNER_TAG = "EasyTweaksPartnerSide";
+    public static final String PARTNER_TAG = "EasyTweaksPartnerSide";
 
     private ChestRules() {}
+
+    /** @param chest a block or a tile entity */
+    public static boolean isActive(Object chest) {
+        return chest instanceof IPairedChest || TweaksConfig.isEnabled() && TweaksConfig.isChestsAllowAdjacent();
+    }
+
+    private static boolean isRefused(TileEntityChest chest, TileEntity other) {
+        return !(other instanceof TileEntityChest partner)
+            || chest instanceof IPairedChest paired && !paired.canPairWith(partner);
+    }
 
     public static int facing(int meta) {
         return meta & 7;
@@ -248,7 +258,7 @@ public final class ChestRules {
         }
 
         TileEntity tileEntity = world.getTileEntity(x, y, z);
-        if (!(tileEntity instanceof TileEntityChest)) {
+        if (isRefused(chest, tileEntity)) {
             return null;
         }
         return (TileEntityChest) tileEntity;
@@ -302,7 +312,7 @@ public final class ChestRules {
         }
 
         TileEntity tileEntity = world.getTileEntity(x, y, z);
-        if (!(tileEntity instanceof TileEntityChest)) {
+        if (isRefused(chest, tileEntity)) {
             return null;
         }
         TileEntityChest candidate = (TileEntityChest) tileEntity;

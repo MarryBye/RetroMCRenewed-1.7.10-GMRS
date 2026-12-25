@@ -39,9 +39,14 @@ public class ItemSmithingTemplate extends Item {
         return EnumRarity.uncommon;
     }
 
+    /** Part of the keys of the lines in its description. */
+    protected String getUse(ItemStack stack) {
+        return this.use;
+    }
+
     /** What it makes, below its name. */
     protected String getSubtitle(ItemStack stack) {
-        return text(this.use);
+        return text(this.getUse(stack));
     }
 
     @Override
@@ -50,9 +55,9 @@ public class ItemSmithingTemplate extends Item {
         lines.add(EnumChatFormatting.GRAY + this.getSubtitle(stack));
         lines.add("");
         lines.add(EnumChatFormatting.GRAY + text("applies_to"));
-        lines.add(" " + EnumChatFormatting.BLUE + text(this.use + ".applies_to"));
+        lines.add(" " + EnumChatFormatting.BLUE + text(this.getUse(stack) + ".applies_to"));
         lines.add(EnumChatFormatting.GRAY + text("ingredients"));
-        lines.add(" " + EnumChatFormatting.BLUE + text(this.use + ".ingredients"));
+        lines.add(" " + EnumChatFormatting.BLUE + text(this.getUse(stack) + ".ingredients"));
     }
 
     private static String text(String key) {

@@ -6,6 +6,8 @@ import net.minecraft.block.BlockChest;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -14,6 +16,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
 import com.marrybye.retromcrenewed.modules.copper.CopperFamily;
@@ -51,6 +54,14 @@ public class BlockCopperChest extends BlockChest {
     @Override
     public TileEntity createNewTileEntity(World world, int meta) {
         return new TileEntityCopperChest();
+    }
+
+    @Override
+    public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
+        float hitY, float hitZ) {
+        IInventory chest = world.isRemote ? null : this.func_149951_m(world, x, y, z);
+        if (chest != null) ContainerWideChest.open(player, chest);
+        return true;
     }
 
     private static int countNeighbors(World world, int x, int y, int z) {

@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.modules.copper;
 
-import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
@@ -35,7 +34,6 @@ final class CopperRecipes {
         shaped(CopperBlocks.chain.getStack(0, 1), "N", "I", "N", 'I', INGOT, 'N', NUGGET);
         shaped(CopperBlocks.rod.getStack(0, 1), "#", "#", "#", '#', INGOT);
         shaped(CopperBlocks.lantern.getStack(0, 1), "XXX", "X#X", "XXX", '#', CopperBlocks.torch, 'X', NUGGET);
-        shaped(CopperBlocks.chest.getStack(0, 1), "###", "#X#", "###", '#', INGOT, 'X', Blocks.chest);
         shaped(
             new ItemStack(CopperBlocks.torch, 4),
             "C",

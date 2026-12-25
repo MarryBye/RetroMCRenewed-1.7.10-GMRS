@@ -10,7 +10,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestPartnerData;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 
@@ -36,7 +35,7 @@ public class MixinTileEntityChest implements ChestPartnerData {
 
     @Inject(method = "checkForAdjacentChests", at = @At("HEAD"), cancellable = true)
     private void tweaks$refresh(CallbackInfo ci) {
-        if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
+        if (!ChestRules.isActive(this)) {
             return;
         }
 
@@ -56,7 +55,7 @@ public class MixinTileEntityChest implements ChestPartnerData {
 
     @Inject(method = "writeToNBT", at = @At("TAIL"))
     private void tweaks$writePartner(NBTTagCompound tag, CallbackInfo ci) {
-        if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
+        if (!ChestRules.isActive(this)) {
             return;
         }
         TileEntityChest chest = (TileEntityChest) (Object) this;
@@ -68,7 +67,7 @@ public class MixinTileEntityChest implements ChestPartnerData {
 
     @Inject(method = "readFromNBT", at = @At("TAIL"))
     private void tweaks$readPartner(NBTTagCompound tag, CallbackInfo ci) {
-        if (!TweaksConfig.isEnabled() || !TweaksConfig.isChestsAllowAdjacent()) {
+        if (!ChestRules.isActive(this)) {
             return;
         }
         TileEntityChest chest = (TileEntityChest) (Object) this;

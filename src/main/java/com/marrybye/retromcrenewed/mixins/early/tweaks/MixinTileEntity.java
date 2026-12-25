@@ -13,7 +13,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestPartnerData;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 
@@ -26,8 +25,7 @@ public class MixinTileEntity {
 
     @Inject(method = "getDescriptionPacket", at = @At("HEAD"), cancellable = true)
     private void tweaks$chestDescription(CallbackInfoReturnable<Packet> cir) {
-        if (!((Object) this instanceof TileEntityChest) || !TweaksConfig.isEnabled()
-            || !TweaksConfig.isChestsAllowAdjacent()) {
+        if (!((Object) this instanceof TileEntityChest) || !ChestRules.isActive(this)) {
             return;
         }
         TileEntityChest chest = (TileEntityChest) (Object) this;
@@ -41,8 +39,7 @@ public class MixinTileEntity {
 
     @Inject(method = "onDataPacket", at = @At("HEAD"), cancellable = true, remap = false)
     private void tweaks$chestData(NetworkManager net, S35PacketUpdateTileEntity pkt, CallbackInfo ci) {
-        if (!((Object) this instanceof TileEntityChest) || !TweaksConfig.isEnabled()
-            || !TweaksConfig.isChestsAllowAdjacent()) {
+        if (!((Object) this instanceof TileEntityChest) || !ChestRules.isActive(this)) {
             return;
         }
         TileEntityChest chest = (TileEntityChest) (Object) this;
