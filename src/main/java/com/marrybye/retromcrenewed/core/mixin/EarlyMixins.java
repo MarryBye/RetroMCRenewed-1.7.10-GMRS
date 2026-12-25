@@ -140,6 +140,8 @@ public final class EarlyMixins {
             "cursor.client",
             "GuiAchievementsMixin GuiButtonMixin GuiChatMixin GuiContainerCreativeMixin GuiScrollingListMixin "
                 + "GuiSlotMixin GuiTextFieldMixin ResourcePackListEntryMixin TessellatorMixin").clientOnly(),
+        new MixinSet("accessories.client", "DynamicLightsMixin").clientOnly()
+            .with(ANGELICA),
         new MixinSet("signs", "BlockSignMixin EntityPlayerMPMixin NetHandlerPlayServerMixin SignPacketMixin"),
         new MixinSet("signs.client", "GuiEditSignAccessor").clientOnly(),
         new MixinSet("text", "ItemWritableBookMixin"),

@@ -10,7 +10,6 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
-import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.IExtendedEntityProperties;
@@ -48,8 +47,6 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
     private final ItemStack[] sent = new ItemStack[SIZE];
     private long sentHidden;
     /** Where the lantern shines now. */
-    ChunkCoordinates light;
-    World lightWorld;
 
     public static PlayerAccessories get(EntityPlayer player) {
         return (PlayerAccessories) player.getExtendedProperties(IDENTIFIER);

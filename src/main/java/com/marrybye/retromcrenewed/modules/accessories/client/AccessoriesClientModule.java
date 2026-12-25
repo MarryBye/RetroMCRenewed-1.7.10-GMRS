@@ -40,6 +40,9 @@ public class AccessoriesClientModule extends AccessoriesModule {
         FMLCommonHandler.instance()
             .bus()
             .register(this);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new LanternLights());
     }
 
     /** The key looks through the worn spyglass as long as it is held. */

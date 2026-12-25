@@ -3,20 +3,23 @@ package com.marrybye.retromcrenewed.modules.accessories;
 import java.io.File;
 
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityEvent;
+import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.entity.player.PlayerDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 
+import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerChangedDimensionEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedInEvent;
-import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerLoggedOutEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent.PlayerRespawnEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -24,6 +27,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 public class AccessoriesEvents {
 
     private static final int PICKUP_DELAY = 40;
+    private static final int MONSTER_LIGHT = 8;
 
     @SubscribeEvent
     public void onConstruct(EntityEvent.EntityConstructing event) {
@@ -39,7 +43,6 @@ public class AccessoriesEvents {
         if (!(player instanceof EntityPlayerMP user)) return;
         PlayerAccessories.get(player)
             .sendChanges(user);
-        CarriedLight.tick(player);
     }
 
     @SubscribeEvent
@@ -50,9 +53,16 @@ public class AccessoriesEvents {
         Baubles.onLogin(event.player);
     }
 
+    /** EntityMob.isValidLightLevel of 1.7.10, as if the lanterns were blocks. The Nether does not ask for light. */
     @SubscribeEvent
-    public void onLogout(PlayerLoggedOutEvent event) {
-        CarriedLight.putOut(event.player);
+    public void onSpawn(LivingSpawnEvent.CheckSpawn event) {
+        if (!AccessoriesConfig.lanternStopsMonsters || event.world.isRemote || event.world.provider.isHellWorld || !(event.entityLiving instanceof EntityMob)) return;
+        int light = CarriedLight.getLight(
+            event.world,
+            MathHelper.floor_float(event.x),
+            MathHelper.floor_float(event.y),
+            MathHelper.floor_float(event.z));
+        if (light > event.world.rand.nextInt(MONSTER_LIGHT)) event.setResult(Event.Result.DENY);
     }
 
     @SubscribeEvent
@@ -79,7 +89,6 @@ public class AccessoriesEvents {
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onDrops(PlayerDropsEvent event) {
         EntityPlayer player = event.entityPlayer;
-        CarriedLight.putOut(player);
         PlayerAccessories accessories = PlayerAccessories.get(player);
         for (int place = 0; place < PlayerAccessories.SIZE; place++) {
             ItemStack stack = accessories.getOwn(place);

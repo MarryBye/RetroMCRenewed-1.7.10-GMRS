@@ -24,8 +24,11 @@ public final class AccessoriesConfig {
     @Option(comment = "Where a worn clock shows the time.")
     public static Corner clockCorner = Corner.TOP_RIGHT;
 
-    @Option(comment = "A lantern on the belt lights the way. The server decides.")
+    @Option(comment = "A lantern on the belt lights the way, smoothly with the dynamic lights of Angelica.")
     public static boolean lanternLight = true;
+
+    @Option(comment = "Monsters do not spawn in the light of lanterns on belts. The server decides.")
+    public static boolean lanternStopsMonsters = true;
 
     private AccessoriesConfig() {}
 }
