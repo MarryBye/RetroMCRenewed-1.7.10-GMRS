@@ -24,7 +24,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class LegacyIds {
 
     /** Names that changed with the merge. */
-    private static final Map<String, String> RENAMED = Collections
+    static final Map<String, String> RENAMED = Collections
         .singletonMap("villagertradesbackport:spawn_egg", "illager_spawn_egg");
     /** Names of removed content, which disappears without a question. */
     private static final Set<String> REMOVED = Collections.singleton("oceansandcaves:sulfur_cube_bucket");
@@ -43,6 +43,10 @@ public final class LegacyIds {
                 .substring(prefix.length());
             for (String modId : LegacyNames.MOD_IDS) classes.putIfAbsent(modId + "." + name, entry.getValue());
         }
+    }
+
+    public static void onLoadComplete() {
+        MigrationTable.update();
     }
 
     public static void remap(FMLMissingMappingsEvent event) {

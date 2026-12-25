@@ -5,3 +5,32 @@ tasks.withType(org.gradle.jvm.tasks.Jar).configureEach {
         archiveVersion.set("${project.version}-1.7.10")
     }
 }
+
+// The program that converts old worlds. It knows neither the game nor the mod and runs on Java 8.
+sourceSets {
+    migrator
+}
+
+tasks.named("compileMigratorJava") {
+    options.release.set(8)
+}
+
+def migratorJar = tasks.register("migratorJar", Jar) {
+    group = "build"
+    description = "Builds the program that converts old worlds."
+    archiveBaseName.set("RetroMCRenewed")
+    archiveVersion.set("${project.version}-1.7.10")
+    archiveClassifier.set("migrator")
+    from(sourceSets.migrator.output)
+    manifest {
+        attributes("Main-Class": "com.marrybye.retromcrenewed.migrator.Main")
+    }
+}
+
+tasks.named("assemble") {
+    dependsOn(migratorJar)
+}
+
+dependencies {
+    testImplementation(sourceSets.migrator.output)
+}

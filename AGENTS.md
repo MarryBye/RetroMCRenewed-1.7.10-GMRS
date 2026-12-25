@@ -35,6 +35,13 @@ comment when they differ.
 `ArchitectureTest`, `ServerSideTest` and `MixinListsTest` check 1, 2, 5 and the mixin lists. `ServerSideTest` finds calls of
 methods that Minecraft marks as client only, which compile and work in single player but fail on a dedicated server.
 
+## Old worlds
+
+`src/migrator` is a program of its own, built as `-migrator.jar`. It converts worlds without the game, runs on Java 8 and uses
+nothing of the mod. What it knows is in `src/migrator/resources/migration.txt`. `core/MigrationTable` writes this file whenever
+`runClient` or `runServer` starts, from `LegacyIds`, `LegacyNames` and `MergedBlocks`; commit it together with the change.
+The game itself converts old chunks as well, but does nothing in worlds that have no old blocks.
+
 ## Commands
 
 ```bash

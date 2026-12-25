@@ -62,6 +62,7 @@ public class RetroMCRenewed {
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
         modules.forEach(module -> module.loadComplete(event));
+        LegacyIds.onLoadComplete();
     }
 
     @Mod.EventHandler

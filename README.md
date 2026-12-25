@@ -37,7 +37,9 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils; happy ghasts that carry four riders |
 | `depths` | Deepslate layer, granite, diorite, andesite and tuff in the ground, large ore veins, blocks of deepslate, tuff and calcite |
 | `variants` | Sawmill recipes, all shapes and patterns for every stone and wood, also for those of other mods |
-| `nature` | Bamboo, cherry groves, new flowers and plants, amethyst geodes, spyglass, leaf litter, falling leaves, light and barrier blocks |
+| `nature` | Bamboo, cherry groves, new flowers and plants, amethyst geodes, spyglass, leaf litter, falling leaves, light and barrier blocks, candles, scaffolding |
+| `redstone` | Observers, targets, crafters, slime blocks and the pistons that move with them |
+| `storage` | Shelves, chiseled bookshelves, decorated pots with their sherds |
 | `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern, quiver, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
@@ -66,10 +68,14 @@ Everything can be set up in the game under *Mods → RetroMC Renewed → Config*
 
 ## Coming from the separate mods
 
-1. **Make a copy of the world.**
+1. **Convert the world**: start `RetroMCRenewed-<version>-1.7.10-migrator.jar` with a double click and drop the folder of the
+   world or a zip file into the window. The original stays as it is, the converted world is put next to it. From a
+   console: `java -jar RetroMCRenewed-<version>-1.7.10-migrator.jar <world>`. It needs neither the game nor the mod and also
+   takes worlds from older versions of this mod.
 2. Remove the nine old mods and add this one.
 3. The files in `config/retromcrenewed/` start with the values of the old mods.
-4. Blocks, items and mobs get their new names when the world loads. If Oceans And Caves and Villager Trades Backport were
+4. A world that was not converted can be opened, too: names change when it loads, and blocks chunk by chunk while they are
+   read. Make a copy of it before. If Oceans And Caves and Villager Trades Backport were
    both installed, blocks that both had, such as blue ice, take over the ones of Oceans And Caves.
 
 ## Other mods
@@ -88,7 +94,7 @@ Install JDK 25 or let Gradle download it.
 ./gradlew build
 ```
 
-The playable jar is `build/libs/RetroMCRenewed-<version>-1.7.10.jar`; the jars that end in `-dev` and `-sources` are for
+The playable jar is `build/libs/RetroMCRenewed-<version>-1.7.10.jar`; `-migrator` is the program for old worlds, the jars that end in `-dev` and `-sources` are for
 developers. `./gradlew runClient` starts the game. [AGENTS.md](AGENTS.md) explains how the code is organised.
 
 ## Licence and credits
