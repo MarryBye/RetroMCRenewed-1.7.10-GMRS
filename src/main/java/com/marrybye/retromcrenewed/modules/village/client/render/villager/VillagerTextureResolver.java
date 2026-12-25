@@ -47,6 +47,16 @@ public final class VillagerTextureResolver {
         return profession == null ? null : profession.getTexture();
     }
 
+    /** The same clothes, but torn; those of other mods stay as they are. */
+    static ResourceLocation ofZombie(ResourceLocation texture) {
+        if (texture == null || !texture.getResourceDomain()
+            .equals("retromcrenewed")) return texture;
+        return new ResourceLocation(
+            "retromcrenewed",
+            texture.getResourcePath()
+                .replace("entity/villager/", "entity/zombie_villager/"));
+    }
+
     public static ResourceLocation getLevelTexture(int level) {
         int index = Math.max(0, Math.min(4, level - 1));
         return new ResourceLocation(

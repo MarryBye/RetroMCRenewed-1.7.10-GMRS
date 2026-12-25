@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.modules.village.client;
 
+import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
+import com.marrybye.retromcrenewed.modules.village.client.render.villager.RenderZombieVillager;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderManager;
@@ -88,6 +91,9 @@ public class VillageClientModule extends VillageModule {
         if (!(previous instanceof RenderModernVillager)) {
             RenderingRegistry.registerEntityRenderingHandler(EntityVillager.class, new RenderModernVillager(previous));
         }
+        RenderingRegistry.registerEntityRenderingHandler(
+            EntityZombie.class,
+            new RenderZombieVillager(RenderManager.instance.getEntityClassRenderObject(EntityZombie.class)));
     }
 
     @Override
@@ -114,11 +120,16 @@ public class VillageClientModule extends VillageModule {
     public void handleSyncVillagerData(PacketSyncVillagerData message) {
         World world = Minecraft.getMinecraft().theWorld;
         if (message == null || world == null) return;
-        if (!(world.getEntityByID(message.getEntityId()) instanceof EntityVillager villager)) return;
         VillagerProfession profession = VillagerProfession.fromName(message.getProfession());
         VillagerBiomeType[] biomes = VillagerBiomeType.values();
         int index = message.getBiomeOrdinal();
         VillagerBiomeType biome = index >= 0 && index < biomes.length ? biomes[index] : VillagerBiomeType.PLAINS;
+        Entity entity = world.getEntityByID(message.getEntityId());
+        if (entity instanceof EntityZombie zombie) {
+            ZombieVillagers.set(zombie, profession, message.getLevel(), biome);
+            return;
+        }
+        if (!(entity instanceof EntityVillager villager)) return;
         VillagerDataIEEP data = VillagerTradeManager.getData(villager);
         data.applyClientSync(
             profession,

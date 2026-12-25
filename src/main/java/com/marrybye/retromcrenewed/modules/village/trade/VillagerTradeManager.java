@@ -802,7 +802,7 @@ public class VillagerTradeManager {
             wrapper.setString("CustomName", villager.getCustomNameTag());
         }
         zombie.getEntityData()
-            .setTag("VTB_VillagerSnapshot", wrapper);
+            .setTag(ZombieVillagers.SNAPSHOT, wrapper);
         onVillagerDeath(villager);
         VillageModule.LOG
             .debug("Saved villager {} snapshot on zombie {}", villager.getEntityId(), zombie.getEntityId());
@@ -813,8 +813,8 @@ public class VillagerTradeManager {
             return;
         }
         NBTTagCompound zombieData = zombie.getEntityData();
-        if (zombieData.hasKey("VTB_VillagerSnapshot", 10)) {
-            NBTTagCompound wrapper = zombieData.getCompoundTag("VTB_VillagerSnapshot");
+        if (zombieData.hasKey(ZombieVillagers.SNAPSHOT, 10)) {
+            NBTTagCompound wrapper = zombieData.getCompoundTag(ZombieVillagers.SNAPSHOT);
             VillagerDataIEEP data = getData(cured);
             data.readSnapshot(wrapper.getCompoundTag("Data"));
             data.setManaged(true);

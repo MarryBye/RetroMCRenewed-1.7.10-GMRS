@@ -9448,5 +9448,48 @@
         "volume": 0.8
       }
     ]
+  },
+  "entity.zombie_villager.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/zombie_villager/say1",
+      "retromcrenewed:mob/zombie_villager/say2",
+      "retromcrenewed:mob/zombie_villager/say3"
+    ]
+  },
+  "entity.zombie_villager.converted": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/zombie/unfect"
+    ]
+  },
+  "entity.zombie_villager.cure": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/zombie/remedy"
+    ]
+  },
+  "entity.zombie_villager.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/zombie_villager/death"
+    ]
+  },
+  "entity.zombie_villager.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/zombie_villager/hurt1",
+      "retromcrenewed:mob/zombie_villager/hurt2"
+    ]
+  },
+  "entity.zombie_villager.step": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/zombie/step1",
+      "retromcrenewed:mob/zombie/step2",
+      "retromcrenewed:mob/zombie/step3",
+      "retromcrenewed:mob/zombie/step4",
+      "retromcrenewed:mob/zombie/step5"
+    ]
   }
 }

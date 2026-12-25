@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.village;
 
+import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityZombie;
@@ -65,6 +66,34 @@ public abstract class MixinEntityZombie {
                     "VTB_CuringPlayer",
                     player.getUniqueID()
                         .toString());
+        }
+    }
+
+    @Inject(method = "setVillager", at = @At("TAIL"))
+    private void village$showClothes(boolean isVillager, CallbackInfo ci) {
+        EntityZombie self = (EntityZombie) (Object) this;
+        if (isVillager && self.addedToChunk && !self.worldObj.isRemote) ZombieVillagers.sendToTracking(self);
+    }
+
+    @Inject(method = "getLivingSound", at = @At("HEAD"), cancellable = true)
+    private void village$livingSound(CallbackInfoReturnable<String> cir) {
+        this.village$sound("ambient", cir);
+    }
+
+    @Inject(method = "getHurtSound", at = @At("HEAD"), cancellable = true)
+    private void village$hurtSound(CallbackInfoReturnable<String> cir) {
+        this.village$sound("hurt", cir);
+    }
+
+    @Inject(method = "getDeathSound", at = @At("HEAD"), cancellable = true)
+    private void village$deathSound(CallbackInfoReturnable<String> cir) {
+        this.village$sound("death", cir);
+    }
+
+    @Unique
+    private void village$sound(String name, CallbackInfoReturnable<String> cir) {
+        if (((EntityZombie) (Object) this).isVillager()) {
+            cir.setReturnValue("retromcrenewed:entity.zombie_villager." + name);
         }
     }
 

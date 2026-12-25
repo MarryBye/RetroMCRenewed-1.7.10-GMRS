@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.village;
 
+import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
+import net.minecraft.entity.monster.EntityZombie;
 import java.util.UUID;
 
 import net.minecraft.entity.EntityLivingBase;
@@ -64,6 +66,10 @@ public class VillagerEventHandler {
 
     @SubscribeEvent
     public void onStartTracking(PlayerEvent.StartTracking event) {
+        if (event.target instanceof EntityZombie zombie && zombie.isVillager()
+            && event.entityPlayer instanceof EntityPlayerMP player) {
+            ZombieVillagers.sendTo(zombie, player);
+        }
         if (event.target instanceof EntityVillager && event.entityPlayer instanceof EntityPlayerMP
             && !event.target.worldObj.isRemote) {
             EntityVillager villager = (EntityVillager) event.target;
