@@ -8,12 +8,12 @@ import net.minecraftforge.client.event.GuiOpenEvent;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.render.RenderNothing;
+import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.boats.BoatsConfig;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
-import com.marrybye.retromcrenewed.modules.boats.entity.EntityBoatSeat;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityChestBoat;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 import com.marrybye.retromcrenewed.modules.boats.network.BoatsNetwork;
@@ -32,7 +32,7 @@ public class BoatsClientModule extends BoatsModule {
         MbUiRegistry.register(new OptionScreen(BoatsConfig.FILE, UiIcons.TUNE));
         RenderingRegistry.registerEntityRenderingHandler(EntityModernBoat.class, new RenderModernBoat(false));
         RenderingRegistry.registerEntityRenderingHandler(EntityChestBoat.class, new RenderModernBoat(true));
-        RenderingRegistry.registerEntityRenderingHandler(EntityBoatSeat.class, new RenderNothing());
+        RenderingRegistry.registerEntityRenderingHandler(EntitySeat.class, new RenderNothing());
         MinecraftForge.EVENT_BUS.register(this);
     }
 

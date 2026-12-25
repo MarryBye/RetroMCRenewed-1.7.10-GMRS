@@ -23,6 +23,8 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.entity.EntitySeat;
+import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
 import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.boats.network.BoatsNetwork;
@@ -33,9 +35,9 @@ import com.marrybye.retromcrenewed.modules.waterlogging.IBubbleColumnInteractabl
 /**
  * AbstractBoat of 26.4. It is a boat of 1.7.10 only for other mods; nothing of the old movement is left. The player in
  * front moves it on their side and tells the server. 1.7.10 knows only one rider, so the second one sits on an
- * {@link EntityBoatSeat}. Boats cannot be leashed: the leash of 1.7.10 only holds mobs.
+ * {@link EntitySeat}. Boats cannot be leashed: the leash of 1.7.10 only holds mobs.
  */
-public class EntityModernBoat extends EntityBoat implements IBubbleColumnInteractable {
+public class EntityModernBoat extends EntityBoat implements IBubbleColumnInteractable, ISeatVehicle {
 
     public static final float WIDTH = 1.375F;
     public static final float HEIGHT = 0.5625F;
@@ -72,7 +74,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
     private float bubbleStrength;
     private float bubbleAngle;
     private float lastBubbleAngle;
-    private EntityBoatSeat seat;
+    private EntitySeat seat;
 
     private int lerpTicks;
     private double lerpX;
@@ -128,7 +130,8 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
         return this.seat == null || this.seat.isDead ? null : this.seat.riddenByEntity;
     }
 
-    void setSeat(EntityBoatSeat seat) {
+    @Override
+    public void setSeat(EntitySeat seat) {
         this.seat = seat;
     }
 
@@ -147,7 +150,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
             return;
         }
         if (this.seat == null || this.seat.isDead) {
-            this.seat = new EntityBoatSeat(this);
+            this.seat = new EntitySeat(this, 1);
             this.worldObj.spawnEntityInWorld(this.seat);
         }
         entity.mountEntity(this.seat);
@@ -175,14 +178,16 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
     public void updateRiderPosition() {
         Entity rider = this.riddenByEntity;
         if (rider == null) return;
-        this.placePassenger(rider, false);
+        this.placePassenger(rider, 0);
         if (this.riderTurn != 0 && this.isLocal(rider)) {
             rider.rotationYaw += this.riderTurn;
             this.riderTurn = 0;
         }
     }
 
-    void placePassenger(Entity rider, boolean second) {
+    @Override
+    public void placePassenger(Entity rider, int place) {
+        boolean second = place > 0;
         float offset = this.getSingleOffset();
         if (second || this.getSecondPassenger() != null) {
             offset = second ? -0.6F : 0.2F;
@@ -221,6 +226,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
     }
 
     /** Where somebody lands who gets out: beside the boat, in the direction they look. */
+    @Override
     public void dismount(EntityLivingBase rider) {
         float yaw = rider.rotationYaw * (float) Math.PI / 180;
         double x = -MathHelper.sin(yaw);

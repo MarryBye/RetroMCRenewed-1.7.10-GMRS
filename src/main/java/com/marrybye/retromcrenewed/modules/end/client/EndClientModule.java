@@ -88,6 +88,8 @@ public class EndClientModule extends EndModule {
             .getSoundHandler()
             .playSound(new ElytraSound(player));
         this.wasGliding = gliding;
+        if (!Minecraft.getMinecraft()
+            .isGamePaused()) EndFlash.tick();
     }
 
     @Override

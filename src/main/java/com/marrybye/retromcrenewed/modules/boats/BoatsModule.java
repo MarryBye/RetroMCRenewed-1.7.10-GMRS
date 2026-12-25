@@ -6,9 +6,9 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.modules.boats.entity.EntityBoatSeat;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityChestBoat;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 import com.marrybye.retromcrenewed.modules.boats.network.BoatsNetwork;
@@ -42,7 +42,7 @@ public class BoatsModule extends Module {
         BoatWoods.init();
         ModEntityRegistry.register(EntityModernBoat.class, "boat", 160, 3, false);
         ModEntityRegistry.register(EntityChestBoat.class, "chest_boat", 160, 3, false);
-        ModEntityRegistry.register(EntityBoatSeat.class, "boat_seat", 160, 3, false);
+        ModEntityRegistry.register(EntitySeat.class, "boat_seat", 160, 3, false);
         OldBoats old = new OldBoats();
         MinecraftForge.EVENT_BUS.register(old);
         FMLCommonHandler.instance()

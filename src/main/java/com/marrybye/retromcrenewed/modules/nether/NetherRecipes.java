@@ -6,7 +6,9 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
@@ -52,6 +54,23 @@ final class NetherRecipes {
         add("iron_chain", 1, "N", "I", "N", 'N', "nuggetIron", 'I', "ingotIron");
         add("lodestone", 1, "SSS", "S#S", "SSS", 'S', new ItemStack(Blocks.stonebrick, 1, CHISELED), '#', "ingotIron");
         add("respawn_anchor", 1, "OOO", "GGG", "OOO", 'O', get("crying_obsidian"), 'G', Blocks.glowstone);
+        add("dried_ghast", 1, "TTT", "TST", "TTT", 'T', Items.ghast_tear, 'S', Blocks.soul_sand);
+        for (int color = 0; color < DyeColors.COUNT; ++color) {
+            ItemStack harness = new ItemStack(NetherBlocks.harness, 1, color);
+            GameRegistry.addRecipe(
+                new ShapedOreRecipe(
+                    harness,
+                    "LLL",
+                    "G#G",
+                    'L',
+                    Items.leather,
+                    'G',
+                    "blockGlassColorless",
+                    '#',
+                    new ItemStack(Blocks.wool, 1, color)));
+            GameRegistry.addRecipe(
+                new ShapelessOreRecipe(harness, new ItemStack(NetherBlocks.harness, 1, ANY), DyeColors.getOre(color)));
+        }
         add("soul_lantern", 1, "XXX", "X#X", "XXX", 'X', "nuggetIron", '#', get("soul_torch"));
         ItemStack coal = new ItemStack(Items.coal, 1, ANY);
         for (Block soul : new Block[] { Blocks.soul_sand, NetherBlocks.soulSoil }) {

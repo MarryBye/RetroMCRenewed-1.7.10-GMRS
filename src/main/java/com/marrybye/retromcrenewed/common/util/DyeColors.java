@@ -34,6 +34,11 @@ public final class DyeColors {
             .indexOf(name);
     }
 
+    /** Name of the dye in the ore dictionary. */
+    public static String getOre(int color) {
+        return DYE_ORES[color & 15];
+    }
+
     /** What a grey texture is multiplied with, as 0xRRGGBB. */
     public static int getTint(int color) {
         return TINTS[color & 15];

@@ -424,6 +424,8 @@ config.retromcrenewed.end.generateCities=末地城
 config.retromcrenewed.end.generateCities.tooltip=在外岛的新区块中生成末地城和末地船。
 config.retromcrenewed.end.modernFireworks=现代烟花
 config.retromcrenewed.end.modernFireworks.tooltip=烟花火箭击中目标时会爆炸，烟火之星会造成伤害，发射器会笔直发射，每次合成得到三个。
+config.retromcrenewed.end.endFlashes=末地闪光
+config.retromcrenewed.end.endFlashes.tooltip=末地天空中的紫色闪光会短暂照亮末地，与 26.4 相同。
 tile.retromcrenewed.nether_gold_ore.name=下界金矿石
 tile.retromcrenewed.ancient_debris.name=远古残骸
 tile.retromcrenewed.netherite_block.name=下界合金块
@@ -856,6 +858,27 @@ tile.retromcrenewed.polished_calcite.name=磨制方解石
 tile.retromcrenewed.polished_calcite_bricks.name=磨制方解石砖
 
 ## undefined
+
+## ## Happy ghast
+tile.retromcrenewed.dried_ghast.name=失水恶魂
+item.retromcrenewed.white_harness.name=白色挽具
+item.retromcrenewed.orange_harness.name=橙色挽具
+item.retromcrenewed.magenta_harness.name=品红色挽具
+item.retromcrenewed.light_blue_harness.name=淡蓝色挽具
+item.retromcrenewed.yellow_harness.name=黄色挽具
+item.retromcrenewed.lime_harness.name=黄绿色挽具
+item.retromcrenewed.pink_harness.name=粉红色挽具
+item.retromcrenewed.gray_harness.name=灰色挽具
+item.retromcrenewed.light_gray_harness.name=淡灰色挽具
+item.retromcrenewed.cyan_harness.name=青色挽具
+item.retromcrenewed.purple_harness.name=紫色挽具
+item.retromcrenewed.blue_harness.name=蓝色挽具
+item.retromcrenewed.brown_harness.name=棕色挽具
+item.retromcrenewed.green_harness.name=绿色挽具
+item.retromcrenewed.red_harness.name=红色挽具
+item.retromcrenewed.black_harness.name=黑色挽具
+entity.retromcrenewed.happy_ghast.name=快乐恶魂
+item.retromcrenewed.spawn_egg.happy_ghast.name=快乐恶魂刷怪蛋
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

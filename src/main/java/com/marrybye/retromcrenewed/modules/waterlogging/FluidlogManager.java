@@ -478,6 +478,7 @@ public final class FluidlogManager {
         }
 
         world.notifyBlocksOfNeighborChange(x, y, z, Blocks.water);
+        if (world.getBlock(x, y, z) instanceof IWaterloggable block) block.onWaterChanged(world, x, y, z);
         scheduleNeighborLiquids(world, x, y, z);
         scheduleAround(world, x, y, z);
         if (level >= 0) scheduleFluidTick(world, key, 5);

@@ -2709,6 +2709,8 @@ config.retromcrenewed.end.generateCities=Города Энда
 config.retromcrenewed.end.generateCities.tooltip=Города и корабли Энда в новых чанках внешних островов.
 config.retromcrenewed.end.modernFireworks=Современные фейерверки
 config.retromcrenewed.end.modernFireworks.tooltip=Ракеты взрываются при попадании, их звёзды наносят урон, раздатчики стреляют ими прямо, а рецепт даёт три штуки.
+config.retromcrenewed.end.endFlashes=Вспышки Энда
+config.retromcrenewed.end.endFlashes.tooltip=Фиолетовые вспышки в небе Энда на мгновение освещают его, как в 26.4.
 tile.retromcrenewed.nether_gold_ore.name=Незерская золотая руда
 tile.retromcrenewed.ancient_debris.name=Древние обломки
 tile.retromcrenewed.netherite_block.name=Незеритовый блок
@@ -3141,6 +3143,27 @@ tile.retromcrenewed.polished_calcite.name=Полированный кальци�
 tile.retromcrenewed.polished_calcite_bricks.name=Полированно-кальцитовые кирпичи
 
 ## undefined
+
+## ## Happy ghast
+tile.retromcrenewed.dried_ghast.name=Высохший гаст
+item.retromcrenewed.white_harness.name=Белая упряжь
+item.retromcrenewed.orange_harness.name=Оранжевая упряжь
+item.retromcrenewed.magenta_harness.name=Пурпурная упряжь
+item.retromcrenewed.light_blue_harness.name=Голубая упряжь
+item.retromcrenewed.yellow_harness.name=Жёлтая упряжь
+item.retromcrenewed.lime_harness.name=Лаймовая упряжь
+item.retromcrenewed.pink_harness.name=Розовая упряжь
+item.retromcrenewed.gray_harness.name=Серая упряжь
+item.retromcrenewed.light_gray_harness.name=Светло-серая упряжь
+item.retromcrenewed.cyan_harness.name=Бирюзовая упряжь
+item.retromcrenewed.purple_harness.name=Фиолетовая упряжь
+item.retromcrenewed.blue_harness.name=Синяя упряжь
+item.retromcrenewed.brown_harness.name=Коричневая упряжь
+item.retromcrenewed.green_harness.name=Зелёная упряжь
+item.retromcrenewed.red_harness.name=Красная упряжь
+item.retromcrenewed.black_harness.name=Чёрная упряжь
+entity.retromcrenewed.happy_ghast.name=Счастливый гаст
+item.retromcrenewed.spawn_egg.happy_ghast.name=Яйцо призыва счастливого гаста
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

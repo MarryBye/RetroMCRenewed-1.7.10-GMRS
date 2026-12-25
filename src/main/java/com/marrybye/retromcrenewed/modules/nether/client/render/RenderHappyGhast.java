@@ -1,0 +1,67 @@
+package com.marrybye.retromcrenewed.modules.nether.client.render;
+
+import net.minecraft.client.renderer.entity.RenderLiving;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.util.ResourceLocation;
+
+import org.lwjgl.opengl.GL11;
+
+import com.marrybye.retromcrenewed.common.util.DyeColors;
+import com.marrybye.retromcrenewed.modules.nether.client.model.ModelHappyGhast;
+import com.marrybye.retromcrenewed.modules.nether.client.model.ModelHarness;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityHappyGhast;
+
+public class RenderHappyGhast extends RenderLiving {
+
+    private static final ResourceLocation ADULT = texture("happy_ghast");
+    private static final ResourceLocation BABY = texture("happy_ghast_baby");
+    private static final float SCALE = 4;
+    private static final float BABY_SCALE = 0.2375F;
+
+    private final ModelHappyGhast adult;
+    private final ModelHappyGhast baby = new ModelHappyGhast(true);
+    private final ResourceLocation[] harnesses = new ResourceLocation[DyeColors.COUNT];
+
+    public RenderHappyGhast() {
+        this(new ModelHappyGhast(false));
+    }
+
+    private RenderHappyGhast(ModelHappyGhast adult) {
+        super(adult, 2);
+        this.adult = adult;
+        this.setRenderPassModel(new ModelHarness());
+        for (int i = 0; i < this.harnesses.length; ++i) this.harnesses[i] = texture(DyeColors.getName(i) + "_harness");
+    }
+
+    private static ResourceLocation texture(String name) {
+        return new ResourceLocation("retromcrenewed", "textures/entity/ghast/" + name + ".png");
+    }
+
+    @Override
+    public void doRender(EntityLiving entity, double x, double y, double z, float yaw, float partialTicks) {
+        this.mainModel = entity.isChild() ? this.baby : this.adult;
+        this.shadowSize = entity.isChild() ? 2 * BABY_SCALE : 2;
+        super.doRender(entity, x, y, z, yaw, partialTicks);
+    }
+
+    @Override
+    protected void preRenderCallback(EntityLivingBase entity, float partialTicks) {
+        float scale = entity.isChild() ? SCALE * BABY_SCALE : SCALE;
+        GL11.glScalef(scale, scale, scale);
+    }
+
+    @Override
+    protected int shouldRenderPass(EntityLivingBase entity, int pass, float partialTicks) {
+        int color = ((EntityHappyGhast) entity).getHarness();
+        if (pass != 0 || color < 0 || entity.isChild()) return -1;
+        this.bindTexture(this.harnesses[color & 15]);
+        return 1;
+    }
+
+    @Override
+    protected ResourceLocation getEntityTexture(Entity entity) {
+        return ((EntityLivingBase) entity).isChild() ? BABY : ADULT;
+    }
+}

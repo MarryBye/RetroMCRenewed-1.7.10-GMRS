@@ -7,6 +7,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.world.StructurePlaces;
+import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
 import com.marrybye.retromcrenewed.modules.village.world.Orientation;
 
@@ -45,6 +46,15 @@ final class NetherFossils {
             (blockX, blockY, blockZ, entry) -> {
                 if (!entry.block.isAir()) fossil.place(world, blockX, blockY, blockZ, entry.block);
             });
+        placeDriedGhast(world, random, fossil);
+    }
+
+    private static void placeDriedGhast(World world, Random random, PlacedTemplate fossil) {
+        if (random.nextFloat() >= 0.5F) return;
+        int x = fossil.minX + random.nextInt(fossil.sizeX);
+        int z = fossil.minZ + random.nextInt(fossil.sizeZ);
+        if (world.isAirBlock(x, fossil.minY, z))
+            world.setBlock(x, fossil.minY, z, NetherBlocks.driedGhast, random.nextInt(4), 2);
     }
 
     private static boolean isFloor(World world, int x, int y, int z) {

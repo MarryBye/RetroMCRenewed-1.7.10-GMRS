@@ -2709,6 +2709,8 @@ config.retromcrenewed.end.generateCities=End cities
 config.retromcrenewed.end.generateCities.tooltip=End cities and their ships in new chunks of the outer islands.
 config.retromcrenewed.end.modernFireworks=Modern fireworks
 config.retromcrenewed.end.modernFireworks.tooltip=Rockets explode when they hit something, their stars hurt, dispensers shoot them straight on, and a recipe makes three.
+config.retromcrenewed.end.endFlashes=End flashes
+config.retromcrenewed.end.endFlashes.tooltip=Violet flashes in the sky of the End light it up for a moment, as in 26.4.
 tile.retromcrenewed.nether_gold_ore.name=Nether Gold Ore
 tile.retromcrenewed.ancient_debris.name=Ancient Debris
 tile.retromcrenewed.netherite_block.name=Block of Netherite
@@ -3141,6 +3143,27 @@ tile.retromcrenewed.polished_calcite.name=Polished Calcite
 tile.retromcrenewed.polished_calcite_bricks.name=Polished Calcite Bricks
 
 ## undefined
+
+## ## Happy ghast
+tile.retromcrenewed.dried_ghast.name=Dried Ghast
+item.retromcrenewed.white_harness.name=White Harness
+item.retromcrenewed.orange_harness.name=Orange Harness
+item.retromcrenewed.magenta_harness.name=Magenta Harness
+item.retromcrenewed.light_blue_harness.name=Light Blue Harness
+item.retromcrenewed.yellow_harness.name=Yellow Harness
+item.retromcrenewed.lime_harness.name=Lime Harness
+item.retromcrenewed.pink_harness.name=Pink Harness
+item.retromcrenewed.gray_harness.name=Gray Harness
+item.retromcrenewed.light_gray_harness.name=Light Gray Harness
+item.retromcrenewed.cyan_harness.name=Cyan Harness
+item.retromcrenewed.purple_harness.name=Purple Harness
+item.retromcrenewed.blue_harness.name=Blue Harness
+item.retromcrenewed.brown_harness.name=Brown Harness
+item.retromcrenewed.green_harness.name=Green Harness
+item.retromcrenewed.red_harness.name=Red Harness
+item.retromcrenewed.black_harness.name=Black Harness
+entity.retromcrenewed.happy_ghast.name=Happy Ghast
+item.retromcrenewed.spawn_egg.happy_ghast.name=Happy Ghast Spawn Egg
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

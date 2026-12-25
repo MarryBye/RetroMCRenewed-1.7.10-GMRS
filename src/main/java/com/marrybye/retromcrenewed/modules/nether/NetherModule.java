@@ -6,6 +6,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityHappyGhast;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityHoglin;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglinBrute;
@@ -46,6 +47,9 @@ public class NetherModule extends Module {
         ModEntityRegistry.registerMob(EntityHoglin.class, "hoglin");
         ModEntityRegistry.registerMob(EntityZoglin.class, "zoglin");
         ModEntityRegistry.registerMob(EntityStrider.class, "strider");
+        ModEntityRegistry.register(EntityHappyGhast.class, "happy_ghast", 160, 3, true);
+        // The game looks for entities only this far from their feet, and the ghast is 4 blocks high.
+        World.MAX_ENTITY_RADIUS = Math.max(World.MAX_ENTITY_RADIUS, 4);
         NetherBiomes.init();
         VanillaSounds.init();
         MinecraftForge.EVENT_BUS.register(new AnchorRespawn());
@@ -71,6 +75,9 @@ public class NetherModule extends Module {
 
     /** The particle soul_fire_flame; like the others only on the client. */
     public void showSoulFlame(World world, double x, double y, double z) {}
+
+    /** The particle white_smoke, which rises. */
+    public void showWhiteSmoke(World world, double x, double y, double z) {}
 
     /** The particle dripping_obsidian_tear. */
     public void showTear(World world, double x, double y, double z) {}

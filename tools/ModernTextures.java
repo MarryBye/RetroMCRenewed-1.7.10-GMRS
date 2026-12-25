@@ -470,7 +470,7 @@ public class ModernTextures {
             "piglin/piglin", "piglin/piglin_baby", "piglin/piglin_brute", "piglin/zombified_piglin",
             "piglin/zombified_piglin_baby", "hoglin/hoglin", "hoglin/hoglin_baby", "hoglin/zoglin",
             "hoglin/zoglin_baby", "strider/strider", "strider/strider_baby", "strider/strider_cold",
-            "strider/strider_cold_baby",
+            "strider/strider_cold_baby", "ghast/happy_ghast", "ghast/happy_ghast_baby",
             "boat/oak", "boat/spruce", "boat/birch", "boat/jungle", "boat/acacia", "boat/dark_oak", "boat/mangrove",
             "chest_boat/oak", "chest_boat/spruce", "chest_boat/birch", "chest_boat/jungle", "chest_boat/acacia",
             "chest_boat/dark_oak", "chest_boat/mangrove" }) {
@@ -551,7 +551,19 @@ public class ModernTextures {
         write(assets, "entity/endermite/endermite", read("entity/endermite/endermite"));
         write(assets, "entity/enderdragon/dragon_fireball", read("entity/enderdragon/dragon_fireball"));
         write(assets, "entity/elytra", read("entity/equipment/wings/elytra"));
+        write(assets, "environment/end_flash", read("environment/celestial/end_flash"));
         write(assets, "entity/end_gateway_beam", read("entity/end_portal/end_gateway_beam"));
+        for (String color : ("white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown green "
+            + "red black").split(" ")) {
+            write(assets, "entity/ghast/" + color + "_harness", read("entity/equipment/happy_ghast_body/" + color + "_harness"));
+            write(assets, "items/" + color + "_harness", read("item/" + color + "_harness"));
+        }
+        for (int hydration = 0; hydration < 4; ++hydration) {
+            for (String side : "bottom east north south tentacles top west".split(" ")) {
+                String name = "dried_ghast_hydration_" + hydration + "_" + side;
+                write(assets, "blocks/" + name, read("block/" + name));
+            }
+        }
         write(assets, "entity/strider/strider_saddle", read("entity/equipment/strider_saddle/saddle"));
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {
             write(assets, "mob_effect/" + effect, read("mob_effect/" + effect));

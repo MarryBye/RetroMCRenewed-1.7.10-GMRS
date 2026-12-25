@@ -21,6 +21,7 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockChain;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockCryingObsidian;
+import com.marrybye.retromcrenewed.modules.nether.block.BlockDriedGhast;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockGildedBlackstone;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockLodestone;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNether;
@@ -34,6 +35,7 @@ import com.marrybye.retromcrenewed.modules.nether.block.BlockRespawnAnchor;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulFire;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulTorch;
 import com.marrybye.retromcrenewed.modules.nether.item.ItemFungusOnAStick;
+import com.marrybye.retromcrenewed.modules.nether.item.ItemHarness;
 import com.marrybye.retromcrenewed.modules.nether.item.ItemLodestoneCompass;
 import com.marrybye.retromcrenewed.modules.nether.world.HugeFungus;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
@@ -76,6 +78,8 @@ public final class NetherBlocks {
     public static Block respawnAnchor;
     public static Block lodestone;
     public static Block ironChain;
+    public static Block driedGhast;
+    public static Item harness;
     public static Item lodestoneCompass;
     public static Item warpedFungusOnAStick;
 
@@ -107,6 +111,9 @@ public final class NetherBlocks {
         cryingObsidian = add(new BlockCryingObsidian());
         respawnAnchor = add(new BlockRespawnAnchor());
         lodestone = add(new BlockLodestone());
+        driedGhast = register("dried_ghast", new BlockDriedGhast());
+        harness = new ItemHarness();
+        GameRegistry.registerItem(harness, "harness");
         lodestoneCompass = new ItemLodestoneCompass();
         GameRegistry.registerItem(lodestoneCompass, "lodestone_compass");
         warpedFungusOnAStick = new ItemFungusOnAStick();

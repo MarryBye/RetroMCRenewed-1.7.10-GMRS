@@ -10438,5 +10438,203 @@
     "sounds": [
       "retromcrenewed:random/click"
     ]
+  },
+  "weather.end_flash": {
+    "category": "weather",
+    "sounds": [
+      "retromcrenewed:ambient/weather/end_flash1",
+      "retromcrenewed:ambient/weather/end_flash2",
+      "retromcrenewed:ambient/weather/end_flash3",
+      "retromcrenewed:ambient/weather/end_flash4",
+      "retromcrenewed:ambient/weather/end_flash5",
+      "retromcrenewed:ambient/weather/end_flash6",
+      "retromcrenewed:ambient/weather/end_flash7",
+      "retromcrenewed:ambient/weather/end_flash8"
+    ]
+  },
+  "block.dried_ghast.ambient": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/ambient1",
+      "retromcrenewed:block/dried_ghast/ambient2",
+      "retromcrenewed:block/dried_ghast/ambient3",
+      "retromcrenewed:block/dried_ghast/ambient4"
+    ]
+  },
+  "block.dried_ghast.ambient_water": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/ambient_water1",
+      "retromcrenewed:block/dried_ghast/ambient_water2"
+    ]
+  },
+  "block.dried_ghast.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/break"
+    ]
+  },
+  "block.dried_ghast.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/step1",
+      "retromcrenewed:block/dried_ghast/step2",
+      "retromcrenewed:block/dried_ghast/step3",
+      "retromcrenewed:block/dried_ghast/step4",
+      "retromcrenewed:block/dried_ghast/step5",
+      "retromcrenewed:block/dried_ghast/step6"
+    ]
+  },
+  "block.dried_ghast.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/place1",
+      "retromcrenewed:block/dried_ghast/place2",
+      "retromcrenewed:block/dried_ghast/place3",
+      "retromcrenewed:block/dried_ghast/place4",
+      "retromcrenewed:block/dried_ghast/place5",
+      "retromcrenewed:block/dried_ghast/place6"
+    ]
+  },
+  "block.dried_ghast.place_in_water": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/placeinwater"
+    ]
+  },
+  "block.dried_ghast.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/step1",
+      "retromcrenewed:block/dried_ghast/step2",
+      "retromcrenewed:block/dried_ghast/step3",
+      "retromcrenewed:block/dried_ghast/step4",
+      "retromcrenewed:block/dried_ghast/step5",
+      "retromcrenewed:block/dried_ghast/step6"
+    ]
+  },
+  "block.dried_ghast.transition": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/dried_ghast/transition"
+    ]
+  },
+  "entity.ghastling.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/ghastling/ghastling1",
+      "retromcrenewed:mob/ghastling/ghastling2",
+      "retromcrenewed:mob/ghastling/ghastling3",
+      "retromcrenewed:mob/ghastling/ghastling4",
+      "retromcrenewed:mob/ghastling/ghastling5",
+      "retromcrenewed:mob/ghastling/ghastling6",
+      "retromcrenewed:mob/ghastling/ghastling7"
+    ]
+  },
+  "entity.ghastling.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/ghastling/death"
+    ]
+  },
+  "entity.ghastling.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/ghastling/hurt1",
+      "retromcrenewed:mob/ghastling/hurt2",
+      "retromcrenewed:mob/ghastling/hurt3",
+      "retromcrenewed:mob/ghastling/hurt4",
+      "retromcrenewed:mob/ghastling/hurt5"
+    ]
+  },
+  "entity.ghastling.spawn": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/ghastling/spawn"
+    ]
+  },
+  "entity.happy_ghast.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/ambient1",
+      {
+        "name": "retromcrenewed:mob/happy_ghast/ambient2",
+        "weight": 3
+      },
+      {
+        "name": "retromcrenewed:mob/happy_ghast/ambient3",
+        "weight": 2
+      },
+      "retromcrenewed:mob/happy_ghast/ambient4",
+      {
+        "name": "retromcrenewed:mob/happy_ghast/ambient5",
+        "weight": 2
+      },
+      "retromcrenewed:mob/happy_ghast/ambient6",
+      {
+        "name": "retromcrenewed:mob/happy_ghast/ambient7",
+        "weight": 2
+      },
+      "retromcrenewed:mob/happy_ghast/ambient8",
+      "retromcrenewed:mob/happy_ghast/ambient9",
+      "retromcrenewed:mob/happy_ghast/ambient10",
+      "retromcrenewed:mob/happy_ghast/ambient11",
+      {
+        "name": "retromcrenewed:mob/happy_ghast/ambient12",
+        "weight": 2
+      },
+      {
+        "name": "retromcrenewed:mob/happy_ghast/ambient13",
+        "weight": 2
+      },
+      "retromcrenewed:mob/happy_ghast/ambient14"
+    ]
+  },
+  "entity.happy_ghast.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/death"
+    ]
+  },
+  "entity.happy_ghast.equip": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/harness_equip"
+    ]
+  },
+  "entity.happy_ghast.harness_goggles_down": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/goggles_down"
+    ]
+  },
+  "entity.happy_ghast.harness_goggles_up": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/goggles_up"
+    ]
+  },
+  "entity.happy_ghast.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/hurt1",
+      "retromcrenewed:mob/happy_ghast/hurt2",
+      "retromcrenewed:mob/happy_ghast/hurt3",
+      "retromcrenewed:mob/happy_ghast/hurt4",
+      "retromcrenewed:mob/happy_ghast/hurt5",
+      "retromcrenewed:mob/happy_ghast/hurt6"
+    ]
+  },
+  "entity.happy_ghast.riding": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/ghast_ride"
+    ]
+  },
+  "entity.happy_ghast.unequip": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/happy_ghast/harness_unequip"
+    ]
   }
 }

@@ -23,6 +23,9 @@ public final class EndConfig {
     @Option(comment = "Ender pearls sometimes leave an endermite behind, as in 26.4.")
     public static boolean endermites = true;
 
+    @Option(comment = "Violet flashes in the sky of the End light it up for a moment, as in 26.4.")
+    public static boolean endFlashes = true;
+
     @Option(category = "ids", comment = "Biome id of the End Highlands. -1 takes a free one.", min = -1, max = 254)
     public static int endHighlandsId = -1;
 

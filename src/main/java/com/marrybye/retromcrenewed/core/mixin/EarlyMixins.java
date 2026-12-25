@@ -17,7 +17,7 @@ public final class EarlyMixins {
     private static final List<MixinSet> SETS = Arrays.asList(
         new MixinSet(
             "common",
-            "AnvilChunkLoaderMixin ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityMixin EntityTrackerAccessor "
+            "AnvilChunkLoaderMixin ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
                 + "ItemBlockMixin ItemStackMixin ShapeBlockMixin"),
         new MixinSet(
             "common.client",
@@ -157,12 +157,13 @@ public final class EarlyMixins {
             "EntityArrowMixin EntityLivingBaseMixin ItemBowMixin ItemPotionMixin NetHandlerPlayServerMixin "
                 + "TileEntityBrewingStandMixin"),
         new MixinSet("potions.client", "ItemPotionMixin RenderArrowMixin").clientOnly(),
-        new MixinSet("boats", "EntityLivingBaseMixin ItemBoatMixin"),
+        new MixinSet("boats", "ItemBoatMixin"),
         new MixinSet("boats.client", "ItemRendererMixin MinecraftMixin").clientOnly(),
         new MixinSet(
             "nether",
-            "BlockFireMixin BlockLiquidMixin BlockSoulSandMixin ChunkProviderHellMixin MapGenNetherBridgeMixin ServerConfigurationManagerMixin WorldMixin WorldProviderHellMixin"),
-        new MixinSet("nether.client", "WorldProviderHellMixin").clientOnly(),
+            "BlockFireMixin BlockLiquidMixin BlockSoulSandMixin ChunkProviderHellMixin MapGenNetherBridgeMixin "
+                + "NetHandlerPlayServerMixin ServerConfigurationManagerMixin WorldMixin WorldProviderHellMixin"),
+        new MixinSet("nether.client", "EntityRendererMixin WorldProviderHellMixin").clientOnly(),
         new MixinSet(
             "end",
             "BiomeEndDecoratorMixin ChunkProviderEndMixin EntityEnderCrystalMixin EntityEnderPearlMixin "
@@ -171,8 +172,8 @@ public final class EarlyMixins {
                 + "WorldProviderEndMixin"),
         new MixinSet(
             "end.client",
-            "EntityFireworkRocketMixin ItemFireworkMixin ModelDragonMixin RenderEnderCrystalMixin "
-                + "WorldProviderEndMixin").clientOnly(),
+            "EntityFireworkRocketMixin EntityRendererMixin ItemFireworkMixin ModelDragonMixin RenderEnderCrystalMixin "
+                + "RenderGlobalMixin WorldProviderEndMixin").clientOnly(),
         new MixinSet("discs", "BlockJukeboxMixin"),
         new MixinSet("armorstand", "ArmoredMobMixin"),
         new MixinSet(

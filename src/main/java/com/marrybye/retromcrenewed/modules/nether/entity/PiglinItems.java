@@ -108,10 +108,10 @@ public final class PiglinItems {
             && block != Blocks.light_weighted_pressure_plate;
     }
 
-    /** gameplay/piglin_bartering of 26.4 with its weights. There is no dried ghast. */
+    /** gameplay/piglin_bartering of 26.4 with its weights. */
     static List<ItemStack> barter(Random random) {
         List<ItemStack> items = new ArrayList<>();
-        int weight = random.nextInt(459);
+        int weight = random.nextInt(469);
         if ((weight -= 5) < 0) items.add(enchant(new ItemStack(Items.enchanted_book), random));
         else if ((weight -= 8) < 0) items.add(enchant(new ItemStack(Items.iron_boots), random));
         else if ((weight -= 8) < 0) items.add(new ItemStack(Items.potionitem, 1, FIRE_RESISTANCE));
@@ -119,6 +119,7 @@ public final class PiglinItems {
         else if ((weight -= 10) < 0) items.add(new ItemStack(Items.potionitem));
         else if ((weight -= 10) < 0) items.add(some(MaterialItems.ironNugget, random, 10, 36));
         else if ((weight -= 10) < 0) items.add(some(Items.ender_pearl, random, 2, 4));
+        else if ((weight -= 10) < 0) items.add(new ItemStack(NetherBlocks.driedGhast));
         else if ((weight -= 20) < 0) items.add(some(Items.string, random, 3, 9));
         else if ((weight -= 20) < 0) items.add(some(Items.quartz, random, 5, 12));
         else if ((weight -= 40) < 0) items.add(new ItemStack(Blocks.obsidian));
