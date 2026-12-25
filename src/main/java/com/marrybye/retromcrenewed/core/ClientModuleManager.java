@@ -16,6 +16,7 @@ import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
 import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
+import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
 import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
@@ -41,6 +42,11 @@ public class ClientModuleManager extends ModuleManager {
         add(new MenuClientModule());
         add(new HudClientModule());
         add(new TexturesClientModule());
+    }
+
+    @Override
+    protected Module offhand() {
+        return new OffhandClientModule();
     }
 
     @Override

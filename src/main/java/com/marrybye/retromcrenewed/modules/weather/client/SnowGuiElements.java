@@ -19,14 +19,12 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.client.GuiIngameForge;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.ui.screen.MbConfigScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 import com.marrybye.retromcrenewed.modules.weather.client.compat.NeiSnowBridge;
 import com.marrybye.retromcrenewed.modules.weather.client.compat.XaeroSnowBridge;
-
-import cpw.mods.fml.common.Loader;
 
 /**
  * Draws a generated snow cap along the top edge of every detected UI element. Container panels, every button in
@@ -209,11 +207,8 @@ public final class SnowGuiElements {
     }
 
     private static void collectOffhandSlot(int width, int height) {
-        if (BackhandCompat.isHotbarSlotShown(Minecraft.getMinecraft().thePlayer)) {
-            int offset = Loader.isModLoaded("doublewidesurprise") ? 212 : 125;
-            int x = width / 2 - offset + BackhandCompat.getOffhandHotbarXOffset();
-            int y = height - 22 - BackhandCompat.getOffhandHotbarYOffset();
-            HUD_RECTS.add(new SnowGuiRect(x, y, 22, 22, false, 3));
+        if (Offhand.getItem(Minecraft.getMinecraft().thePlayer) != null) {
+            HUD_RECTS.add(new SnowGuiRect(width / 2 - 120, height - 23, 22, 22, false, 3));
         }
     }
 

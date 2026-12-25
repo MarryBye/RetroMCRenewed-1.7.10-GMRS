@@ -425,7 +425,10 @@ public class ModernTextures {
         }
     }
 
-    /** Textures that 1.7.10 has no file for: the spawn eggs, the bed as an item, the menu of game modes and the font. */
+    /**
+     * Textures that 1.7.10 has no file for: the spawn eggs, the bed as an item, the menu of game modes, the second
+     * hand and the font.
+     */
     private static void own() throws IOException {
         Path assets = Path.of("src/main/resources/assets/retromcrenewed/textures");
         String list = Files.readString(Path.of("src/main/java/com/marrybye/retromcrenewed/common/item/SpawnEggIcons.java"));
@@ -442,9 +445,11 @@ public class ModernTextures {
             write(assets, "blocks/red_bed_" + part, read("block/red_bed_" + part));
         }
         for (String name : new String[] { "container/gamemode_switcher", "sprites/gamemode_switcher/slot",
-            "sprites/gamemode_switcher/selection" }) {
+            "sprites/gamemode_switcher/selection", "sprites/hud/hotbar_offhand_left", "container/inventory",
+            "container/creative_inventory/tab_inventory" }) {
             write(assets, "gui/" + name, read("gui/" + name));
         }
+        write(assets, "items/empty_slot_shield", read("gui/sprites/container/slot/shield"));
         write(assets, "font/accented", read("font/accented"));
         write(assets, "font/ascii", read("font/ascii"));
         write(assets, "font/nonlatin_european", read("font/nonlatin_european"));

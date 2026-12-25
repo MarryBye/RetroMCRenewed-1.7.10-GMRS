@@ -64,7 +64,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud` | - |
+| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement` |
 | `wetlands` | `waterlogging`, `ocean` |
@@ -109,6 +109,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
 | Structures that `/locate` finds | `world.StructurePlaces`; subclasses of `MapGenStructure` are found without it |
 | Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |
+| The second hand of players: its item, whether it is used, doing something with it | `entity.Offhand`; drawing it: `client.render.HandMirror` |
 | Spectator mode | `entity.GameModes` |
 | Mobs that the vanilla spawner cannot place | `entity.PlayerAreaSpawner` |
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |

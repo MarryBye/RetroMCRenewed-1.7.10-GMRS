@@ -13,7 +13,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.item.ItemShield;
 
@@ -82,11 +82,10 @@ public class ShieldCooldownOverlay {
                 }
             }
 
-            // Backhand offhand slot
-            ItemStack offhand = BackhandCompat.getOffhandItem(player);
+            ItemStack offhand = Offhand.getItem(player);
             if (offhand != null && offhand.getItem() instanceof ItemShield) {
-                int x = screenWidth / 2 - 125 + BackhandCompat.getOffhandHotbarXOffset() + 3;
-                int y = screenHeight - 22 - BackhandCompat.getOffhandHotbarYOffset() + 3;
+                int x = screenWidth / 2 - 117;
+                int y = screenHeight - 19;
                 drawCooldownRect(x, y, ratio);
             }
         } finally {

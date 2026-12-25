@@ -14,7 +14,6 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
 import com.marrybye.retromcrenewed.modules.combat.AttackIndicatorMode;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.SwingThroughGrassHelper;
@@ -184,18 +183,6 @@ public class AttackIndicatorRenderer {
 
             int x = screenWidth / 2 + 91 + 6;
             int y = screenHeight - 20;
-
-            // Keep clear of the Backhand offhand slot if the user moved it to the right side.
-            if (BackhandCompat.isLoaded()) {
-                int offX = screenWidth / 2 - 125 + BackhandCompat.getOffhandHotbarXOffset() + 3;
-                int offY = screenHeight - 22 - BackhandCompat.getOffhandHotbarYOffset() + 3;
-                if (x < offX + 16 && x + 18 > offX && y < offY + 16 && y + 18 > offY) {
-                    x = offX + 20;
-                    if (x + 18 > screenWidth - 2) {
-                        x = screenWidth - 20;
-                    }
-                }
-            }
 
             // 1. Draw genuine hotbar background (18x18)
             mc.getTextureManager()

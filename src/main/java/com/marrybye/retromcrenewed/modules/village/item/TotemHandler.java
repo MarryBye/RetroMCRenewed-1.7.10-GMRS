@@ -9,7 +9,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraftforge.event.entity.living.LivingDeathEvent;
 
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.network.VillageNetwork;
 
@@ -55,10 +55,10 @@ public class TotemHandler {
             return null;
         }
         EntityPlayer player = (EntityPlayer) entity;
-        ItemStack offhand = BackhandCompat.getOffhandItem(player);
+        ItemStack offhand = Offhand.getItem(player);
         if (VillageItems.isTotem(offhand)) {
             ItemStack used = offhand.copy();
-            BackhandCompat.setOffhandItem(player, null);
+            Offhand.setItem(player, null);
             return used;
         }
         if (VillageConfig.totemFromInventory) {

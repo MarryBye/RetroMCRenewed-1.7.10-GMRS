@@ -1734,7 +1734,7 @@ config.retromcrenewed.weather.guiSnowAccumulation.tooltip=Snow piles up along th
 config.retromcrenewed.weather.guiSnowCover=Snow On UI Elements
 config.retromcrenewed.weather.guiSnowCover.tooltip=Draws a snow cap over buttons, panels, text fields, container slots and supported modded widgets in screens.
 config.retromcrenewed.weather.guiHudSnowCover=Snow On HUD
-config.retromcrenewed.weather.guiHudSnowCover.tooltip=Draws snow caps on the hotbar, experience bar and supported HUD overlays such as Xaero's Minimap and Backhand. Independent from screen snow caps.
+config.retromcrenewed.weather.guiHudSnowCover.tooltip=Draws snow caps on the hotbar, experience bar and supported HUD overlays such as Xaero's Minimap. Independent from screen snow caps.
 config.retromcrenewed.weather.guiSnowAllScreens=All Screens
 config.retromcrenewed.weather.guiSnowAllScreens.tooltip=Uses the snow overlay on every screen, not only container screens.
 config.retromcrenewed.weather.guiSnowIntensity=Snow Intensity
@@ -2024,6 +2024,7 @@ death.attack.retromcrenewed.freeze=%1$s froze to death
 # key
 key.retromcrenewed.category=RetroMC Renewed
 key.retromcrenewed.toggle_crawling=Toggle Crawling
+key.retromcrenewed.swapOffhand=Swap Item With Off Hand
 
 # config.retromcrenewed.ocean
 config.retromcrenewed.ocean.brighterWater=Brighter Water

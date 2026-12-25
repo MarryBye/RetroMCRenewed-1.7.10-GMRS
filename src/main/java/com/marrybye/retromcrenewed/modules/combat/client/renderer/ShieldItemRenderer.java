@@ -7,9 +7,6 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.entity.Render;
-import net.minecraft.client.renderer.entity.RenderManager;
-import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -19,7 +16,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.BannerPattern;
@@ -195,17 +192,8 @@ public class ShieldItemRenderer implements IItemRenderer {
         GL11.glScalef(1.0F, -1.0F, -1.0F);
     }
 
-    /** Backhand offsets the mirrored offhand by twice the depth of the arm pivot, which moves while attacking. */
-    private static float getOffhandDepthOffset(EntityPlayer player) {
-        Render render = RenderManager.instance.getEntityRenderObject(player);
-        return render instanceof RenderPlayer
-            ? ((RenderPlayer) render).modelBipedMain.bipedLeftArm.rotationPointZ * 2.0F / 16.0F
-            : 0.0F;
-    }
-
     private void renderFirstPerson(ItemStack item, EntityPlayer player) {
-        // Backhand selects the offhand slot while it draws the offhand item.
-        boolean offhand = BackhandCompat.isUsingOffhand(player);
+        boolean offhand = Offhand.isActive(player);
         float tuck = offhand ? advanceTuck(player) : 0.0F;
         if (tuck >= 0.999F) {
             return;
@@ -235,7 +223,7 @@ public class ShieldItemRenderer implements IItemRenderer {
     }
 
     private void renderThirdPerson(ItemStack item, EntityPlayer player) {
-        boolean offhand = TwoHandedCompat.isOffhand(player, item);
+        boolean offhand = Offhand.isActive(player);
         if (offhand && advanceTuck(player) >= 0.999F) {
             return;
         }
@@ -246,7 +234,6 @@ public class ShieldItemRenderer implements IItemRenderer {
         GL11.glScalef(1.0F / 0.375F, 1.0F / 0.375F, 1.0F / 0.375F);
         GL11.glTranslatef(-0.1875F, -0.625F, 0.125F);
         if (offhand) {
-            GL11.glTranslatef(0.0F, 0.0F, getOffhandDepthOffset(player));
             GL11.glScalef(-1.0F, 1.0F, 1.0F);
         }
 
@@ -331,7 +318,7 @@ public class ShieldItemRenderer implements IItemRenderer {
             OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, 1, 0);
 
             if (type == ItemRenderType.EQUIPPED || type == ItemRenderType.EQUIPPED_FIRST_PERSON) {
-                // Backhand draws the offhand mirrored, with the opposite face winding.
+                // The second hand is drawn mirrored, with the opposite face winding.
                 GL11.glDisable(GL11.GL_CULL_FACE);
                 // Undo Forge EQUIPPED_BLOCK translation
                 GL11.glTranslatef(0.5F, 0.5F, 0.5F);

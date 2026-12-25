@@ -34,6 +34,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |
 | `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
+| `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
@@ -57,7 +58,7 @@ Everything can be set up in the game under *Mods → RetroMC Renewed → Config*
 
 ## Other mods
 
-Integrations are optional and are found while the game starts, among them Not Enough Items, Backhand, Tinkers' Construct,
+Integrations are optional and are found while the game starts, among them Not Enough Items, Tinkers' Construct,
 Biomes O' Plenty, Thaumcraft, Xaero's Minimap, Angelica and OptiFine. There is no integration with Et Futurum Requiem and
 Neorism at the moment. With Angelica its own font is used instead of the one of the `text` module.
 

@@ -4,6 +4,7 @@ chat.retromcrenewed.cannot_toggle_crawling=现在不能切换爬行！
 # key
 key.retromcrenewed.category=RetroMC Renewed
 key.retromcrenewed.toggle_crawling=切换爬行
+key.retromcrenewed.swapOffhand=与副手交换物品
 
 menu.retromcrenewed.background=背景：%s
 config.retromcrenewed.textures.title=现代材质

@@ -15,7 +15,6 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.CombatManager;
 import com.marrybye.retromcrenewed.modules.combat.MovementAccess;
@@ -32,8 +31,7 @@ public abstract class MixinNetHandlerPlayServer {
 
     @Inject(method = "processHeldItemChange", at = @At("HEAD"))
     private void combat$beforeHeldItemChange(C09PacketHeldItemChange packet, CallbackInfo ci) {
-        if (this.playerEntity != null && this.playerEntity.inventory != null
-            && this.playerEntity.inventory.currentItem != BackhandCompat.getOffhandSlot(this.playerEntity)) {
+        if (this.playerEntity != null && this.playerEntity.inventory != null) {
             this.combat$slotBeforeChange = this.playerEntity.inventory.currentItem;
         }
     }
@@ -44,10 +42,6 @@ public abstract class MixinNetHandlerPlayServer {
             return;
         }
         int currentSlot = this.playerEntity.inventory.currentItem;
-        if (currentSlot == BackhandCompat.getOffhandSlot(this.playerEntity)) {
-            // Backhand selects the offhand slot for a moment on every right click; the main hand keeps its item.
-            return;
-        }
         if (currentSlot != this.combat$slotBeforeChange && CombatConfig.enableItemSwitchCooldown
             && this.playerEntity instanceof ICombatPlayer) {
             ((ICombatPlayer) this.playerEntity).resetAttackCooldown();

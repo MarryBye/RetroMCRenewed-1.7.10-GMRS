@@ -10,11 +10,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.item.ILoadedWeapon;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** Crossbow of 1.14: hold use to draw it, use it again to shoot. */
-public class ItemCrossbow extends Item {
+public class ItemCrossbow extends Item implements ILoadedWeapon {
 
     private static final float ARROW_POWER = 3.15F;
     /** Share of the charge time after which 26.4 shows the second pulling texture. */
@@ -45,6 +47,11 @@ public class ItemCrossbow extends Item {
             player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
         }
         return stack;
+    }
+
+    @Override
+    public boolean isLoaded(ItemStack stack) {
+        return CrossbowShooting.isCharged(stack);
     }
 
     private static boolean hasAmmo(EntityPlayer player) {

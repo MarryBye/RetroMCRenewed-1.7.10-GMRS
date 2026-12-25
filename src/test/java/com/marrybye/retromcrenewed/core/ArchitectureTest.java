@@ -67,6 +67,7 @@ public class ArchitectureTest {
         allow("village", "ocean", "banners", "workstations", "building", "combat");
         allow("foliage");
         allow("weather", "waterlogging");
+        allow("offhand");
         allow("skins");
         allow("ores");
         allow("tweaks");

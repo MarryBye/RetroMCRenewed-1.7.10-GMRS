@@ -1734,7 +1734,7 @@ config.retromcrenewed.weather.guiSnowAccumulation.tooltip=Снег копитс�
 config.retromcrenewed.weather.guiSnowCover=Снег на элементах интерфейса
 config.retromcrenewed.weather.guiSnowCover.tooltip=Рисует снежную шапку на кнопках, панелях, текстовых полях, слотах контейнеров и поддерживаемых модовых виджетах в экранах.
 config.retromcrenewed.weather.guiHudSnowCover=Снег на HUD
-config.retromcrenewed.weather.guiHudSnowCover.tooltip=Рисует снежные шапки на хотбаре, полоске опыта и поддерживаемых HUD-элементах, таких как миникарта Xaero и Backhand. Не зависит от шапок в экранах.
+config.retromcrenewed.weather.guiHudSnowCover.tooltip=Рисует снежные шапки на хотбаре, полоске опыта и поддерживаемых HUD-элементах, таких как миникарта Xaero. Не зависит от шапок в экранах.
 config.retromcrenewed.weather.guiSnowAllScreens=Все экраны
 config.retromcrenewed.weather.guiSnowAllScreens.tooltip=Показывает снег на всех экранах, а не только в инвентарях и меню.
 config.retromcrenewed.weather.guiSnowIntensity=Интенсивность снега
@@ -2024,6 +2024,7 @@ death.attack.retromcrenewed.freeze=%1$s замёрз насмерть
 # key
 key.retromcrenewed.category=RetroMC Renewed
 key.retromcrenewed.toggle_crawling=Переключить ползание
+key.retromcrenewed.swapOffhand=Переложить предмет в другую руку
 
 # config.retromcrenewed.ocean
 config.retromcrenewed.ocean.brighterWater=Светлее вода

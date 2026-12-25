@@ -18,7 +18,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.ItemUseAccess;
 import com.marrybye.retromcrenewed.modules.combat.WeaponRegistry;
@@ -413,17 +413,10 @@ public class TwoHandedCompat {
     }
 
     /**
-     * Gets the player's main-hand item (even if Backhand temporarily swapped slots).
+     * Gets the player's main-hand item, also while the second hand is used.
      */
     public static ItemStack getMainHandItem(EntityPlayer player) {
-        if (player == null) {
-            return null;
-        }
-        if (BackhandCompat.isUsingOffhand(player)) {
-            // An empty main hand must not fall back to the held item: it is the offhand one at this moment.
-            return BackhandCompat.getMainhandItem(player);
-        }
-        return player.getHeldItem();
+        return Offhand.getMainItem(player);
     }
 
     /**
@@ -433,7 +426,7 @@ public class TwoHandedCompat {
         if (player == null || stack == null) {
             return false;
         }
-        ItemStack offhand = BackhandCompat.getOffhandItem(player);
+        ItemStack offhand = Offhand.getItem(player);
         if (offhand == null) {
             return false;
         }

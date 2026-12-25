@@ -6,6 +6,7 @@ import net.minecraftforge.client.IItemRenderer;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.marrybye.retromcrenewed.common.client.render.HandMirror;
 import com.marrybye.retromcrenewed.common.client.render.HeldItemTransforms;
 
 /** Banner item with the display transforms of 26.4 item/template_banner. */
@@ -46,8 +47,10 @@ public class ItemRenderBanner implements IItemRenderer {
                 HeldItemTransforms.applyDisplay(0.0F, 0.0F, 0.0F, 0.0F, 2.0F, 0.0F, 0.5F);
                 break;
         }
-        GL11.glTranslatef(0.0F, -0.5F, 0.0F);
-        BannerRenderer.renderStack(item);
+        HandMirror.drawUnmirrored(() -> {
+            GL11.glTranslatef(0.0F, -0.5F, 0.0F);
+            BannerRenderer.renderStack(item);
+        });
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         GL11.glPopMatrix();
         if (type == ItemRenderType.INVENTORY) {

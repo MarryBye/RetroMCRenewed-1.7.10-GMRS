@@ -27,6 +27,16 @@ public final class EarlyMixins {
                 + "EntityRendererMixin ModelBipedMixin PlayerControllerMPMixin "
                 + "RenderPlayerMixin").clientOnly(),
         new MixinSet(
+            "offhand",
+            "C02PacketUseEntityMixin C08PacketPlayerBlockPlacementMixin ContainerMixin ContainerPlayerMixin EntityFishHookMixin "
+                + "EntityLivingBaseMixin EntityPlayerMixin EntityPlayerMPMixin InventoryPlayerMixin ItemInWorldManagerMixin "
+                + "NetHandlerPlayServerMixin"),
+        new MixinSet(
+            "offhand.client",
+            "EntityOtherPlayerMPMixin EntityRendererMixin GuiContainerCreativeMixin GuiContainerMixin GuiInventoryMixin "
+                + "ItemRendererAccessor ItemRendererMixin MinecraftMixin ModelBipedMixin NetHandlerPlayClientMixin "
+                + "PlayerControllerMPMixin PlayerUseAccessor RenderFishMixin RenderPlayerMixin").clientOnly(),
+        new MixinSet(
             "waterlogging",
             "BlockDynamicLiquidMixin BlockFarmlandMixin BlockLiquidMixin BlockReedMixin "
                 + "ChunkCacheAccessor ItemBucketMixin ItemInvoker WorldMixin"),

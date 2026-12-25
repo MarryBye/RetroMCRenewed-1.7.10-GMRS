@@ -28,7 +28,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.CombatManager;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
@@ -114,7 +114,7 @@ public abstract class MixinEntityPlayer extends EntityLivingBase
             return;
         }
         int slot = this.inventory.currentItem;
-        if (slot == BackhandCompat.getOffhandSlot((EntityPlayer) (Entity) this)) {
+        if (Offhand.isActive((EntityPlayer) (Entity) this)) {
             return;
         }
         ItemStack held = this.inventory.getCurrentItem();

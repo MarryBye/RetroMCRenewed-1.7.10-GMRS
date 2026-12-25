@@ -7,6 +7,7 @@ import net.minecraft.util.MathHelper;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimation;
 import com.marrybye.retromcrenewed.common.client.animation.BipedPose;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 
 /** 26.4 HumanoidModel.poseBlockingArm: the arm with the shield turns inwards and follows the head within limits. */
 public final class ShieldAnimation implements BipedAnimation {
@@ -17,7 +18,10 @@ public final class ShieldAnimation implements BipedAnimation {
 
     /** 1 for the right hand, 2 for the left one and 0 for a lowered shield. */
     private static int getShieldHand(BipedPose pose) {
-        return pose.entity instanceof EntityPlayer player ? ClientShieldRenderHandler.getRaisedShieldHand(player) : 0;
+        if (!(pose.entity instanceof EntityPlayer player)) return 0;
+        int hand = ClientShieldRenderHandler.getRaisedShieldHand(player);
+        // The pose of the second hand is that of the right one, which is mirrored afterwards.
+        return hand == 2 && Offhand.isActive(player) ? 1 : hand;
     }
 
     @Override

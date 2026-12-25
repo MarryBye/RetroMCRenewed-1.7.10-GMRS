@@ -13,6 +13,7 @@ import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
+import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
@@ -29,6 +30,7 @@ public class ModuleManager {
 
     /** A module comes after the ones whose content it uses. */
     public void create() {
+        add(offhand());
         add(waterlogging());
         add(movement());
         add(ocean());
@@ -54,6 +56,10 @@ public class ModuleManager {
 
     public final void forEach(Consumer<Module> action) {
         this.modules.forEach(action);
+    }
+
+    protected Module offhand() {
+        return new OffhandModule();
     }
 
     protected Module movement() {

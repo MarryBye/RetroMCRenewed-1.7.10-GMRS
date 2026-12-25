@@ -12,10 +12,11 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.common.item.IOffhandItem;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.combat.compat.TwoHandedCompat;
 
-public class ItemShield extends Item {
+public class ItemShield extends Item implements IOffhandItem {
 
     public ItemShield() {
         this.maxStackSize = 1;

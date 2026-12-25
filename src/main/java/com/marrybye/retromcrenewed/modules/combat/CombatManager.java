@@ -25,7 +25,7 @@ import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
-import com.marrybye.retromcrenewed.common.compat.BackhandCompat;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.combat.compat.TwoHandedCompat;
 import com.marrybye.retromcrenewed.modules.combat.item.ItemShield;
 import com.marrybye.retromcrenewed.modules.combat.network.CombatNetwork;
@@ -426,13 +426,13 @@ public class CombatManager {
                 broke = true;
                 boolean offhandShield = TwoHandedCompat.isOffhand(player, shield);
                 if (offhandShield) {
-                    BackhandCompat.setOffhandItem(player, null);
+                    Offhand.setItem(player, null);
                 } else {
                     ItemStack current = player.inventory.getCurrentItem();
                     if (current == shield || (current != null && current.getItem() instanceof ItemShield)) {
                         player.destroyCurrentEquippedItem();
-                    } else if (BackhandCompat.getOffhandItem(player) == shield) {
-                        BackhandCompat.setOffhandItem(player, null);
+                    } else if (Offhand.getItem(player) == shield) {
+                        Offhand.setItem(player, null);
                     }
                 }
                 player.clearItemInUse();
@@ -616,8 +616,8 @@ public class CombatManager {
             }
         }
 
-        // Offhand (Backhand mod support)
-        ItemStack offhand = BackhandCompat.getOffhandItem(player);
+        // Second hand
+        ItemStack offhand = Offhand.getItem(player);
         if (isDamagedWithMending(offhand)) {
             damagedMendingItems.add(offhand);
         }
