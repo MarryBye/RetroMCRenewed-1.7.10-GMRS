@@ -1,0 +1,122 @@
+package com.marrybye.retromcrenewed.modules.nature.client;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockOldLeaf;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.IReloadableResourceManager;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
+import net.minecraft.world.IBlockAccess;
+import net.minecraft.world.World;
+
+import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
+import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
+import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
+import com.marrybye.retromcrenewed.modules.nature.NatureModule;
+import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
+
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+
+public class NatureClientModule extends NatureModule {
+
+    private static final float CHERRY_CHANCE = 0.1F;
+    private static final float LEAF_CHANCE = 0.01F;
+    private static final int SPRUCE = 1;
+    private static final int NO_TINT = 0xFFFFFF;
+
+    private final DryFoliage dryFoliage = new DryFoliage();
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        super.preInit(event);
+        MbUiRegistry.register(new OptionScreen(NatureConfig.FILE, UiIcons.ECO).onSave(NatureBiomes::updateForgeList));
+        ((IReloadableResourceManager) Minecraft.getMinecraft()
+            .getResourceManager()).registerReloadListener(this.dryFoliage);
+        PlacedModels.add(
+            "bamboo_sapling",
+            "bamboo_small_leaves",
+            "bamboo_large_leaves",
+            "bamboo_fence_inventory",
+            "bamboo_fence_post",
+            "bamboo_fence_side_north",
+            "bamboo_fence_side_east",
+            "bamboo_fence_side_south",
+            "bamboo_fence_side_west",
+            "bamboo_fence_gate",
+            "bamboo_fence_gate_open",
+            "bamboo_fence_gate_wall",
+            "bamboo_fence_gate_wall_open",
+            "cherry_sapling",
+            "wither_rose",
+            "cornflower",
+            "lily_of_the_valley",
+            "bush",
+            "firefly_bush",
+            "short_dry_grass",
+            "tall_dry_grass",
+            "cactus_flower");
+        for (int i = 1; i <= 4; i++) PlacedModels.add(
+            "bamboo" + i + "_age0",
+            "bamboo" + i + "_age1",
+            "pink_petals_" + i,
+            "wildflowers_" + i,
+            "leaf_litter_" + i);
+    }
+
+    @Override
+    public boolean holds(Block block) {
+        EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+        return player != null && player.capabilities.isCreativeMode
+            && player.getHeldItem() != null
+            && player.getHeldItem()
+                .getItem() == Item.getItemFromBlock(block);
+    }
+
+    @Override
+    public int getDryFoliageColor(IBlockAccess world, int x, int z) {
+        return this.dryFoliage.get(world, x, z);
+    }
+
+    private static void show(ParticleSprite particle) {
+        ParticleSpriteBatch.add(particle);
+    }
+
+    @Override
+    public void showMarker(World world, int x, int y, int z, Block block) {
+        if (this.holds(block)) show(
+            new NatureParticles.Marker(
+                world,
+                x + 0.5D,
+                y + 0.5D,
+                z + 0.5D,
+                block.getIcon(0, world.getBlockMetadata(x, y, z))));
+    }
+
+    @Override
+    public void showFirefly(World world, double x, double y, double z) {
+        if (!ParticleSpriteBatch.isHidden(world)) show(new NatureParticles.Firefly(world, x, y, z));
+    }
+
+    /** FallingParticlesLeavesBlock. Leaves without a tint would give white ones. */
+    @Override
+    public void showLeaf(World world, int x, int y, int z, Block leaves) {
+        if (!NatureConfig.fallingLeaves) return;
+        boolean cherry = leaves == NatureBlocks.cherryLeaves;
+        if (world.rand.nextFloat() >= (cherry ? CHERRY_CHANCE : LEAF_CHANCE)
+            || leaves instanceof BlockOldLeaf && (world.getBlockMetadata(x, y, z) & 3) == SPRUCE
+            || World.doesBlockHaveSolidTopSurface(world, x, y - 1, z)
+            || world.getBlock(x, y - 1, z)
+                .isLeaves(world, x, y - 1, z)
+            || ParticleSpriteBatch.isHidden(world)) return;
+        double leafX = x + world.rand.nextDouble();
+        double leafZ = z + world.rand.nextDouble();
+        int color = leaves.colorMultiplier(world, x, y, z);
+        if (cherry) show(NatureParticles.Leaf.cherry(world, leafX, y - 0.05D, leafZ));
+        else if (color != NO_TINT) show(NatureParticles.Leaf.tinted(world, leafX, y - 0.05D, leafZ, color));
+    }
+}

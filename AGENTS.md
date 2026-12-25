@@ -72,6 +72,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `mobs` | `ocean`, `wetlands`, `caves` |
 | `workstations` | `banners`, `armorstand` |
 | `materials` | `workstations` |
+| `nature` | `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
 | `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `animals`, `village`, `nether` |
@@ -103,7 +104,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Another texture over a mob: clothes, patterns, glowing eyes | `client.render.layer.TextureLayer` and `TextureLayers` |
 | Second skin layer of one body part | `client.render.layer.OverlayPart` |
 | Held item placed as in 26.4 | `client.render.HeldItemTransforms` |
-| JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place `PlacedModels` with `IPlacedModel` |
+| JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place, with tints and glowing faces, `PlacedModels` with `IPlacedModel` |
+| Plants of 26.4 on certain ground | `modules.building.block.BlockModernPlant`; the ground is in `modules.nature.Soils` |
 | Keyframe animations of a mob | `client.model.Keyframes`, `AnimatedPart` |
 | Particles | `client.particle`; dripping liquids `DripParticle`, flames `FlameParticle` |
 | Whether a mob is jumping, and other hidden things of `EntityLivingBase` | `mixins.early.common.EntityLivingAccessor` |

@@ -10,6 +10,7 @@ import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.mixins.early.end.EntityListAccessor;
+import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.end.dragon.DragonFight;
 import com.marrybye.retromcrenewed.modules.end.dragon.EntityDragonFireball;
 import com.marrybye.retromcrenewed.modules.end.dragon.EntityModernDragon;
@@ -61,6 +62,7 @@ public class EndModule extends Module {
     public void init(FMLInitializationEvent event) {
         EndRecipes.init();
         EndCities.init();
+        BeeFlowers.add(EndBlocks.chorusFlower);
         Rockets.init();
         Gliding.setEffects(ModernEffects.levitation, ModernEffects.slowFalling);
         MinecraftForge.EVENT_BUS.register(new MobHeads());

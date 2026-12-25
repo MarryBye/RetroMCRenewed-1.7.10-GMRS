@@ -58,8 +58,8 @@ public final class BeeNests {
         return block == Blocks.log && (meta == OAK || meta == BIRCH);
     }
 
-    /** The lowest log of a tree, or -1. */
-    private static int findTrunk(World world, int x, int z) {
+    /** The lowest log of an oak or a birch, or -1. */
+    public static int findTrunk(World world, int x, int z) {
         int y = world.getHeightValue(x, z);
         int left = MAX_TRUNK;
         while (left-- > 0 && y > 1 && !isTrunk(world, x, y, z)) {
@@ -78,7 +78,12 @@ public final class BeeNests {
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++)
                 if (lowestLeaves == 0 && world.getBlock(x + dx, y, z + dz) == Blocks.leaves) lowestLeaves = y;
         int y = Math.max(lowestLeaves - 1, base + 1);
-        if (!isTrunk(world, x, y, z)) return;
+        if (isTrunk(world, x, y, z)) placeNest(world, random, x, y, z);
+    }
+
+    /** @param y the log that the nest hangs on */
+    public static void placeNest(World world, Random random, int x, int y, int z) {
+        if (!AnimalsConfig.generateBeeNests) return;
         List<ForgeDirection> sides = new ArrayList<>();
         Collections.addAll(sides, SIDES);
         Collections.shuffle(sides, random);

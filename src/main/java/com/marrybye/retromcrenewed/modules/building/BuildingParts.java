@@ -30,11 +30,19 @@ public final class BuildingParts {
 
     /** Fence, gate, door, trapdoor, button, pressure plate and sign. */
     static void registerWood(String wood, Variant planks) {
-        ModernBlocks.register(wood + "_fence", new BlockModernFence(wood, planks));
-        ModernBlocks.register(wood + "_fence_gate", new BlockModernFenceGate(wood, planks));
+        registerWood(wood, planks, new BlockModernFence(wood, planks), new BlockModernFenceGate(wood, planks));
+    }
+
+    private static void registerWood(String wood, Variant planks, BlockModernFence fence, BlockModernFenceGate gate) {
+        ModernBlocks.register(wood + "_fence", fence);
+        ModernBlocks.register(wood + "_fence_gate", gate);
         BlockModernDoor door = new BlockModernDoor(wood, planks);
         ModernBlocks.registerWithItem(wood + "_door", door, new ItemModernDoor(wood, door));
         ModernBlocks.register(wood + "_trapdoor", new BlockModernTrapdoor(wood, planks));
+        registerSmallParts(wood, planks);
+    }
+
+    private static void registerSmallParts(String wood, Variant planks) {
         ModernBlocks.register(wood + "_button", new BlockModernButton(wood, planks));
         ModernBlocks.register(wood + "_pressure_plate", new BlockModernPressurePlate(wood, planks));
         BlockModernSign standing = new BlockModernSign(wood, planks, true);
@@ -44,16 +52,24 @@ public final class BuildingParts {
         ModernBlocks.registerWithItem(wood + "_sign", standing, new ItemModernSign(wood, standing, wall));
     }
 
+    /** Button, pressure plate and sign with their recipes, for a wood that has everything else. */
+    public static void addSmallParts(String wood, Variant planks) {
+        registerSmallParts(wood, planks);
+        ModernRecipes.addWoodParts(wood, planks.toStack(1));
+    }
+
     /**
      * All blocks of a new wood whose planks exist already.
      *
      * @param log  what the trunk is called: log or stem
-     * @param bark what the block with bark on all sides is called: wood or hyphae
+     * @param bark what the block with bark on all sides is called: wood or hyphae. Without one, as for bamboo, the
+     *             trunk only gives two planks
      */
-    public static void addWood(String wood, Block planks, String log, String bark, Block.SoundType logSound) {
+    public static void addWood(String wood, Block planks, String log, String bark, Block.SoundType logSound,
+        BlockModernFence fence, BlockModernFenceGate gate) {
         Variant full = new Variant(planks, 0);
         ItemStack stack = full.toStack(1);
-        registerWood(wood, full);
+        registerWood(wood, full, fence, gate);
         addStairs(wood, full);
         addSlab(wood, full);
         ModernRecipes.addWoodParts(wood, stack);
@@ -61,6 +77,10 @@ public final class BuildingParts {
         for (String prefix : new String[] { "", "stripped_" }) {
             String name = prefix + wood + "_" + log;
             Block trunk = new BlockPillar(name, planks.getMaterial(), name, name + "_top", 2, 2, "axe", logSound);
+            ModernBlocks.register(name, trunk);
+            GameRegistry.addShapelessRecipe(full.toStack(bark == null ? 2 : 4), trunk);
+            OreDictionary.registerOre("logWood", trunk);
+            if (bark == null) continue;
             Block all = new BlockPillar(
                 prefix + wood + "_" + bark,
                 planks.getMaterial(),
@@ -70,20 +90,29 @@ public final class BuildingParts {
                 2,
                 "axe",
                 logSound);
-            ModernBlocks.register(name, trunk);
             ModernBlocks.register(prefix + wood + "_" + bark, all);
             ModernRecipes.addSquare(new ItemStack(trunk), prefix + wood + "_" + bark, 3);
-            for (Block block : new Block[] { trunk, all }) {
-                GameRegistry.addShapelessRecipe(full.toStack(4), block);
-                OreDictionary.registerOre("logWood", block);
-            }
+            GameRegistry.addShapelessRecipe(full.toStack(4), all);
+            OreDictionary.registerOre("logWood", all);
         }
         ModernToolHandler.addStripped(
             ModernBlocks.findBlock(wood + "_" + log),
             ModernBlocks.findBlock("stripped_" + wood + "_" + log));
-        ModernToolHandler.addStripped(
+        if (bark != null) ModernToolHandler.addStripped(
             ModernBlocks.findBlock(wood + "_" + bark),
             ModernBlocks.findBlock("stripped_" + wood + "_" + bark));
+    }
+
+    public static void addWood(String wood, Block planks, String log, String bark, Block.SoundType logSound) {
+        Variant full = new Variant(planks, 0);
+        addWood(
+            wood,
+            planks,
+            log,
+            bark,
+            logSound,
+            new BlockModernFence(wood, full),
+            new BlockModernFenceGate(wood, full));
     }
 
     /** Stairs, slab and wall of a stone with their recipes, also in the stonecutter. */

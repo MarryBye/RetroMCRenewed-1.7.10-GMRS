@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.wetlands.client;
 
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeaves;
 import net.minecraft.client.Minecraft;
 
@@ -7,7 +8,6 @@ import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandsConfig;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandsModule;
 import com.marrybye.retromcrenewed.modules.wetlands.client.render.RenderFrog;
@@ -42,8 +42,8 @@ public class WetlandsClientModule extends WetlandsModule {
     public static void updateLeafGraphics() {
         Minecraft minecraft = Minecraft.getMinecraft();
         if (minecraft == null || minecraft.gameSettings == null) return;
-        if (WetlandBlocks.mangroveLeaves instanceof BlockLeaves leaves) {
-            leaves.setGraphicsLevel(minecraft.gameSettings.fancyGraphics);
+        for (Object block : Block.blockRegistry) {
+            if (block instanceof BlockLeaves leaves) leaves.setGraphicsLevel(minecraft.gameSettings.fancyGraphics);
         }
     }
 }

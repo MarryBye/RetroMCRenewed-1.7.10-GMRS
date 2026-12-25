@@ -24,6 +24,10 @@ public final class ParticleSprites {
     /** From the last to the first, as the particles use them. */
     public static final IIcon[] GLITTER = new IIcon[8];
     public static final IIcon[] DRAGON_BREATH = new IIcon[3];
+    public static final IIcon[] FIREFLY = new IIcon[1];
+    /** Single pictures of leaves. */
+    public static final IIcon[][] LEAF = new IIcon[12][1];
+    public static final IIcon[][] CHERRY_LEAF = new IIcon[12][1];
     /** Single pictures, of which one is taken by chance. */
     public static final IIcon[][] GENERIC = new IIcon[8][1];
 
@@ -45,6 +49,11 @@ public final class ParticleSprites {
         DRIP_HANG[0] = register(event, "drip_hang");
         DRIP_FALL[0] = register(event, "drip_fall");
         DRIP_LAND[0] = register(event, "drip_land");
+        FIREFLY[0] = register(event, "firefly");
+        for (int i = 0; i < LEAF.length; i++) {
+            LEAF[i][0] = register(event, "leaf_" + i);
+            CHERRY_LEAF[i][0] = register(event, "cherry_" + i);
+        }
         for (int i = 0; i < GENERIC.length; i++) GENERIC[i][0] = register(event, "generic_" + i);
         for (int i = 0; i < DRAGON_BREATH.length; i++) DRAGON_BREATH[i] = GENERIC[5 + i][0];
     }

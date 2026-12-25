@@ -64,8 +64,13 @@ public class PlacedModelRenderer implements ISimpleBlockRenderingHandler {
                     .isOpaqueCube()) continue;
                 light = block.getMixedBrightnessForBlock(world, nx, ny, nz);
             }
+            if (quad.emission > 0) light = light & 0xFF0000 | Math.max(light & 255, quad.emission << 4);
             tessellator.setBrightness(light);
-            tessellator.setColorOpaque_F(quad.shade, quad.shade, quad.shade);
+            int tint = quad.tint < 0 ? 0xFFFFFF : model.getTint(world, x, y, z, quad.tint);
+            tessellator.setColorOpaque_F(
+                quad.shade * (tint >> 16 & 255) / 255,
+                quad.shade * (tint >> 8 & 255) / 255,
+                quad.shade * (tint & 255) / 255);
             draw(tessellator, quad, left, y, front, renderer.overrideBlockTexture);
             rendered = true;
         }

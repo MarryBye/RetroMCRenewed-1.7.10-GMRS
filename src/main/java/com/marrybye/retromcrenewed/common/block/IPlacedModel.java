@@ -24,6 +24,11 @@ public interface IPlacedModel {
         return 0.0D;
     }
 
+    /** Colour of the faces with a {@code tintindex}. Only called on the client. */
+    default int getTint(IBlockAccess world, int x, int y, int z, int index) {
+        return 0xFFFFFF;
+    }
+
     /** 26.4 {@code Mth.getSeed}, the source of the model shift. */
     static long offsetSeed(int x, int z) {
         long seed = (long) (x * 3129871) ^ z * 116129781L;

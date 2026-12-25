@@ -316,28 +316,32 @@ public class ModernTextures {
     /** The leaves of the fast graphics, with the colour that 26.4 puts into the gaps ({@code dark_cutout}). */
     private static void leaves() throws IOException {
         for (String wood : WOODS) {
-            BufferedImage leaves = read("block/" + wood + "_leaves");
-            int darkest = 0;
-            int least = Integer.MAX_VALUE;
-            for (int x = 0; x < leaves.getWidth(); x++) {
-                for (int y = 0; y < leaves.getHeight(); y++) {
-                    int color = leaves.getRGB(x, y);
-                    int brightness = (color >> 16 & 255) + (color >> 8 & 255) + (color & 255);
-                    if (color >>> 24 != 0 && brightness < least) {
-                        least = brightness;
-                        darkest = color;
-                    }
-                }
-            }
-            int gap = (darkest >> 16 & 255) * 3 / 4 << 16 | (darkest >> 8 & 255) * 3 / 4 << 8 | (darkest & 255) * 3 / 4;
-            for (int x = 0; x < leaves.getWidth(); x++) {
-                for (int y = 0; y < leaves.getHeight(); y++) {
-                    int color = leaves.getRGB(x, y);
-                    leaves.setRGB(x, y, 0xFF000000 | (color >>> 24 == 0 ? gap : color));
-                }
-            }
-            write("blocks/leaves_" + (wood.equals("dark_oak") ? "big_oak" : wood) + "_opaque", leaves);
+            write("blocks/leaves_" + (wood.equals("dark_oak") ? "big_oak" : wood) + "_opaque", opaqueLeaves(wood));
         }
+    }
+
+    private static BufferedImage opaqueLeaves(String wood) throws IOException {
+        BufferedImage leaves = read("block/" + wood + "_leaves");
+        int darkest = 0;
+        int least = Integer.MAX_VALUE;
+        for (int x = 0; x < leaves.getWidth(); x++) {
+            for (int y = 0; y < leaves.getHeight(); y++) {
+                int color = leaves.getRGB(x, y);
+                int brightness = (color >> 16 & 255) + (color >> 8 & 255) + (color & 255);
+                if (color >>> 24 != 0 && brightness < least) {
+                    least = brightness;
+                    darkest = color;
+                }
+            }
+        }
+        int gap = (darkest >> 16 & 255) * 3 / 4 << 16 | (darkest >> 8 & 255) * 3 / 4 << 8 | (darkest & 255) * 3 / 4;
+        for (int x = 0; x < leaves.getWidth(); x++) {
+            for (int y = 0; y < leaves.getHeight(); y++) {
+                int color = leaves.getRGB(x, y);
+                leaves.setRGB(x, y, 0xFF000000 | (color >>> 24 == 0 ? gap : color));
+            }
+        }
+        return leaves;
     }
 
     /** The sign of 26.4 is a block model, see {@code template_sign_rot_0}; 1.7.10 has the sides of two boxes. */
@@ -523,6 +527,7 @@ public class ModernTextures {
         write(assets, "entity/shulker/shulker", read("entity/shulker/shulker"));
         write(assets, "entity/shulker/spark", read("entity/shulker/spark"));
         copper(assets);
+        nature(assets);
         for (String item : ("rabbit cooked_rabbit rabbit_stew rabbit_foot rabbit_hide mutton cooked_mutton honeycomb "
             + "honey_bottle").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
@@ -926,6 +931,51 @@ public class ModernTextures {
             String text = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
             if (text.contains("\"animation\"")) Files.writeString(folder.resolve(name + ".png.mcmeta"), text);
         }
+    }
+
+    private static void nature(Path assets) throws IOException {
+        for (String block : ("cherry_planks cherry_log cherry_log_top stripped_cherry_log stripped_cherry_log_top "
+            + "cherry_leaves cherry_sapling cherry_trapdoor cherry_sign bamboo_planks bamboo_mosaic bamboo_block "
+            + "bamboo_block_top stripped_bamboo_block stripped_bamboo_block_top bamboo_trapdoor bamboo_sign "
+            + "bamboo_fence bamboo_fence_particle bamboo_fence_gate bamboo_fence_gate_particle bamboo_stage0 "
+            + "bamboo_stalk bamboo_small_leaves bamboo_large_leaves mangrove_sign wither_rose cornflower "
+            + "lily_of_the_valley bush firefly_bush firefly_bush_emissive short_dry_grass tall_dry_grass "
+            + "cactus_flower pink_petals pink_petals_stem wildflowers wildflowers_stem leaf_litter").split(" ")) {
+            copyOwn(assets, "blocks/" + block, "block/" + block);
+        }
+        write(assets, "blocks/cherry_leaves_opaque", opaqueLeaves("cherry"));
+        for (String wood : new String[] { "cherry", "bamboo" }) {
+            write(assets, "blocks/" + wood + "_door_upper", read("block/" + wood + "_door_top"));
+            write(assets, "blocks/" + wood + "_door_lower", read("block/" + wood + "_door_bottom"));
+        }
+        for (String plant : ("cherry_sapling wither_rose cornflower lily_of_the_valley bush firefly_bush "
+            + "short_dry_grass tall_dry_grass cactus_flower").split(" ")) {
+            write(assets, "items/" + plant, read("block/" + plant));
+        }
+        for (String item : ("bamboo pink_petals wildflowers leaf_litter barrier cherry_door cherry_sign cherry_boat "
+            + "cherry_chest_boat bamboo_door bamboo_sign bamboo_raft bamboo_chest_raft mangrove_sign").split(" ")) {
+            write(assets, "items/" + item, read("item/" + item));
+        }
+        // As items and as the particles that show the blocks.
+        write(assets, "blocks/barrier", read("item/barrier"));
+        for (int level = 0; level < 16; level++) {
+            String light = String.format("light_%02d", level);
+            write(assets, "items/" + light, read("item/" + light));
+            write(assets, "blocks/" + light, read("item/" + light));
+        }
+        for (String wood : new String[] { "cherry", "bamboo", "mangrove" }) {
+            write(assets, "gui/signs/" + wood, read("gui/signs/" + wood));
+        }
+        for (String wood : new String[] { "cherry", "bamboo" }) {
+            write(assets, "entity/boat/" + wood, read("entity/boat/" + wood));
+            write(assets, "entity/chest_boat/" + wood, read("entity/chest_boat/" + wood));
+        }
+        for (int i = 0; i < 12; i++) {
+            write(assets, "blocks/particle/leaf_" + i, read("particle/leaf_" + i));
+            write(assets, "blocks/particle/cherry_" + i, read("particle/cherry_" + i));
+        }
+        write(assets, "blocks/particle/firefly", read("particle/firefly"));
+        write(assets, "colormap/dry_foliage", read("colormap/dry_foliage"));
     }
 
     /** With an alpha channel, because Java 8 loses the transparency of the other formats. */

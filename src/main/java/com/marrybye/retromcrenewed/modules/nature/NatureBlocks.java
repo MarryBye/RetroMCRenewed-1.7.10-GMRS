@@ -1,0 +1,158 @@
+package com.marrybye.retromcrenewed.modules.nature;
+
+import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
+import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemBlock;
+import net.minecraft.item.ItemStack;
+
+import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
+import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
+import com.marrybye.retromcrenewed.modules.building.BuildingParts;
+import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockBamboo;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockBambooFence;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockBambooFenceGate;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockBarrier;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockCherryLeaves;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockCherrySapling;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockLight;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockNaturePlant;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockSegments;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemBamboo;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemLight;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemTinted;
+import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
+
+import cpw.mods.fml.common.registry.GameRegistry;
+
+public final class NatureBlocks {
+
+    /** A plain block of planks; its constructor is not public in 1.7.10. */
+    private static final class Planks extends Block {
+
+        Planks(String name, String sound) {
+            super(Material.wood);
+            this.setHardness(2);
+            this.setResistance(5);
+            this.setHarvestLevel("axe", 0);
+            this.setStepSound(new ModernSound(sound));
+            ModernBlocks.setup(this, name, CreativeTabs.tabBlock);
+        }
+    }
+
+    public static Block bamboo;
+    public static Block bambooSapling;
+    public static Block cherryLeaves;
+    public static Block cherrySapling;
+    public static Block pinkPetals;
+    public static Block wildflowers;
+    public static Block leafLitter;
+    public static Block witherRose;
+    public static Block cornflower;
+    public static Block lilyOfTheValley;
+    public static Block bush;
+    public static Block fireflyBush;
+    public static Block shortDryGrass;
+    public static Block tallDryGrass;
+    public static Block cactusFlower;
+
+    private NatureBlocks() {}
+
+    public static Block findBlock(String name) {
+        return ModernBlocks.findBlock(name);
+    }
+
+    static void init() {
+        addWoods();
+        bamboo = add("bamboo", new BlockBamboo(), ItemBamboo.class);
+        bambooSapling = add("bamboo_sapling", new BlockBamboo.Shoot(), null);
+        cherryLeaves = add("cherry_leaves", new BlockCherryLeaves());
+        cherrySapling = add("cherry_sapling", new BlockCherrySapling());
+        pinkPetals = add("pink_petals", new BlockSegments.FlowerBed("pink_petals"));
+        wildflowers = add("wildflowers", new BlockSegments.FlowerBed("wildflowers"));
+        leafLitter = add("leaf_litter", new BlockSegments.LeafLitter());
+        witherRose = add("wither_rose", new BlockNaturePlant.WitherRose());
+        cornflower = add("cornflower", new BlockNaturePlant("cornflower"));
+        lilyOfTheValley = add("lily_of_the_valley", new BlockNaturePlant("lily_of_the_valley"));
+        bush = add("bush", new BlockNaturePlant.Bush(), ItemTinted.class);
+        fireflyBush = add("firefly_bush", new BlockNaturePlant.FireflyBush());
+        shortDryGrass = add("short_dry_grass", new BlockNaturePlant.DryGrass(false));
+        tallDryGrass = add("tall_dry_grass", new BlockNaturePlant.DryGrass(true));
+        cactusFlower = add("cactus_flower", new BlockNaturePlant.CactusFlower());
+        add("light", new BlockLight(), ItemLight.class);
+        add("barrier", new BlockBarrier());
+        for (Block flower : new Block[] { cherryLeaves, pinkPetals, wildflowers, witherRose, cornflower,
+            lilyOfTheValley, cactusFlower }) BeeFlowers.add(flower);
+        setFireInfo();
+    }
+
+    private static Block add(String name, Block block) {
+        return add(name, block, ItemBlock.class);
+    }
+
+    private static Block add(String name, Block block, Class<? extends ItemBlock> item) {
+        GameRegistry.registerBlock(block, item, name);
+        ModernBlocks.add(name, block);
+        return block;
+    }
+
+    private static void addWoods() {
+        Block cherry = add("cherry_planks", new Planks("cherry_planks", "cherry_wood"));
+        BuildingParts.addWood("cherry", cherry, "log", "wood", new ModernSound("cherry_wood"));
+        BoatWoods.add("cherry", false, new ItemStack(cherry));
+
+        Block planks = add("bamboo_planks", new Planks("bamboo_planks", "bamboo_wood"));
+        ModernBlocks.Variant variant = new ModernBlocks.Variant(planks, 0);
+        BuildingParts.addWood(
+            "bamboo",
+            planks,
+            "block",
+            null,
+            new ModernSound("bamboo_wood"),
+            new BlockBambooFence(variant),
+            new BlockBambooFenceGate(variant));
+        BoatWoods.add("bamboo", true, new ItemStack(planks));
+        ModernBlocks.Variant mosaic = new ModernBlocks.Variant(
+            add("bamboo_mosaic", new Planks("bamboo_mosaic", "bamboo_wood")),
+            0);
+        BuildingParts.addStairs("bamboo_mosaic", mosaic);
+        BuildingParts.addSlab("bamboo_mosaic", mosaic);
+
+        // What the mangrove of the wetlands lacks.
+        BuildingParts.addSmallParts("mangrove", new ModernBlocks.Variant(WetlandBlocks.mangrovePlanks, 0));
+        for (String prefix : new String[] { "", "stripped_" }) {
+            String log = prefix + "mangrove_log";
+            add(
+                prefix + "mangrove_wood",
+                new BlockPillar(
+                    prefix + "mangrove_wood",
+                    Material.wood,
+                    log,
+                    log,
+                    2,
+                    2,
+                    "axe",
+                    WetlandBlocks.mangroveLog.stepSound));
+        }
+    }
+
+    /** FireBlock.bootStrap. */
+    private static void setFireInfo() {
+        for (String wood : new String[] { "cherry", "bamboo" })
+            for (String part : new String[] { "planks", "stairs", "slab", "double_slab", "fence", "fence_gate" })
+                Blocks.fire.setFireInfo(findBlock(wood + "_" + part), 5, 20);
+        for (String part : new String[] { "bamboo_mosaic", "bamboo_mosaic_stairs", "bamboo_mosaic_slab",
+            "bamboo_mosaic_double_slab" }) Blocks.fire.setFireInfo(findBlock(part), 5, 20);
+        for (String log : new String[] { "cherry_log", "cherry_wood", "stripped_cherry_log", "stripped_cherry_wood",
+            "bamboo_block", "stripped_bamboo_block", "mangrove_wood", "stripped_mangrove_wood" })
+            Blocks.fire.setFireInfo(findBlock(log), 5, 5);
+        Blocks.fire.setFireInfo(cherryLeaves, 30, 60);
+        Blocks.fire.setFireInfo(bamboo, 60, 60);
+        for (Block plant : new Block[] { pinkPetals, wildflowers, leafLitter, witherRose, cornflower, lilyOfTheValley,
+            bush, fireflyBush, shortDryGrass, tallDryGrass, cactusFlower }) Blocks.fire.setFireInfo(plant, 60, 100);
+    }
+}

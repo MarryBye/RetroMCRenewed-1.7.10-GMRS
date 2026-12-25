@@ -19,6 +19,7 @@ import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.materials.MaterialsModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
+import com.marrybye.retromcrenewed.modules.nature.NatureModule;
 import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
@@ -60,6 +61,7 @@ public class ModuleManager {
         add(combat());
         add(village());
         add(nether());
+        add(nature());
         add(end());
         add(foliage());
         add(weather());
@@ -182,5 +184,9 @@ public class ModuleManager {
 
     protected Module copper() {
         return new CopperModule();
+    }
+
+    protected Module nature() {
+        return new NatureModule();
     }
 }

@@ -66,6 +66,10 @@ public final class PlacedModels {
         IIcon icon;
         /** Side of the block that hides this face when it is covered, or -1. */
         int cull = -1;
+        /** Asks {@link com.marrybye.retromcrenewed.common.block.IPlacedModel#getTint} for a colour, or -1. */
+        int tint = -1;
+        /** Light of the face itself, 0 to 15. */
+        int emission;
         float shade;
         float normalX;
         float normalY;
@@ -195,6 +199,10 @@ public final class PlacedModels {
                 quad.u[i] = corner == 0 || corner == 1 ? uv[0] : uv[2];
                 quad.v[i] = corner == 0 || corner == 3 ? uv[1] : uv[3];
             }
+            if (face.has("tintindex")) quad.tint = face.get("tintindex")
+                .getAsInt();
+            if (element.has("light_emission")) quad.emission = element.get("light_emission")
+                .getAsInt();
             if (face.has("cullface")) {
                 String cull = face.get("cullface")
                     .getAsString();
@@ -246,6 +254,8 @@ public final class PlacedModels {
     private static Quad turn(Quad source, int rotation) {
         Quad quad = new Quad();
         quad.icon = source.icon;
+        quad.tint = source.tint;
+        quad.emission = source.emission;
         for (int i = 0; i < 4; i++) {
             double[] point = turnPoint(source.x[i] - 0.5D, source.y[i] - 0.5D, source.z[i] - 0.5D, rotation);
             quad.x[i] = point[0] + 0.5D;

@@ -5,8 +5,6 @@ import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.IGrowable;
-import net.minecraft.block.material.Material;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -15,65 +13,24 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 
-import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.modules.building.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 
 /** Fungi, roots and sprouts of 26.4. */
-public class BlockNetherPlant extends BlockPlacedModel {
-
-    private final String name;
-    private final double offset;
+public class BlockNetherPlant extends BlockModernPlant {
 
     public BlockNetherPlant(String name, String sound, double width, double height, double offset) {
-        super(Material.plants, name, name);
-        this.name = name;
-        this.offset = offset;
-        this.setBlockName(RetroMCRenewed.MODID + "." + name);
-        this.setStepSound(new ModernSound(sound));
-        this.setCreativeTab(CreativeTabs.tabDecorations);
-        this.setPixelBounds(width, 0, height);
-    }
-
-    @Override
-    public String getModel(IBlockAccess world, int x, int y, int z, int meta) {
-        return this.name;
-    }
-
-    @Override
-    public double getMaxOffset() {
-        return this.offset;
+        super(name, new ModernSound(sound), width, height, offset);
     }
 
     /** The tag supports_warped_fungus, which differs from the ones of the other plants only by mycelium. */
-    protected boolean canStayOn(Block block) {
-        return block == Blocks.grass || block == Blocks.dirt
-            || block == Blocks.farmland
-            || block == NetherBlocks.soulSoil
-            || BlockNylium.is(block);
-    }
-
     @Override
-    public boolean canPlaceBlockAt(World world, int x, int y, int z) {
-        return super.canPlaceBlockAt(world, x, y, z) && this.canBlockStay(world, x, y, z);
-    }
-
-    @Override
-    public boolean canBlockStay(World world, int x, int y, int z) {
-        return this.canStayOn(world.getBlock(x, y - 1, z));
-    }
-
-    @Override
-    public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbor) {
-        if (this.canBlockStay(world, x, y, z)) return;
-        this.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
-        world.setBlockToAir(x, y, z);
-    }
-
-    @Override
-    public int getMobilityFlag() {
-        return 1;
+    protected boolean canStayOn(World world, int x, int y, int z, Block ground) {
+        return ground == Blocks.grass || ground == Blocks.dirt
+            || ground == Blocks.farmland
+            || ground == NetherBlocks.soulSoil
+            || BlockNylium.is(ground);
     }
 
     /** Grows into a huge fungus on its own nylium. */
@@ -89,8 +46,8 @@ public class BlockNetherPlant extends BlockPlacedModel {
         }
 
         @Override
-        protected boolean canStayOn(Block block) {
-            return super.canStayOn(block) || block == Blocks.mycelium;
+        protected boolean canStayOn(World world, int x, int y, int z, Block ground) {
+            return super.canStayOn(world, x, y, z, ground) || ground == Blocks.mycelium;
         }
 
         @Override
