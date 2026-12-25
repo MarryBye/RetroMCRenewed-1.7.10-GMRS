@@ -6,11 +6,10 @@ import java.util.List;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.InventoryPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
-import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.BannerPattern;
 import com.marrybye.retromcrenewed.modules.banners.ItemLoomPattern;
@@ -24,9 +23,6 @@ public class ContainerLoom extends AbstractContainerStation implements ISelectab
     public static final int PATTERN_SLOT = 2;
 
     /** Ore dictionary names of the dyes in wool order. */
-    private static final String[] DYE_ORES = { "dyeWhite", "dyeOrange", "dyeMagenta", "dyeLightBlue", "dyeYellow",
-        "dyeLime", "dyePink", "dyeGray", "dyeLightGray", "dyeCyan", "dyePurple", "dyeBlue", "dyeBrown", "dyeGreen",
-        "dyeRed", "dyeBlack" };
 
     private BannerPattern selected;
 
@@ -70,29 +66,10 @@ public class ContainerLoom extends AbstractContainerStation implements ISelectab
             case BANNER_SLOT:
                 return BannerData.isBanner(stack);
             case DYE_SLOT:
-                return getDyeColor(stack) >= 0;
+                return DyeColors.ofDye(stack) >= 0;
             default:
                 return stack != null && stack.getItem() instanceof ItemLoomPattern;
         }
-    }
-
-    /** Colour of a dye in wool order, or -1. */
-    public static int getDyeColor(ItemStack stack) {
-        if (stack == null) {
-            return -1;
-        }
-        if (stack.getItem() == Items.dye) {
-            return 15 - (stack.getItemDamage() & 15);
-        }
-        for (int ore : OreDictionary.getOreIDs(stack)) {
-            String name = OreDictionary.getOreName(ore);
-            for (int color = 0; color < DYE_ORES.length; ++color) {
-                if (DYE_ORES[color].equals(name)) {
-                    return color;
-                }
-            }
-        }
-        return -1;
     }
 
     /** Whether the banner already carries as many layers as a loom can add. */
@@ -104,7 +81,7 @@ public class ContainerLoom extends AbstractContainerStation implements ISelectab
 
     /** Patterns that can be woven with the current inputs. */
     public List<BannerPattern> getAvailablePatterns() {
-        if (!BannerData.isBanner(this.getInput(BANNER_SLOT)) || getDyeColor(this.getInput(DYE_SLOT)) < 0
+        if (!BannerData.isBanner(this.getInput(BANNER_SLOT)) || DyeColors.ofDye(this.getInput(DYE_SLOT)) < 0
             || this.isBannerFull()) {
             return Collections.emptyList();
         }
@@ -156,7 +133,7 @@ public class ContainerLoom extends AbstractContainerStation implements ISelectab
             .copy();
         result.stackSize = 1;
         List<BannerData.Layer> layers = new ArrayList<BannerData.Layer>(BannerData.getLayers(result));
-        layers.add(new BannerData.Layer(this.selected, getDyeColor(this.getInput(DYE_SLOT))));
+        layers.add(new BannerData.Layer(this.selected, DyeColors.ofDye(this.getInput(DYE_SLOT))));
         BannerData.setLayers(result, layers);
         this.setResult(result);
     }

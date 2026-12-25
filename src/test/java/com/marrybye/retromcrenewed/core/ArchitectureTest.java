@@ -55,16 +55,19 @@ public class ArchitectureTest {
 
     static {
         allow("waterlogging");
+        allow("potions");
         allow("movement", "waterlogging");
-        allow("ocean", "waterlogging", "movement");
+        allow("ocean", "waterlogging", "movement", "potions");
         allow("wetlands", "waterlogging", "ocean");
         allow("caves", "waterlogging", "ocean", "wetlands");
         allow("mobs", "ocean", "wetlands", "caves");
         allow("banners");
-        allow("workstations", "banners");
+        allow("armorstand");
+        allow("workstations", "banners", "armorstand");
+        allow("materials", "workstations");
         allow("building", "ocean", "workstations");
         allow("combat", "banners");
-        allow("village", "ocean", "banners", "workstations", "building", "combat");
+        allow("village", "ocean", "banners", "workstations", "building", "combat", "potions");
         allow("foliage");
         allow("weather", "waterlogging");
         allow("offhand");

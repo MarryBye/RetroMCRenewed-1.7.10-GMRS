@@ -18,6 +18,9 @@ public class GuiStationContainer extends GuiContainer {
     private static final int VANILLA_TEXT_COLOR = 0xFF404040;
     private final ResourceLocation texture;
     private final String titleKey;
+    /** Where the title is; most stations of 26.4 have it at the left edge. */
+    protected int titleX = 8;
+    protected int titleY = 6;
     private final UiText titleLabel = new UiText("").setColor(VANILLA_TEXT_COLOR);
     private final UiText inventoryLabel = new UiText("").setColor(VANILLA_TEXT_COLOR);
 
@@ -33,8 +36,8 @@ public class GuiStationContainer extends GuiContainer {
     protected void drawGuiContainerForegroundLayer(int mouseX, int mouseY) {
         String title = I18n.format(this.titleKey);
         this.titleLabel.setText(title);
-        this.titleLabel.x = 8;
-        this.titleLabel.y = 6;
+        this.titleLabel.x = this.titleX;
+        this.titleLabel.y = this.titleY;
         this.titleLabel.render(mouseX, mouseY);
         String inv = I18n.format("container.inventory");
         this.inventoryLabel.setText(inv);

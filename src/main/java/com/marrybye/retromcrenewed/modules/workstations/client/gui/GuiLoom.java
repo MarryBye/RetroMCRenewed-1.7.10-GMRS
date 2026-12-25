@@ -85,7 +85,7 @@ public class GuiLoom extends GuiContainer {
                     I18n.format(
                         "item.retromcrenewed.banner." + hovered.getAssetName()
                             + "."
-                            + DyeColors.getName(ContainerLoom.getDyeColor(dye)))),
+                            + DyeColors.getName(DyeColors.ofDye(dye)))),
                 mouseX,
                 mouseY,
                 this.fontRendererObj);

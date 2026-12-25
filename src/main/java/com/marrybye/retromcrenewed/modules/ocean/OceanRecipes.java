@@ -10,6 +10,8 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockPrismarine;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockSponge;
+import com.marrybye.retromcrenewed.modules.potions.Brewing;
+import com.marrybye.retromcrenewed.modules.potions.PotionType;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -89,6 +91,7 @@ final class OceanRecipes {
             OceanItems.heartOfTheSea);
 
         GameRegistry.addRecipe(new ItemStack(OceanItems.turtleHelmet), "XXX", "X X", 'X', OceanItems.turtleScute);
+        Brewing.addPotion(OceanItems.turtleHelmet, PotionType.TURTLE_MASTER, null, null);
 
         FurnaceRecipes.smelting()
             .func_151396_a(OceanItems.kelp, new ItemStack(OceanItems.driedKelp), 0.1F);

@@ -4,6 +4,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
+import com.marrybye.retromcrenewed.modules.armorstand.client.ArmorStandClientModule;
 import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
@@ -18,6 +19,7 @@ import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
 import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
 import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
+import com.marrybye.retromcrenewed.modules.potions.client.PotionsClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
@@ -132,5 +134,15 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module tweaks() {
         return new TweaksClientModule();
+    }
+
+    @Override
+    protected Module armorstand() {
+        return new ArmorStandClientModule();
+    }
+
+    @Override
+    protected Module potions() {
+        return new PotionsClientModule();
     }
 }

@@ -14,7 +14,6 @@ import net.minecraft.world.World;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.IScreenBlock;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -48,10 +47,6 @@ public class BlockSmithingTable extends Block implements IScreenBlock {
     @Override
     public boolean onBlockActivated(World world, int x, int y, int z, EntityPlayer player, int side, float hitX,
         float hitY, float hitZ) {
-        // Without netherite there is nothing to smith, so the block stays inert like the 1.14 smithing table.
-        if (!SmithingRecipes.hasRecipes()) {
-            return false;
-        }
         if (!world.isRemote) {
             player.openGui(RetroMCRenewed.instance, WorkstationGuis.GUI_SMITHING_TABLE, world, x, y, z);
         }

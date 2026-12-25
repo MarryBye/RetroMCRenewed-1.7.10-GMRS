@@ -28,7 +28,10 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `caves` | Large caves; lush, dripstone, ice, hot and sulfur caves; axolotls and geysers |
 | `mobs` | Zombies, skeletons, spiders, creepers, endermen, slimes and animals that differ between biomes |
 | `banners` | Banners and their patterns, used by the loom, shields and raiders |
+| `potions` | Glowing, levitation and slow falling, newer potions, lingering potions, tipped and spectral arrows |
+| `armorstand` | The armour stand with arms, poses and items in both hands |
 | `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
+| `materials` | Copper and netherite with tools and armour, nuggets and dyes of modern Minecraft |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |

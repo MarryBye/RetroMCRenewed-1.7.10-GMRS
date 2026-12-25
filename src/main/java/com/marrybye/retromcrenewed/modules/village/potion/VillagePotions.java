@@ -1,18 +1,12 @@
 package com.marrybye.retromcrenewed.modules.village.potion;
 
-import java.lang.reflect.Field;
-import java.lang.reflect.Modifier;
-import java.util.Arrays;
-
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 
+import com.marrybye.retromcrenewed.common.registry.PotionIds;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
-
-import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /**
  * Registers the Bad Omen and Hero of the Village potion effects with safe, configurable free slot allocation. The
@@ -33,14 +27,14 @@ public final class VillagePotions {
         }
         initialized = true;
         try {
-            int badId = allocateId("badOmen", VillageConfig.badOmenPotionId);
+            int badId = PotionIds.allocate("badOmen", VillageConfig.badOmenPotionId);
             if (badId >= 0) {
                 badOmen = new PotionBadOmen(badId);
                 VillageConfig.badOmenPotionId = badId;
             } else {
                 VillageModule.LOG.error("Could not allocate a potion id for Bad Omen");
             }
-            int heroId = allocateId("heroOfTheVillage", VillageConfig.heroOfVillagePotionId);
+            int heroId = PotionIds.allocate("heroOfTheVillage", VillageConfig.heroOfVillagePotionId);
             if (heroId >= 0) {
                 heroOfVillage = new PotionHeroOfTheVillage(heroId);
                 VillageConfig.heroOfVillagePotionId = heroId;
@@ -54,72 +48,6 @@ public final class VillagePotions {
                 heroOfVillage != null ? heroOfVillage.id : -1);
         } catch (Throwable t) {
             VillageModule.LOG.error("Failed to register mod potions", t);
-        }
-    }
-
-    private static int allocateId(String name, int preferred) {
-        Potion[] types = Potion.potionTypes;
-        // Id 0 is unused in vanilla on purpose and means "no effect", so it is never assigned.
-        if (preferred > 0) {
-            if (preferred >= types.length) {
-                ensureCapacity(preferred + 1);
-                types = Potion.potionTypes;
-            }
-            if (preferred < types.length) {
-                if (types[preferred] == null) {
-                    return preferred;
-                }
-                VillageModule.LOG.warn(
-                    "Configured potion id {} for {} is already occupied by {}",
-                    preferred,
-                    name,
-                    types[preferred] != null ? types[preferred].getName() : "unknown");
-            }
-        }
-        for (int i = 1; i < types.length; ++i) {
-            if (types[i] == null) {
-                return i;
-            }
-        }
-        int oldLength = types.length;
-        ensureCapacity(oldLength + 8);
-        types = Potion.potionTypes;
-        for (int i = oldLength; i < types.length; ++i) {
-            if (types[i] == null) {
-                return i;
-            }
-        }
-        return -1;
-    }
-
-    private static void ensureCapacity(int minimum) {
-        Potion[] types = Potion.potionTypes;
-        if (types.length >= minimum) {
-            return;
-        }
-        int newLength = Math.max(minimum, types.length + 8);
-        Potion[] expanded = Arrays.copyOf(types, newLength);
-        Field field = ReflectionHelper.findField(Potion.class, "potionTypes", "field_76425_a");
-        try {
-            try {
-                Field modifiers = Field.class.getDeclaredField("modifiers");
-                modifiers.setAccessible(true);
-                modifiers.setInt(field, field.getModifiers() & ~Modifier.FINAL);
-            } catch (Throwable ignored) {
-                // Newer JVMs restrict the modifiers field; Unsafe below handles the final static field.
-            }
-            field.set(null, expanded);
-        } catch (Throwable reflectionFailure) {
-            try {
-                Field unsafeField = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
-                unsafeField.setAccessible(true);
-                sun.misc.Unsafe unsafe = (sun.misc.Unsafe) unsafeField.get(null);
-                Object base = unsafe.staticFieldBase(field);
-                long offset = unsafe.staticFieldOffset(field);
-                unsafe.putObjectVolatile(base, offset, expanded);
-            } catch (Throwable unsafeFailure) {
-                VillageModule.LOG.error("Failed to expand Potion.potionTypes array: {}", unsafeFailure.toString());
-            }
         }
     }
 

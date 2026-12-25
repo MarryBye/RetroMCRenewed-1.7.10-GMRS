@@ -3815,5 +3815,213 @@
         "volume": 0.5
       }
     ]
+  },
+  "block.smithing_table.use": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/smithing_table/smithing_table1",
+      "retromcrenewed:block/smithing_table/smithing_table2",
+      "retromcrenewed:block/smithing_table/smithing_table3"
+    ]
+  },
+  "item.armor.equip_chain": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_chain1",
+      "retromcrenewed:item/armor/equip_chain2",
+      "retromcrenewed:item/armor/equip_chain3",
+      "retromcrenewed:item/armor/equip_chain4",
+      "retromcrenewed:item/armor/equip_chain5",
+      "retromcrenewed:item/armor/equip_chain6"
+    ]
+  },
+  "item.armor.equip_copper": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_copper1",
+      "retromcrenewed:item/armor/equip_copper2",
+      "retromcrenewed:item/armor/equip_copper3",
+      "retromcrenewed:item/armor/equip_copper4",
+      "retromcrenewed:item/armor/equip_copper5",
+      "retromcrenewed:item/armor/equip_copper6"
+    ]
+  },
+  "item.armor.equip_diamond": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_diamond1",
+      "retromcrenewed:item/armor/equip_diamond2",
+      "retromcrenewed:item/armor/equip_diamond3",
+      "retromcrenewed:item/armor/equip_diamond4",
+      "retromcrenewed:item/armor/equip_diamond5",
+      "retromcrenewed:item/armor/equip_diamond6"
+    ]
+  },
+  "item.armor.equip_elytra": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_leather1",
+      "retromcrenewed:item/armor/equip_leather2",
+      "retromcrenewed:item/armor/equip_leather3",
+      "retromcrenewed:item/armor/equip_leather4",
+      "retromcrenewed:item/armor/equip_leather5",
+      "retromcrenewed:item/armor/equip_leather6"
+    ]
+  },
+  "item.armor.equip_generic": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_generic1",
+      "retromcrenewed:item/armor/equip_generic2",
+      "retromcrenewed:item/armor/equip_generic3",
+      "retromcrenewed:item/armor/equip_generic4",
+      "retromcrenewed:item/armor/equip_generic5",
+      "retromcrenewed:item/armor/equip_generic6"
+    ]
+  },
+  "item.armor.equip_gold": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_gold1",
+      "retromcrenewed:item/armor/equip_gold2",
+      "retromcrenewed:item/armor/equip_gold3",
+      "retromcrenewed:item/armor/equip_gold4",
+      "retromcrenewed:item/armor/equip_gold5",
+      "retromcrenewed:item/armor/equip_gold6"
+    ]
+  },
+  "item.armor.equip_iron": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_iron1",
+      "retromcrenewed:item/armor/equip_iron2",
+      "retromcrenewed:item/armor/equip_iron3",
+      "retromcrenewed:item/armor/equip_iron4",
+      "retromcrenewed:item/armor/equip_iron5",
+      "retromcrenewed:item/armor/equip_iron6"
+    ]
+  },
+  "item.armor.equip_leather": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_leather1",
+      "retromcrenewed:item/armor/equip_leather2",
+      "retromcrenewed:item/armor/equip_leather3",
+      "retromcrenewed:item/armor/equip_leather4",
+      "retromcrenewed:item/armor/equip_leather5",
+      "retromcrenewed:item/armor/equip_leather6"
+    ]
+  },
+  "item.armor.equip_nautilus": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_wolf1",
+      "retromcrenewed:item/armor/equip_wolf2"
+    ]
+  },
+  "item.armor.equip_netherite": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite1",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite2",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite3",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:item/armor/equip_netherite4",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "item.armor.equip_wolf": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/armor/equip_wolf1",
+      {
+        "name": "retromcrenewed:item/armor/equip_wolf1",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/armor/equip_wolf2",
+      {
+        "name": "retromcrenewed:item/armor/equip_wolf2",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "entity.armor_stand.break": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/armorstand/break1",
+      "retromcrenewed:entity/armorstand/break2",
+      "retromcrenewed:entity/armorstand/break3",
+      "retromcrenewed:entity/armorstand/break4"
+    ]
+  },
+  "entity.armor_stand.fall": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:dig/wood1",
+      "retromcrenewed:dig/wood2",
+      "retromcrenewed:dig/wood3",
+      "retromcrenewed:dig/wood4"
+    ]
+  },
+  "entity.armor_stand.hit": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/armorstand/hit1",
+      "retromcrenewed:entity/armorstand/hit2",
+      "retromcrenewed:entity/armorstand/hit3",
+      "retromcrenewed:entity/armorstand/hit4"
+    ]
+  },
+  "entity.armor_stand.place": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:dig/stone1",
+      "retromcrenewed:dig/stone2",
+      "retromcrenewed:dig/stone3",
+      "retromcrenewed:dig/stone4"
+    ]
+  },
+  "entity.lingering_potion.throw": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:random/bow"
+    ]
+  },
+  "item.bottle.fill_dragonbreath": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bottle/fill_dragonbreath1",
+      "retromcrenewed:item/bottle/fill_dragonbreath2"
+    ]
   }
 }

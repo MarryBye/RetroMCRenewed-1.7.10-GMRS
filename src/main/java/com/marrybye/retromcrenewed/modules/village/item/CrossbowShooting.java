@@ -12,12 +12,14 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
+import com.marrybye.retromcrenewed.modules.potions.Arrows;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityRaider;
 
 /** Charging and shooting shared by players and pillagers, port of 26.4 CrossbowItem. */
 public final class CrossbowShooting {
 
     private static final String CHARGED = "Charged";
+    private static final String PROJECTILE = "ChargedProjectile";
     private static final String SOUND = "retromcrenewed:item.crossbow.";
     private static final int CHARGE_TICKS = 25;
     private static final int QUICK_CHARGE_TICKS = 5;
@@ -39,6 +41,22 @@ public final class CrossbowShooting {
         }
         stack.getTagCompound()
             .setBoolean(CHARGED, charged);
+    }
+
+    /** The arrow it was loaded with; ordinary ones are not saved. */
+    public static void setProjectile(ItemStack stack, ItemStack arrow) {
+        if (!Arrows.isSpecial(arrow)) return;
+        ItemStack one = arrow.copy();
+        one.stackSize = 1;
+        stack.getTagCompound()
+            .setTag(PROJECTILE, one.writeToNBT(new NBTTagCompound()));
+    }
+
+    private static ItemStack getProjectile(ItemStack stack) {
+        return stack.hasTagCompound() ? ItemStack.loadItemStackFromNBT(
+            stack.getTagCompound()
+                .getCompoundTag(PROJECTILE))
+            : null;
     }
 
     private static int getLevel(net.minecraft.enchantment.Enchantment enchantment, ItemStack stack) {
@@ -97,7 +115,10 @@ public final class CrossbowShooting {
 
     private static void shoot(EntityLivingBase shooter, ItemStack stack, Vec3 direction, float power,
         float inaccuracy) {
+        ItemStack projectile = getProjectile(stack);
         setCharged(stack, false);
+        stack.getTagCompound()
+            .removeTag(PROJECTILE);
         int projectiles = getLevel(CrossbowEnchantments.multishot, stack) > 0 ? 3 : 1;
         for (int i = 0; i < projectiles; ++i) {
             // Order of 26.4: the middle arrow first, then the two side arrows.
@@ -106,6 +127,7 @@ public final class CrossbowShooting {
             Vec3 shot = rotateSideways(direction, angle);
             arrow.setThrowableHeading(shot.xCoord, shot.yCoord, shot.zCoord, power, inaccuracy);
             arrow.setIsCritical(shooter instanceof EntityPlayer);
+            Arrows.setItem(arrow, projectile);
             if (shooter instanceof EntityRaider && ((EntityRaider) shooter).getStyle() == VillagerBiomeType.DESERT) {
                 arrow.setFire(100);
             }

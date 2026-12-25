@@ -131,6 +131,11 @@ public final class EarlyMixins {
             "menu.client",
             "GuiMainMenuMixin MinecraftMixin PlayerCountDataMixin ServerListEntryNormalMixin ServerStatusResponseMixin ThreadLanServerFindMixin")
                 .clientOnly(),
+        new MixinSet(
+            "potions",
+            "EntityArrowMixin EntityLivingBaseMixin ItemBowMixin ItemPotionMixin TileEntityBrewingStandMixin"),
+        new MixinSet("potions.client", "ItemPotionMixin RenderArrowMixin").clientOnly(),
+        new MixinSet("materials", "EntityItemMixin EntityLivingBaseMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
         new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());
 
     private EarlyMixins() {}

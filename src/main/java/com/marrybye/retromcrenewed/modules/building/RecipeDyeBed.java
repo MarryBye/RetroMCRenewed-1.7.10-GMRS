@@ -7,12 +7,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.building.item.ItemModernBed;
 
 /** Gives a bed another color. */
 public class RecipeDyeBed implements IRecipe {
-
-    private static final int LAST_COLOR = 15;
 
     @Override
     public boolean matches(InventoryCrafting grid, World world) {
@@ -30,8 +29,8 @@ public class RecipeDyeBed implements IRecipe {
             }
             if (bed == null && (stack.getItem() == Items.bed || stack.getItem() instanceof ItemModernBed)) {
                 bed = stack.getItem();
-            } else if (color < 0 && stack.getItem() == Items.dye) {
-                color = LAST_COLOR - stack.getItemDamage();
+            } else if (color < 0 && DyeColors.ofDye(stack) >= 0) {
+                color = DyeColors.ofDye(stack);
             } else {
                 return null;
             }

@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.village.trade;
 
+import java.util.List;
+
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
@@ -7,6 +9,8 @@ import net.minecraft.item.ItemStack;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
+import com.marrybye.retromcrenewed.modules.potions.PotionItems;
+import com.marrybye.retromcrenewed.modules.potions.PotionType;
 import com.marrybye.retromcrenewed.modules.village.item.VillageItems;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 
@@ -114,6 +118,9 @@ public final class TradeItems {
     }
 
     public static ItemStack getTippedArrow(int count) {
-        return new ItemStack(Items.arrow, count);
+        List<ItemStack> all = PotionType.all(PotionItems.tippedArrow);
+        ItemStack arrow = all.get((int) (Math.random() * all.size()));
+        arrow.stackSize = count;
+        return arrow;
     }
 }

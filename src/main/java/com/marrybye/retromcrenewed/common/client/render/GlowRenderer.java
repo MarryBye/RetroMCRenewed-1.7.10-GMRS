@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.workstations.client.render;
+package com.marrybye.retromcrenewed.common.client.render;
 
 import java.nio.FloatBuffer;
 import java.util.ArrayList;
@@ -14,10 +14,13 @@ import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import net.minecraftforge.client.event.RenderWorldLastEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 import org.lwjgl.BufferUtils;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL13;
+
+import com.marrybye.retromcrenewed.common.entity.Glowing;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -28,12 +31,23 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
  */
 public class GlowRenderer {
 
+    public static final GlowRenderer INSTANCE = new GlowRenderer();
     private static final float LINE_WIDTH = 4.0F;
     private static final float FULL_LIGHT = 240.0F;
 
     /** End of the glow in world time by entity id. */
     private final Map<Integer, Long> glowing = new HashMap<Integer, Long>();
     private World world;
+    private boolean registered;
+
+    private GlowRenderer() {}
+
+    /** Every module that makes something glow calls it. */
+    public void init() {
+        if (this.registered) return;
+        this.registered = true;
+        MinecraftForge.EVENT_BUS.register(this);
+    }
 
     public void add(World world, int[] entityIds, int ticks) {
         if (this.world != world) {
@@ -48,14 +62,10 @@ public class GlowRenderer {
     /** The depth buffer is cleared here, so everything else has to be drawn before. */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onRenderWorldLast(RenderWorldLastEvent event) {
-        if (this.glowing.isEmpty()) {
-            return;
-        }
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.theWorld != this.world) {
             this.glowing.clear();
-            this.world = null;
-            return;
+            this.world = mc.theWorld;
         }
         List<Entity> entities = this.getEntities();
         if (!entities.isEmpty()) {
@@ -77,7 +87,20 @@ public class GlowRenderer {
                 entities.add(entity);
             }
         }
+        for (Object object : this.world.loadedEntityList) {
+            Entity entity = (Entity) object;
+            if (Glowing.isGlowing(entity) && !this.glowing.containsKey(entity.getEntityId())
+                && this.isVisible(entity)) {
+                entities.add(entity);
+            }
+        }
         return entities;
+    }
+
+    /** Nobody sees the outline of themselves in first person. */
+    private boolean isVisible(Entity entity) {
+        Minecraft mc = Minecraft.getMinecraft();
+        return entity != mc.renderViewEntity || mc.gameSettings.thirdPersonView != 0;
     }
 
     private void renderOutlines(Minecraft mc, List<Entity> entities, float partialTicks) {

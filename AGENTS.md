@@ -64,16 +64,17 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud` | - |
+| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud`, `armorstand`, `potions` | - |
 | `movement` | `waterlogging` |
-| `ocean` | `waterlogging`, `movement` |
+| `ocean` | `waterlogging`, `movement`, `potions` |
 | `wetlands` | `waterlogging`, `ocean` |
 | `caves` | `waterlogging`, `ocean`, `wetlands` |
 | `mobs` | `ocean`, `wetlands`, `caves` |
-| `workstations` | `banners` |
+| `workstations` | `banners`, `armorstand` |
+| `materials` | `workstations` |
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
-| `village` | `ocean`, `banners`, `workstations`, `building`, `combat` |
+| `village` | `ocean`, `banners`, `workstations`, `building`, `combat`, `potions` |
 | `weather` | `waterlogging` |
 | `textures` | `menu` |
 | `commands` | `text` (only on the client) |
@@ -103,7 +104,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
-| Colours of dyes | `util.DyeColors` |
+| Colours of dyes, the colour of a dye item | `util.DyeColors` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
 | Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
@@ -115,6 +116,11 @@ Look here before writing something new. If two modules need the same thing, it m
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |
 | Entities, GUIs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `item.SpawnEggs` |
 | Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
+| Items that fire does not destroy | `item.FireproofItems` |
+| Whether an item has an ore dictionary name | `item.OreNames` |
+| Ids of new effects | `registry.PotionIds` |
+| Outline of glowing entities | `entity.Glowing`, `client.render.GlowRenderer` |
+| An item in the hand or on the head of an entity that is no mob | `client.render.HeldItemLayer`, `HeadItemLayer` |
 | Bed as an item | `client.render.BedItemRenderer` |
 | Messages | `network.ModuleChannel` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |

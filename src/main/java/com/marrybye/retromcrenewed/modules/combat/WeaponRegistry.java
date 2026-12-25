@@ -112,16 +112,13 @@ public class WeaponRegistry {
         // Standard Vanilla & Modded Axes
         if (item instanceof ItemAxe) {
             ToolMaterial mat = getToolMaterial(item);
-            if (mat == ToolMaterial.WOOD || mat == ToolMaterial.STONE) {
+            if (mat == ToolMaterial.WOOD || mat == ToolMaterial.STONE || isMaterial(mat, "copper")) {
                 return 0.8F;
             } else if (mat == ToolMaterial.IRON) {
                 return 0.9F;
-            } else if (mat == ToolMaterial.EMERALD || mat == ToolMaterial.GOLD
-                || (mat != null && mat.name()
-                    .toLowerCase()
-                    .contains("netherite"))) {
-                        return 1.0F;
-                    }
+            } else if (mat == ToolMaterial.EMERALD || mat == ToolMaterial.GOLD || isMaterial(mat, "netherite")) {
+                return 1.0F;
+            }
             return 0.9F;
         }
 
@@ -140,15 +137,13 @@ public class WeaponRegistry {
             ToolMaterial mat = getToolMaterial(item);
             if (mat == ToolMaterial.WOOD || mat == ToolMaterial.GOLD) {
                 return 1.0F;
-            } else if (mat == ToolMaterial.STONE) {
+            } else if (mat == ToolMaterial.STONE || isMaterial(mat, "copper")) {
                 return 2.0F;
             } else if (mat == ToolMaterial.IRON) {
                 return 3.0F;
-            } else if (mat == ToolMaterial.EMERALD || (mat != null && mat.name()
-                .toLowerCase()
-                .contains("netherite"))) {
-                    return 4.0F;
-                }
+            } else if (mat == ToolMaterial.EMERALD || isMaterial(mat, "netherite")) {
+                return 4.0F;
+            }
             return 3.0F;
         }
 
@@ -411,6 +406,12 @@ public class WeaponRegistry {
         return false;
     }
 
+    private static boolean isMaterial(ToolMaterial material, String name) {
+        return material != null && material.name()
+            .toLowerCase()
+            .contains(name);
+    }
+
     private static ToolMaterial getToolMaterial(Item item) {
         if (item instanceof ItemSword) {
             try {
@@ -442,7 +443,7 @@ public class WeaponRegistry {
         if (!toolClass || regName == null) {
             return false;
         }
-        if (regName.startsWith("minecraft:")) {
+        if (regName.startsWith("minecraft:") || regName.startsWith("retromcrenewed:")) {
             return true;
         }
         return false;
@@ -466,9 +467,7 @@ public class WeaponRegistry {
             if (mat == ToolMaterial.STONE) return 4.0; // Total 5.0
             if (mat == ToolMaterial.IRON) return 5.0; // Total 6.0
             if (mat == ToolMaterial.EMERALD) return 6.0; // Total 7.0
-            if (mat != null && mat.name()
-                .toLowerCase()
-                .contains("netherite")) return 7.0; // Total 8.0
+            if (isMaterial(mat, "netherite")) return 7.0; // Total 8.0
             return 3.0 + (mat != null ? (double) mat.getDamageVsEntity() : 2.0);
         }
 
@@ -476,10 +475,8 @@ public class WeaponRegistry {
             if (mat == ToolMaterial.WOOD || mat == ToolMaterial.GOLD) return 6.0; // Total 7.0
             if (mat == ToolMaterial.STONE) return 8.0; // Total 9.0
             if (mat == ToolMaterial.IRON) return 8.0; // Total 9.0
-            if (mat == ToolMaterial.EMERALD) return 8.0; // Total 9.0
-            if (mat != null && mat.name()
-                .toLowerCase()
-                .contains("netherite")) return 9.0; // Total 10.0
+            if (mat == ToolMaterial.EMERALD || isMaterial(mat, "copper")) return 8.0; // Total 9.0
+            if (isMaterial(mat, "netherite")) return 9.0; // Total 10.0
             return Math.max(6.0, 5.0 + (mat != null ? (double) mat.getDamageVsEntity() : 2.0));
         }
 
@@ -488,9 +485,7 @@ public class WeaponRegistry {
             if (mat == ToolMaterial.STONE) return 2.0; // Total 3.0
             if (mat == ToolMaterial.IRON) return 3.0; // Total 4.0
             if (mat == ToolMaterial.EMERALD) return 4.0; // Total 5.0
-            if (mat != null && mat.name()
-                .toLowerCase()
-                .contains("netherite")) return 5.0; // Total 6.0
+            if (isMaterial(mat, "netherite")) return 5.0; // Total 6.0
             return 1.0 + (mat != null ? (double) mat.getDamageVsEntity() : 2.0);
         }
 
@@ -499,9 +494,7 @@ public class WeaponRegistry {
             if (mat == ToolMaterial.STONE) return 2.5; // Total 3.5
             if (mat == ToolMaterial.IRON) return 3.5; // Total 4.5
             if (mat == ToolMaterial.EMERALD) return 4.5; // Total 5.5
-            if (mat != null && mat.name()
-                .toLowerCase()
-                .contains("netherite")) return 5.5; // Total 6.5
+            if (isMaterial(mat, "netherite")) return 5.5; // Total 6.5
             return 1.5 + (mat != null ? (double) mat.getDamageVsEntity() : 2.0);
         }
 

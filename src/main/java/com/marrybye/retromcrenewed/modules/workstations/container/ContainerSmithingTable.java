@@ -16,27 +16,27 @@ public class ContainerSmithingTable extends AbstractContainerStation {
 
     @Override
     public int getInputCount() {
-        return 2;
+        return 3;
     }
 
     @Override
     public int getInputX(int slot) {
-        return slot == 0 ? 27 : 76;
+        return 8 + slot * 18;
     }
 
     @Override
     public int getInputY(int slot) {
-        return 47;
+        return 48;
     }
 
     @Override
     public int getResultX() {
-        return 134;
+        return 98;
     }
 
     @Override
     public int getResultY() {
-        return 47;
+        return 48;
     }
 
     @Override
@@ -46,12 +46,24 @@ public class ContainerSmithingTable extends AbstractContainerStation {
 
     @Override
     public boolean acceptsInput(int slot, ItemStack stack) {
-        return slot == 0 ? SmithingRecipes.isUpgradeable(stack) : SmithingRecipes.isUpgradeMaterial(stack);
+        return switch (slot) {
+            case 0 -> SmithingRecipes.isTemplate(stack);
+            case 1 -> SmithingRecipes.isUpgradeable(stack);
+            default -> SmithingRecipes.isUpgradeMaterial(stack);
+        };
     }
 
     @Override
     public void updateResult() {
-        this.setResult(SmithingRecipes.getResult(this.getInput(0), this.getInput(1)));
+        this.setResult(SmithingRecipes.getResult(this.getInput(0), this.getInput(1), this.getInput(2)));
+    }
+
+    /** Everything lies in the table and gives nothing. */
+    public boolean hasRecipeError() {
+        for (int slot = 0; slot < this.inputCount; ++slot) {
+            if (this.getInput(slot) == null) return false;
+        }
+        return this.outputSlot.getStackInSlot(0) == null;
     }
 
     @Override
@@ -60,8 +72,8 @@ public class ContainerSmithingTable extends AbstractContainerStation {
             this.xCoord + 0.5D,
             this.yCoord + 0.5D,
             this.zCoord + 0.5D,
-            "random.anvil_use",
-            0.6F,
-            1.0F);
+            "retromcrenewed:block.smithing_table.use",
+            1.0F,
+            this.worldObj.rand.nextFloat() * 0.1F + 0.9F);
     }
 }

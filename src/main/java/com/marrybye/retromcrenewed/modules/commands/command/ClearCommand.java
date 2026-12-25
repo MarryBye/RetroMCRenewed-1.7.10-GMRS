@@ -15,6 +15,7 @@ import com.marrybye.retromcrenewed.common.brigadier.context.CommandContext;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxException;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExceptionType;
 import com.marrybye.retromcrenewed.common.chat.Texts;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.commands.CommandSource;
 import com.marrybye.retromcrenewed.modules.commands.Commands;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
@@ -67,6 +68,15 @@ final class ClearCommand {
             int removed = clear(player.inventory, filter, limit, 0);
             if (player.openContainer == player.inventoryContainer || limit != 0) {
                 removed = clear(((ContainerPlayer) player.inventoryContainer).craftMatrix, filter, limit, removed);
+            }
+            ItemStack offhand = Offhand.getItem(player);
+            if (offhand != null && filter.test(offhand) && (limit <= 0 || removed < limit)) {
+                int count = limit > 0 ? Math.min(offhand.stackSize, limit - removed) : offhand.stackSize;
+                removed += count;
+                if (limit != 0) {
+                    offhand.stackSize -= count;
+                    Offhand.setItem(player, offhand.stackSize > 0 ? offhand : null);
+                }
             }
             ItemStack held = player.inventory.getItemStack();
             if (held != null && filter.test(held)) {

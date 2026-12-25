@@ -4,17 +4,20 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.marrybye.retromcrenewed.modules.armorstand.ArmorStandModule;
 import com.marrybye.retromcrenewed.modules.banners.BannersModule;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
+import com.marrybye.retromcrenewed.modules.materials.MaterialsModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
+import com.marrybye.retromcrenewed.modules.potions.PotionsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
@@ -33,12 +36,15 @@ public class ModuleManager {
         add(offhand());
         add(waterlogging());
         add(movement());
+        add(potions());
         add(ocean());
         add(wetlands());
         add(caves());
         add(mobs());
         add(banners());
+        add(armorstand());
         add(workstations());
+        add(materials());
         add(building());
         add(combat());
         add(village());
@@ -86,6 +92,10 @@ public class ModuleManager {
         return new MobsModule();
     }
 
+    protected Module materials() {
+        return new MaterialsModule();
+    }
+
     protected Module banners() {
         return new BannersModule();
     }
@@ -128,5 +138,13 @@ public class ModuleManager {
 
     protected Module commands() {
         return new CommandsModule();
+    }
+
+    protected Module armorstand() {
+        return new ArmorStandModule();
+    }
+
+    protected Module potions() {
+        return new PotionsModule();
     }
 }

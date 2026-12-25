@@ -10,9 +10,9 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
-import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.client.render.GlowRenderer;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -32,11 +32,11 @@ import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiBarrel;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiLoom;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiMachineFurnace;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiSmithingTable;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStationContainer;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStonecutter;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.BellBlockRenderer;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ComposterBlockRenderer;
-import com.marrybye.retromcrenewed.modules.workstations.client.render.GlowRenderer;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderComposter;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderLectern;
@@ -56,8 +56,6 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class WorkstationsClientModule extends WorkstationsModule {
 
-    private final GlowRenderer glowRenderer = new GlowRenderer();
-
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
@@ -67,7 +65,7 @@ public class WorkstationsClientModule extends WorkstationsModule {
     @Override
     public void init(FMLInitializationEvent event) {
         super.init(event);
-        MinecraftForge.EVENT_BUS.register(this.glowRenderer);
+        GlowRenderer.INSTANCE.init();
         if (WorkstationBlocks.lectern != null) {
             TileEntityLecternRenderer renderer = new TileEntityLecternRenderer();
             ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLectern.class, renderer);
@@ -103,7 +101,7 @@ public class WorkstationsClientModule extends WorkstationsModule {
     @Override
     public void handleGlow(PacketGlow message) {
         World world = Minecraft.getMinecraft().theWorld;
-        if (world != null) this.glowRenderer.add(world, message.getEntityIds(), message.getTicks());
+        if (world != null) GlowRenderer.INSTANCE.add(world, message.getEntityIds(), message.getTicks());
     }
 
     @Override
@@ -130,10 +128,7 @@ public class WorkstationsClientModule extends WorkstationsModule {
             case WorkstationGuis.GUI_LOOM:
                 return new GuiLoom(player.inventory, world, x, y, z);
             case WorkstationGuis.GUI_SMITHING_TABLE:
-                return station(
-                    new ContainerSmithingTable(player.inventory, world, x, y, z),
-                    "smithing",
-                    "smithing_table");
+                return new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world, x, y, z));
             default:
                 return null;
         }

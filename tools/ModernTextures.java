@@ -450,6 +450,30 @@ public class ModernTextures {
             write(assets, "gui/" + name, read("gui/" + name));
         }
         write(assets, "items/empty_slot_shield", read("gui/sprites/container/slot/shield"));
+        for (String name : ("iron_nugget copper_ingot copper_nugget netherite_scrap netherite_ingot "
+            + "netherite_upgrade_smithing_template white_dye blue_dye brown_dye black_dye armor_stand "
+            + "dragon_breath lingering_potion tipped_arrow_head tipped_arrow_base spectral_arrow").split(" ")) {
+            write(assets, "items/" + name, read("item/" + name));
+        }
+        for (String mob : new String[] { "armorstand/armorstand", "projectiles/arrow_tipped", "projectiles/arrow_spectral" }) {
+            write(assets, "entity/" + mob, read("entity/" + mob));
+        }
+        for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {
+            write(assets, "mob_effect/" + effect, read("mob_effect/" + effect));
+        }
+        for (String metal : new String[] { "copper", "netherite" }) {
+            for (String kind : "sword shovel pickaxe axe hoe helmet chestplate leggings boots".split(" ")) {
+                write(assets, "items/" + metal + "_" + kind, read("item/" + metal + "_" + kind));
+            }
+            write(assets, "models/armor/" + metal + "_layer_1", read("entity/equipment/humanoid/" + metal));
+            write(assets, "models/armor/" + metal + "_layer_2", read("entity/equipment/humanoid_leggings/" + metal));
+        }
+        write(assets, "gui/container/smithing", read("gui/container/smithing"));
+        write(assets, "gui/sprites/container/smithing/error", read("gui/sprites/container/smithing/error"));
+        for (String slot : ("smithing_template_netherite_upgrade ingot sword shovel pickaxe axe hoe helmet chestplate "
+            + "leggings boots").split(" ")) {
+            write(assets, "gui/sprites/container/slot/" + slot, read("gui/sprites/container/slot/" + slot));
+        }
         write(assets, "font/accented", read("font/accented"));
         write(assets, "font/ascii", read("font/ascii"));
         write(assets, "font/nonlatin_european", read("font/nonlatin_european"));

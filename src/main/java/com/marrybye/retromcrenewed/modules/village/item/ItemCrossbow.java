@@ -3,7 +3,6 @@ package com.marrybye.retromcrenewed.modules.village.item;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
-import net.minecraft.init.Items;
 import net.minecraft.item.EnumAction;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -11,6 +10,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.ILoadedWeapon;
+import com.marrybye.retromcrenewed.modules.potions.Arrows;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -55,7 +55,7 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
     }
 
     private static boolean hasAmmo(EntityPlayer player) {
-        return player.capabilities.isCreativeMode || player.inventory.hasItem(Items.arrow);
+        return player.capabilities.isCreativeMode || Arrows.find(player) != null;
     }
 
     @Override
@@ -75,10 +75,12 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
         if (used < CrossbowShooting.getChargeDuration(stack) || CrossbowShooting.isCharged(stack) || !hasAmmo(player)) {
             return;
         }
-        if (!player.capabilities.isCreativeMode) {
-            player.inventory.consumeInventoryItem(Items.arrow);
-        }
+        ItemStack arrow = Arrows.find(player);
         CrossbowShooting.setCharged(stack, true);
+        CrossbowShooting.setProjectile(stack, arrow);
+        if (!player.capabilities.isCreativeMode) {
+            Arrows.consume(player, arrow);
+        }
         if (!world.isRemote) {
             CrossbowShooting.playLoadedSound(player);
         }
