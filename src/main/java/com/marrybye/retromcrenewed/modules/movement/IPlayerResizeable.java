@@ -67,4 +67,11 @@ public interface IPlayerResizeable {
 
     boolean isSpinAttacking();
 
+    /** Whether the player flies with an elytra. */
+    boolean isGliding();
+
+    void setGliding(boolean gliding);
+
+    int getGlidingTicks();
+
 }

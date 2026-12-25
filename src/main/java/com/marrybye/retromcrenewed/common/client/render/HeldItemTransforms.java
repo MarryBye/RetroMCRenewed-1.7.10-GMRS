@@ -22,7 +22,7 @@ public final class HeldItemTransforms {
     private HeldItemTransforms() {}
 
     /** Inverse of ForgeHooksClient.renderEquippedItem. */
-    private static void undoForgePlacement() {
+    public static void undoForgePlacement() {
         GL11.glTranslatef(0.9375F, 0.0625F, 0.0F);
         GL11.glRotatef(-335.0F, 0.0F, 0.0F, 1.0F);
         GL11.glRotatef(-50.0F, 0.0F, 1.0F, 0.0F);

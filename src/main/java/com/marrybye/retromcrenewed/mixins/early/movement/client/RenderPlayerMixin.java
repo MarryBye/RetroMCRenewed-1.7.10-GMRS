@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.RenderPlayer;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.Vec3;
 
 import org.lwjgl.opengl.GL11;
 import org.objectweb.asm.Opcodes;
@@ -106,6 +107,13 @@ public abstract class RenderPlayerMixin extends RendererLivingEntity {
             return;
         }
 
+        if (resizeable.isGliding()) {
+            float ticks = resizeable.getGlidingTicks() + partialTicks;
+            GL11.glRotatef(Math.min(ticks * ticks / 100, 1) * (-90 - pitch), 1, 0, 0);
+            GL11.glRotatef(aqua$getGlidingTurn(entityLiving, partialTicks), 0, 1, 0);
+            return;
+        }
+
         float f = resizeable.getSwimAnimation(partialTicks);
         float f3 = entityLiving.isInWater() ? -90.0F - pitch : -90.0F;
         float f4 = MathHelperNew.lerp(f, 0.0F, f3);
@@ -114,6 +122,18 @@ public abstract class RenderPlayerMixin extends RendererLivingEntity {
         if (f > 0.0F) {
             GL11.glTranslatef(0.0F, -1.0F * f, 0.3F * f);
         }
+    }
+
+    /** How far the look has turned away from the flight, in degrees. */
+    @Unique
+    private static float aqua$getGlidingTurn(AbstractClientPlayer player, float partialTicks) {
+        Vec3 look = player.getLook(partialTicks);
+        double x = player.posX - player.prevPosX;
+        double z = player.posZ - player.prevPosZ;
+        double lengths = Math.sqrt((x * x + z * z) * (look.xCoord * look.xCoord + look.zCoord * look.zCoord));
+        if (lengths < 1.0E-5D) return 0;
+        double dot = Math.min(1, Math.abs(x * look.xCoord + z * look.zCoord) / lengths);
+        return (float) Math.toDegrees(Math.signum(x * look.zCoord - z * look.xCoord) * Math.acos(dot));
     }
 
     @Inject(method = "renderEquippedItems(Lnet/minecraft/client/entity/AbstractClientPlayer;F)V", at = @At("TAIL"))

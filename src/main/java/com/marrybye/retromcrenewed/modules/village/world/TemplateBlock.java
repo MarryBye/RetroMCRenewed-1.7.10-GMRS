@@ -253,6 +253,11 @@ public final class TemplateBlock {
         return Orientation.transform(facing, mirror, rotation);
     }
 
+    /** The number of the side that the block faces. */
+    private int getSide(int mirror, int rotation) {
+        return this.is("facing", "down") ? 0 : this.is("facing", "up") ? 1 : WALL[this.getFacing(mirror, rotation)];
+    }
+
     /** Block of a newer version, or the fallback without one. */
     private static Block findModern(String name, Block fallback) {
         ModernBlocks.Variant modern = ModernBlocks.find(name);
@@ -705,6 +710,15 @@ public final class TemplateBlock {
                 break;
             case "ladder":
                 set(world, x, y, z, Blocks.ladder, WALL[this.getFacing(mirror, rotation)]);
+                break;
+            case "ender_chest":
+                set(world, x, y, z, Blocks.ender_chest, WALL[this.getFacing(mirror, rotation)]);
+                break;
+            case "dragon_wall_head":
+                placeModern(world, x, y, z, "dragon_head", WALL[this.getFacing(mirror, rotation)]);
+                break;
+            case "end_rod":
+                placeModern(world, x, y, z, this.name, this.getSide(mirror, rotation));
                 break;
             case "chest":
                 set(world, x, y, z, Blocks.chest, WALL[this.getFacing(mirror, rotation)]);

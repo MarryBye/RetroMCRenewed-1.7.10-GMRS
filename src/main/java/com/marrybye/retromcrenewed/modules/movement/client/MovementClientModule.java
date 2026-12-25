@@ -29,6 +29,7 @@ public class MovementClientModule extends MovementModule {
         BipedAnimations.register(BipedAnimations.Order.USE_ITEM, new EatingAnimation());
         BipedAnimations.register(BipedAnimations.Order.MOVE, new SwimAnimation());
         BipedAnimations.register(BipedAnimations.Order.MOVE, new CrouchAnimation());
+        BipedAnimations.register(BipedAnimations.Order.MOVE, new GlideAnimation());
         MbUiRegistry.register(new OptionScreen(MovementConfig.FILE, UiIcons.EXPLORE));
         FMLCommonHandler.instance()
             .bus()

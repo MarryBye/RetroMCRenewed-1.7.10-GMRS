@@ -9,6 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.item.ILoadedWeapon;
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
 
@@ -19,6 +20,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class ItemCrossbow extends Item implements ILoadedWeapon {
 
     private static final float ARROW_POWER = 3.15F;
+    private static final float ROCKET_POWER = 1.6F;
     /** Share of the charge time after which 26.4 shows the second pulling texture. */
     private static final float SECOND_PULL = 0.58F;
 
@@ -26,6 +28,8 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
     private IIcon[] pullingIcons;
     @SideOnly(Side.CLIENT)
     private IIcon chargedIcon;
+    @SideOnly(Side.CLIENT)
+    private IIcon rocketIcon;
 
     public ItemCrossbow() {
         this.setUnlocalizedName("retromcrenewed.crossbow");
@@ -41,7 +45,10 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
             if (world.isRemote) {
                 CrossbowShooting.setCharged(stack, false);
             } else {
-                CrossbowShooting.shootForward(player, stack, ARROW_POWER);
+                CrossbowShooting.shootForward(
+                    player,
+                    stack,
+                    CrossbowShooting.isRocket(CrossbowShooting.getProjectile(stack)) ? ROCKET_POWER : ARROW_POWER);
             }
         } else if (hasAmmo(player)) {
             player.setItemInUse(stack, this.getMaxItemUseDuration(stack));
@@ -54,8 +61,23 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
         return CrossbowShooting.isCharged(stack);
     }
 
+    /** Rockets are only taken from the other hand. */
+    private static ItemStack findAmmo(EntityPlayer player) {
+        ItemStack offhand = Offhand.getItem(player);
+        if (CrossbowShooting.isRocket(offhand)) return offhand;
+        ItemStack held = Offhand.getMainItem(player);
+        return CrossbowShooting.isRocket(held) ? held : Arrows.find(player);
+    }
+
+    private static void removeFromHands(EntityPlayer player, ItemStack rocket) {
+        Offhand.run(player, false, () -> {
+            if (Offhand.getItem(player) == rocket) Offhand.setItem(player, null);
+            else player.inventory.setInventorySlotContents(player.inventory.currentItem, null);
+        });
+    }
+
     private static boolean hasAmmo(EntityPlayer player) {
-        return player.capabilities.isCreativeMode || Arrows.find(player) != null;
+        return player.capabilities.isCreativeMode || findAmmo(player) != null;
     }
 
     @Override
@@ -75,11 +97,12 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
         if (used < CrossbowShooting.getChargeDuration(stack) || CrossbowShooting.isCharged(stack) || !hasAmmo(player)) {
             return;
         }
-        ItemStack arrow = Arrows.find(player);
+        ItemStack arrow = findAmmo(player);
         CrossbowShooting.setCharged(stack, true);
         CrossbowShooting.setProjectile(stack, arrow);
         if (!player.capabilities.isCreativeMode) {
-            Arrows.consume(player, arrow);
+            if (!CrossbowShooting.isRocket(arrow)) Arrows.consume(player, arrow);
+            else if (--arrow.stackSize == 0) removeFromHands(player, arrow);
         }
         if (!world.isRemote) {
             CrossbowShooting.playLoadedSound(player);
@@ -109,6 +132,7 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
         for (int i = 0; i < this.pullingIcons.length; ++i) {
             this.pullingIcons[i] = register.registerIcon("retromcrenewed:crossbow_pulling_" + i);
         }
+        this.rocketIcon = register.registerIcon("retromcrenewed:crossbow_firework");
         this.chargedIcon = register.registerIcon("retromcrenewed:crossbow_arrow");
     }
 
@@ -116,7 +140,8 @@ public class ItemCrossbow extends Item implements ILoadedWeapon {
     @SideOnly(Side.CLIENT)
     public IIcon getDrawIcon(ItemStack stack, int drawTicks) {
         if (CrossbowShooting.isCharged(stack)) {
-            return this.chargedIcon;
+            return CrossbowShooting.isRocket(CrossbowShooting.getProjectile(stack)) ? this.rocketIcon
+                : this.chargedIcon;
         }
         if (drawTicks <= 0) {
             return this.itemIcon;

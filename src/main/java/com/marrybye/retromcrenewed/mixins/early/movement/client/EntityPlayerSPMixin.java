@@ -28,11 +28,16 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.Pose;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementInputStorage;
+import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
+import com.marrybye.retromcrenewed.modules.movement.network.PacketSendKey;
 import com.marrybye.retromcrenewed.modules.movement.util.AxisAlignedBBSpliterator;
 import com.mojang.authlib.GameProfile;
 
@@ -64,6 +69,10 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
     private final MovementInputStorage aqua$movementStorage = new MovementInputStorage();
     @Unique
     private boolean aqua$isCrouching;
+    @Unique
+    private boolean movement$wasJumping;
+    @Unique
+    private boolean movement$wasFlying;
 
     public EntityPlayerSPMixin(World worldIn, GameProfile playerProfile) {
 
@@ -297,6 +306,26 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
         if (this.movementInput.sneak && !this.isForcedDown()) {
             this.movementInput.moveStrafe = (float) ((double) this.movementInput.moveStrafe / 0.3);
             this.movementInput.moveForward = (float) ((double) this.movementInput.moveForward / 0.3);
+        }
+    }
+
+    @WrapMethod(method = "onLivingUpdate")
+    private void movement$rememberJump(Operation<Void> original) {
+        this.movement$wasJumping = this.movementInput.jump;
+        this.movement$wasFlying = this.capabilities.isFlying;
+        original.call();
+    }
+
+    /** LocalPlayer.aiStep of 26.4: jumping in the air opens the elytra. */
+    @Inject(
+        method = "onLivingUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/AbstractClientPlayer;onLivingUpdate()V"))
+    private void movement$startGliding(CallbackInfo ci) {
+        if (this.movementInput.jump && !this.movement$wasJumping
+            && this.movement$wasFlying == this.capabilities.isFlying
+            && !this.isOnLadder()
+            && Gliding.start((EntityPlayerSP) (Object) this)) {
+            MovementNetwork.INSTANCE.sendToServer(new PacketSendKey(PacketSendKey.KeybindPacket.START_GLIDING));
         }
     }
 

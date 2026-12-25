@@ -9,6 +9,7 @@ import java.util.function.BiFunction;
 
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
+import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
@@ -190,6 +191,11 @@ public final class VillageLoot {
                 .getAsString()
                 .endsWith("soul_speed");
             entry.modifiers.add((stack, random) -> enchant(stack, random, soulSpeed));
+        } else if ("enchant_with_levels".equals(type)) {
+            int[] levels = readRange(modifier.get("levels"));
+            entry.modifiers.add(
+                (stack, random) -> EnchantmentHelper
+                    .addRandomEnchantment(random, stack, levels[0] + random.nextInt(levels[1] - levels[0] + 1)));
         } else if ("set_damage".equals(type)) {
             // The part of the durability that is left.
             JsonObject range = modifier.getAsJsonObject("damage");

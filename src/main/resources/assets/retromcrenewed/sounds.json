@@ -6910,5 +6910,259 @@
       "retromcrenewed:random/explode3",
       "retromcrenewed:random/explode4"
     ]
+  },
+  "entity.shulker.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/ambient1",
+      "retromcrenewed:entity/shulker/ambient2",
+      "retromcrenewed:entity/shulker/ambient3",
+      "retromcrenewed:entity/shulker/ambient4",
+      "retromcrenewed:entity/shulker/ambient5",
+      "retromcrenewed:entity/shulker/ambient6",
+      "retromcrenewed:entity/shulker/ambient7"
+    ]
+  },
+  "entity.shulker.close": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/close1",
+      "retromcrenewed:entity/shulker/close2",
+      "retromcrenewed:entity/shulker/close3",
+      "retromcrenewed:entity/shulker/close4",
+      "retromcrenewed:entity/shulker/close5"
+    ]
+  },
+  "entity.shulker.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/death1",
+      "retromcrenewed:entity/shulker/death2",
+      "retromcrenewed:entity/shulker/death3",
+      "retromcrenewed:entity/shulker/death4"
+    ]
+  },
+  "entity.shulker.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/hurt1",
+      "retromcrenewed:entity/shulker/hurt2",
+      "retromcrenewed:entity/shulker/hurt3",
+      "retromcrenewed:entity/shulker/hurt4"
+    ]
+  },
+  "entity.shulker.hurt_closed": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/hurt_closed1",
+      "retromcrenewed:entity/shulker/hurt_closed2",
+      "retromcrenewed:entity/shulker/hurt_closed3",
+      "retromcrenewed:entity/shulker/hurt_closed4",
+      "retromcrenewed:entity/shulker/hurt_closed5"
+    ]
+  },
+  "entity.shulker.open": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/open1",
+      "retromcrenewed:entity/shulker/open2",
+      "retromcrenewed:entity/shulker/open3",
+      "retromcrenewed:entity/shulker/open4",
+      "retromcrenewed:entity/shulker/open5"
+    ]
+  },
+  "entity.shulker.shoot": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker/shoot1",
+      "retromcrenewed:entity/shulker/shoot2",
+      "retromcrenewed:entity/shulker/shoot3",
+      "retromcrenewed:entity/shulker/shoot4"
+    ]
+  },
+  "entity.shulker.teleport": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/endermen/portal",
+      "retromcrenewed:mob/endermen/portal2"
+    ]
+  },
+  "entity.shulker_bullet.hit": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker_bullet/hit1",
+      "retromcrenewed:entity/shulker_bullet/hit2",
+      "retromcrenewed:entity/shulker_bullet/hit3",
+      "retromcrenewed:entity/shulker_bullet/hit4"
+    ]
+  },
+  "entity.shulker_bullet.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/shulker_bullet/hit1",
+      "retromcrenewed:entity/shulker_bullet/hit2",
+      "retromcrenewed:entity/shulker_bullet/hit3",
+      "retromcrenewed:entity/shulker_bullet/hit4"
+    ]
+  },
+  "entity.endermite.ambient": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/silverfish/say1",
+      "retromcrenewed:mob/silverfish/say2",
+      "retromcrenewed:mob/silverfish/say3",
+      "retromcrenewed:mob/silverfish/say4"
+    ]
+  },
+  "entity.endermite.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/silverfish/kill"
+    ]
+  },
+  "entity.endermite.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/silverfish/hit1",
+      "retromcrenewed:mob/silverfish/hit2",
+      "retromcrenewed:mob/silverfish/hit3"
+    ]
+  },
+  "entity.endermite.step": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/silverfish/step1",
+      "retromcrenewed:mob/silverfish/step2",
+      "retromcrenewed:mob/silverfish/step3",
+      "retromcrenewed:mob/silverfish/step4"
+    ]
+  },
+  "block.shulker_box.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shulker_box/close"
+    ]
+  },
+  "block.shulker_box.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/shulker_box/open"
+    ]
+  },
+  "item.elytra.flying": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/elytra/elytra_loop",
+        "volume": 0.6
+      }
+    ]
+  },
+  "entity.phantom.ambient": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/phantom/idle1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/idle2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/idle3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/idle4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/idle5",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.phantom.bite": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/phantom/bite1",
+      "retromcrenewed:mob/phantom/bite2"
+    ]
+  },
+  "entity.phantom.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/phantom/death1",
+      "retromcrenewed:mob/phantom/death2",
+      "retromcrenewed:mob/phantom/death3"
+    ]
+  },
+  "entity.phantom.flap": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/phantom/flap1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/flap2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/flap3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/flap4",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/flap5",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/flap6",
+        "volume": 0.9
+      }
+    ]
+  },
+  "entity.phantom.hurt": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/phantom/hurt1",
+        "volume": 0.75
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/hurt2",
+        "volume": 0.75
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/hurt3",
+        "volume": 0.75
+      }
+    ]
+  },
+  "entity.phantom.swoop": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/phantom/swoop1",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/swoop2",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/swoop3",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:mob/phantom/swoop4",
+        "volume": 0.7
+      }
+    ]
   }
 }

@@ -498,7 +498,7 @@ public class ModernTextures {
             write(assets, "items/" + plant, read("block/" + plant));
         }
         write(assets, "items/twisting_vines", read("block/twisting_vines_plant"));
-        for (String item : ("end_crystal chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
+        for (String item : ("shulker_shell elytra elytra_broken phantom_membrane crossbow_firework end_crystal chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
             + "crimson_sign warped_sign warped_fungus_on_a_stick").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }
@@ -514,7 +514,17 @@ public class ModernTextures {
             + "generic_3 generic_4 generic_5 generic_6 generic_7").split(" ")) {
             write(assets, "blocks/particle/" + particle, read("particle/" + particle));
         }
+        for (String color : ("white orange magenta light_blue yellow lime pink gray light_gray cyan purple blue brown "
+            + "green red black").split(" ")) {
+            write(assets, "blocks/" + color + "_shulker_box", read("block/" + color + "_shulker_box"));
+            write(assets, "entity/shulker/shulker_" + color, read("entity/shulker/shulker_" + color));
+        }
+        write(assets, "blocks/shulker_box", read("block/shulker_box"));
+        write(assets, "entity/shulker/shulker", read("entity/shulker/shulker"));
+        write(assets, "entity/shulker/spark", read("entity/shulker/spark"));
+        write(assets, "entity/endermite/endermite", read("entity/endermite/endermite"));
         write(assets, "entity/enderdragon/dragon_fireball", read("entity/enderdragon/dragon_fireball"));
+        write(assets, "entity/elytra", read("entity/equipment/wings/elytra"));
         write(assets, "entity/end_gateway_beam", read("entity/end_portal/end_gateway_beam"));
         write(assets, "entity/strider/strider_saddle", read("entity/equipment/strider_saddle/saddle"));
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {

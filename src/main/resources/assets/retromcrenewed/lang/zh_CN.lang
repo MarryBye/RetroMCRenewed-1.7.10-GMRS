@@ -346,6 +346,12 @@ config.retromcrenewed.end.endBarrensId=生物群系ID：末地荒地
 config.retromcrenewed.end.endBarrensId.tooltip=-1 表示自动选择空闲ID。需要重启。
 config.retromcrenewed.end.modernDragonFight=新版末影龙战斗
 config.retromcrenewed.end.modernDragonFight.tooltip=26.4 的末影龙战斗：多个阶段、黑曜石柱、通往外岛的折跃门，以及可以复活末影龙的末地水晶。
+config.retromcrenewed.end.endermites=末影螨
+config.retromcrenewed.end.endermites.tooltip=末影珍珠有时会留下末影螨，与 26.4 相同。
+config.retromcrenewed.end.generateCities=末地城
+config.retromcrenewed.end.generateCities.tooltip=在外岛的新区块中生成末地城和末地船。
+config.retromcrenewed.end.modernFireworks=现代烟花
+config.retromcrenewed.end.modernFireworks.tooltip=烟花火箭击中目标时会爆炸，烟火之星会造成伤害，发射器会笔直发射，每次合成得到三个。
 tile.retromcrenewed.nether_gold_ore.name=下界金矿石
 tile.retromcrenewed.ancient_debris.name=远古残骸
 tile.retromcrenewed.netherite_block.name=下界合金块
@@ -359,6 +365,12 @@ tile.retromcrenewed.mossy_stone_brick_stairs.name=苔石砖楼梯
 tile.retromcrenewed.mossy_stone_brick_wall.name=苔石砖墙
 
 ## The End since 1.9
+item.retromcrenewed.elytra.name=鞘翅
+item.retromcrenewed.phantom_membrane.name=幻翼膜
+tile.retromcrenewed.dragon_head.name=龙首
+tile.retromcrenewed.piglin_head.name=猪灵的头
+death.attack.flyIntoWall=%1$s感受到了动能
+death.attack.fireworks=%1$s随着一声巨响消失了
 tile.retromcrenewed.end_gateway.name=末地折跃门
 tile.retromcrenewed.end_stone_bricks.name=末地石砖
 tile.retromcrenewed.end_stone_brick_stairs.name=末地石砖楼梯
@@ -373,8 +385,32 @@ tile.retromcrenewed.chorus_flower.name=紫颂花
 tile.retromcrenewed.end_rod.name=末地烛
 item.retromcrenewed.chorus_fruit.name=紫颂果
 item.retromcrenewed.popped_chorus_fruit.name=爆裂紫颂果
-
-## End
+tile.retromcrenewed.shulker_box.name=潜影盒
+tile.retromcrenewed.white_shulker_box.name=白色潜影盒
+tile.retromcrenewed.orange_shulker_box.name=橙色潜影盒
+tile.retromcrenewed.magenta_shulker_box.name=品红色潜影盒
+tile.retromcrenewed.light_blue_shulker_box.name=淡蓝色潜影盒
+tile.retromcrenewed.yellow_shulker_box.name=黄色潜影盒
+tile.retromcrenewed.lime_shulker_box.name=黄绿色潜影盒
+tile.retromcrenewed.pink_shulker_box.name=粉红色潜影盒
+tile.retromcrenewed.gray_shulker_box.name=灰色潜影盒
+tile.retromcrenewed.light_gray_shulker_box.name=淡灰色潜影盒
+tile.retromcrenewed.cyan_shulker_box.name=青色潜影盒
+tile.retromcrenewed.purple_shulker_box.name=紫色潜影盒
+tile.retromcrenewed.blue_shulker_box.name=蓝色潜影盒
+tile.retromcrenewed.brown_shulker_box.name=棕色潜影盒
+tile.retromcrenewed.green_shulker_box.name=绿色潜影盒
+tile.retromcrenewed.red_shulker_box.name=红色潜影盒
+tile.retromcrenewed.black_shulker_box.name=黑色潜影盒
+item.retromcrenewed.shulker_shell.name=潜影壳
+container.retromcrenewed.shulkerBox=潜影盒
+container.retromcrenewed.shulkerBox.itemCount=%s × %s
+container.retromcrenewed.shulkerBox.more=还有%s项未显示…
+entity.retromcrenewed.shulker.name=潜影贝
+entity.retromcrenewed.endermite.name=末影螨
+entity.retromcrenewed.shulker_bullet.name=潜影弹
+item.retromcrenewed.spawn_egg.shulker.name=潜影贝刷怪蛋
+item.retromcrenewed.spawn_egg.endermite.name=末影螨刷怪蛋
 item.retromcrenewed.end_crystal.name=末地水晶
 
 ## Texts of commands from 26.4

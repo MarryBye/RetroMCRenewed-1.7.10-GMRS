@@ -23,21 +23,30 @@ import cpw.mods.fml.common.registry.GameRegistry;
 public final class PotionItems {
 
     public static Item dragonBreath;
+    public static Item phantomMembrane;
     public static Item lingeringPotion;
     public static Item tippedArrow;
     public static Item spectralArrow;
 
+    private static final class Ingredient extends ItemSimple {
+
+        Ingredient(String name) {
+            super(name, CreativeTabs.tabBrewing);
+        }
+
+        /** Only so that the brewing stand takes it. */
+        @Override
+        public String getPotionEffect(ItemStack stack) {
+            return "";
+        }
+    }
+
     private PotionItems() {}
 
     static void init() {
-        dragonBreath = new ItemSimple("dragon_breath", CreativeTabs.tabBrewing) {
-
-            /** Only so that the brewing stand takes it. */
-            @Override
-            public String getPotionEffect(ItemStack stack) {
-                return "";
-            }
-        };
+        dragonBreath = new Ingredient("dragon_breath");
+        phantomMembrane = new Ingredient("phantom_membrane");
+        GameRegistry.registerItem(phantomMembrane, "phantom_membrane");
         dragonBreath.setContainerItem(Items.glass_bottle);
         GameRegistry.registerItem(dragonBreath, "dragon_breath");
         lingeringPotion = new ItemLingeringPotion();

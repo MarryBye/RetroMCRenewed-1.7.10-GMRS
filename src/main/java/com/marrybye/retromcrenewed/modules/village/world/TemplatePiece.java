@@ -55,6 +55,27 @@ public class TemplatePiece extends StructureComponent {
         this.boundingBox = getBox(template, x, y, z, rotation, mirror);
     }
 
+    /** For structures of other modules that place every block. */
+    protected TemplatePiece(String template, int x, int y, int z, int rotation, boolean placeAir) {
+        this(template, x, y, z, rotation, Orientation.MIRROR_NONE, placeAir, FULL, false);
+    }
+
+    public int getX() {
+        return this.x;
+    }
+
+    public int getY() {
+        return this.y;
+    }
+
+    public int getZ() {
+        return this.z;
+    }
+
+    public int getRotation() {
+        return this.rotation;
+    }
+
     static TemplatePiece mansion(String template, int x, int y, int z, int rotation, int mirror) {
         return new TemplatePiece("woodland_mansion/" + template, x, y, z, rotation, mirror, true, FULL, false);
     }
@@ -181,7 +202,7 @@ public class TemplatePiece extends StructureComponent {
         }
     }
 
-    private void handleMarker(World world, Random random, int blockX, int blockY, int blockZ, String marker) {
+    protected void handleMarker(World world, Random random, int blockX, int blockY, int blockZ, String marker) {
         if (marker.startsWith("Chest")) {
             int facing = Orientation.byName(
                 marker.substring("Chest".length())

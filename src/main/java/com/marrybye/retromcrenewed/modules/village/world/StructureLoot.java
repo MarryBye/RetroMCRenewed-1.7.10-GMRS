@@ -138,6 +138,9 @@ final class StructureLoot {
                 return new ItemStack(Blocks.sapling, count, 5);
             case "minecraft:ender_pearl":
                 return new ItemStack(Items.ender_pearl, count);
+            case "minecraft:potion":
+                // Only End ships have some, those of strong healing.
+                return new ItemStack(Items.potionitem, count, 8229);
             case "minecraft:iron_axe": {
                 ItemStack axe = new ItemStack(Items.iron_axe, count);
                 axe.addEnchantment(Enchantment.efficiency, 1);

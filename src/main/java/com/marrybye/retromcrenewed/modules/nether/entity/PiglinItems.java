@@ -1,8 +1,10 @@
 package com.marrybye.retromcrenewed.modules.nether.entity;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.enchantment.EnchantmentData;
@@ -25,6 +27,8 @@ public final class PiglinItems {
 
     private static final int FIRE_RESISTANCE = 8195;
     private static final int SPLASH_FIRE_RESISTANCE = 16387;
+
+    private static final Set<Block> GUARDED = new HashSet<>();
 
     private PiglinItems() {}
 
@@ -85,6 +89,11 @@ public final class PiglinItems {
             || block == ModernBlocks.findBlock("soul_campfire");
     }
 
+    /** For chests of other modules. */
+    public static void addGuarded(Block block) {
+        GUARDED.add(block);
+    }
+
     /** The block tag guarded_by_piglins, without what 1.7.10 does not have. */
     public static boolean isGuarded(Block block, int meta) {
         if (block == Blocks.gold_block || block == Blocks.gold_ore
@@ -92,7 +101,8 @@ public final class PiglinItems {
             || block == Blocks.trapped_chest
             || block == Blocks.ender_chest
             || block == NetherBlocks.netherGoldOre
-            || block == NetherBlocks.gildedBlackstone) return true;
+            || block == NetherBlocks.gildedBlackstone
+            || GUARDED.contains(block)) return true;
         Item item = Item.getItemFromBlock(block);
         return item != null && isLoved(new ItemStack(item, 1, block.damageDropped(meta)))
             && block != Blocks.light_weighted_pressure_plate;

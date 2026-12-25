@@ -2629,6 +2629,12 @@ config.retromcrenewed.end.endBarrensId=Biome id: End Barrens
 config.retromcrenewed.end.endBarrensId.tooltip=-1 takes a free one. Needs a restart.
 config.retromcrenewed.end.modernDragonFight=Modern dragon fight
 config.retromcrenewed.end.modernDragonFight.tooltip=The dragon fight of 26.4: phases, pillars, gateways to the outer islands, and end crystals that bring the dragon back.
+config.retromcrenewed.end.endermites=Endermites
+config.retromcrenewed.end.endermites.tooltip=Ender pearls sometimes leave an endermite behind, as in 26.4.
+config.retromcrenewed.end.generateCities=End cities
+config.retromcrenewed.end.generateCities.tooltip=End cities and their ships in new chunks of the outer islands.
+config.retromcrenewed.end.modernFireworks=Modern fireworks
+config.retromcrenewed.end.modernFireworks.tooltip=Rockets explode when they hit something, their stars hurt, dispensers shoot them straight on, and a recipe makes three.
 tile.retromcrenewed.nether_gold_ore.name=Nether Gold Ore
 tile.retromcrenewed.ancient_debris.name=Ancient Debris
 tile.retromcrenewed.netherite_block.name=Block of Netherite
@@ -2642,6 +2648,12 @@ tile.retromcrenewed.mossy_stone_brick_stairs.name=Mossy Stone Brick Stairs
 tile.retromcrenewed.mossy_stone_brick_wall.name=Mossy Stone Brick Wall
 
 ## The End since 1.9
+item.retromcrenewed.elytra.name=Elytra
+item.retromcrenewed.phantom_membrane.name=Phantom Membrane
+tile.retromcrenewed.dragon_head.name=Dragon Head
+tile.retromcrenewed.piglin_head.name=Piglin Head
+death.attack.flyIntoWall=%1$s experienced kinetic energy
+death.attack.fireworks=%1$s went off with a bang
 tile.retromcrenewed.end_gateway.name=End Gateway
 tile.retromcrenewed.end_stone_bricks.name=End Stone Bricks
 tile.retromcrenewed.end_stone_brick_stairs.name=End Stone Brick Stairs
@@ -2656,8 +2668,32 @@ tile.retromcrenewed.chorus_flower.name=Chorus Flower
 tile.retromcrenewed.end_rod.name=End Rod
 item.retromcrenewed.chorus_fruit.name=Chorus Fruit
 item.retromcrenewed.popped_chorus_fruit.name=Popped Chorus Fruit
-
-## End
+tile.retromcrenewed.shulker_box.name=Shulker Box
+tile.retromcrenewed.white_shulker_box.name=White Shulker Box
+tile.retromcrenewed.orange_shulker_box.name=Orange Shulker Box
+tile.retromcrenewed.magenta_shulker_box.name=Magenta Shulker Box
+tile.retromcrenewed.light_blue_shulker_box.name=Light Blue Shulker Box
+tile.retromcrenewed.yellow_shulker_box.name=Yellow Shulker Box
+tile.retromcrenewed.lime_shulker_box.name=Lime Shulker Box
+tile.retromcrenewed.pink_shulker_box.name=Pink Shulker Box
+tile.retromcrenewed.gray_shulker_box.name=Gray Shulker Box
+tile.retromcrenewed.light_gray_shulker_box.name=Light Gray Shulker Box
+tile.retromcrenewed.cyan_shulker_box.name=Cyan Shulker Box
+tile.retromcrenewed.purple_shulker_box.name=Purple Shulker Box
+tile.retromcrenewed.blue_shulker_box.name=Blue Shulker Box
+tile.retromcrenewed.brown_shulker_box.name=Brown Shulker Box
+tile.retromcrenewed.green_shulker_box.name=Green Shulker Box
+tile.retromcrenewed.red_shulker_box.name=Red Shulker Box
+tile.retromcrenewed.black_shulker_box.name=Black Shulker Box
+item.retromcrenewed.shulker_shell.name=Shulker Shell
+container.retromcrenewed.shulkerBox=Shulker Box
+container.retromcrenewed.shulkerBox.itemCount=%s x %s
+container.retromcrenewed.shulkerBox.more=and %s more...
+entity.retromcrenewed.shulker.name=Shulker
+entity.retromcrenewed.endermite.name=Endermite
+entity.retromcrenewed.shulker_bullet.name=Shulker Bullet
+item.retromcrenewed.spawn_egg.shulker.name=Shulker Spawn Egg
+item.retromcrenewed.spawn_egg.endermite.name=Endermite Spawn Egg
 item.retromcrenewed.end_crystal.name=End Crystal
 
 ## Texts of commands from 26.4

@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.movement.network;
 
+import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -13,7 +14,8 @@ public class PacketSendKey implements IMessage {
         UNKNOWN,
         TOGGLE_CRAWLING,
         START_CRAWLING,
-        STOP_CRAWLING
+        STOP_CRAWLING,
+        START_GLIDING
     }
 
     private KeybindPacket keybind = KeybindPacket.UNKNOWN;
@@ -53,6 +55,13 @@ public class PacketSendKey implements IMessage {
                     break;
                 case STOP_CRAWLING:
                     player.setForcingCrawling(false);
+                    break;
+                case START_GLIDING:
+                    // Told again if it does not agree with the client.
+                    if (!Gliding.start(ctx.getServerHandler().playerEntity)) {
+                        player.setGliding(true);
+                        player.setGliding(false);
+                    }
                     break;
                 default:
                     break;

@@ -4,14 +4,17 @@ import java.util.Random;
 
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.item.EntityFireworkRocket;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.projectile.EntityArrow;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
+import com.marrybye.retromcrenewed.common.entity.IModernRocket;
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityRaider;
 
@@ -25,6 +28,7 @@ public final class CrossbowShooting {
     private static final int QUICK_CHARGE_TICKS = 5;
     private static final float START_SOUND = 0.2F;
     private static final float MIDDLE_SOUND = 0.5F;
+    private static final int ROCKET_DAMAGE = 3;
     private static final float MULTISHOT_ANGLE = 10.0F;
 
     private CrossbowShooting() {}
@@ -45,14 +49,18 @@ public final class CrossbowShooting {
 
     /** The arrow it was loaded with; ordinary ones are not saved. */
     public static void setProjectile(ItemStack stack, ItemStack arrow) {
-        if (!Arrows.isSpecial(arrow)) return;
+        if (!isRocket(arrow) && !Arrows.isSpecial(arrow)) return;
         ItemStack one = arrow.copy();
         one.stackSize = 1;
         stack.getTagCompound()
             .setTag(PROJECTILE, one.writeToNBT(new NBTTagCompound()));
     }
 
-    private static ItemStack getProjectile(ItemStack stack) {
+    static boolean isRocket(ItemStack stack) {
+        return stack != null && stack.getItem() == Items.fireworks;
+    }
+
+    static ItemStack getProjectile(ItemStack stack) {
         return stack.hasTagCompound() ? ItemStack.loadItemStackFromNBT(
             stack.getTagCompound()
                 .getCompoundTag(PROJECTILE))
@@ -123,8 +131,13 @@ public final class CrossbowShooting {
         for (int i = 0; i < projectiles; ++i) {
             // Order of 26.4: the middle arrow first, then the two side arrows.
             float angle = i == 0 ? 0.0F : i == 1 ? -MULTISHOT_ANGLE : MULTISHOT_ANGLE;
-            EntityArrow arrow = new EntityArrow(shooter.worldObj, shooter, 0.0F);
             Vec3 shot = rotateSideways(direction, angle);
+            if (isRocket(projectile)) {
+                shootRocket(shooter, projectile, shot, power, inaccuracy);
+                play(shooter, "shoot", 1.0F, getShotPitch(shooter.getRNG(), i));
+                continue;
+            }
+            EntityArrow arrow = new EntityArrow(shooter.worldObj, shooter, 0.0F);
             arrow.setThrowableHeading(shot.xCoord, shot.yCoord, shot.zCoord, power, inaccuracy);
             arrow.setIsCritical(shooter instanceof EntityPlayer);
             Arrows.setItem(arrow, projectile);
@@ -138,8 +151,21 @@ public final class CrossbowShooting {
             play(shooter, "shoot", 1.0F, getShotPitch(shooter.getRNG(), i));
         }
         if (shooter instanceof EntityPlayer) {
-            stack.damageItem(projectiles, shooter);
+            stack.damageItem(isRocket(projectile) ? projectiles * ROCKET_DAMAGE : projectiles, shooter);
         }
+    }
+
+    private static void shootRocket(EntityLivingBase shooter, ItemStack item, Vec3 direction, float power,
+        float inaccuracy) {
+        EntityFireworkRocket rocket = new EntityFireworkRocket(
+            shooter.worldObj,
+            shooter.posX,
+            shooter.posY + shooter.getEyeHeight() - 0.15D,
+            shooter.posZ,
+            item);
+        ((IModernRocket) rocket).rocket$setOwner(shooter);
+        ((IModernRocket) rocket).rocket$shoot(direction.xCoord, direction.yCoord, direction.zCoord, power, inaccuracy);
+        shooter.worldObj.spawnEntityInWorld(rocket);
     }
 
     private static float getShotPitch(Random random, int index) {

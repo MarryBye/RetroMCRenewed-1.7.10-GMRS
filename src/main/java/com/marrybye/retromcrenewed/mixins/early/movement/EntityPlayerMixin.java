@@ -32,6 +32,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.google.common.collect.ImmutableMap;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
 import com.marrybye.retromcrenewed.modules.movement.EntitySize;
+import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
@@ -82,6 +83,11 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
     private float aqua$lastSwimAnimation;
     @Unique
     private float aqua$timeUnderwater;
+    /** Not one of the shared flags: the bit is that of the glowing effect. */
+    @Unique
+    private boolean aqua$swimming;
+    @Unique
+    private int movement$glidingTicks;
 
     public EntityPlayerMixin(World worldIn) {
 
@@ -121,6 +127,9 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         // updateAquatics
         this.aqua$updateEyesInWater();
         this.updateSwimming();
+        this.movement$glidingTicks = this.isGliding() ? this.movement$glidingTicks + 1 : 0;
+        if (!this.worldObj.isRemote && this.isGliding())
+            Gliding.tick((EntityPlayer) (Object) this, this.movement$glidingTicks);
 
         if (!this.worldObj.isRemote && MovementConfig.effectsWhileCrawling
             && !this.capabilities.isFlying
@@ -521,6 +530,8 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
             Pose pose = currentPose == Pose.SPIN_ATTACK ? Pose.STANDING : currentPose;
             if (this.isForcingCrawling() || this.isSwimming()) {
                 pose = Pose.SWIMMING;
+            } else if (this.isGliding()) {
+                pose = Pose.FALL_FLYING;
             } else if (this.isActuallySneaking() && !this.capabilities.isFlying
                 && (this.onGround || !this.isInWater())
                 && !this.isOnLadder()) {
@@ -613,13 +624,14 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
 
     @Override
     public boolean isSwimming() {
-        return !this.capabilities.isFlying && this.getFlag(6);
+        return !this.capabilities.isFlying && this.aqua$swimming;
     }
 
     @Override
     public boolean isActuallySwimming() {
 
-        boolean isFallFlying = this.getPose() == Pose.FALL_FLYING;
+        // Crawling after gliding into a gap.
+        boolean isFallFlying = this.getPose() == Pose.FALL_FLYING && !this.isGliding();
         return this.getPose() == Pose.SWIMMING || isFallFlying;
     }
 
@@ -633,7 +645,22 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
     @Override
     public void setSwimming(boolean flag) {
 
-        this.setFlag(6, flag);
+        this.aqua$swimming = flag;
+    }
+
+    @Override
+    public boolean isGliding() {
+        return this.getFlag(7);
+    }
+
+    @Override
+    public void setGliding(boolean gliding) {
+        this.setFlag(7, gliding);
+    }
+
+    @Override
+    public int getGlidingTicks() {
+        return this.movement$glidingTicks;
     }
 
     @Override
@@ -657,6 +684,16 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
 
     @Inject(method = "moveEntityWithHeading", at = @At("HEAD"), cancellable = true)
     public void aqua$travel(float strafe, float forward, CallbackInfo callbackInfo) {
+        if (this.isGliding() && !this.isInWater() && !this.handleLavaMovement()) {
+            if (this.isOnLadder()) {
+                this.setGliding(false);
+            } else {
+                if (this.isClientWorld()) Gliding.travel((EntityPlayer) (Object) this);
+                this.aqua$updateLimbSwing();
+                callbackInfo.cancel();
+                return;
+            }
+        }
         // Leave land, flying and lava movement to vanilla; only override the water physics branch.
         if (this.capabilities.isFlying || !this.isInWater()) {
             return;

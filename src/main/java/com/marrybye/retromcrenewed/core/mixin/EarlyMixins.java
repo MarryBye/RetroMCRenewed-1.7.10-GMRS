@@ -20,7 +20,8 @@ public final class EarlyMixins {
             .clientOnly(),
         new MixinSet(
             "movement",
-            "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin " + "EntityThrowableMixin"),
+            "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin "
+                + "EntityThrowableMixin NetHandlerPlayServerMixin"),
         new MixinSet(
             "movement.client",
             "EntityClientPlayerMPMixin EntityOtherPlayerMPMixin EntityPlayerSPMixin "
@@ -133,7 +134,8 @@ public final class EarlyMixins {
                 .clientOnly(),
         new MixinSet(
             "potions",
-            "EntityArrowMixin EntityLivingBaseMixin ItemBowMixin ItemPotionMixin TileEntityBrewingStandMixin"),
+            "EntityArrowMixin EntityLivingBaseMixin ItemBowMixin ItemPotionMixin NetHandlerPlayServerMixin "
+                + "TileEntityBrewingStandMixin"),
         new MixinSet("potions.client", "ItemPotionMixin RenderArrowMixin").clientOnly(),
         new MixinSet("boats", "EntityLivingBaseMixin ItemBoatMixin"),
         new MixinSet("boats.client", "ItemRendererMixin MinecraftMixin").clientOnly(),
@@ -143,9 +145,14 @@ public final class EarlyMixins {
         new MixinSet("nether.client", "WorldProviderHellMixin").clientOnly(),
         new MixinSet(
             "end",
-            "BiomeEndDecoratorMixin ChunkProviderEndMixin EntityEnderCrystalMixin EntityListAccessor "
-                + "EntityThrowableMixin WorldProviderEndMixin"),
-        new MixinSet("end.client", "ModelDragonMixin RenderEnderCrystalMixin WorldProviderEndMixin").clientOnly(),
+            "BiomeEndDecoratorMixin ChunkProviderEndMixin EntityEnderCrystalMixin EntityEnderPearlMixin "
+                + "EntityEndermanMixin EntityFireworkRocketMixin EntityItemMixin EntityListAccessor "
+                + "EntityThrowableMixin ItemFireworkMixin ItemGlassBottleMixin RecipeFireworksMixin "
+                + "WorldProviderEndMixin"),
+        new MixinSet(
+            "end.client",
+            "EntityFireworkRocketMixin ItemFireworkMixin ModelDragonMixin RenderEnderCrystalMixin "
+                + "WorldProviderEndMixin").clientOnly(),
         new MixinSet("discs", "BlockJukeboxMixin"),
         new MixinSet("materials", "EntityItemMixin EntityLivingBaseMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
         new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());

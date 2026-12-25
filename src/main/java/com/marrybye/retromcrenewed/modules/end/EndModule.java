@@ -2,16 +2,26 @@ package com.marrybye.retromcrenewed.modules.end;
 
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.boss.EntityDragon;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
+import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.mixins.early.end.EntityListAccessor;
 import com.marrybye.retromcrenewed.modules.end.dragon.DragonFight;
 import com.marrybye.retromcrenewed.modules.end.dragon.EntityDragonFireball;
 import com.marrybye.retromcrenewed.modules.end.dragon.EntityModernDragon;
+import com.marrybye.retromcrenewed.modules.end.entity.EntityEndermite;
+import com.marrybye.retromcrenewed.modules.end.entity.EntityShulker;
+import com.marrybye.retromcrenewed.modules.end.entity.EntityShulkerBullet;
+import com.marrybye.retromcrenewed.modules.end.tile.TileEntityShulkerBox;
 import com.marrybye.retromcrenewed.modules.end.world.EndBiomes;
+import com.marrybye.retromcrenewed.modules.end.world.EndCities;
 import com.marrybye.retromcrenewed.modules.end.world.EndFeatures;
+import com.marrybye.retromcrenewed.modules.movement.Gliding;
+import com.marrybye.retromcrenewed.modules.potions.ModernEffects;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -41,11 +51,19 @@ public class EndModule extends Module {
         EndBlocks.init();
         EndBiomes.init();
         ModEntityRegistry.register(EntityDragonFireball.class, "dragon_fireball", 64, 10, true);
+        ModEntityRegistry.registerMob(EntityEndermite.class, "endermite");
+        ModEntityRegistry.register(EntityShulker.class, "shulker", 160, 3, false);
+        ModEntityRegistry.register(EntityShulkerBullet.class, "shulker_bullet", 128, 3, true);
+        ModGuis.register(EndGuis.SHULKER_BOX, EndGuis.SHULKER_BOX, new EndGuis());
     }
 
     @Override
     public void init(FMLInitializationEvent event) {
         EndRecipes.init();
+        EndCities.init();
+        Rockets.init();
+        Gliding.setEffects(ModernEffects.levitation, ModernEffects.slowFalling);
+        MinecraftForge.EVENT_BUS.register(new MobHeads());
         GameRegistry.registerWorldGenerator(new EndFeatures(), 0);
         FMLCommonHandler.instance()
             .bus()
@@ -75,6 +93,11 @@ public class EndModule extends Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         EndBiomes.checkIds();
+    }
+
+    /** Only on the client. */
+    protected Object createShulkerBoxScreen(InventoryPlayer player, TileEntityShulkerBox box) {
+        return null;
     }
 
     /** The particle end_rod; only on the client. */
