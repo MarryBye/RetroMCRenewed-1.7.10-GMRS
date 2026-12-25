@@ -2627,6 +2627,8 @@ config.retromcrenewed.end.smallEndIslandsId=Id биома: Островки Эн
 config.retromcrenewed.end.smallEndIslandsId.tooltip=-1 — взять свободный. Нужен перезапуск.
 config.retromcrenewed.end.endBarrensId=Id биома: Окраины Энда
 config.retromcrenewed.end.endBarrensId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.end.modernDragonFight=Новый бой с драконом
+config.retromcrenewed.end.modernDragonFight.tooltip=Бой с драконом из 26.4: фазы, столбы, врата на внешние острова и кристаллы Энда, которые возрождают дракона.
 tile.retromcrenewed.nether_gold_ore.name=Незерская золотая руда
 tile.retromcrenewed.ancient_debris.name=Древние обломки
 tile.retromcrenewed.netherite_block.name=Незеритовый блок
@@ -2654,6 +2656,9 @@ tile.retromcrenewed.chorus_flower.name=Цветок хоруса
 tile.retromcrenewed.end_rod.name=Стержень Энда
 item.retromcrenewed.chorus_fruit.name=Плод хоруса
 item.retromcrenewed.popped_chorus_fruit.name=Прожаренный плод хоруса
+
+## End
+item.retromcrenewed.end_crystal.name=Кристалл Энда
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

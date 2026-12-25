@@ -9,6 +9,8 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.IChunkProvider;
 
 import com.marrybye.retromcrenewed.modules.end.block.BlockChorusFlower;
+import com.marrybye.retromcrenewed.modules.end.dragon.DragonFight;
+import com.marrybye.retromcrenewed.modules.end.dragon.EndSpikes;
 
 import cpw.mods.fml.common.IWorldGenerator;
 
@@ -22,6 +24,7 @@ public class EndFeatures implements IWorldGenerator {
     @Override
     public void generate(Random random, int chunkX, int chunkZ, World world, IChunkProvider generator,
         IChunkProvider provider) {
+        if (DragonFight.get(world) != null) EndSpikes.generate(world, chunkX, chunkZ);
         if (!(world.getWorldChunkManager() instanceof EndBiomeSource)) return;
         int startX = chunkX * 16 + 8;
         int startZ = chunkZ * 16 + 8;

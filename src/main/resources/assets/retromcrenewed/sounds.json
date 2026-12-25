@@ -6886,5 +6886,29 @@
       "retromcrenewed:mob/endermen/portal",
       "retromcrenewed:mob/endermen/portal2"
     ]
+  },
+  "entity.ender_dragon.shoot": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/ghast/fireball4"
+    ]
+  },
+  "entity.dragon_fireball.explode": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:random/explode1",
+      "retromcrenewed:random/explode2",
+      "retromcrenewed:random/explode3",
+      "retromcrenewed:random/explode4"
+    ]
+  },
+  "block.end_gateway.spawn": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:random/explode1",
+      "retromcrenewed:random/explode2",
+      "retromcrenewed:random/explode3",
+      "retromcrenewed:random/explode4"
+    ]
   }
 }

@@ -28,6 +28,17 @@ final class EndRecipes {
         add("purpur_slab", 6, "###", '#', EndBlocks.purpurBlock);
         StonecutterRecipes.add(get("purpur_block"), get("purpur_pillar"));
         BuildingParts.cut(get("purpur_block"), "purpur");
+        GameRegistry.addShapedRecipe(
+            new ItemStack(EndBlocks.endCrystal),
+            "GGG",
+            "GEG",
+            "GTG",
+            'G',
+            Blocks.glass,
+            'E',
+            Items.ender_eye,
+            'T',
+            Items.ghast_tear);
         add("end_rod", 4, "/", "#", '/', Items.blaze_rod, '#', EndBlocks.poppedChorusFruit);
     }
 

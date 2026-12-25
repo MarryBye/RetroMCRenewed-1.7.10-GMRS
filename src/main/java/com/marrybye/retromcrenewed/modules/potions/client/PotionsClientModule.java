@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.modules.potions.client;
 
+import net.minecraft.world.World;
+
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.render.GlowRenderer;
 import com.marrybye.retromcrenewed.common.client.render.RenderNothing;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
@@ -23,5 +26,11 @@ public class PotionsClientModule extends PotionsModule {
         RenderingRegistry.registerEntityRenderingHandler(EntityLingeringPotion.class, new RenderLingeringPotion());
         // The cloud is nothing but its particles.
         RenderingRegistry.registerEntityRenderingHandler(EntityAreaEffectCloud.class, new RenderNothing());
+    }
+
+    @Override
+    public void showBreath(World world, double x, double y, double z, double motionX, double motionY, double motionZ) {
+        if (!ParticleSpriteBatch.isHidden(world))
+            ParticleSpriteBatch.add(new DragonBreathParticle(world, x, y, z, motionX, motionY, motionZ));
     }
 }

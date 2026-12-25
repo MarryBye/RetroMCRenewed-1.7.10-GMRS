@@ -10,6 +10,9 @@ public final class EndConfig {
     @Option(comment = "The outer islands of the End with their chorus plants in new chunks.")
     public static boolean generateOuterIslands = true;
 
+    @Option(comment = "The dragon fight of 26.4: phases, pillars, gateways and crystals that bring the dragon back.")
+    public static boolean modernDragonFight = true;
+
     @Option(category = "ids", comment = "Biome id of the End Highlands. -1 takes a free one.", min = -1, max = 254)
     public static int endHighlandsId = -1;
 

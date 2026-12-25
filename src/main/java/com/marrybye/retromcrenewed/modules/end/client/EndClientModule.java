@@ -10,9 +10,12 @@ import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.end.EndConfig;
 import com.marrybye.retromcrenewed.modules.end.EndModule;
+import com.marrybye.retromcrenewed.modules.end.dragon.EntityDragonFireball;
+import com.marrybye.retromcrenewed.modules.end.dragon.EntityModernDragon;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityEndGateway;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class EndClientModule extends EndModule {
@@ -23,6 +26,8 @@ public class EndClientModule extends EndModule {
         MbUiRegistry.register(new OptionScreen(EndConfig.FILE, UiIcons.TERRAIN));
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndGateway.class, new EndGatewayRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndPortal.class, new EndPortalRenderer());
+        RenderingRegistry.registerEntityRenderingHandler(EntityModernDragon.class, new RenderModernDragon());
+        RenderingRegistry.registerEntityRenderingHandler(EntityDragonFireball.class, new RenderDragonFireball());
         PlacedModels.add(
             "chorus_plant",
             "chorus_plant_side",

@@ -14,6 +14,7 @@ import com.marrybye.retromcrenewed.modules.end.block.BlockChorusPlant;
 import com.marrybye.retromcrenewed.modules.end.block.BlockEndGateway;
 import com.marrybye.retromcrenewed.modules.end.block.BlockEndRod;
 import com.marrybye.retromcrenewed.modules.end.item.ItemChorusFruit;
+import com.marrybye.retromcrenewed.modules.end.item.ItemEndCrystal;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityEndGateway;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNether;
 
@@ -28,6 +29,7 @@ public final class EndBlocks {
     public static Block chorusFlower;
     public static Block endRod;
     public static Block endGateway;
+    public static Item endCrystal;
     public static Item chorusFruit;
     public static Item poppedChorusFruit;
 
@@ -57,6 +59,7 @@ public final class EndBlocks {
         GameRegistry.registerBlock(endGateway, null, "end_gateway");
         ModernBlocks.add("end_gateway", endGateway);
         GameRegistry.registerTileEntity(TileEntityEndGateway.class, "RMC_EndGateway");
+        endCrystal = item("end_crystal", new ItemEndCrystal());
         chorusFruit = item("chorus_fruit", new ItemChorusFruit());
         poppedChorusFruit = item(
             "popped_chorus_fruit",

@@ -21,6 +21,7 @@ public final class ParticleSprites {
     public static final IIcon[] DRIP_LAND = new IIcon[1];
     /** From the last to the first, as the particles use them. */
     public static final IIcon[] GLITTER = new IIcon[8];
+    public static final IIcon[] DRAGON_BREATH = new IIcon[3];
     /** Single pictures, of which one is taken by chance. */
     public static final IIcon[][] GENERIC = new IIcon[8][1];
 
@@ -41,6 +42,7 @@ public final class ParticleSprites {
         DRIP_FALL[0] = register(event, "drip_fall");
         DRIP_LAND[0] = register(event, "drip_land");
         for (int i = 0; i < GENERIC.length; i++) GENERIC[i][0] = register(event, "generic_" + i);
+        for (int i = 0; i < DRAGON_BREATH.length; i++) DRAGON_BREATH[i] = GENERIC[5 + i][0];
     }
 
     private static IIcon register(TextureStitchEvent.Pre event, String name) {

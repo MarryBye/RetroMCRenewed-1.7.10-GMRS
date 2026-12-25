@@ -498,7 +498,7 @@ public class ModernTextures {
             write(assets, "items/" + plant, read("block/" + plant));
         }
         write(assets, "items/twisting_vines", read("block/twisting_vines_plant"));
-        for (String item : ("chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
+        for (String item : ("end_crystal chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
             + "crimson_sign warped_sign warped_fungus_on_a_stick").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }
@@ -514,6 +514,7 @@ public class ModernTextures {
             + "generic_3 generic_4 generic_5 generic_6 generic_7").split(" ")) {
             write(assets, "blocks/particle/" + particle, read("particle/" + particle));
         }
+        write(assets, "entity/enderdragon/dragon_fireball", read("entity/enderdragon/dragon_fireball"));
         write(assets, "entity/end_gateway_beam", read("entity/end_portal/end_gateway_beam"));
         write(assets, "entity/strider/strider_saddle", read("entity/equipment/strider_saddle/saddle"));
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {

@@ -344,6 +344,8 @@ config.retromcrenewed.end.smallEndIslandsId=生物群系ID：末地小型岛屿
 config.retromcrenewed.end.smallEndIslandsId.tooltip=-1 表示自动选择空闲ID。需要重启。
 config.retromcrenewed.end.endBarrensId=生物群系ID：末地荒地
 config.retromcrenewed.end.endBarrensId.tooltip=-1 表示自动选择空闲ID。需要重启。
+config.retromcrenewed.end.modernDragonFight=新版末影龙战斗
+config.retromcrenewed.end.modernDragonFight.tooltip=26.4 的末影龙战斗：多个阶段、黑曜石柱、通往外岛的折跃门，以及可以复活末影龙的末地水晶。
 tile.retromcrenewed.nether_gold_ore.name=下界金矿石
 tile.retromcrenewed.ancient_debris.name=远古残骸
 tile.retromcrenewed.netherite_block.name=下界合金块
@@ -371,6 +373,9 @@ tile.retromcrenewed.chorus_flower.name=紫颂花
 tile.retromcrenewed.end_rod.name=末地烛
 item.retromcrenewed.chorus_fruit.name=紫颂果
 item.retromcrenewed.popped_chorus_fruit.name=爆裂紫颂果
+
+## End
+item.retromcrenewed.end_crystal.name=末地水晶
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”
