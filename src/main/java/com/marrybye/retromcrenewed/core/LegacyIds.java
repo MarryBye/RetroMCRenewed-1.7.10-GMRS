@@ -1,7 +1,9 @@
 package com.marrybye.retromcrenewed.core;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -27,7 +29,11 @@ public final class LegacyIds {
     static final Map<String, String> RENAMED = Collections
         .singletonMap("villagertradesbackport:spawn_egg", "illager_spawn_egg");
     /** Names of removed content, which disappears without a question. */
-    private static final Set<String> REMOVED = Collections.singleton("oceansandcaves:sulfur_cube_bucket");
+    private static final Set<String> REMOVED = new HashSet<>(
+        Arrays.asList(
+            "oceansandcaves:sulfur_cube_bucket",
+            RetroMCRenewed.MODID + ":phantom_membrane",
+            RetroMCRenewed.MODID + ":pottery_sherd"));
 
     private LegacyIds() {}
 
@@ -63,6 +69,10 @@ public final class LegacyIds {
     }
 
     private static void remapOwn(FMLMissingMappingsEvent.MissingMapping mapping) {
+        if (REMOVED.contains(mapping.name)) {
+            mapping.ignore();
+            return;
+        }
         if (remapMerged(mapping, RetroMCRenewed.MODID)) return;
         // Every ore had a block once, whether the pack has its material or not.
         if (Ores.isOreBlock(mapping.name.substring(RetroMCRenewed.MODID.length() + 1))) mapping.ignore();

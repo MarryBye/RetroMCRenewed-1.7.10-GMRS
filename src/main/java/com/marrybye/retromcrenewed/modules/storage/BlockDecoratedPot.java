@@ -10,12 +10,12 @@ import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemHoe;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.ItemSword;
 import net.minecraft.item.ItemTool;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -30,10 +30,14 @@ import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** DecoratedPotBlock of 26.4. The metadata is where the player looked that placed it. */
+/**
+ * DecoratedPotBlock of 26.4, without the patterns of sherds: there is no archaeology. The metadata is where the player
+ * looked that placed it.
+ */
 public class BlockDecoratedPot extends Block implements IProjectileTarget, IWaterloggable {
 
     private static final float EDGE = 1 / 16F;
+    private static final int BRICKS = 4;
 
     public BlockDecoratedPot() {
         super(Material.circuits);
@@ -77,8 +81,6 @@ public class BlockDecoratedPot extends Block implements IProjectileTarget, IWate
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase placer, ItemStack stack) {
         world.setBlockMetadataWithNotify(x, y, z, HorizontalFacing.getLooking(placer), 2);
-        TileEntityDecoratedPot pot = getTile(world, x, y, z);
-        if (pot != null) pot.setSides(PotDecorations.read(stack));
     }
 
     @Override
@@ -156,18 +158,9 @@ public class BlockDecoratedPot extends Block implements IProjectileTarget, IWate
     @Override
     public ArrayList<ItemStack> getDrops(World world, int x, int y, int z, int meta, int fortune) {
         ArrayList<ItemStack> drops = new ArrayList<>();
-        TileEntityDecoratedPot pot = BrokenTiles.find(world, x, y, z) instanceof TileEntityDecoratedPot tile ? tile
-            : null;
-        int[] sides = pot == null ? PotDecorations.none() : pot.getSides();
-        if (pot != null && pot.cracked) for (int side : sides) drops.add(PotDecorations.toItem(side));
-        else drops.add(PotDecorations.createPot(sides));
+        boolean cracked = BrokenTiles.find(world, x, y, z) instanceof TileEntityDecoratedPot pot && pot.cracked;
+        drops.add(cracked ? new ItemStack(Items.brick, BRICKS) : new ItemStack(this));
         return drops;
-    }
-
-    @Override
-    public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player) {
-        TileEntityDecoratedPot pot = getTile(world, x, y, z);
-        return PotDecorations.createPot(pot == null ? PotDecorations.none() : pot.getSides());
     }
 
     @Override

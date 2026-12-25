@@ -504,7 +504,7 @@ public class ModernTextures {
             write(assets, "items/" + plant, read("block/" + plant));
         }
         write(assets, "items/twisting_vines", read("block/twisting_vines_plant"));
-        for (String item : ("shulker_shell elytra elytra_broken phantom_membrane crossbow_firework end_crystal chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
+        for (String item : ("shulker_shell elytra elytra_broken crossbow_firework end_crystal chorus_fruit popped_chorus_fruit nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
             + "crimson_sign warped_sign warped_fungus_on_a_stick").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }

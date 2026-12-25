@@ -16,8 +16,6 @@ import org.lwjgl.opengl.GL12;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.HorizontalFacing;
-import com.marrybye.retromcrenewed.modules.storage.ItemPotterySherd;
-import com.marrybye.retromcrenewed.modules.storage.PotDecorations;
 import com.marrybye.retromcrenewed.modules.storage.TileEntityDecoratedPot;
 
 /** DecoratedPotRenderer of 26.4, for the block and for its item. */
@@ -30,16 +28,8 @@ final class DecoratedPotRenderer extends TileEntitySpecialRenderer implements II
     private static final float TURN = 0.125F;
     private static final ResourceLocation BASE = getTexture("decorated_pot_base");
     private static final ResourceLocation PLAIN = getTexture("decorated_pot_side");
-    private static final ResourceLocation[] PATTERNS = new ResourceLocation[ItemPotterySherd.NAMES.length];
     /** Turns for a player who looked north, south, west and east. */
     private static final int[] TURNS = { 0, 180, 90, 270 };
-    /** Turns that bring the back, the left, the right and the front to the south. */
-    private static final int[] SIDE_TURNS = { 180, 270, 90, 0 };
-
-    static {
-        for (int i = 0; i < PATTERNS.length; i++)
-            PATTERNS[i] = getTexture(ItemPotterySherd.NAMES[i] + "_pottery_pattern");
-    }
 
     private final ModelRenderer neck;
 
@@ -67,7 +57,7 @@ final class DecoratedPotRenderer extends TileEntitySpecialRenderer implements II
         GL11.glRotatef(TURNS[HorizontalFacing.getSide(tile.getBlockMetadata()) - 2], 0, 1, 0);
         if (pot.getWobble() >= 0) wobble(pot.getWobble(), pot.getWobbleProgress(partialTicks));
         GL11.glTranslatef(-0.5F, 0, -0.5F);
-        this.draw(pot.getSides());
+        this.draw();
         GL11.glPopMatrix();
     }
 
@@ -88,7 +78,7 @@ final class DecoratedPotRenderer extends TileEntitySpecialRenderer implements II
     }
 
     /** From the corner of the block. */
-    private void draw(int[] sides) {
+    private void draw() {
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
         GL11.glColor4f(1, 1, 1, 1);
         bind(BASE);
@@ -108,11 +98,11 @@ final class DecoratedPotRenderer extends TileEntitySpecialRenderer implements II
         tessellator.addVertexWithUV(high, 0, low, 14 / 32D, 27 / 32D);
         tessellator.addVertexWithUV(high, 0, high, 14 / 32D, 13 / 32D);
         tessellator.draw();
-        for (int side = 0; side < sides.length; side++) {
-            bind(sides[side] < 0 ? PLAIN : PATTERNS[sides[side]]);
+        bind(PLAIN);
+        for (int turn = 0; turn < 360; turn += 90) {
             GL11.glPushMatrix();
             GL11.glTranslatef(0.5F, 0, 0.5F);
-            GL11.glRotatef(SIDE_TURNS[side], 0, 1, 0);
+            GL11.glRotatef(turn, 0, 1, 0);
             GL11.glTranslatef(-0.5F, 0, -0.5F);
             tessellator.startDrawingQuads();
             tessellator.setNormal(0, 0, 1);
@@ -141,7 +131,7 @@ final class DecoratedPotRenderer extends TileEntitySpecialRenderer implements II
         GL11.glPushMatrix();
         if (type != ItemRenderType.EQUIPPED && type != ItemRenderType.EQUIPPED_FIRST_PERSON)
             GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
-        this.draw(PotDecorations.read(item));
+        this.draw();
         GL11.glPopMatrix();
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
     }

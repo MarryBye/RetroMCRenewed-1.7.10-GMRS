@@ -4,6 +4,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
@@ -12,7 +13,6 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.IWearable;
 import com.marrybye.retromcrenewed.modules.movement.IGliderItem;
-import com.marrybye.retromcrenewed.modules.potions.PotionItems;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -60,9 +60,10 @@ public class ItemElytra extends Item implements IGliderItem, IWearable {
         return stack;
     }
 
+    /** 26.4 takes the membranes of phantoms, which this mod does not have. */
     @Override
     public boolean getIsRepairable(ItemStack stack, ItemStack material) {
-        return material.getItem() == PotionItems.phantomMembrane;
+        return material.getItem() == Items.leather;
     }
 
     @Override

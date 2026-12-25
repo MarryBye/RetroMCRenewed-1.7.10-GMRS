@@ -54,7 +54,8 @@ public final class Brewing {
 
     static void init() {
         addPotion(null, PotionType.TURTLE_MASTER, PotionType.LONG_TURTLE_MASTER, PotionType.STRONG_TURTLE_MASTER);
-        addPotion(PotionItems.phantomMembrane, PotionType.SLOW_FALLING, PotionType.LONG_SLOW_FALLING, null);
+        // 26.4 takes the membranes of phantoms, which this mod does not have.
+        addPotion(Items.feather, PotionType.SLOW_FALLING, PotionType.LONG_SLOW_FALLING, null);
         add(
             Items.gunpowder,
             stack -> PotionType.of(stack) != null && stack.getItem() == Items.potionitem && !PotionType.isSplash(stack)

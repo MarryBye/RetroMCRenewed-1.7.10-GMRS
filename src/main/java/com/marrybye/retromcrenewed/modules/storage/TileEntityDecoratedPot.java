@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.modules.storage;
 
-import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
 
 import com.marrybye.retromcrenewed.common.block.TileEntityItems;
@@ -14,24 +13,13 @@ public class TileEntityDecoratedPot extends TileEntityItems {
     static final int NEGATIVE = 1;
     private static final int[] DURATIONS = { 7, 10 };
 
-    private int[] sides = PotDecorations.none();
-    /** Broken in a way that leaves only the sherds. */
+    /** Broken in a way that leaves only the bricks. */
     boolean cracked;
     private long wobbleStart;
     private int wobble = -1;
 
     public TileEntityDecoratedPot() {
         super(1);
-    }
-
-    public int[] getSides() {
-        return this.sides;
-    }
-
-    void setSides(int[] sides) {
-        this.sides = sides;
-        this.markDirty();
-        this.sync();
     }
 
     void wobble(int style) {
@@ -70,17 +58,5 @@ public class TileEntityDecoratedPot extends TileEntityItems {
             this.xCoord + 1,
             this.yCoord + 1.3D,
             this.zCoord + 1);
-    }
-
-    @Override
-    public void readFromNBT(NBTTagCompound tag) {
-        super.readFromNBT(tag);
-        this.sides = PotDecorations.read(tag);
-    }
-
-    @Override
-    public void writeToNBT(NBTTagCompound tag) {
-        super.writeToNBT(tag);
-        PotDecorations.write(this.sides, tag);
     }
 }
