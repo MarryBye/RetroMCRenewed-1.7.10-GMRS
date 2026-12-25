@@ -12,6 +12,7 @@ import com.marrybye.retromcrenewed.common.chat.ClickActions;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.commands.network.CommandsNetwork;
+import com.marrybye.retromcrenewed.modules.commands.spectator.Cameras;
 import com.marrybye.retromcrenewed.modules.commands.spectator.Spectators;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -70,7 +71,9 @@ public class CommandsModule extends Module {
 
     @SubscribeEvent
     public void onServerTick(TickEvent.ServerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END) CommandsNetwork.runTasks(false);
+        if (event.phase != TickEvent.Phase.END) return;
+        CommandsNetwork.runTasks(false);
+        Cameras.tick();
     }
 
     @SubscribeEvent
@@ -81,6 +84,7 @@ public class CommandsModule extends Module {
     @SubscribeEvent
     public void onLogout(PlayerEvent.PlayerLoggedOutEvent event) {
         Commands.forget(event.player);
+        if (event.player instanceof EntityPlayerMP player) Cameras.forget(player);
     }
 
     /** How long a message may be that this side sends. */
@@ -90,6 +94,9 @@ public class CommandsModule extends Module {
 
     /** The commands that the server offers this client. Does nothing on a server. */
     public void receiveTree(byte[] tree) {}
+
+    /** The entity through whose eyes the own player looks. Does nothing on a server. */
+    public void receiveCamera(int entity) {}
 
     /** The answer to a request for suggestions. Does nothing on a server. */
     public void receiveSuggestions(int id, Suggestions suggestions) {}

@@ -13,7 +13,7 @@ import com.marrybye.retromcrenewed.modules.commands.EntityAnchor;
 import com.marrybye.retromcrenewed.modules.commands.Vec2;
 
 /** Moves entities, also to other dimensions. */
-final class Teleports {
+public final class Teleports {
 
     /** Leaves out the search for a portal. */
     private static final class NoPortal extends Teleporter {
@@ -42,7 +42,8 @@ final class Teleports {
     private Teleports() {}
 
     /** Returns the entity at the new place: in another dimension it is a new one, unless it is a player. */
-    static Entity teleport(Entity entity, WorldServer world, double x, double y, double z, float yaw, float pitch) {
+    public static Entity teleport(Entity entity, WorldServer world, double x, double y, double z, float yaw,
+        float pitch) {
         yaw = MathHelper.wrapAngleTo180_float(yaw);
         pitch = MathHelper.wrapAngleTo180_float(pitch);
         entity.mountEntity(null);

@@ -12,12 +12,13 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.IScreenBlock;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BlockStonecutter extends Block {
+public class BlockStonecutter extends Block implements IScreenBlock {
 
     public static int renderId = -1;
 

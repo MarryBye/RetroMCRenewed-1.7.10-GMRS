@@ -14,12 +14,13 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.IScreenBlock;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BlockGrindstone extends BlockContainer {
+public class BlockGrindstone extends BlockContainer implements IScreenBlock {
 
     @SideOnly(Side.CLIENT)
     public IIcon roundIcon;

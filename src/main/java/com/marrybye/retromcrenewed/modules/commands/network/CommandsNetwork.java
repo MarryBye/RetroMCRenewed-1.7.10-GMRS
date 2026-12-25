@@ -18,7 +18,9 @@ public final class CommandsNetwork {
         INSTANCE.toClient(TreeMessage.Handler.class, TreeMessage.class)
             .toServer(TreeRequest.Handler.class, TreeRequest.class)
             .toServer(SuggestionRequest.Handler.class, SuggestionRequest.class)
-            .toClient(SuggestionReply.Handler.class, SuggestionReply.class);
+            .toClient(SuggestionReply.Handler.class, SuggestionReply.class)
+            .toServer(SpectatorAction.Handler.class, SpectatorAction.class)
+            .toClient(CameraMessage.Handler.class, CameraMessage.class);
     }
 
     static void runOnServer(Runnable task) {

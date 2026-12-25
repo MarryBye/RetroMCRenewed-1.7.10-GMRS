@@ -50,12 +50,12 @@ public final class EarlyMixins {
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet(
             "commands",
-            "C01PacketChatMessageMixin CommandHandlerAccessor CommandHandlerMixin EntityLivingBaseMixin "
+            "C01PacketChatMessageMixin CommandHandlerAccessor CommandHandlerMixin ContainerChestMixin EntityLivingBaseMixin "
                 + "EntityPlayerMixin EntityPlayerMPMixin EntityTrackerEntryMixin GameTypeMixin MapGenBaseAccessor MapGenBaseMixin "
                 + "MapGenStructureAccessor NbtListAccessor NetHandlerPlayServerMixin S3CPacketUpdateScoreMixin WorldMixin"),
         new MixinSet(
             "commands.client",
-            "ClientEntityPlayerMixin GuiChatMixin GuiCommandBlockMixin MinecraftMixin PlayerControllerAccessor "
+            "ClientEntityPlayerMixin EntityRendererMixin GuiChatMixin GuiCommandBlockMixin MinecraftMixin PlayerControllerAccessor "
                 + "PlayerControllerMPMixin SoundHandlerAccessor").clientOnly(),
         new MixinSet("mobs", "EntitySkeletonAccessor WorldServerMixin"),
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),

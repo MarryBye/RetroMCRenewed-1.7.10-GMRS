@@ -1,0 +1,361 @@
+{
+    "targets": [
+        "large_blur",
+        "small_blur",
+        "temp",
+        "swap"
+    ],
+    "passes": [
+        {
+            "name": "box_blur",
+            "intarget": "minecraft:main",
+            "outtarget": "temp",
+            "uniforms": [
+                {
+                    "name": "BlurDir",
+                    "values": [
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "name": "Radius",
+                    "values": [
+                        15
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "box_blur",
+            "intarget": "temp",
+            "outtarget": "large_blur",
+            "uniforms": [
+                {
+                    "name": "BlurDir",
+                    "values": [
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "name": "Radius",
+                    "values": [
+                        15
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "box_blur",
+            "intarget": "minecraft:main",
+            "outtarget": "temp",
+            "uniforms": [
+                {
+                    "name": "BlurDir",
+                    "values": [
+                        1,
+                        0
+                    ]
+                },
+                {
+                    "name": "Radius",
+                    "values": [
+                        7
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "box_blur",
+            "intarget": "temp",
+            "outtarget": "small_blur",
+            "uniforms": [
+                {
+                    "name": "BlurDir",
+                    "values": [
+                        0,
+                        1
+                    ]
+                },
+                {
+                    "name": "Radius",
+                    "values": [
+                        7
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "spiderclip",
+            "intarget": "minecraft:main",
+            "outtarget": "temp",
+            "auxtargets": [
+                {
+                    "name": "BlurSampler",
+                    "id": "large_blur"
+                }
+            ],
+            "uniforms": [
+                {
+                    "name": "InScale",
+                    "values": [
+                        1.25,
+                        2
+                    ]
+                },
+                {
+                    "name": "InOffset",
+                    "values": [
+                        -0.125,
+                        -0.1
+                    ]
+                },
+                {
+                    "name": "InRotation",
+                    "values": [
+                        0
+                    ]
+                },
+                {
+                    "name": "Scissor",
+                    "values": [
+                        0,
+                        0,
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "name": "Vignette",
+                    "values": [
+                        0.1,
+                        0.1,
+                        0.9,
+                        0.9
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "spiderclip",
+            "intarget": "small_blur",
+            "outtarget": "swap",
+            "auxtargets": [
+                {
+                    "name": "BlurSampler",
+                    "id": "temp"
+                }
+            ],
+            "uniforms": [
+                {
+                    "name": "InScale",
+                    "values": [
+                        2.35,
+                        4.2
+                    ]
+                },
+                {
+                    "name": "InOffset",
+                    "values": [
+                        -1.1,
+                        -1.5
+                    ]
+                },
+                {
+                    "name": "InRotation",
+                    "values": [
+                        -45
+                    ]
+                },
+                {
+                    "name": "Scissor",
+                    "values": [
+                        0.21,
+                        0,
+                        0.79,
+                        1
+                    ]
+                },
+                {
+                    "name": "Vignette",
+                    "values": [
+                        0.31,
+                        0.1,
+                        0.69,
+                        0.9
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "spiderclip",
+            "intarget": "small_blur",
+            "outtarget": "temp",
+            "auxtargets": [
+                {
+                    "name": "BlurSampler",
+                    "id": "swap"
+                }
+            ],
+            "uniforms": [
+                {
+                    "name": "InScale",
+                    "values": [
+                        2.35,
+                        4.2
+                    ]
+                },
+                {
+                    "name": "InOffset",
+                    "values": [
+                        0.45,
+                        -4.45
+                    ]
+                },
+                {
+                    "name": "InRotation",
+                    "values": [
+                        45
+                    ]
+                },
+                {
+                    "name": "Scissor",
+                    "values": [
+                        0.21,
+                        0,
+                        0.79,
+                        1
+                    ]
+                },
+                {
+                    "name": "Vignette",
+                    "values": [
+                        0.31,
+                        0.1,
+                        0.69,
+                        0.9
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "spiderclip",
+            "intarget": "small_blur",
+            "outtarget": "swap",
+            "auxtargets": [
+                {
+                    "name": "BlurSampler",
+                    "id": "temp"
+                }
+            ],
+            "uniforms": [
+                {
+                    "name": "InScale",
+                    "values": [
+                        2.35,
+                        2.35
+                    ]
+                },
+                {
+                    "name": "InOffset",
+                    "values": [
+                        -0.385,
+                        -1.29
+                    ]
+                },
+                {
+                    "name": "InRotation",
+                    "values": [
+                        0
+                    ]
+                },
+                {
+                    "name": "Scissor",
+                    "values": [
+                        0,
+                        0,
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "name": "Vignette",
+                    "values": [
+                        0.31,
+                        0.1,
+                        0.69,
+                        0.9
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "spiderclip",
+            "intarget": "small_blur",
+            "outtarget": "temp",
+            "auxtargets": [
+                {
+                    "name": "BlurSampler",
+                    "id": "swap"
+                }
+            ],
+            "uniforms": [
+                {
+                    "name": "InScale",
+                    "values": [
+                        2.35,
+                        2.35
+                    ]
+                },
+                {
+                    "name": "InOffset",
+                    "values": [
+                        -0.965,
+                        -1.29
+                    ]
+                },
+                {
+                    "name": "InRotation",
+                    "values": [
+                        0
+                    ]
+                },
+                {
+                    "name": "Scissor",
+                    "values": [
+                        0,
+                        0,
+                        1,
+                        1
+                    ]
+                },
+                {
+                    "name": "Vignette",
+                    "values": [
+                        0.31,
+                        0.1,
+                        0.69,
+                        0.9
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "blit_color",
+            "intarget": "temp",
+            "outtarget": "minecraft:main",
+            "uniforms": [
+                {
+                    "name": "ColorModulate",
+                    "values": [
+                        1,
+                        0.8,
+                        0.8,
+                        1
+                    ]
+                }
+            ]
+        }
+    ]
+}

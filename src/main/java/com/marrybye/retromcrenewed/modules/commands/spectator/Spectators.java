@@ -2,13 +2,26 @@ package com.marrybye.retromcrenewed.modules.commands.spectator;
 
 import java.util.List;
 
+import net.minecraft.block.Block;
+import net.minecraft.block.BlockAnvil;
+import net.minecraft.block.BlockEnchantmentTable;
+import net.minecraft.block.BlockEnderChest;
+import net.minecraft.block.BlockWorkbench;
 import net.minecraft.entity.EntityTracker;
 import net.minecraft.entity.EntityTrackerEntry;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.inventory.IInventory;
 import net.minecraft.potion.Potion;
+import net.minecraft.tileentity.TileEntity;
+import net.minecraft.tileentity.TileEntityBeacon;
+import net.minecraft.tileentity.TileEntityBrewingStand;
+import net.minecraft.tileentity.TileEntityFurnace;
+import net.minecraft.tileentity.TileEntityHopper;
+import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
+import com.marrybye.retromcrenewed.common.block.IScreenBlock;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.mixins.early.common.EntityTrackerAccessor;
 
@@ -64,6 +77,23 @@ public class Spectators {
     /** Spectators are seen only by each other. */
     public static boolean isHidden(Object entity, EntityPlayerMP viewer) {
         return GameModes.isSpectator(entity) && !GameModes.isSpectator(viewer);
+    }
+
+    /**
+     * Whether the block only shows a screen when it is used. Other mods have pedestals that hand their item out, so
+     * their inventories have to be larger.
+     */
+    static boolean canOpen(World world, int x, int y, int z) {
+        Block block = world.getBlock(x, y, z);
+        if (block instanceof BlockWorkbench || block instanceof BlockAnvil
+            || block instanceof BlockEnchantmentTable
+            || block instanceof BlockEnderChest
+            || block instanceof IScreenBlock) return true;
+        TileEntity tile = world.getTileEntity(x, y, z);
+        return tile instanceof TileEntityFurnace || tile instanceof TileEntityBrewingStand
+            || tile instanceof TileEntityBeacon
+            || tile instanceof TileEntityHopper
+            || tile instanceof IInventory inventory && inventory.getSizeInventory() >= 9;
     }
 
     /** The closest player that is not a spectator, or null. */

@@ -29,6 +29,7 @@ public final class AllCommands {
         LocateCommand.register(dispatcher);
         RandomCommand.register(dispatcher);
         ScoreboardCommand.register(dispatcher);
+        SpectateCommand.register(dispatcher);
         SpreadPlayersCommand.register(dispatcher);
         SummonCommand.register(dispatcher);
         TeamCommand.register(dispatcher);

@@ -54,9 +54,19 @@ public class CommandsClientModule extends CommandsModule {
             .func_152344_a(() -> ClientCommands.receive(id, suggestions));
     }
 
+    @Override
+    public void receiveCamera(int entity) {
+        Minecraft.getMinecraft()
+            .func_152344_a(() -> ClientCamera.set(entity));
+    }
+
     @SubscribeEvent
     public void onDisconnect(FMLNetworkEvent.ClientDisconnectionFromServerEvent event) {
         Minecraft.getMinecraft()
-            .func_152344_a(ClientCommands::forget);
+            .func_152344_a(() -> {
+                ClientCommands.forget();
+                ClientCamera.stop();
+                SpectatorHud.close();
+            });
     }
 }

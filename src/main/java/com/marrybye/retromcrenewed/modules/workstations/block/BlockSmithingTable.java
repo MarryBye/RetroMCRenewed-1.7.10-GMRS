@@ -12,13 +12,14 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.IScreenBlock;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BlockSmithingTable extends Block {
+public class BlockSmithingTable extends Block implements IScreenBlock {
 
     @SideOnly(Side.CLIENT)
     private IIcon topIcon;
