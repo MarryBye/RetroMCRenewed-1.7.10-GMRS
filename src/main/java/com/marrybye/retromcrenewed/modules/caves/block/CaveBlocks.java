@@ -112,7 +112,7 @@ public final class CaveBlocks {
         polishedCinnabar = cube("polished_cinnabar", CaveSound.CINNABAR);
         cinnabarBricks = cube("cinnabar_bricks", CaveSound.CINNABAR);
         chiseledCinnabar = cube("chiseled_cinnabar", CaveSound.CINNABAR);
-        tuff = stone("tuff", CaveSound.TUFF);
+        tuff = register(new BlockTuff(), "tuff", ItemBlock.class);
         CaveShapes.register("sulfur", new ItemStack(sulfur), polishedSulfur, sulfurBricks);
         CaveShapes.register("cinnabar", new ItemStack(cinnabar), polishedCinnabar, cinnabarBricks);
     }

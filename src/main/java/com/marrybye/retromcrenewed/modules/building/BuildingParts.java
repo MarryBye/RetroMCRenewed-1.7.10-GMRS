@@ -1,8 +1,12 @@
 package com.marrybye.retromcrenewed.modules.building;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
@@ -120,5 +124,20 @@ public final class BuildingParts {
 
     public static void addSlab(String name, Variant full) {
         addShapes(ShapeMaterials.add(name, full.block, full.meta), Shape.SLAB, Shape.DOUBLE_SLAB);
+    }
+
+    /** The tag stone_tool_materials and stone_crafting_materials. */
+    public static void addStoneTools(ItemStack stone) {
+        tool(Items.stone_sword, stone, "#", "#", "/");
+        tool(Items.stone_shovel, stone, "#", "/", "/");
+        tool(Items.stone_pickaxe, stone, "###", " / ", " / ");
+        tool(Items.stone_axe, stone, "##", "#/", " /");
+        tool(Items.stone_hoe, stone, "##", " /", " /");
+        GameRegistry.addRecipe(new ItemStack(Blocks.furnace), "###", "# #", "###", '#', stone);
+        GameRegistry.addRecipe(new ItemStack(Items.brewing_stand), " / ", "###", '#', stone, '/', Items.blaze_rod);
+    }
+
+    private static void tool(Item result, Object stone, String... pattern) {
+        GameRegistry.addRecipe(new ShapedOreRecipe(result, pattern, '#', stone, '/', "stickWood"));
     }
 }

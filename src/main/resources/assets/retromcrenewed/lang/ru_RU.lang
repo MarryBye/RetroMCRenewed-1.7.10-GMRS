@@ -2625,6 +2625,18 @@ config.retromcrenewed.nether.generateGold=Золотая руда в Незер�
 config.retromcrenewed.nether.generateGold.tooltip=Только в новых чанках.
 config.retromcrenewed.nether.generateAncientDebris=Древние обломки
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в новых чанках.
+config.retromcrenewed.depths=Глубины
+config.retromcrenewed.depths.tooltip=Глубинный сланец, породы под землёй и крупные рудные жилы
+config.retromcrenewed.depths.generateDeepslate=Слой глубинного сланца
+config.retromcrenewed.depths.generateDeepslate.tooltip=Глубинный сланец вместо камня в самой нижней части новых чанков.
+config.retromcrenewed.depths.deepslateHeight=Высота глубинного сланца
+config.retromcrenewed.depths.deepslateHeight.tooltip=До этой высоты весь камень — глубинный сланец; он сходит на нет за следующие восемь блоков.
+config.retromcrenewed.depths.generateStones=Гранит, диорит, андезит и туф
+config.retromcrenewed.depths.generateStones.tooltip=Вкрапления этих пород под землёй в новых чанках.
+config.retromcrenewed.depths.generateOreVeins=Крупные рудные жилы
+config.retromcrenewed.depths.generateOreVeins.tooltip=Редкие крупные жилы меди в граните и железа в туфе в новых чанках.
+config.retromcrenewed.depths.modernMineshafts=Шахты из 26.4
+config.retromcrenewed.depths.modernMineshafts.tooltip=Новые шахты в пещерах стоят на брёвнах или висят на цепях; в каньонах они ближе к поверхности и из тёмного дуба.
 config.retromcrenewed.accessories=Аксессуары
 config.retromcrenewed.accessories.cosmeticArmor=Косметическая броня
 config.retromcrenewed.accessories.cosmeticArmor.tooltip=Слоты для брони, которую только видно, рядом со слотами обычной.
@@ -3094,6 +3106,24 @@ slot.retromcrenewed.shield=Щит
 slot.retromcrenewed.gauntlet=Перчатка
 slot.retromcrenewed.earring=Серьга
 slot.retromcrenewed.wings=Крылья
+
+## Deepslate, tuff and calcite
+tile.retromcrenewed.deepslate.name=Глубинный сланец
+tile.retromcrenewed.infested_deepslate.name=Заражённый глубинный сланец
+tile.retromcrenewed.calcite_pillar.name=Кальцитовая колонна
+tile.retromcrenewed.cobbled_deepslate.name=Колотый глубинный сланец
+tile.retromcrenewed.polished_deepslate.name=Полированный глубинный сланец
+tile.retromcrenewed.deepslate_bricks.name=Глубинносланцевые кирпичи
+tile.retromcrenewed.cracked_deepslate_bricks.name=Потрескавшиеся глубинносланцевые кирпичи
+tile.retromcrenewed.deepslate_tiles.name=Глубинносланцевый плитняк
+tile.retromcrenewed.cracked_deepslate_tiles.name=Потрескавшийся глубинносланцевый плитняк
+tile.retromcrenewed.chiseled_deepslate.name=Резной глубинный сланец
+tile.retromcrenewed.polished_tuff.name=Полированный туф
+tile.retromcrenewed.tuff_bricks.name=Туфовые кирпичи
+tile.retromcrenewed.chiseled_tuff.name=Резной туф
+tile.retromcrenewed.chiseled_tuff_bricks.name=Резные туфовые кирпичи
+tile.retromcrenewed.polished_calcite.name=Полированный кальцит
+tile.retromcrenewed.polished_calcite_bricks.name=Полированно-кальцитовые кирпичи
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

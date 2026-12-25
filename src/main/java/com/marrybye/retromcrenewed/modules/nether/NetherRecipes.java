@@ -3,7 +3,6 @@ package com.marrybye.retromcrenewed.modules.nether;
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
@@ -67,25 +66,9 @@ final class NetherRecipes {
             Items.fishing_rod,
             'F',
             get("warped_fungus"));
-        addTools();
+        BuildingParts.addStoneTools(new ItemStack(NetherBlocks.blackstone));
         addStonecutting();
         addCompost();
-    }
-
-    /** The tag stone_tool_materials and stone_crafting_materials. */
-    private static void addTools() {
-        Object stone = NetherBlocks.blackstone;
-        tool(Items.stone_sword, stone, "#", "#", "/");
-        tool(Items.stone_shovel, stone, "#", "/", "/");
-        tool(Items.stone_pickaxe, stone, "###", " / ", " / ");
-        tool(Items.stone_axe, stone, "##", "#/", " /");
-        tool(Items.stone_hoe, stone, "##", " /", " /");
-        GameRegistry.addRecipe(new ItemStack(Blocks.furnace), "###", "# #", "###", '#', stone);
-        GameRegistry.addRecipe(new ItemStack(Items.brewing_stand), " / ", "###", '#', stone, '/', Items.blaze_rod);
-    }
-
-    private static void tool(Item result, Object stone, String... pattern) {
-        GameRegistry.addRecipe(new ShapedOreRecipe(result, pattern, '#', stone, '/', "stickWood"));
     }
 
     private static void addStonecutting() {

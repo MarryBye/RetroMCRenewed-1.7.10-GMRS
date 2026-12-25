@@ -27,6 +27,8 @@ import cpw.mods.fml.relauncher.SideOnly;
  */
 public class BlockFortuneOre extends Block {
 
+    private static final float DEEPSLATE_HARDNESS = 4.5F;
+
     public final Ore ore;
     /** Rock number of metadata 0; above zero only for the second block of a pack with more than 16 rocks. */
     private final int firstRock;
@@ -55,6 +57,13 @@ public class BlockFortuneOre extends Block {
     /** The rock behind the pattern at this metadata, or {@code null} when the pack does not have it. */
     public HostRock rockAt(int meta) {
         return HostRock.get(firstRock + (meta & 15));
+    }
+
+    /** Ores in deepslate are harder. */
+    @Override
+    public float getBlockHardness(World world, int x, int y, int z) {
+        HostRock rock = rockAt(world.getBlockMetadata(x, y, z));
+        return rock != null && rock.isDeepslate() ? DEEPSLATE_HARDNESS : blockHardness;
     }
 
     @Override

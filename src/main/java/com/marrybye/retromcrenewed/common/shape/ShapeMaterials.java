@@ -30,7 +30,8 @@ public final class ShapeMaterials {
             + "obsidian prismarine_brick dark_prismarine mud_brick packed_mud terracotta white_terracotta "
             + "orange_terracotta magenta_terracotta light_blue_terracotta yellow_terracotta lime_terracotta "
             + "pink_terracotta gray_terracotta light_gray_terracotta cyan_terracotta purple_terracotta blue_terracotta "
-            + "brown_terracotta green_terracotta red_terracotta black_terracotta").split(" "));
+            + "brown_terracotta green_terracotta red_terracotta black_terracotta "
+            + "polished_calcite polished_calcite_brick").split(" "));
 
     private static final Map<String, ShapeMaterial> BY_NAME = new LinkedHashMap<>();
     private static ShapeMaterial[] byNumber = new ShapeMaterial[ShapeMaterial.MAX_MATERIALS];

@@ -92,6 +92,7 @@ public class ArchitectureTest {
         allow("offhand");
         allow("skins");
         allow("ores");
+        allow("depths", "building", "caves", "ores", "workstations");
         allow("text");
         allow("commands", "text");
         allow("cursor");

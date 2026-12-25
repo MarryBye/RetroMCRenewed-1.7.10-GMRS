@@ -2625,6 +2625,18 @@ config.retromcrenewed.nether.generateGold=Gold ore in the Nether
 config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
 config.retromcrenewed.nether.generateAncientDebris=Ancient debris
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+config.retromcrenewed.depths=Depths
+config.retromcrenewed.depths.tooltip=Deepslate, stones in the ground and large ore veins
+config.retromcrenewed.depths.generateDeepslate=Deepslate layer
+config.retromcrenewed.depths.generateDeepslate.tooltip=Deepslate instead of stone in the lowest part of new chunks.
+config.retromcrenewed.depths.deepslateHeight=Height of the deepslate
+config.retromcrenewed.depths.deepslateHeight.tooltip=Up to this height all stone is deepslate; it ends within the next eight blocks.
+config.retromcrenewed.depths.generateStones=Granite, diorite, andesite and tuff
+config.retromcrenewed.depths.generateStones.tooltip=Blobs of these stones in the ground of new chunks.
+config.retromcrenewed.depths.generateOreVeins=Large ore veins
+config.retromcrenewed.depths.generateOreVeins.tooltip=Rare large veins of copper in granite and of iron in tuff in new chunks.
+config.retromcrenewed.depths.modernMineshafts=Mineshafts of 26.4
+config.retromcrenewed.depths.modernMineshafts.tooltip=New mineshafts stand on trunks or hang from chains in caves; those of mesas are near the surface and of dark oak.
 config.retromcrenewed.accessories=Accessories
 config.retromcrenewed.accessories.cosmeticArmor=Cosmetic Armor
 config.retromcrenewed.accessories.cosmeticArmor.tooltip=Slots for armor that is only seen, next to those of the armor.
@@ -3094,6 +3106,24 @@ slot.retromcrenewed.shield=Shield
 slot.retromcrenewed.gauntlet=Gauntlet
 slot.retromcrenewed.earring=Earring
 slot.retromcrenewed.wings=Wings
+
+## Deepslate, tuff and calcite
+tile.retromcrenewed.deepslate.name=Deepslate
+tile.retromcrenewed.infested_deepslate.name=Infested Deepslate
+tile.retromcrenewed.calcite_pillar.name=Calcite Pillar
+tile.retromcrenewed.cobbled_deepslate.name=Cobbled Deepslate
+tile.retromcrenewed.polished_deepslate.name=Polished Deepslate
+tile.retromcrenewed.deepslate_bricks.name=Deepslate Bricks
+tile.retromcrenewed.cracked_deepslate_bricks.name=Cracked Deepslate Bricks
+tile.retromcrenewed.deepslate_tiles.name=Deepslate Tiles
+tile.retromcrenewed.cracked_deepslate_tiles.name=Cracked Deepslate Tiles
+tile.retromcrenewed.chiseled_deepslate.name=Chiseled Deepslate
+tile.retromcrenewed.polished_tuff.name=Polished Tuff
+tile.retromcrenewed.tuff_bricks.name=Tuff Bricks
+tile.retromcrenewed.chiseled_tuff.name=Chiseled Tuff
+tile.retromcrenewed.chiseled_tuff_bricks.name=Chiseled Tuff Bricks
+tile.retromcrenewed.polished_calcite.name=Polished Calcite
+tile.retromcrenewed.polished_calcite_bricks.name=Polished Calcite Bricks
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

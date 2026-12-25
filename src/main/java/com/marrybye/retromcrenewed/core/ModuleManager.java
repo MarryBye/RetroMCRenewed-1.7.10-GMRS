@@ -17,6 +17,7 @@ import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
 import com.marrybye.retromcrenewed.modules.copper.CopperModule;
+import com.marrybye.retromcrenewed.modules.depths.DepthsModule;
 import com.marrybye.retromcrenewed.modules.discs.DiscsModule;
 import com.marrybye.retromcrenewed.modules.end.EndModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
@@ -74,6 +75,7 @@ public class ModuleManager {
         add(weather());
         add(skins());
         add(ores());
+        add(depths());
         add(commands());
     }
 
@@ -87,6 +89,10 @@ public class ModuleManager {
 
     protected Module offhand() {
         return new OffhandModule();
+    }
+
+    protected Module depths() {
+        return new DepthsModule();
     }
 
     protected Module movement() {

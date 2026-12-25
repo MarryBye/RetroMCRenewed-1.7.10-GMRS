@@ -94,7 +94,8 @@ public class OresConfig {
     private static final String[] DEFAULT_HOST_ROCKS = { "minecraft:stone", "minecraft:netherrack",
         "minecraft:end_stone", "retromcrenewed:tuff", "retromcrenewed:calcite", "retromcrenewed:dripstone_block",
         "retromcrenewed:red_dripstone_block", "retromcrenewed:scorched_stone", "retromcrenewed:sulfur",
-        "retromcrenewed:cinnabar" };
+        "retromcrenewed:cinnabar", "retromcrenewed:deepslate", "retromcrenewed:stone:0", "retromcrenewed:stone:2",
+        "retromcrenewed:stone:4" };
 
     private static final int MAX_FORTUNE_CAP = 4096;
     private static final int MAX_XP_DROP = 255;
@@ -687,6 +688,9 @@ public class OresConfig {
 
     /** Trims the list, marks unused numbers in the middle and drops those at the end. */
     public static String[] normalizeRocks(String[] rocks) {
+        // An untouched list of an older version gets the rocks that were added since.
+        if (rocks.length < DEFAULT_HOST_ROCKS.length
+            && Arrays.equals(rocks, Arrays.copyOf(DEFAULT_HOST_ROCKS, rocks.length))) return DEFAULT_HOST_ROCKS;
         List<String> result = new ArrayList<String>();
         for (String rock : rocks) {
             String id = rock == null ? "" : rock.trim();

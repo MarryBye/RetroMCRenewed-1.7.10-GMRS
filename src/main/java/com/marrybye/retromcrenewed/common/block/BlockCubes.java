@@ -37,7 +37,10 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
             + "cracked_polished_blackstone_bricks chiseled_polished_blackstone red_nether_bricks chiseled_nether_bricks "
             + "cracked_nether_bricks quartz_bricks smooth_quartz end_stone_bricks purpur_block polished_sulfur "
             + "sulfur_bricks chiseled_sulfur polished_cinnabar cinnabar_bricks chiseled_cinnabar packed_ice_bricks "
-            + "chiseled_packed_ice scorched_stone_bricks chiseled_scorched_stone").split(" "));
+            + "chiseled_packed_ice scorched_stone_bricks chiseled_scorched_stone cobbled_deepslate polished_deepslate "
+            + "deepslate_bricks cracked_deepslate_bricks deepslate_tiles cracked_deepslate_tiles chiseled_deepslate "
+            + "polished_tuff tuff_bricks chiseled_tuff chiseled_tuff_bricks polished_calcite polished_calcite_bricks")
+                .split(" "));
     private static final BlockCubes[] BLOCKS = new BlockCubes[(NUMBERS.size() + PER_BLOCK - 1) / PER_BLOCK];
 
     /** One of the stones. */
@@ -48,19 +51,23 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
         final float resistance;
         final SoundType sound;
         final String texture;
+        final String end;
 
-        Cube(String name, float hardness, float resistance, SoundType sound, String texture) {
+        Cube(String name, float hardness, float resistance, SoundType sound, String texture, String end) {
             this.name = name;
             this.hardness = hardness;
             this.resistance = resistance;
             this.sound = sound;
             this.texture = texture;
+            this.end = end;
         }
     }
 
     private final Cube[] cubes = new Cube[PER_BLOCK];
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
+    @SideOnly(Side.CLIENT)
+    private IIcon[] ends;
 
     private BlockCubes(int index) {
         super(Material.rock);
@@ -75,16 +82,23 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
      * Adds a stone under its name of 26.4, which has to be in the list of numbers.
      *
      * @param resistance the blast resistance of 26.4
+     * @param end        texture of the top and the bottom
      */
-    public static ItemStack add(String name, float hardness, float resistance, SoundType sound, String texture) {
+    public static ItemStack add(String name, float hardness, float resistance, SoundType sound, String texture,
+        String end) {
         int number = NUMBERS.indexOf(name);
         if (number < 0) throw new IllegalArgumentException("No number for the block " + name);
         BlockCubes block = BLOCKS[number / PER_BLOCK];
         if (block == null) block = BLOCKS[number / PER_BLOCK] = new BlockCubes(number / PER_BLOCK);
         int meta = number % PER_BLOCK;
-        block.cubes[meta] = new Cube(name, hardness, resistance, sound, texture);
+        block.cubes[meta] = new Cube(name, hardness, resistance, sound, texture, end);
         MergedBlocks.add(name, block, meta, 0);
         return new ItemStack(block, 1, meta);
+    }
+
+    /** With one texture on all sides. */
+    public static ItemStack add(String name, float hardness, float resistance, SoundType sound, String texture) {
+        return add(name, hardness, resistance, sound, texture, texture);
     }
 
     /** With the texture of its name. */
@@ -135,14 +149,18 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
     public void registerBlockIcons(IIconRegister register) {
         this.blockIcon = register.registerIcon("stone");
         this.icons = new IIcon[PER_BLOCK];
-        for (int meta = 0; meta < PER_BLOCK; meta++)
-            if (this.cubes[meta] != null) this.icons[meta] = register.registerIcon(this.cubes[meta].texture);
+        this.ends = new IIcon[PER_BLOCK];
+        for (int meta = 0; meta < PER_BLOCK; meta++) {
+            if (this.cubes[meta] == null) continue;
+            this.icons[meta] = register.registerIcon(this.cubes[meta].texture);
+            this.ends[meta] = register.registerIcon(this.cubes[meta].end);
+        }
     }
 
     @Override
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
-        IIcon icon = this.icons == null ? null : this.icons[meta & 15];
+        IIcon icon = this.icons == null ? null : (side < 2 ? this.ends : this.icons)[meta & 15];
         return icon == null ? this.blockIcon : icon;
     }
 }

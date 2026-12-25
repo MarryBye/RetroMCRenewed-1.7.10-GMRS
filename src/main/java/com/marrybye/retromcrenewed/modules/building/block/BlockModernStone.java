@@ -6,9 +6,11 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.init.Blocks;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
+import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.item.IVariantNames;
@@ -36,6 +38,12 @@ public class BlockModernStone extends Block implements IVariantNames {
     @Override
     public String getVariantName(int meta) {
         return this.names[meta % this.names.length];
+    }
+
+    /** The raw ones, which lie in the stone of the overworld. The polished ones have the odd numbers. */
+    @Override
+    public boolean isReplaceableOreGen(World world, int x, int y, int z, Block target) {
+        return (target == Blocks.stone || target == this) && (world.getBlockMetadata(x, y, z) & 1) == 0;
     }
 
     @Override

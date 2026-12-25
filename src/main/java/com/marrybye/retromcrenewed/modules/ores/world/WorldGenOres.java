@@ -97,6 +97,12 @@ public class WorldGenOres implements IWorldGenerator {
         return ore.biomes.matches(biome);
     }
 
+    /** For other features: places the ore with this name if the ores of this mod generate it. */
+    public static boolean place(World world, int x, int y, int z, String name) {
+        Ore ore = Ores.getOre(name);
+        return ore != null && ore.generates() && place(world, x, y, z, ore);
+    }
+
     /** Replaces the rock at this position with the ore; false when there is no rock to replace. */
     static boolean place(World world, int x, int y, int z, Ore ore) {
         if (y < 0 || y >= world.getActualHeight() || !world.blockExists(x, y, z)) return false;

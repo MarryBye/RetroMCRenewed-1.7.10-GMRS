@@ -338,6 +338,18 @@ config.retromcrenewed.nether.generateGold=下界金矿石
 config.retromcrenewed.nether.generateGold.tooltip=仅在新区块中生成。
 config.retromcrenewed.nether.generateAncientDebris=远古残骸
 config.retromcrenewed.nether.generateAncientDebris.tooltip=仅在新区块中生成。
+config.retromcrenewed.depths=深层
+config.retromcrenewed.depths.tooltip=深板岩、地下岩石和大型矿脉
+config.retromcrenewed.depths.generateDeepslate=深板岩层
+config.retromcrenewed.depths.generateDeepslate.tooltip=在新区块的最底部以深板岩代替石头。
+config.retromcrenewed.depths.deepslateHeight=深板岩高度
+config.retromcrenewed.depths.deepslateHeight.tooltip=此高度以下的石头全部为深板岩，并在其上八格内逐渐消失。
+config.retromcrenewed.depths.generateStones=花岗岩、闪长岩、安山岩和凝灰岩
+config.retromcrenewed.depths.generateStones.tooltip=在新区块的地下生成这些岩石。
+config.retromcrenewed.depths.generateOreVeins=大型矿脉
+config.retromcrenewed.depths.generateOreVeins.tooltip=在新区块生成稀有的大型矿脉：花岗岩中的铜和凝灰岩中的铁。
+config.retromcrenewed.depths.modernMineshafts=26.4 的废弃矿井
+config.retromcrenewed.depths.modernMineshafts.tooltip=新的废弃矿井在洞穴中由原木支撑或用锁链悬挂；恶地中的矿井靠近地表并使用深色橡木。
 config.retromcrenewed.accessories=饰品
 config.retromcrenewed.accessories.cosmeticArmor=装饰盔甲
 config.retromcrenewed.accessories.cosmeticArmor.tooltip=在盔甲槽旁显示仅作外观的盔甲槽。
@@ -811,6 +823,24 @@ slot.retromcrenewed.shield=盾牌
 slot.retromcrenewed.gauntlet=手套
 slot.retromcrenewed.earring=耳环
 slot.retromcrenewed.wings=翅膀
+
+## Deepslate, tuff and calcite
+tile.retromcrenewed.deepslate.name=深板岩
+tile.retromcrenewed.infested_deepslate.name=虫蚀深板岩
+tile.retromcrenewed.calcite_pillar.name=方解石柱
+tile.retromcrenewed.cobbled_deepslate.name=深板岩圆石
+tile.retromcrenewed.polished_deepslate.name=磨制深板岩
+tile.retromcrenewed.deepslate_bricks.name=深板岩砖
+tile.retromcrenewed.cracked_deepslate_bricks.name=裂纹深板岩砖
+tile.retromcrenewed.deepslate_tiles.name=深板岩瓦
+tile.retromcrenewed.cracked_deepslate_tiles.name=裂纹深板岩瓦
+tile.retromcrenewed.chiseled_deepslate.name=雕纹深板岩
+tile.retromcrenewed.polished_tuff.name=磨制凝灰岩
+tile.retromcrenewed.tuff_bricks.name=凝灰岩砖
+tile.retromcrenewed.chiseled_tuff.name=雕纹凝灰岩
+tile.retromcrenewed.chiseled_tuff_bricks.name=雕纹凝灰岩砖
+tile.retromcrenewed.polished_calcite.name=磨制方解石
+tile.retromcrenewed.polished_calcite_bricks.name=磨制方解石砖
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”
