@@ -7,6 +7,9 @@ import net.minecraft.world.WorldServer;
 import com.marrybye.retromcrenewed.modules.ocean.network.OceanNetwork;
 import com.marrybye.retromcrenewed.modules.ocean.network.PacketSwimSync;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Smooth movement of water mobs on the client. The entity tracker of 1.7.10 sends a position only after an eighth of a
  * block and an angle only after 5.6 degrees, and it turns the head at once, so slow swimmers move in jerks. 26.4 sends
@@ -73,6 +76,7 @@ public final class SwimSync {
     }
 
     /** Client: takes over an exact position. */
+    @SideOnly(Side.CLIENT)
     public void receive(double x, double y, double z, float yaw, float head, float pitch) {
         this.received = true;
         this.applying = true;

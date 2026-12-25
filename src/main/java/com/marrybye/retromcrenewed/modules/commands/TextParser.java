@@ -164,7 +164,25 @@ public final class TextParser {
 
     /** For names of items, which are plain texts with formatting codes in 1.7.10. */
     public static String toFormattedText(NBTBase data) throws CommandSyntaxException {
-        String text = parse(data, null).getFormattedText();
-        return text.endsWith("\u00a7r") ? text.substring(0, text.length() - 2) : text;
+        return toFormattedText(parse(data, null));
+    }
+
+    /** The method of the game for it is only there on the client. */
+    public static String toFormattedText(IChatComponent text) {
+        StringBuilder result = new StringBuilder();
+        for (Object entry : text) {
+            IChatComponent part = (IChatComponent) entry;
+            ChatStyle style = part.getChatStyle();
+            if (style.getColor() != null) result.append(style.getColor());
+            if (style.getBold()) result.append(EnumChatFormatting.BOLD);
+            if (style.getItalic()) result.append(EnumChatFormatting.ITALIC);
+            if (style.getUnderlined()) result.append(EnumChatFormatting.UNDERLINE);
+            if (style.getObfuscated()) result.append(EnumChatFormatting.OBFUSCATED);
+            if (style.getStrikethrough()) result.append(EnumChatFormatting.STRIKETHROUGH);
+            result.append(part.getUnformattedTextForChat())
+                .append(EnumChatFormatting.RESET);
+        }
+        return result.toString()
+            .replaceAll("(\u00a7r)+$", "");
     }
 }

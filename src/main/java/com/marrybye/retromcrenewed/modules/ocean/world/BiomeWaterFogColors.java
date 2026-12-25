@@ -12,6 +12,9 @@ import net.minecraft.world.biome.BiomeGenBase;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 public abstract class BiomeWaterFogColors {
 
     public static final int DEFAULT_WATER_FOG_COLOR = 329011;
@@ -137,6 +140,7 @@ public abstract class BiomeWaterFogColors {
      * Averages the water colour over a 5x5 biome neighbourhood instead of the vanilla 3x3 one. Only used by the modern
      * water palette.
      */
+    @SideOnly(Side.CLIENT)
     public static int getBlendedWaterColor(IBlockAccess access, int x, int y, int z) {
         if (access == null) return DEFAULT_WATER_COLOR;
         long red = 0L;

@@ -24,6 +24,7 @@ import com.marrybye.retromcrenewed.modules.commands.CommandSource;
 import com.marrybye.retromcrenewed.modules.commands.Commands;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
 import com.marrybye.retromcrenewed.modules.commands.ResponseTracker;
+import com.marrybye.retromcrenewed.modules.commands.TextParser;
 import com.marrybye.retromcrenewed.modules.commands.arguments.ChoiceArgument;
 import com.marrybye.retromcrenewed.modules.commands.arguments.NameArgument;
 import com.marrybye.retromcrenewed.modules.commands.arguments.ScoreHolderArgument;
@@ -114,9 +115,7 @@ final class ScoreboardCommand {
     }
 
     private static String text(CommandContext<CommandSource> context, String name) throws CommandSyntaxException {
-        return TextArgument.get(context, name)
-            .getFormattedText()
-            .replaceAll("(\u00a7r)+$", "");
+        return TextParser.toFormattedText(TextArgument.get(context, name));
     }
 
     private static int listObjectives(CommandSource source) {

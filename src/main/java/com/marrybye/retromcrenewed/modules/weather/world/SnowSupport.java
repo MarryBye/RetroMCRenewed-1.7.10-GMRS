@@ -20,6 +20,9 @@ import net.minecraftforge.common.IShearable;
 
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /**
  * Shared snow rules: biome/weather checks, support checks and the column accumulator used by both the tick handler
  * and the world generator.
@@ -695,6 +698,7 @@ public final class SnowSupport {
     }
 
     /** Reads the unmodified colour from a block while suppressing our own colour hooks. */
+    @SideOnly(Side.CLIENT)
     public static int baseColor(Block block, IBlockAccess world, int x, int y, int z) {
         setSuppressBlockTint(true);
         try {

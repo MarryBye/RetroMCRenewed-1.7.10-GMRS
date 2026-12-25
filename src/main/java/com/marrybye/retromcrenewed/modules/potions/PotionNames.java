@@ -12,6 +12,9 @@ import net.minecraft.potion.PotionEffect;
 import net.minecraft.potion.PotionHelper;
 import net.minecraft.util.StatCollector;
 
+import cpw.mods.fml.relauncher.Side;
+import cpw.mods.fml.relauncher.SideOnly;
+
 /** Names, descriptions and colours of lingering potions and arrows, and of all potions with a list of effects. */
 public final class PotionNames {
 
@@ -53,6 +56,7 @@ public final class PotionNames {
     }
 
     /** The lines of the vanilla potion, with the durations that the item really has. */
+    @SideOnly(Side.CLIENT)
     public static void addLines(ItemStack stack, float durationScale, EntityPlayer player, List<String> lines,
         boolean advanced) {
         ItemStack potion = new ItemStack(Items.potionitem, 1, 8192);

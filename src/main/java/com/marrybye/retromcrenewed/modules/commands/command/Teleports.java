@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.commands.command;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
@@ -52,7 +53,7 @@ public final class Teleports {
             if (player.worldObj != world) player.mcServer.getConfigurationManager()
                 .transferPlayerToDimension(player, world.provider.dimensionId, new NoPortal(world));
             player.playerNetServerHandler.setPlayerLocation(x, y, z, yaw, pitch);
-            player.setRotationYawHead(yaw);
+            player.rotationYawHead = yaw;
             land(player);
             return player;
         }
@@ -69,11 +70,16 @@ public final class Teleports {
             entity = moved;
         }
         entity.setLocationAndAngles(x, y, z, yaw, pitch);
-        entity.setRotationYawHead(yaw);
+        turnHead(entity, yaw);
         land(entity);
         if (entity instanceof EntityLiving mob) mob.getNavigator()
             .clearPathEntity();
         return entity;
+    }
+
+    /** The method of the game for it is only there on the client. */
+    private static void turnHead(Entity entity, float yaw) {
+        if (entity instanceof EntityLivingBase living) living.rotationYawHead = yaw;
     }
 
     private static void land(Entity entity) {
@@ -90,7 +96,7 @@ public final class Teleports {
         } else {
             entity.setLocationAndAngles(entity.posX, entity.posY, entity.posZ, yaw, pitch);
         }
-        entity.setRotationYawHead(yaw);
+        turnHead(entity, yaw);
     }
 
     static void lookAt(Entity entity, Vec3 target) {

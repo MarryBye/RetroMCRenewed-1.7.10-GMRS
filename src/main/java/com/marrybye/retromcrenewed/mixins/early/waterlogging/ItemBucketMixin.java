@@ -40,13 +40,7 @@ public abstract class ItemBucketMixin {
         boolean emptying = this.isFull == Blocks.air;
         if (!filling && !emptying) return;
 
-        MovingObjectPosition hit;
-        try {
-            hit = ((ItemInvoker) this).aqua$getMovingObjectPosition(world, player, false);
-        } catch (Throwable ignored) {
-            // Fallback for the unlikely case where the invoker interface was not applied.
-            hit = player.rayTrace(5.0D, 1.0F);
-        }
+        MovingObjectPosition hit = ((ItemInvoker) this).aqua$getMovingObjectPosition(world, player, false);
         if (hit == null || hit.typeOfHit != MovingObjectPosition.MovingObjectType.BLOCK) return;
 
         int x = hit.blockX;
