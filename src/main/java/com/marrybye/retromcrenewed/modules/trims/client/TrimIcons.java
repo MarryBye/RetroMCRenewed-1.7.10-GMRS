@@ -2,11 +2,13 @@ package com.marrybye.retromcrenewed.modules.trims.client;
 
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.client.resources.IResourceManager;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -17,6 +19,7 @@ import com.marrybye.retromcrenewed.modules.trims.ArmorTrim;
 import com.marrybye.retromcrenewed.modules.trims.TrimMaterial;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /** The trim on the icon of a piece of armour, one more pass of the item. */
 public final class TrimIcons {
@@ -25,6 +28,9 @@ public final class TrimIcons {
     /** In the order of {@link ItemArmor#armorType}. */
     private static final String[] PIECES = { "helmet", "chestplate", "leggings", "boots" };
     private static final String EMPTY = "empty";
+
+    private static final Method PASSES = ReflectionHelper
+        .findMethod(Item.class, null, new String[] { "func_77623_v", "requiresMultipleRenderPasses" });
 
     private static final Map<String, IIcon> ICONS = new HashMap<>();
 
@@ -66,6 +72,16 @@ public final class TrimIcons {
         String name = "retromcrenewed:trims/" + key;
         map.setTextureEntry(name, new Sprite(name, piece, palette));
         ICONS.put(key, map.getTextureExtry(name));
+    }
+
+    /** Whether the armour of a mod has the two passes of leather armour without being of leather. */
+    public static boolean hasOwnPasses(Class<?> armor) {
+        try {
+            return armor.getMethod(PASSES.getName())
+                .getDeclaringClass() != ItemArmor.class;
+        } catch (NoSuchMethodException e) {
+            return false;
+        }
     }
 
     public static IIcon get(ItemStack stack) {

@@ -18,6 +18,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class GuiBarrel extends GuiContainer {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/container/generic_54.png");
+    private static final int CONTENT_HEIGHT = 3 * 18 + 17;
     private static final int VANILLA_TEXT_COLOR = 0xFF404040;
     private final UiText titleLabel = new UiText("").setColor(VANILLA_TEXT_COLOR);
     private final UiText inventoryLabel = new UiText("").setColor(VANILLA_TEXT_COLOR);
@@ -25,7 +26,7 @@ public class GuiBarrel extends GuiContainer {
     public GuiBarrel(InventoryPlayer playerInv, TileEntityBarrel barrel, int x, int y, int z) {
         super(new ContainerBarrel(playerInv, barrel, x, y, z));
         this.xSize = 176;
-        this.ySize = 166;
+        this.ySize = CONTENT_HEIGHT + 96;
     }
 
     @Override
@@ -49,6 +50,8 @@ public class GuiBarrel extends GuiContainer {
             .bindTexture(TEXTURE);
         int k = (this.width - this.xSize) / 2;
         int l = (this.height - this.ySize) / 2;
-        this.drawTexturedModalRect(k, l, 0, 0, this.xSize, this.ySize);
+        // The picture has room for six rows.
+        this.drawTexturedModalRect(k, l, 0, 0, this.xSize, CONTENT_HEIGHT);
+        this.drawTexturedModalRect(k, l + CONTENT_HEIGHT, 0, 126, this.xSize, 96);
     }
 }

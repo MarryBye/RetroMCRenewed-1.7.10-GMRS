@@ -30,9 +30,15 @@ public final class HeadItemLayer {
             RenderManager.instance.itemRenderer.renderItem(entity, stack, 0);
         } else if (stack.getItem() == Items.skull) {
             GL11.glScalef(1.0625F, -1.0625F, -1.0625F);
-            TileEntitySkullRenderer.field_147536_b
-                .func_152674_a(-0.5F, 0, -0.5F, 1, 180, stack.getItemDamage(), getOwner(stack.getTagCompound()));
+            drawSkull(stack, -0.5F, 0, -0.5F, 180);
         }
+    }
+
+    public static void drawSkull(ItemStack stack, float x, float y, float z, float yaw) {
+        // Nothing sets it before the first head of a world is drawn.
+        if (TileEntitySkullRenderer.field_147536_b == null) return;
+        TileEntitySkullRenderer.field_147536_b
+            .func_152674_a(x, y, z, 1, yaw, stack.getItemDamage(), getOwner(stack.getTagCompound()));
     }
 
     private static GameProfile getOwner(NBTTagCompound tag) {

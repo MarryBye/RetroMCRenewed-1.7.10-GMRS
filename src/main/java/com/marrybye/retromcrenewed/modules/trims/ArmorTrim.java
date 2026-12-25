@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.modules.trims;
 
-import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
@@ -20,17 +19,16 @@ public final class ArmorTrim {
         this.pattern = pattern;
     }
 
-    /** The tag trimmable_armor, which here includes the armour of all mods. */
     public static boolean canHave(ItemStack stack) {
-        return stack != null && stack.getItem() instanceof ItemArmor;
+        return stack != null && TrimmableArmor.contains(stack.getItem());
     }
 
     /** The trim of an item, or null. */
     public static ArmorTrim of(ItemStack stack) {
-        if (!canHave(stack) || !stack.hasTagCompound()
+        if (stack == null || !stack.hasTagCompound()
             || !stack.getTagCompound()
-                .hasKey(TAG, TAG_COMPOUND))
-            return null;
+                .hasKey(TAG, TAG_COMPOUND)
+            || !canHave(stack)) return null;
         NBTTagCompound tag = stack.getTagCompound()
             .getCompoundTag(TAG);
         for (TrimMaterial material : TrimMaterial.values()) {

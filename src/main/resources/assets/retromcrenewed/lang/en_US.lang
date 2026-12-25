@@ -2158,6 +2158,8 @@ config.retromcrenewed.mobs.climateAnimals=Animals by Climate
 config.retromcrenewed.mobs.climateAnimals.tooltip=Cows, pigs, chickens, sheep and wolves look different in cold, temperate and warm places; squid, bats, turtles, frogs and tadpoles also in deserts, swamps, jungles, mesas and the special caves. Every place has two looks. They are only textures.
 config.retromcrenewed.mobs.spawnBiomeMobs=Monsters of the Biomes
 config.retromcrenewed.mobs.spawnBiomeMobs.tooltip=Deserts, swamps, snow, jungles, mesas and the special caves have their own zombies, skeletons, spiders, creepers, endermen and slimes. Each of them has two textures.
+config.retromcrenewed.mobs.golemCracks=Cracks on iron golems
+config.retromcrenewed.mobs.golemCracks.tooltip=Iron golems get cracks when they are hurt, and iron ingots repair them.
 
 # config.retromcrenewed.wetlands
 config.retromcrenewed.wetlands.generateMangroveSwamps=Mangrove Swamps
@@ -3650,3 +3652,10 @@ retromcrenewed.shape.pattern.panels=%s Panels
 retromcrenewed.shape.pattern.carved=Carved %s
 retromcrenewed.shape.pattern.framed=Framed %s
 retromcrenewed.shape.pattern.engraved=Engraved %s
+
+config.retromcrenewed.trims.title=Armour trims
+config.retromcrenewed.trims.category.general=General
+config.retromcrenewed.trims.untrimmable=Armour without trims
+config.retromcrenewed.trims.untrimmable.tooltip=Armour that cannot get a trim: modid:name, or modid:* for a whole mod. Armour with a 3D model is recognised without this list.
+config.retromcrenewed.trims.trimmable=Armour with trims
+config.retromcrenewed.trims.trimmable.tooltip=Armour that can get a trim although its mod may give it a model of its own: modid:name or modid:*.

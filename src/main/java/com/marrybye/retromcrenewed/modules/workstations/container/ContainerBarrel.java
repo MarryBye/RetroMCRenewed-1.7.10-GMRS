@@ -21,6 +21,7 @@ public class ContainerBarrel extends Container {
         this.xCoord = x;
         this.yCoord = y;
         this.zCoord = z;
+        barrel.openInventory();
 
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
@@ -47,6 +48,12 @@ public class ContainerBarrel extends Container {
             return false;
         }
         return this.barrel.isUseableByPlayer(player);
+    }
+
+    @Override
+    public void onContainerClosed(EntityPlayer player) {
+        super.onContainerClosed(player);
+        this.barrel.closeInventory();
     }
 
     @Override

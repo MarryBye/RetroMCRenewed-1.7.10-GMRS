@@ -21,6 +21,9 @@ public final class MobsConfig {
         legacy = "caves.spawnBiomeMobs")
     public static boolean spawnBiomeMobs = true;
 
+    @Option(comment = "Iron golems get cracks when they are hurt, and iron ingots repair them.")
+    public static boolean golemCracks = true;
+
     private MobsConfig() {}
 
     public static void save() {

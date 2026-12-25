@@ -31,7 +31,7 @@ public final class TrimRenderer {
     private TrimRenderer() {}
 
     /** The renderer has asked for the texture of a piece of armour. */
-    public static void onArmor(Entity wearer, ItemStack stack, int slot) {
+    public static void onArmor(Entity wearer, ItemStack stack, int slot, ResourceLocation armorTexture) {
         next = null;
         ArmorTrim trim = ArmorTrim.of(stack);
         if (trim == null || !(wearer instanceof EntityLivingBase living)) return;
@@ -39,7 +39,8 @@ public final class TrimRenderer {
         // The patterns only fit the armour of the game.
         if (armor.getArmorModel(living, stack, slot) != null) return;
         enchanted = stack.isItemEnchanted();
-        next = TrimTextures.get(trim, slot == LEGGINGS, trim.material.isDarkerOn(armor.getArmorMaterial()));
+        next = TrimTextures
+            .get(trim, slot == LEGGINGS, trim.material.isDarkerOn(armor.getArmorMaterial()), armorTexture);
     }
 
     /** The renderer starts with the next layer. */

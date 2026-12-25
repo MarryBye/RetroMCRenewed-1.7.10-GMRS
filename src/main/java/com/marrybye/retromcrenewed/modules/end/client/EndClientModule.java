@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.end.client;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.EntityPlayerSP;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.tileentity.TileEntityEndPortal;
 import net.minecraft.world.World;
@@ -56,6 +57,7 @@ public class EndClientModule extends EndModule {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMobHead.class, heads);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(EndBlocks.dragonHead), heads);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(EndBlocks.piglinHead), heads);
+        MinecraftForgeClient.registerItemRenderer(Items.skull, heads);
         WingsRenderer wings = new WingsRenderer();
         MinecraftForge.EVENT_BUS.register(wings);
         FMLCommonHandler.instance()

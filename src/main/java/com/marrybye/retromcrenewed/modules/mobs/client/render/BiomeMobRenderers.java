@@ -5,6 +5,7 @@ import net.minecraft.client.model.ModelZombie;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RenderSnowball;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.monster.EntityIronGolem;
 
 import com.marrybye.retromcrenewed.modules.mobs.MobItems;
 import com.marrybye.retromcrenewed.modules.mobs.client.model.ModelBogged;
@@ -115,5 +116,6 @@ public final class BiomeMobRenderers {
         add(BiomeSlime.Dripstone.class, new RenderBiomeSlime("dripstone"));
 
         add(EntityIceBall.class, new RenderSnowball(MobItems.iceBall));
+        add(EntityIronGolem.class, new RenderCrackedGolem());
     }
 }

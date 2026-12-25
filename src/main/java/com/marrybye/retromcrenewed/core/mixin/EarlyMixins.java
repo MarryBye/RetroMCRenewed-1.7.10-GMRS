@@ -83,7 +83,7 @@ public final class EarlyMixins {
             "commands.client",
             "ClientEntityPlayerMixin EntityRendererMixin GuiChatMixin GuiCommandBlockMixin MinecraftMixin PlayerControllerAccessor "
                 + "PlayerControllerMPMixin SoundHandlerAccessor").clientOnly(),
-        new MixinSet("mobs", "EntitySkeletonAccessor WorldServerMixin"),
+        new MixinSet("mobs", "EntityLivingBaseMixin EntitySkeletonAccessor WorldServerMixin"),
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),
         new MixinSet(
             "building",

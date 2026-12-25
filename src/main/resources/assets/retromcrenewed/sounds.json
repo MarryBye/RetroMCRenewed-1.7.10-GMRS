@@ -10698,5 +10698,47 @@
     "sounds": [
       "retromcrenewed:item/spear/wood/use"
     ]
+  },
+  "block.barrel.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/barrel/open1",
+      "retromcrenewed:block/barrel/open2"
+    ]
+  },
+  "block.barrel.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/barrel/close"
+    ]
+  },
+  "entity.iron_golem.damage": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/irongolem/damage1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/irongolem/damage1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/irongolem/damage2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/irongolem/damage2",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "entity.iron_golem.repair": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/irongolem/repair"
+    ]
   }
 }

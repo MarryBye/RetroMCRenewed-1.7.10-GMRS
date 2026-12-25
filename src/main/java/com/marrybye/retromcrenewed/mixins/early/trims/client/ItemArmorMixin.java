@@ -7,12 +7,13 @@ import net.minecraft.util.IIcon;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.marrybye.retromcrenewed.modules.trims.client.TrimIcons;
 
-/** The icons of armour get one more pass with the trim. Armour with icons of its own, from other mods, has none. */
+/** The icons of armour get one more pass with the trim, after those that the armour of a mod has. */
 @Mixin(ItemArmor.class)
 public abstract class ItemArmorMixin extends Item {
 
@@ -24,8 +25,14 @@ public abstract class ItemArmorMixin extends Item {
         return true;
     }
 
+    @Unique
+    private int trims$pass;
+
+    @Unique
     private int trims$getPass() {
-        return this.getArmorMaterial() == ItemArmor.ArmorMaterial.CLOTH ? 2 : 1;
+        if (this.trims$pass == 0) this.trims$pass = TrimIcons.hasOwnPasses(this.getClass()) ? 2
+            : this.getArmorMaterial() == ItemArmor.ArmorMaterial.CLOTH ? 2 : 1;
+        return this.trims$pass;
     }
 
     @Override

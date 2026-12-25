@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.workstations.block;
 
+import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
@@ -7,11 +8,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
+import net.minecraft.world.World;
 
 public class TileEntityBarrel extends TileEntity implements IInventory {
 
     public static final int SIZE = 27;
     private final ItemStack[] slots = new ItemStack[SIZE];
+    private int viewers;
 
     @Override
     public int getSizeInventory() {
@@ -85,10 +88,31 @@ public class TileEntityBarrel extends TileEntity implements IInventory {
     }
 
     @Override
-    public void openInventory() {}
+    public void openInventory() {
+        this.setViewers(this.viewers + 1);
+    }
 
     @Override
-    public void closeInventory() {}
+    public void closeInventory() {
+        this.setViewers(Math.max(0, this.viewers - 1));
+    }
+
+    private void setViewers(int viewers) {
+        this.viewers = viewers;
+        if (this.worldObj == null || this.worldObj.isRemote) return;
+        BlockBarrel.setOpen(this.worldObj, this.xCoord, this.yCoord, this.zCoord, viewers > 0);
+    }
+
+    void recheckOpen() {
+        this.setViewers(this.viewers);
+    }
+
+    /** The metadata changes with the lid. */
+    @Override
+    public boolean shouldRefresh(Block oldBlock, Block newBlock, int oldMeta, int newMeta, World world, int x, int y,
+        int z) {
+        return oldBlock != newBlock;
+    }
 
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {

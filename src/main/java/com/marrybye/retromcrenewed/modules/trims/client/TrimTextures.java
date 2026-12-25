@@ -27,15 +27,19 @@ final class TrimTextures {
 
         private final String pattern;
         private final String palette;
+        private final ResourceLocation armor;
 
-        private Painted(String pattern, String palette) {
+        private Painted(String pattern, String palette, ResourceLocation armor) {
             this.pattern = pattern;
             this.palette = palette;
+            this.armor = armor;
         }
 
         @Override
         public void loadTexture(IResourceManager manager) throws IOException {
-            TextureUtil.uploadTextureImage(this.getGlTextureId(), paint(manager, this.pattern, this.palette));
+            BufferedImage image = paint(manager, this.pattern, this.palette);
+            if (this.armor != null) cut(image, manager, this.armor);
+            TextureUtil.uploadTextureImage(this.getGlTextureId(), image);
         }
     }
 
@@ -68,15 +72,55 @@ final class TrimTextures {
         return PaintedSprite.read(manager, new ResourceLocation(RetroMCRenewed.MODID, FOLDER + name + ".png"));
     }
 
+    /**
+     * Armour of other mods may be smaller than that of the game, for example only a belt. The trim must not float in
+     * the
+     * air next to it. One pixel around the armour stays, as patterns also cross the gaps of chain mail.
+     */
+    private static void cut(BufferedImage trim, IResourceManager manager, ResourceLocation armor) {
+        BufferedImage shape;
+        try {
+            shape = PaintedSprite.read(manager, armor);
+        } catch (IOException e) {
+            // A texture that its mod paints itself.
+            return;
+        }
+        int width = trim.getWidth();
+        int height = trim.getHeight();
+        if (shape.getWidth() * height != shape.getHeight() * width) return;
+        boolean[] solid = new boolean[width * height];
+        for (int y = 0; y < shape.getHeight(); ++y) {
+            for (int x = 0; x < shape.getWidth(); ++x) {
+                if (shape.getRGB(x, y) >>> 24 == 0) continue;
+                int column = x * width / shape.getWidth();
+                solid[y * height / shape.getHeight() * width + column] = true;
+            }
+        }
+        for (int y = 0; y < height; ++y) {
+            for (int x = 0; x < width; ++x) if (!isNear(solid, width, height, x, y)) trim.setRGB(x, y, 0);
+        }
+    }
+
+    private static boolean isNear(boolean[] solid, int width, int height, int x, int y) {
+        for (int row = Math.max(0, y - 1); row <= Math.min(height - 1, y + 1); ++row) {
+            for (int column = Math.max(0, x - 1); column <= Math.min(width - 1, x + 1); ++column)
+                if (solid[row * width + column]) return true;
+        }
+        return false;
+    }
+
     /** The texture that is drawn over the armour. */
-    static ResourceLocation get(ArmorTrim trim, boolean leggings, boolean darker) {
+    static ResourceLocation get(ArmorTrim trim, boolean leggings, boolean darker, ResourceLocation armor) {
         String pattern = "entity/humanoid" + (leggings ? "_leggings/" : "/") + trim.pattern.getName();
         String palette = getPalette(trim.material, darker);
-        return ON_ARMOR.computeIfAbsent(pattern + "/" + palette, name -> {
+        String domain = armor.getResourceDomain();
+        boolean foreign = !domain.equals("minecraft") && !domain.equals(RetroMCRenewed.MODID);
+        String key = pattern + "/" + palette + (foreign ? "/" + domain + "/" + armor.getResourcePath() : "");
+        return ON_ARMOR.computeIfAbsent(key, name -> {
             ResourceLocation location = new ResourceLocation(RetroMCRenewed.MODID, "trims/" + name);
             Minecraft.getMinecraft()
                 .getTextureManager()
-                .loadTexture(location, new Painted(pattern, palette));
+                .loadTexture(location, new Painted(pattern, palette, foreign ? armor : null));
             return location;
         });
     }

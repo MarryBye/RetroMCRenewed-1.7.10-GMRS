@@ -33,6 +33,7 @@ public class TrimsModule extends Module {
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
+        TrimsConfig.FILE.load(event.getModConfigurationDirectory());
         template = new ItemTrimTemplate().setUnlocalizedName("retromcrenewed.armor_trim_smithing_template")
             .setCreativeTab(CreativeTabs.tabMaterials);
         GameRegistry.registerItem(template, "armor_trim_smithing_template");

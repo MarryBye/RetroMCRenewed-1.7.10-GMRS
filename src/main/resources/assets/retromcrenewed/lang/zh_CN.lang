@@ -1390,4 +1390,13 @@ config.retromcrenewed.workstations.category.general=常规
 config.retromcrenewed.workstations.category.blocks=方块
 config.retromcrenewed.caves.title=洞穴
 config.retromcrenewed.mobs.title=生物
+config.retromcrenewed.mobs.golemCracks=铁傀儡裂纹
+config.retromcrenewed.mobs.golemCracks.tooltip=铁傀儡受伤后会出现裂纹，可用铁锭修复。
 config.retromcrenewed.waterlogging.title=含水
+
+config.retromcrenewed.trims.title=盔甲纹饰
+config.retromcrenewed.trims.category.general=常规
+config.retromcrenewed.trims.untrimmable=不可装饰的盔甲
+config.retromcrenewed.trims.untrimmable.tooltip=不能添加纹饰的盔甲：modid:name，或用 modid:* 表示整个模组。带有 3D 模型的盔甲会自动识别。
+config.retromcrenewed.trims.trimmable=可装饰的盔甲
+config.retromcrenewed.trims.trimmable.tooltip=即使模组可能提供自带模型，也允许添加纹饰的盔甲：modid:name 或 modid:*。

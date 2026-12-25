@@ -2158,6 +2158,8 @@ config.retromcrenewed.mobs.climateAnimals=Животные по климату
 config.retromcrenewed.mobs.climateAnimals.tooltip=Коровы, свиньи, куры, овцы и волки по-разному выглядят в холодных, умеренных и тёплых местах, а спруты, летучие мыши, черепахи, лягушки и головастики - ещё и в пустынях, болотах, джунглях, каньонах и особых пещерах. Для каждого места есть два облика. Меняется только текстура.
 config.retromcrenewed.mobs.spawnBiomeMobs=Монстры биомов
 config.retromcrenewed.mobs.spawnBiomeMobs.tooltip=В пустынях, на болотах, в снегах, джунглях, каньонах и особых пещерах живут свои зомби, скелеты, пауки, криперы, эндермены и слизни. У каждого по две текстуры.
+config.retromcrenewed.mobs.golemCracks=Трещины на железных големах
+config.retromcrenewed.mobs.golemCracks.tooltip=Раненый железный голем покрывается трещинами, железные слитки его чинят.
 
 # config.retromcrenewed.wetlands
 config.retromcrenewed.wetlands.generateMangroveSwamps=Мангровые болота
@@ -3650,3 +3652,10 @@ retromcrenewed.shape.pattern.panels=%s, панели
 retromcrenewed.shape.pattern.carved=%s, резные панели
 retromcrenewed.shape.pattern.framed=%s, в рамке
 retromcrenewed.shape.pattern.engraved=%s, гравировка
+
+config.retromcrenewed.trims.title=Отделка брони
+config.retromcrenewed.trims.category.general=Общие
+config.retromcrenewed.trims.untrimmable=Броня без отделки
+config.retromcrenewed.trims.untrimmable.tooltip=Броня, на которую нельзя наложить отделку: modid:name или modid:* для целого мода. Броня с 3D-моделью распознаётся сама.
+config.retromcrenewed.trims.trimmable=Броня с отделкой
+config.retromcrenewed.trims.trimmable.tooltip=Броня, на которую можно наложить отделку, хотя мод может дать ей свою модель: modid:name или modid:*.
