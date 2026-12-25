@@ -10,16 +10,24 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.util.ResourceLocation;
 
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
+import com.marrybye.retromcrenewed.common.client.model.BabyHumanoidModel;
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
+import com.marrybye.retromcrenewed.common.client.render.look.BabyEquipment;
+import com.marrybye.retromcrenewed.common.client.render.look.MobLook;
+import com.marrybye.retromcrenewed.common.client.render.look.MobLooks;
 import com.marrybye.retromcrenewed.modules.village.trade.ZombieVillagers;
 
 /** Zombie villagers in the clothes of their biome and profession. Other zombies keep the renderer they had. */
-public class RenderZombieVillager extends RenderBiped {
+public class RenderZombieVillager extends RenderBiped implements MobLooks.Source {
 
     private static final ResourceLocation BODY = new ResourceLocation(
         "retromcrenewed",
         "textures/entity/zombie_villager/zombie_villager.png");
+
+    private static final ResourceLocation BABY = new ResourceLocation(
+        "retromcrenewed",
+        "textures/entity/zombie_villager/zombie_villager_baby.png");
 
     private final Render zombieRenderer;
     private final ModelModernZombieVillager clothes = new ModelModernZombieVillager();
@@ -48,9 +56,28 @@ public class RenderZombieVillager extends RenderBiped {
                         .ofZombie(VillagerTextureResolver.getLevelTexture(ZombieVillagers.getLevel(zombie))) : null)
                 .model(this.clothes));
 
+    private final BabyHumanoidModel babyClothes = new BabyHumanoidModel("zombie_villager_baby");
+    private final MobLook<EntityZombie> child = BabyEquipment.add(
+        new MobLook<EntityZombie>(new BabyHumanoidModel("zombie_villager_baby"), zombie -> BABY).add(
+            TextureLayer
+                .<EntityZombie>of(
+                    zombie -> VillagerTextureResolver
+                        .ofZombie(VillagerTextureResolver.getBabyTexture(ZombieVillagers.getBiome(zombie))))
+                .model(this.babyClothes)
+                .prepare(
+                    zombie -> this.babyClothes.setHeadVisible(
+                        VillagerTextureResolver
+                            .isBiomeHatVisible(ZombieVillagers.getBiome(zombie), VillagerProfession.NONE)))),
+        "zombie_villager_baby");
+
     public RenderZombieVillager(Render zombieRenderer) {
         super(new ModelModernZombieVillager(), 0.5F);
         this.zombieRenderer = zombieRenderer;
+    }
+
+    @Override
+    public MobLook<?> getLook(EntityLivingBase entity) {
+        return entity.isChild() && BabyEquipment.canShow(entity) ? this.child : null;
     }
 
     /** Children wear no work clothes. */

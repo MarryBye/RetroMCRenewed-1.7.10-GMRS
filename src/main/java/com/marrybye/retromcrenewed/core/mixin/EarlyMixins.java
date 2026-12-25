@@ -22,7 +22,7 @@ public final class EarlyMixins {
         new MixinSet(
             "common.client",
             "EntityDiggingFXMixin GuiButtonMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
-                + "PlayerControllerMPMixin RenderGlobalMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
+                + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
             "movement",
@@ -62,8 +62,7 @@ public final class EarlyMixins {
         new MixinSet(
             "ocean.client",
             "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlockFluidMixin RenderBlocksMixin "
-                + "RenderBoatMixin")
-                .clientOnly(),
+                + "RenderBoatMixin").clientOnly(),
         new MixinSet("animals", "BlockSaplingMixin"),
         new MixinSet("accessories", "ContainerPlayerMixin InventoryPlayerMixin NetHandlerPlayServerMixin"),
         new MixinSet("accessories.client", "GuiContainerCreativeMixin GuiContainerMixin RenderPlayerMixin")

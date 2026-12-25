@@ -12,6 +12,8 @@ import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
+import com.marrybye.retromcrenewed.common.client.render.look.MobLook;
+import com.marrybye.retromcrenewed.common.client.render.look.MobLooks;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerTradeManager;
 
@@ -20,11 +22,15 @@ import cpw.mods.fml.relauncher.SideOnly;
 
 /**
  * Layered modern villager renderer: base body, biome outfit, profession outfit and level badge on the belt. Children
- * use the adult model and textures at half size, as every version before the 26.x baby models did. Villagers
+ * have their own model and wear no work clothes. Villagers
  * of other mods and unmanaged ones are drawn by the renderer that was registered before this one.
  */
 @SideOnly(Side.CLIENT)
-public class RenderModernVillager extends RenderVillager {
+public class RenderModernVillager extends RenderVillager implements MobLooks.Source {
+
+    private static final ResourceLocation BABY = new ResourceLocation(
+        "retromcrenewed",
+        "textures/entity/villager/villager_baby.png");
 
     private final Render previousRenderer;
     private final ModelVillagerOutfit outfitModel = new ModelVillagerOutfit();
@@ -43,6 +49,15 @@ public class RenderModernVillager extends RenderVillager {
                     VillagerTradeManager.getData(villager)
                         .getLevel())
                     : null));
+
+    private final BabyVillagerModel babyClothes = new BabyVillagerModel();
+    private final MobLook<EntityVillager> child = new MobLook<EntityVillager>(new BabyVillagerModel(), villager -> BABY)
+        .add(
+            TextureLayer.<EntityVillager>of(villager -> VillagerTextureResolver.getBabyTexture(getBiome(villager)))
+                .model(this.babyClothes)
+                .prepare(
+                    villager -> this.babyClothes.setHeadVisible(
+                        VillagerTextureResolver.isBiomeHatVisible(getBiome(villager), VillagerProfession.NONE))));
 
     public RenderModernVillager(Render previousRenderer) {
         super();
@@ -70,6 +85,11 @@ public class RenderModernVillager extends RenderVillager {
             return;
         }
         super.doRender(villager, x, y, z, yaw, partialTicks);
+    }
+
+    @Override
+    public MobLook<?> getLook(EntityLivingBase entity) {
+        return entity.isChild() && usesModernRenderer((EntityVillager) entity) ? this.child : null;
     }
 
     @Override

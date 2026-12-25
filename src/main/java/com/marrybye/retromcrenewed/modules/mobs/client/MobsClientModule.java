@@ -5,6 +5,7 @@ import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.mobs.MobsConfig;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
+import com.marrybye.retromcrenewed.modules.mobs.client.render.AnimalLooks;
 import com.marrybye.retromcrenewed.modules.mobs.client.render.BiomeMobRenderers;
 import com.marrybye.retromcrenewed.modules.mobs.client.render.EntityTextures;
 
@@ -20,6 +21,7 @@ public class MobsClientModule extends MobsModule {
         super.preInit(event);
         MbUiRegistry.register(new OptionScreen(MobsConfig.FILE, UiIcons.PORKCHOP));
         BiomeMobRenderers.register();
+        AnimalLooks.register();
         FMLCommonHandler.instance()
             .bus()
             .register(this);

@@ -1394,6 +1394,8 @@ config.retromcrenewed.caves.title=洞穴
 config.retromcrenewed.mobs.title=生物
 config.retromcrenewed.mobs.golemCracks=铁傀儡裂纹
 config.retromcrenewed.mobs.golemCracks.tooltip=铁傀儡受伤后会出现裂纹，可用铁锭修复。
+config.retromcrenewed.mobs.modernModels=26.4 的动物与幼崽模型
+config.retromcrenewed.mobs.modernModels.tooltip=牛、羊、马、蝙蝠、寒冷地区的动物以及所有幼崽使用 26.4 的模型。如果资源包替换了动物的纹理，则保留旧模型。
 config.retromcrenewed.waterlogging.title=含水
 
 config.retromcrenewed.trims.title=盔甲纹饰

@@ -2164,6 +2164,8 @@ config.retromcrenewed.mobs.spawnBiomeMobs=Monsters of the Biomes
 config.retromcrenewed.mobs.spawnBiomeMobs.tooltip=Deserts, swamps, snow, jungles, mesas and the special caves have their own zombies, skeletons, spiders, creepers, endermen and slimes. Each of them has two textures.
 config.retromcrenewed.mobs.golemCracks=Cracks on iron golems
 config.retromcrenewed.mobs.golemCracks.tooltip=Iron golems get cracks when they are hurt, and iron ingots repair them.
+config.retromcrenewed.mobs.modernModels=Models of 26.4 for animals and children
+config.retromcrenewed.mobs.modernModels.tooltip=Cows, sheep, horses, bats, the animals of cold places and all children look as in 26.4. Animals whose texture is replaced by a resource pack keep their old model.
 
 # config.retromcrenewed.wetlands
 config.retromcrenewed.wetlands.generateMangroveSwamps=Mangrove Swamps

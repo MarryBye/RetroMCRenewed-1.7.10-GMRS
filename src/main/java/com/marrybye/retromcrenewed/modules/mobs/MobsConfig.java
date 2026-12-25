@@ -24,6 +24,10 @@ public final class MobsConfig {
     @Option(comment = "Iron golems get cracks when they are hurt, and iron ingots repair them.")
     public static boolean golemCracks = true;
 
+    @Option(
+        comment = "Cows, sheep, horses, bats, the animals of cold places and all children have the models of 26.4. Animals whose texture is replaced by a resource pack keep their old model.")
+    public static boolean modernModels = true;
+
     private MobsConfig() {}
 
     public static void save() {

@@ -124,6 +124,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Tile entity of a block that is already gone, for its drops | `block.BrokenTiles` |
 | Pose of a player or another biped | `client.animation.BipedAnimation`, registered in `BipedAnimations` with an `Order` |
 | Another texture over a mob: clothes, patterns, glowing eyes | `client.render.layer.TextureLayer` and `TextureLayers` |
+| Another model of 26.4 for a mob of 1.7.10 | `client.render.look.MobLook`, registered in `MobLooks` for the class of the renderer; our own renderers are a `MobLooks.Source`. The renderer, its events and the layers of other mods stay |
+| Model of a mob from the files of 26.4 | `client.model.PartModel` reads `models/entity/*.json`, written by `tools/EntityModels.java` |
+| Children of zombies: pose, armour, held item | `client.model.BabyHumanoidModel`, `client.render.look.BabyEquipment` |
 | Second skin layer of one body part | `client.render.layer.OverlayPart` |
 | Held item placed as in 26.4 | `client.render.HeldItemTransforms` |
 | JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place, with tints and glowing faces, `PlacedModels` with `IPlacedModel` |
@@ -247,6 +250,10 @@ Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses 
 with a `tRNS` chunk and draws it black. Java also brightens the pixels of grey files, both in the game and in
 `BufferedImage.getRGB`; convert them from their raster. `TextureFormatTest` finds them. It also finds
 block and item textures with several frames that lack their `.mcmeta` file.
+
+`tools/EntityModels.java` writes the shapes of mobs of 26.4 into `models/entity`. It runs with the classes of 26.4 and their
+libraries on the class path; the names are those of `ModelLayers`. A layer with the same shape as the body gets no model of
+its own: two copies of one shape flicker.
 
 `tools/SawmillTextures.java` makes the sawmill out of the stonecutter.
 

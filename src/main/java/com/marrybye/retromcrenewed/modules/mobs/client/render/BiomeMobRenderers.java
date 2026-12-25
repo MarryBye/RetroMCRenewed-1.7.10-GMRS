@@ -46,16 +46,26 @@ public final class BiomeMobRenderers {
     }
 
     public static void register() {
-        add(BiomeZombie.Husk.class, zombie("husk").size(HUSK_SIZE));
-        add(BiomeZombie.Mired.class, zombie("mired"));
+        add(
+            BiomeZombie.Husk.class,
+            zombie("husk").size(HUSK_SIZE)
+                .children("zombie/husk", null));
+        add(BiomeZombie.Mired.class, zombie("mired").children("zombie/mired", null));
         add(
             BiomeZombie.Frostbite.class,
             new RenderBiomeBiped(new ModelFrostbite(0.0F), "zombie/frostbite")
                 .clothes(new ModelFrostbite(0.25F), "zombie/frostbite_outer_layer")
+                .children("zombie/frostbite", null)
                 .bareChildren());
-        add(BiomeZombie.Overgrown.class, zombie("overgrown").glow("zombie/overgrown_glow"));
-        add(BiomeZombie.Scorched.class, zombie("scorched").glow("zombie/scorched_glow"));
-        add(BiomeZombie.Corroded.class, zombie("corroded"));
+        add(
+            BiomeZombie.Overgrown.class,
+            zombie("overgrown").glow("zombie/overgrown_glow")
+                .children("zombie/overgrown", "zombie/overgrown_glow"));
+        add(
+            BiomeZombie.Scorched.class,
+            zombie("scorched").glow("zombie/scorched_glow")
+                .children("zombie/scorched", "zombie/scorched_glow"));
+        add(BiomeZombie.Corroded.class, zombie("corroded").children("zombie/corroded", null));
 
         add(BiomeSkeleton.Parched.class, new RenderBiomeBiped(new ModelParched(), "skeleton/parched"));
         add(
@@ -82,9 +92,9 @@ public final class BiomeMobRenderers {
         add(BiomeCreeper.Magma.class, new RenderBiomeCreeper("magma", true));
         add(BiomeCreeper.Sulfur.class, new RenderBiomeCreeper("sulfur", false));
 
-        add(BiomeZombie.Entangled.class, zombie("entangled"));
-        add(BiomeZombie.Claybound.class, zombie("claybound"));
-        add(BiomeZombie.Petrified.class, zombie("petrified"));
+        add(BiomeZombie.Entangled.class, zombie("entangled").children("zombie/entangled", null));
+        add(BiomeZombie.Claybound.class, zombie("claybound").children("zombie/claybound", null));
+        add(BiomeZombie.Petrified.class, zombie("petrified").children("zombie/petrified", null));
         add(BiomeSkeleton.Vinebound.class, clothed(skeleton("vinebound"), "vinebound", 0.25F));
         add(BiomeSkeleton.Drifter.class, clothed(skeleton("drifter"), "drifter", 0.25F));
         add(BiomeSkeleton.Calcified.class, skeleton("calcified"));

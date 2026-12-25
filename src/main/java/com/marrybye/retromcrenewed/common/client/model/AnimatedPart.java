@@ -15,6 +15,8 @@ public class AnimatedPart extends ModelRenderer {
     private final float restZ;
     private float restAngleX;
     private float restAngleY;
+    private float restAngleZ;
+    private float restScale = 1.0F;
     private float scaleX = 1.0F;
     private float scaleY = 1.0F;
     private float scaleZ = 1.0F;
@@ -34,14 +36,20 @@ public class AnimatedPart extends ModelRenderer {
         return this;
     }
 
+    AnimatedPart rest(float angleX, float angleY, float angleZ, float scale) {
+        this.restAngleZ = this.rotateAngleZ = angleZ;
+        this.restScale = this.scaleX = this.scaleY = this.scaleZ = scale;
+        return rest(angleX, angleY);
+    }
+
     public void reset() {
         setRotationPoint(this.restX, this.restY, this.restZ);
         this.rotateAngleX = this.restAngleX;
         this.rotateAngleY = this.restAngleY;
-        this.rotateAngleZ = 0.0F;
-        this.scaleX = 1.0F;
-        this.scaleY = 1.0F;
-        this.scaleZ = 1.0F;
+        this.rotateAngleZ = this.restAngleZ;
+        this.scaleX = this.restScale;
+        this.scaleY = this.restScale;
+        this.scaleZ = this.restScale;
     }
 
     public void turn(float x, float y, float z) {

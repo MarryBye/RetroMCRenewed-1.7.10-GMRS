@@ -33,6 +33,8 @@ public class MobTextures {
 
     private static final int[][] BIPED = { { 0, 0, 8, 8, 8 }, { 16, 16, 8, 12, 4 }, { 40, 16, 4, 12, 4 },
         { 0, 16, 4, 12, 4 } };
+    /** Head, body, arm and leg of a child. */
+    private static final int[][] BABY = { { 3, 3, 6, 6, 6 }, { 16, 16, 4, 5, 2 }, { 36, 16, 2, 5, 2 }, { 8, 16, 2, 4, 2 } };
     private static final int[][] SKELETON = { { 0, 0, 8, 8, 8 }, { 16, 16, 8, 12, 4 }, { 40, 16, 2, 12, 2 },
         { 0, 16, 2, 12, 2 } };
     /** The same boxes one more time, a little larger: clothes of four pixel limbs over the bones. */
@@ -69,7 +71,8 @@ public class MobTextures {
     }
 
     private static void all() throws Exception {
-        zombies();
+        zombies(false);
+        zombies(true);
         skeletons();
         spiders();
         creepers();
@@ -109,6 +112,8 @@ public class MobTextures {
         Sheet frostbite = backport("frostbite", 14, 0.9, 0.9);
         frostbite.rise(BIPED[3], ICE, 2, 6);
         frostbite.save("entity/zombie/frostbite.png");
+        backport("husk_baby", 4, 0.8, 1.1).save("entity/zombie/husk_baby.png");
+        backport("frostbite_baby", 14, 0.9, 0.9).save("entity/zombie/frostbite_baby.png");
         backport("frostbite_outer_layer", 14, 1.1, 0.95).save("entity/zombie/frostbite_outer_layer.png");
         Sheet parched = backport("parched", -8, 1.15, 0.9);
         parched.rise(SKELETON[3], SAND, 2, 5);
@@ -176,81 +181,97 @@ public class MobTextures {
 
     // --- mobs --------------------------------------------------------------------------------------------------------
 
-    private static void zombies() throws Exception {
-        Sheet mired = zombie(new int[] { 0x3F4A33, 0x55613F, 0x6C7A4E, 0x87935F },
+    /** Grown ones and children: the same coats on the boxes of the body, shorter on the small ones. */
+    private static void zombies(boolean baby) throws Exception {
+        final int[][] BODY = baby ? BABY : BIPED;
+        final String end = baby ? "_baby.png" : ".png";
+        Sheet mired = zombie(baby, new int[] { 0x3F4A33, 0x55613F, 0x6C7A4E, 0x87935F },
             new int[] { 0x2C3A33, 0x3A4B40, 0x4B5E4E, 0x62745F }, new int[] { 0x2E2822, 0x3D352C, 0x4E4437, 0x625643 }, 1);
-        mired.drip(BIPED[0], MUD, 2, 4, true);
-        mired.drip(BIPED[1], MUD, 1, 5, true);
-        mired.drip(BIPED[2], MUD, 1, 5, true);
-        mired.rise(BIPED[3], MUD, 4, 8);
-        mired.rise(BIPED[2], MUD, 1, 3);
-        mired.specks(BIPED[0], new int[] { 0x6E9A3A, 0x86B04A }, 9);
-        mired.specks(BIPED[1], new int[] { 0x6E9A3A, 0x86B04A }, 12);
+        mired.drip(BODY[0], MUD, size(baby, 2), size(baby, 4), true);
+        mired.drip(BODY[1], MUD, size(baby, 1), size(baby, 5), true);
+        mired.drip(BODY[2], MUD, size(baby, 1), size(baby, 5), true);
+        mired.rise(BODY[3], MUD, size(baby, 4), size(baby, 8));
+        mired.rise(BODY[2], MUD, size(baby, 1), size(baby, 3));
+        mired.specks(BODY[0], new int[] { 0x6E9A3A, 0x86B04A }, size(baby, 9));
+        mired.specks(BODY[1], new int[] { 0x6E9A3A, 0x86B04A }, size(baby, 12));
         mired.face(0xD9D7B0);
-        mired.save("entity/zombie/mired.png");
+        save(mired, "entity/zombie/mired" + end, baby);
 
-        Sheet overgrown = zombie(new int[] { 0x4A5B3A, 0x647A4B, 0x80975F, 0x9FB57A },
+        Sheet overgrown = zombie(baby, new int[] { 0x4A5B3A, 0x647A4B, 0x80975F, 0x9FB57A },
             new int[] { 0x4B3524, 0x634631, 0x7C5A3E, 0x96714F }, new int[] { 0x33281E, 0x453628, 0x594634, 0x6E5843 }, 2);
-        overgrown.drip(BIPED[0], MOSS, 2, 5, true);
-        overgrown.drip(BIPED[1], MOSS, 2, 8, true);
-        overgrown.drip(BIPED[2], MOSS, 2, 7, true);
-        overgrown.rise(BIPED[3], MOSS, 1, 5);
+        overgrown.drip(BODY[0], MOSS, size(baby, 2), size(baby, 5), true);
+        overgrown.drip(BODY[1], MOSS, size(baby, 2), size(baby, 8), true);
+        overgrown.drip(BODY[2], MOSS, size(baby, 2), size(baby, 7), true);
+        overgrown.rise(BODY[3], MOSS, size(baby, 1), size(baby, 5));
         overgrown.face(0xF4E8A0);
         Sheet berries = overgrown.glow();
-        overgrown.berries(berries, BIPED[0], 4);
-        overgrown.berries(berries, BIPED[1], 7);
-        overgrown.berries(berries, BIPED[2], 3);
-        overgrown.save("entity/zombie/overgrown.png");
-        berries.save("entity/zombie/overgrown_glow.png");
+        overgrown.berries(berries, BODY[0], size(baby, 4));
+        overgrown.berries(berries, BODY[1], size(baby, 7));
+        overgrown.berries(berries, BODY[2], size(baby, 3));
+        save(overgrown, "entity/zombie/overgrown" + end, baby);
+        save(berries, "entity/zombie/overgrown_glow" + end, baby);
 
-        Sheet scorched = zombie(COAL, new int[] { 0x2A1512, 0x3E1F1A, 0x542B22, 0x6B3A2D },
+        Sheet scorched = zombie(baby, COAL, new int[] { 0x2A1512, 0x3E1F1A, 0x542B22, 0x6B3A2D },
             new int[] { 0x1B1716, 0x29211F, 0x382C28, 0x493933 }, 3);
         Sheet embers = scorched.glow();
-        scorched.cracks(embers, BIPED[0], 6);
-        scorched.cracks(embers, BIPED[1], 9);
-        scorched.cracks(embers, BIPED[2], 6);
-        scorched.cracks(embers, BIPED[3], 5);
+        scorched.cracks(embers, BODY[0], size(baby, 6));
+        scorched.cracks(embers, BODY[1], size(baby, 9));
+        scorched.cracks(embers, BODY[2], size(baby, 6));
+        scorched.cracks(embers, BODY[3], size(baby, 5));
         scorched.eyes(embers, 0xFFC24A);
-        scorched.save("entity/zombie/scorched.png");
-        embers.save("entity/zombie/scorched_glow.png");
+        save(scorched, "entity/zombie/scorched" + end, baby);
+        save(embers, "entity/zombie/scorched_glow" + end, baby);
 
-        Sheet corroded = zombie(new int[] { 0x6A6A2C, 0x86863A, 0xA19F4B, 0xBBB763 },
+        Sheet corroded = zombie(baby, new int[] { 0x6A6A2C, 0x86863A, 0xA19F4B, 0xBBB763 },
             new int[] { 0x44524A, 0x58695C, 0x6F8170, 0x8A9B87 }, CINNABAR, 4);
-        corroded.patches(BIPED[1], CINNABAR, 0.62);
-        corroded.patches(BIPED[2], CINNABAR, 0.7);
-        corroded.drip(BIPED[0], SULFUR, 1, 4, true);
-        corroded.drip(BIPED[2], SULFUR, 1, 5, true);
-        corroded.rise(BIPED[3], SULFUR, 1, 6);
+        corroded.patches(BODY[1], CINNABAR, 0.62);
+        corroded.patches(BODY[2], CINNABAR, 0.7);
+        corroded.drip(BODY[0], SULFUR, size(baby, 1), size(baby, 4), true);
+        corroded.drip(BODY[2], SULFUR, size(baby, 1), size(baby, 5), true);
+        corroded.rise(BODY[3], SULFUR, size(baby, 1), size(baby, 6));
         corroded.face(0xD8FF6A);
-        corroded.save("entity/zombie/corroded.png");
+        save(corroded, "entity/zombie/corroded" + end, baby);
 
-        Sheet entangled = zombie(new int[] { 0x3E5230, 0x546D3E, 0x6C874E, 0x88A364 }, BARK,
+        Sheet entangled = zombie(baby, new int[] { 0x3E5230, 0x546D3E, 0x6C874E, 0x88A364 }, BARK,
             new int[] { 0x2B2A1C, 0x3B3A26, 0x4D4B31, 0x625F40 }, 30);
-        entangled.vines(BIPED[0], 9, 3, 8);
-        entangled.vines(BIPED[1], 11, 6, 12);
-        entangled.vines(BIPED[2], 7, 6, 12);
-        entangled.rise(BIPED[3], VINE, 1, 4);
-        entangled.vines(BIPED[3], 5, 5, 11);
+        entangled.vines(BODY[0], size(baby, 9), size(baby, 3), size(baby, 8));
+        entangled.vines(BODY[1], size(baby, 11), size(baby, 6), size(baby, 12));
+        entangled.vines(BODY[2], size(baby, 7), size(baby, 6), size(baby, 12));
+        entangled.rise(BODY[3], VINE, size(baby, 1), size(baby, 4));
+        entangled.vines(BODY[3], size(baby, 5), size(baby, 5), size(baby, 11));
         entangled.face(0xE6F06A);
-        entangled.save("entity/zombie/entangled.png");
+        save(entangled, "entity/zombie/entangled" + end, baby);
 
-        Sheet claybound = zombie(TERRACOTTA, new int[] { 0x6B4630, 0x855A3E, 0x9E704F, 0xB78A66 },
+        Sheet claybound = zombie(baby, TERRACOTTA, new int[] { 0x6B4630, 0x855A3E, 0x9E704F, 0xB78A66 },
             new int[] { 0x3B2519, 0x4E3323, 0x63432F, 0x7A563E }, 31);
-        claybound.strata(BIPED[1], 0.0);
-        claybound.strata(BIPED[2], 0.0);
-        claybound.strata(BIPED[0], 0.55);
-        claybound.rise(BIPED[3], TERRACOTTA, 3, 7);
+        claybound.strata(BODY[1], 0.0);
+        claybound.strata(BODY[2], 0.0);
+        claybound.strata(BODY[0], 0.55);
+        claybound.rise(BODY[3], TERRACOTTA, size(baby, 3), size(baby, 7));
         claybound.face(0xFFE2A0);
-        claybound.save("entity/zombie/claybound.png");
+        save(claybound, "entity/zombie/claybound" + end, baby);
 
-        Sheet petrified = zombie(DRIPSTONE, new int[] { 0x5A4A3F, 0x6E5C4F, 0x857162, 0x9C8877 },
+        Sheet petrified = zombie(baby, DRIPSTONE, new int[] { 0x5A4A3F, 0x6E5C4F, 0x857162, 0x9C8877 },
             new int[] { 0x3A2E27, 0x4C3E35, 0x5F4F44, 0x736154 }, 32);
-        petrified.drip(BIPED[0], DRIPSTONE, 1, 3, true);
-        petrified.drip(BIPED[1], DRIPSTONE, 2, 9, true);
-        petrified.drip(BIPED[2], DRIPSTONE, 3, 11, true);
-        petrified.rise(BIPED[3], DRIPSTONE, 3, 9);
+        petrified.drip(BODY[0], DRIPSTONE, size(baby, 1), size(baby, 3), true);
+        petrified.drip(BODY[1], DRIPSTONE, size(baby, 2), size(baby, 9), true);
+        petrified.drip(BODY[2], DRIPSTONE, size(baby, 3), size(baby, 11), true);
+        petrified.rise(BODY[3], DRIPSTONE, size(baby, 3), size(baby, 9));
         petrified.face(0xBFE8F0);
-        petrified.save("entity/zombie/petrified.png");
+        save(petrified, "entity/zombie/petrified" + end, baby);
+    }
+
+    /** The left arm and leg of a child have their own place in the texture. */
+    private static void save(Sheet sheet, String name, boolean baby) throws Exception {
+        if (baby) {
+            sheet.copy(36, 16, 28, 16, 8, 7);
+            sheet.copy(8, 16, 0, 16, 8, 6);
+        }
+        sheet.save(name);
+    }
+
+    private static int size(boolean baby, int length) {
+        return baby ? Math.max(1, length / 2) : length;
     }
 
     private static void skeletons() throws Exception {
@@ -492,8 +513,8 @@ public class MobTextures {
         return sheet;
     }
 
-    private static Sheet zombie(int[] skin, int[] shirt, int[] trousers, int seed) throws Exception {
-        Sheet sheet = new Sheet(IN + "zombie.png", seed);
+    private static Sheet zombie(boolean baby, int[] skin, int[] shirt, int[] trousers, int seed) throws Exception {
+        Sheet sheet = new Sheet(IN + (baby ? "zombie_baby.png" : "zombie.png"), seed);
         sheet.zombie(skin, shirt, trousers);
         return sheet;
     }
@@ -532,6 +553,12 @@ public class MobTextures {
             file.getParentFile()
                 .mkdirs();
             ImageIO.write(this.image, "png", file);
+        }
+
+        void copy(int fromX, int fromY, int toX, int toY, int width, int height) {
+            for (int x = 0; x < width; x++) {
+                for (int y = 0; y < height; y++) this.image.setRGB(toX + x, toY + y, this.image.getRGB(fromX + x, fromY + y));
+            }
         }
 
         private boolean isEmpty(int x, int y) {

@@ -43,6 +43,14 @@ public final class VillagerTextureResolver {
             "textures/entity/villager/type/" + resolved.getTextureName() + ".png");
     }
 
+    /** The clothes of children. */
+    static ResourceLocation getBabyTexture(VillagerBiomeType type) {
+        VillagerBiomeType resolved = type != null ? type : VillagerBiomeType.PLAINS;
+        return new ResourceLocation(
+            "retromcrenewed",
+            "textures/entity/villager/baby/" + resolved.getTextureName() + ".png");
+    }
+
     public static ResourceLocation getProfessionTexture(VillagerProfession profession) {
         return profession == null ? null : profession.getTexture();
     }

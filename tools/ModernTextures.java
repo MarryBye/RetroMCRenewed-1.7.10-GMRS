@@ -548,6 +548,7 @@ public class ModernTextures {
                 write(assets, "entity/bee/" + bee + age, read("entity/bee/" + bee + age));
             }
         }
+        mobs(assets);
         write(assets, "entity/endermite/endermite", read("entity/endermite/endermite"));
         write(assets, "entity/enderdragon/dragon_fireball", read("entity/enderdragon/dragon_fireball"));
         write(assets, "entity/elytra", read("entity/equipment/wings/elytra"));
@@ -592,6 +593,37 @@ public class ModernTextures {
         write(assets, "font/accented", read("font/accented"));
         write(assets, "font/ascii", read("font/ascii"));
         write(assets, "font/nonlatin_european", read("font/nonlatin_european"));
+    }
+
+    /** What the models of 26.4 need for mobs that 1.7.10 has too. Animals with own looks are in {@code AnimalTextures}. */
+    private static void mobs(Path assets) throws IOException {
+        for (String mob : ("cow/mooshroom_red cow/mooshroom_red_baby sheep/sheep_wool_baby sheep/sheep_wool_undercoat "
+            + "wolf/wolf_baby wolf/wolf_tame_baby wolf/wolf_angry_baby wolf/wolf_collar_baby cat/ocelot_baby "
+            + "cat/cat_black_baby cat/cat_red_baby cat/cat_siamese_baby zombie/zombie_baby zombie/husk_baby "
+            + "zombie/frostbite_baby zombie/drowned_baby zombie/drowned_outer_layer_baby villager/villager_baby "
+            + "zombie_villager/zombie_villager_baby equipment/pig_saddle/saddle equipment/horse_saddle/saddle "
+            + "equipment/donkey_saddle/saddle equipment/mule_saddle/saddle equipment/zombie_horse_saddle/saddle "
+            + "equipment/skeleton_horse_saddle/saddle").split(" ")) {
+            write(assets, "entity/" + mob, read("entity/" + mob));
+        }
+        for (String biome : "desert jungle plains savanna snow swamp taiga".split(" ")) {
+            write(assets, "entity/villager/baby/" + biome, read("entity/villager/baby/" + biome));
+            write(assets, "entity/zombie_villager/baby/" + biome, read("entity/zombie_villager/baby/" + biome));
+        }
+        for (String age : new String[] { "", "_baby" }) {
+            for (String horse : ("donkey mule horse_white horse_creamy horse_chestnut horse_brown horse_black horse_gray "
+                + "horse_darkbrown horse_zombie horse_skeleton horse_markings_white horse_markings_whitefield "
+                + "horse_markings_whitedots horse_markings_blackdots").split(" ")) {
+                write(assets, "entity/horse/" + horse + age, read("entity/horse/" + horse + age));
+            }
+        }
+        for (String armor : "iron gold diamond copper netherite".split(" ")) {
+            write(assets, "entity/equipment/horse_body/" + armor, read("entity/equipment/horse_body/" + armor));
+        }
+        for (String armor : "leather leather_overlay chainmail iron gold diamond copper netherite turtle_scute"
+            .split(" ")) {
+            write(assets, "entity/equipment/humanoid_baby/" + armor, read("entity/equipment/humanoid_baby/" + armor));
+        }
     }
 
     /** 1.7.10 has one texture for a line and one for the cross of two lines, 26.4 a dot and one line per direction. */

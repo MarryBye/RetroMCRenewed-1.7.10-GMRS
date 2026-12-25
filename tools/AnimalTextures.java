@@ -14,7 +14,7 @@ import javax.imageio.ImageIO;
 /**
  * Makes the textures of the animals for climates, biomes and caves out of the textures in {@code tools/texture_input/animal} (26.4, the bat is
  * from 1.7.10). The models of 1.7.10 have no muzzle, no fur layer and no warm or cold horns, so these parts are painted
- * onto the body. The second look of a climate is a recoloured first one. Run it from the project folder:
+ * onto the body; {@code *_full.png} and {@code *_baby.png} are for the models of 26.4, which have all of it. The second look of a climate is a recoloured first one. Run it from the project folder:
  * {@code java tools/AnimalTextures.java}.
  */
 public class AnimalTextures {
@@ -39,6 +39,7 @@ public class AnimalTextures {
         turtles();
         frogs();
         tadpoles();
+        modernModels();
     }
 
     /** Something that lies on the skin of an animal of a biome or a cave. */
@@ -211,6 +212,53 @@ public class AnimalTextures {
         save(warm, "cow/cow_warm_2");
     }
 
+    /** The same looks once more for the models of 26.4, with the colours of the methods above. */
+    private static void modernModels() throws Exception {
+        for (String age : new String[] { "", "_baby" }) {
+            String end = age.isEmpty() ? "_full" : age;
+            save(read("cow_temperate" + age), "cow/cow" + end);
+            modern("cow", "temperate", "temperate", age, (h, s, b) -> s > 0.2F && b < 0.35F, 0x4E2A14, 0x6B3C1C, 0x885227,
+                0xA06536);
+            save(read("cow_cold" + age), "cow/cow_cold" + end);
+            modern("cow", "cold", "cold_2", age, (h, s, b) -> s > 0.38F, 0x2B2A2E, 0x45444B, 0x605F68, 0x7F7E88, 0xA5A4AE);
+            save(read("cow_warm" + age), "cow/cow_warm" + end);
+            modern("cow", "warm", "warm_2", age, (h, s, b) -> s > 0.48F, 0x7D603D, 0xA07E52, 0xBF9E6E, 0xDABF92);
+            save(read("pig_cold" + age), "pig/pig_cold" + end);
+            modern("pig", "cold", "cold_2", age, (h, s, b) -> h > 15 && h < 60 && s > 0.15F, 0x2E2724, 0x473C37, 0x62544C,
+                0x85766A);
+            save(read("chicken_cold" + age), "chicken/chicken_cold" + end);
+            modern("chicken", "cold", "cold_2", age, (h, s, b) -> h > 180 && s < 0.5F && b > 0.15F, 0x8FA3B5, 0xB3C4D2, 0xD3DFE8,
+                0xF4F8FB);
+        }
+        save(read("pig_temperate_baby"), "pig/pig_baby");
+        BufferedImage piglet = read("pig_temperate_baby");
+        patches(piglet, 0, 0, piglet.getWidth(), piglet.getHeight(), 0.68, 3, 0x33292C, 0x43373B, 0x54474B);
+        cover(piglet, read("pig_temperate_baby"), 5, 21, 5, 21, 9, 6);
+        save(piglet, "pig/pig_temperate_baby");
+        save(read("pig_warm_baby"), "pig/pig_warm_baby");
+        modern("pig", "warm", "warm_2", "_baby", (h, s, b) -> h > 12 && h < 60 && s > 0.4F, 0x231815, 0x3A2923, 0x523C33,
+            0x6E5446);
+        save(read("chicken_temperate_baby"), "chicken/chicken_baby");
+        modern("chicken", "temperate", "temperate", "_baby", (h, s, b) -> h > 40 && s > 0.2F, 0x6B3A1C, 0x8C5429, 0xAC7040,
+            0xC99560);
+        save(read("chicken_warm_baby"), "chicken/chicken_warm_baby");
+        modern("chicken", "warm", "warm_2", "_baby", (h, s, b) -> h > 15 && s > 0.2F, 0x33483F, 0x7E3518, 0xC05C26);
+        save(read("sheep_baby"), "sheep/sheep_baby");
+        Pick skin = (h, s, b) -> s > 0.14F;
+        modern("sheep", null, "temperate", "_baby", skin, 0x1F1C1B, 0x2F2B29, 0x403B38);
+        modern("sheep", null, "cold", "_baby", skin, 0x5E626D, 0x7A7E8A, 0x9A9EA9);
+        modern("sheep", null, "cold_2", "_baby", skin, 0x35251D, 0x4C362B, 0x644A3C);
+        modern("sheep", null, "warm", "_baby", skin, 0x7C4322, 0x9C5A31, 0xBA7646);
+        modern("sheep", null, "warm_2", "_baby", skin, 0xB79A74, 0xCFB48E, 0xE3CDAB);
+    }
+
+    private static void modern(String animal, String from, String to, String age, Pick pick, int... colors)
+        throws Exception {
+        BufferedImage image = read(animal + (from == null ? "" : "_" + from) + age);
+        recolor(image, 0, 0, image.getWidth(), image.getHeight(), pick, colors);
+        save(image, animal + "/" + animal + "_" + to + (age.isEmpty() ? "_full" : age));
+    }
+
     /** The upper half of the texture is that of 1.7.10; muzzle and horns are painted on. */
     private static BufferedImage cow(String climate, int muzzleX) throws Exception {
         BufferedImage source = read("cow_" + climate);
@@ -285,7 +333,7 @@ public class AnimalTextures {
         String[][] looks = { { "woods", "temperate" }, { "snowy", "cold" }, { "ashen", "cold_2" }, { "rusty", "warm" },
             { "spotted", "warm_2" } };
         for (String[] look : looks) {
-            for (String mood : new String[] { "", "_tame", "_angry" }) {
+            for (String mood : new String[] { "", "_tame", "_angry", "_baby", "_tame_baby", "_angry_baby" }) {
                 File target = new File(OUT + "wolf/wolf_" + look[1] + mood + ".png");
                 target.getParentFile()
                     .mkdirs();
@@ -329,13 +377,20 @@ public class AnimalTextures {
             BufferedImage image = read("bat");
             mark(image, recolor(image, 0, 0, 64, 64, BAT_FUR, place.colors), place, 4);
             save(image, "bat/bat_" + place.name);
+            BufferedImage modern = read("bat_modern");
+            mark(modern, recolor(modern, 0, 0, 32, 32, BAT_FUR, place.colors), place, 4);
+            save(modern, "bat/bat_" + place.name + "_full");
         }
+        save(read("bat_modern"), "bat/bat_full");
     }
 
     private static void bat(String name, int... colors) throws Exception {
         BufferedImage image = read("bat");
         recolor(image, 0, 0, 64, 64, BAT_FUR, colors);
         save(image, "bat/bat_" + name);
+        BufferedImage modern = read("bat_modern");
+        recolor(modern, 0, 0, 32, 32, BAT_FUR, colors);
+        save(modern, "bat/bat_" + name + "_full");
     }
 
     // --- drawing -----------------------------------------------------------------------------------------------------

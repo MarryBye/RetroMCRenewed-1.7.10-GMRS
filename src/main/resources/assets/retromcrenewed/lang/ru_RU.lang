@@ -2164,6 +2164,8 @@ config.retromcrenewed.mobs.spawnBiomeMobs=Монстры биомов
 config.retromcrenewed.mobs.spawnBiomeMobs.tooltip=В пустынях, на болотах, в снегах, джунглях, каньонах и особых пещерах живут свои зомби, скелеты, пауки, криперы, эндермены и слизни. У каждого по две текстуры.
 config.retromcrenewed.mobs.golemCracks=Трещины на железных големах
 config.retromcrenewed.mobs.golemCracks.tooltip=Раненый железный голем покрывается трещинами, железные слитки его чинят.
+config.retromcrenewed.mobs.modernModels=Модели животных и детёнышей из 26.4
+config.retromcrenewed.mobs.modernModels.tooltip=Коровы, овцы, лошади, летучие мыши, животные холодных мест и все детёныши выглядят как в 26.4. Если текстуру животного заменяет ресурспак, остаётся старая модель.
 
 # config.retromcrenewed.wetlands
 config.retromcrenewed.wetlands.generateMangroveSwamps=Мангровые болота

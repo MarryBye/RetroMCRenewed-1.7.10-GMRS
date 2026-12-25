@@ -28,6 +28,7 @@ public final class TextureLayer<E extends EntityLivingBase> {
     private Predicate<? super E> condition = entity -> true;
     private Consumer<? super E> preparation = entity -> {};
     private ToIntFunction<? super E> tint;
+    private Predicate<? super E> glint = entity -> false;
     private ModelBase model;
     private boolean glowing;
     private boolean blended;
@@ -65,6 +66,12 @@ public final class TextureLayer<E extends EntityLivingBase> {
     /** Multiplies the texture with a colour, 0xRRGGBB. */
     public TextureLayer<E> tint(ToIntFunction<? super E> tint) {
         this.tint = tint;
+        return this;
+    }
+
+    /** The glint of enchanted things. */
+    public TextureLayer<E> glint(Predicate<? super E> glint) {
+        this.glint = glint;
         return this;
     }
 
@@ -111,6 +118,9 @@ public final class TextureLayer<E extends EntityLivingBase> {
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         }
         shape.render(entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
+        if (this.glint.test(entity)) {
+            GlintLayer.render(shape, entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
+        }
         if (this.blended) {
             // Its pixels lie in front of the body, so the colour of a hurt mob needs the same offset.
             HurtLayer.render(shape, entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);

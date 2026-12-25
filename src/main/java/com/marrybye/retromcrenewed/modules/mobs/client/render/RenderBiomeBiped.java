@@ -9,17 +9,22 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.model.BabyHumanoidModel;
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayer;
 import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
+import com.marrybye.retromcrenewed.common.client.render.look.BabyEquipment;
+import com.marrybye.retromcrenewed.common.client.render.look.MobLook;
+import com.marrybye.retromcrenewed.common.client.render.look.MobLooks;
 
 /** Zombies and skeletons of the biomes: a body, clothes over it and glowing spots. */
-public class RenderBiomeBiped extends RenderBiped {
+public class RenderBiomeBiped extends RenderBiped implements MobLooks.Source {
 
     private final BiomeTexture texture;
     private final TextureLayers<EntityLivingBase> layers = new TextureLayers<>();
     private ModelBiped clothes;
     private boolean bareChildren;
     private float size = 1.0F;
+    private MobLook<EntityLivingBase> child;
 
     public RenderBiomeBiped(ModelBiped model, String texture) {
         super(model, 0.5F);
@@ -60,6 +65,23 @@ public class RenderBiomeBiped extends RenderBiped {
     public RenderBiomeBiped size(float size) {
         this.size = size;
         return this;
+    }
+
+    /** The children of 26.4 with the textures {@code name_baby.png}, and {@code glow} over them if it is not null. */
+    public RenderBiomeBiped children(String name, String glow) {
+        this.child = new MobLook<>(new BabyHumanoidModel("zombie_baby"), new BiomeTexture(name + "_baby")::of);
+        if (glow != null) {
+            this.child.add(
+                TextureLayer.<EntityLivingBase>of(new BiomeTexture(glow + "_baby")::of)
+                    .glowing());
+        }
+        BabyEquipment.add(this.child, "zombie_baby");
+        return this;
+    }
+
+    @Override
+    public MobLook<?> getLook(EntityLivingBase entity) {
+        return this.child != null && entity.isChild() && BabyEquipment.canShow(entity) ? this.child : null;
     }
 
     /** Armour follows the raised arms. */
