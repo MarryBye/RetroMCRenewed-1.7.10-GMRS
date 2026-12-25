@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemBelt;
+import com.marrybye.retromcrenewed.modules.accessories.item.ItemBundle;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemQuiver;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
@@ -25,6 +26,7 @@ public final class AccessoryItems {
 
     public static Item belt;
     public static Item quiver;
+    public static Item bundle;
 
     /** An item for each type of Baubles that has any. */
     private static final Map<String, ItemStack> BAUBLES = new HashMap<>();
@@ -34,6 +36,7 @@ public final class AccessoryItems {
     static void init() {
         belt = register(new ItemBelt(), "belt");
         quiver = register(new ItemQuiver(), "quiver");
+        bundle = register(new ItemBundle(), "bundle");
     }
 
     private static Item register(Item item, String name) {
@@ -73,6 +76,7 @@ public final class AccessoryItems {
             case "quiver" -> new ItemStack(quiver);
             case "clock" -> new ItemStack(Items.clock);
             case "belt" -> new ItemStack(belt);
+            case "left_bundle", "right_bundle" -> new ItemStack(bundle);
             case "lantern" -> ModernBlocks.getStack("lantern", 1);
             default -> null;
         };
@@ -96,6 +100,10 @@ public final class AccessoryItems {
 
     public static boolean isBelt(ItemStack stack) {
         return stack.getItem() == belt;
+    }
+
+    public static boolean isBundle(ItemStack stack) {
+        return stack.getItem() == bundle;
     }
 
     public static boolean isLantern(ItemStack stack) {

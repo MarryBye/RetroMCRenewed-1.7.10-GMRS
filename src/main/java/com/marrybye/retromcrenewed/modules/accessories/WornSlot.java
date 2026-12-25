@@ -12,8 +12,10 @@ public enum WornSlot {
     QUIVER(BodyPart.CHEST, AccessoryItems::isQuiver, true),
     CLOCK(BodyPart.LEGS, AccessoryItems::isClock, true),
     BELT(BodyPart.LEGS, AccessoryItems::isBelt, true),
-    /** Exists as long as a belt is worn. */
-    LANTERN(BodyPart.LEGS, AccessoryItems::isLantern, true);
+    /** This and the following ones hang on a belt. */
+    LANTERN(BodyPart.LEGS, AccessoryItems::isLantern, true),
+    LEFT_BUNDLE(BodyPart.LEGS, AccessoryItems::isBundle, true),
+    RIGHT_BUNDLE(BodyPart.LEGS, AccessoryItems::isBundle, true);
 
     public final BodyPart part;
     public final Predicate<ItemStack> items;
@@ -24,6 +26,10 @@ public enum WornSlot {
         this.part = part;
         this.items = items;
         this.canHide = canHide;
+    }
+
+    public boolean isOnBelt() {
+        return ordinal() >= LANTERN.ordinal();
     }
 
     public String getName() {

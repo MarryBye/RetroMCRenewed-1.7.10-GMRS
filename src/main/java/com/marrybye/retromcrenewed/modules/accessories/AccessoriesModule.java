@@ -2,9 +2,12 @@ package com.marrybye.retromcrenewed.modules.accessories;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
+import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
@@ -36,6 +39,7 @@ public class AccessoriesModule extends Module {
         AccessoryItems.init();
         CarriedLight.init();
         AccessoriesNetwork.init();
+        HeldSlots.init();
         Baubles.init();
         Arrows.setStore(new Quiver());
         AccessoriesEvents events = new AccessoriesEvents();
@@ -61,6 +65,14 @@ public class AccessoriesModule extends Module {
                 Items.leather,
                 'A',
                 Items.arrow));
+        GameRegistry
+            .addShapedRecipe(new ItemStack(AccessoryItems.bundle), "-", "#", '-', Items.string, '#', Items.leather);
+        GameRegistry.addRecipe(new RecipeDyeBundle());
+        RecipeSorter.register(
+            "retromcrenewed:dye_bundle",
+            RecipeDyeBundle.class,
+            RecipeSorter.Category.SHAPELESS,
+            "after:minecraft:shapeless");
     }
 
     @Override

@@ -32,6 +32,9 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
 
     private static final String ITEMS = "Items";
     private static final String HIDDEN = "Hidden";
+    /** How many places were before those of Baubles when it was saved; new ones move the others. */
+    private static final String PLACES = "Places";
+    private static final int OLD_PLACES = 9;
     private static final String IMPORTED = "ImportedBaubles";
 
     private final ItemStack[] stacks = new ItemStack[FIRST_BAUBLE];
@@ -46,8 +49,6 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
     /** What the clients know. */
     private final ItemStack[] sent = new ItemStack[SIZE];
     private long sentHidden;
-
-    /** Where the lantern shines now. */
 
     public static PlayerAccessories get(EntityPlayer player) {
         return (PlayerAccessories) player.getExtendedProperties(IDENTIFIER);
@@ -165,6 +166,7 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
         }
         tag.setTag(ITEMS, items);
         tag.setLong(HIDDEN, this.hidden);
+        tag.setByte(PLACES, (byte) FIRST_BAUBLE);
         // The installed Baubles writes its file, which is to be read again when it is gone.
         tag.setBoolean(IMPORTED, this.imported && !Baubles.INSTALLED);
         Baubles.save(this.player, tag);
@@ -185,7 +187,9 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
                 }
             }
         }
-        this.hidden = tag.getLong(HIDDEN);
+        long hiddenPlaces = tag.getLong(HIDDEN);
+        int places = tag.hasKey(PLACES) ? tag.getByte(PLACES) : OLD_PLACES;
+        this.hidden = hiddenPlaces & (1L << places) - 1 | hiddenPlaces >>> places << FIRST_BAUBLE;
         this.imported = tag.getBoolean(IMPORTED);
         Baubles.load(this.player, tag);
         this.left = Baubles.getLeft(tag);

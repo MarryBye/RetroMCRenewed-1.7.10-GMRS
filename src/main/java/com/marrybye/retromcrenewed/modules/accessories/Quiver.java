@@ -11,11 +11,13 @@ import net.minecraft.nbt.NBTTagList;
 
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
 
-/** The arrows in a quiver. The first kind that was put in is shot first. */
+/** The arrows in a quiver, in slots like those of any inventory. The first ones are shot first. */
 public final class Quiver implements Arrows.Store {
 
     /** Four stacks. */
     public static final int CAPACITY = 256;
+    /** So many kinds or parts of stacks at most, or the slots would not fit on the screen. */
+    static final int MAX_SLOTS = 12;
 
     private static final String ARROWS = "Arrows";
     /** Not in the number of an item, which only has a byte. */
@@ -37,15 +39,24 @@ public final class Quiver implements Arrows.Store {
             if (stack == null) continue;
             stack.stackSize = list.getCompoundTagAt(i)
                 .getInteger(COUNT);
+            // Older quivers had no slots, but all arrows of a kind in one place.
+            while (stack.stackSize > stack.getMaxStackSize()) arrows.add(stack.splitStack(stack.getMaxStackSize()));
             arrows.add(stack);
         }
         return arrows;
     }
 
-    private static void setArrows(ItemStack quiver, List<ItemStack> arrows) {
+    /** The slots with arrows, and one more as long as there is room. */
+    public static List<ItemStack> getSlots(ItemStack quiver) {
+        List<ItemStack> slots = getArrows(quiver);
+        if (slots.size() < MAX_SLOTS && count(quiver) < CAPACITY) slots.add(null);
+        return slots;
+    }
+
+    public static void setArrows(ItemStack quiver, List<ItemStack> arrows) {
         NBTTagList list = new NBTTagList();
         for (ItemStack stack : arrows) {
-            if (stack.stackSize <= 0) continue;
+            if (stack == null || stack.stackSize <= 0) continue;
             NBTTagCompound tag = stack.writeToNBT(new NBTTagCompound());
             tag.setByte("Count", (byte) 1);
             tag.setInteger(COUNT, stack.stackSize);
@@ -66,24 +77,6 @@ public final class Quiver implements Arrows.Store {
         return first.isItemEqual(second) && ItemStack.areItemStackTagsEqual(first, second);
     }
 
-    /** Moves as many as there is room for. */
-    public static boolean insert(ItemStack quiver, ItemStack stack) {
-        int moved = Math.min(stack.stackSize, CAPACITY - count(quiver));
-        if (moved <= 0) return false;
-        List<ItemStack> arrows = getArrows(quiver);
-        ItemStack same = null;
-        for (ItemStack kind : arrows) if (isSame(kind, stack)) same = kind;
-        if (same == null) {
-            same = stack.copy();
-            same.stackSize = 0;
-            arrows.add(same);
-        }
-        same.stackSize += moved;
-        stack.stackSize -= moved;
-        setArrows(quiver, arrows);
-        return true;
-    }
-
     /** Takes one away. */
     static boolean take(ItemStack quiver, ItemStack arrow) {
         List<ItemStack> arrows = getArrows(quiver);
@@ -94,31 +87,6 @@ public final class Quiver implements Arrows.Store {
             return true;
         }
         return false;
-    }
-
-    public static boolean fill(ItemStack quiver, EntityPlayer player) {
-        boolean hasChanged = false;
-        ItemStack[] slots = player.inventory.mainInventory;
-        for (int slot = 0; slot < slots.length; slot++) {
-            if (!Arrows.isArrow(slots[slot])) continue;
-            hasChanged |= insert(quiver, slots[slot]);
-            if (slots[slot].stackSize <= 0) slots[slot] = null;
-        }
-        return hasChanged;
-    }
-
-    public static boolean empty(ItemStack quiver, EntityPlayer player) {
-        List<ItemStack> arrows = getArrows(quiver);
-        if (arrows.isEmpty()) return false;
-        setArrows(quiver, new ArrayList<>());
-        for (ItemStack kind : arrows) {
-            while (kind.stackSize > 0) {
-                ItemStack stack = kind.splitStack(Math.min(kind.stackSize, kind.getMaxStackSize()));
-                if (!player.inventory.addItemStackToInventory(stack))
-                    player.dropPlayerItemWithRandomChoice(stack, false);
-            }
-        }
-        return true;
     }
 
     public static boolean hasPlain(EntityPlayer player) {

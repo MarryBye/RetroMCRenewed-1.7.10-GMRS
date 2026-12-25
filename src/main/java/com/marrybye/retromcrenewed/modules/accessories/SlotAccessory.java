@@ -66,7 +66,7 @@ public class SlotAccessory extends Slot {
         if (getHasStack()) return true;
         if (isCosmetic()) return AccessoriesConfig.cosmeticArmor;
         if (!AccessoriesConfig.accessories) return false;
-        if (!isBauble()) return getWornSlot() != WornSlot.LANTERN || getAccessories().get(WornSlot.BELT) != null;
+        if (!isBauble()) return !getWornSlot().isOnBelt() || getAccessories().get(WornSlot.BELT) != null;
         String type = Baubles.getSlotType(getBauble());
         return type != null && AccessoryItems.hasBaubles(type);
     }
@@ -84,7 +84,10 @@ public class SlotAccessory extends Slot {
     public boolean canTakeStack(EntityPlayer taker) {
         ItemStack stack = getStack();
         if (stack == null) return true;
-        if (getWornSlot() == WornSlot.BELT) return getAccessories().get(WornSlot.LANTERN) == null;
+        if (getWornSlot() == WornSlot.BELT) {
+            for (WornSlot slot : WornSlot.values())
+                if (slot.isOnBelt() && getAccessories().get(slot) != null) return false;
+        }
         return !isBauble() || Baubles.canTake(this.player, stack);
     }
 

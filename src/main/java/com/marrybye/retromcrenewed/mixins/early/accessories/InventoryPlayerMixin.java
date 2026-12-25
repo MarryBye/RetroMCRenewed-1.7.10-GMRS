@@ -13,6 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.modules.accessories.Quiver;
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
 
@@ -38,6 +39,6 @@ public class InventoryPlayerMixin {
     private void accessories$collectArrows(ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
         if (!Arrows.isArrow(stack)) return;
         ItemStack quiver = Quiver.getWorn(this.player);
-        if (quiver != null && Quiver.insert(quiver, stack) && stack.stackSize <= 0) cir.setReturnValue(true);
+        if (quiver != null && HeldSlots.insertAll(quiver, stack) && stack.stackSize <= 0) cir.setReturnValue(true);
     }
 }

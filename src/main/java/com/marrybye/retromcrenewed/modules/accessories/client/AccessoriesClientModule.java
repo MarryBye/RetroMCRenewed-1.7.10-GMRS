@@ -1,12 +1,16 @@
 package com.marrybye.retromcrenewed.modules.accessories.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.common.MinecraftForge;
 
 import org.lwjgl.input.Keyboard;
 
+import com.marrybye.retromcrenewed.common.client.gui.slots.HeldSlotsPanel;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotOutline;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -35,6 +39,10 @@ public class AccessoriesClientModule extends AccessoriesModule {
         super.preInit(event);
         MbUiRegistry.register(new OptionScreen(AccessoriesConfig.FILE, UiIcons.STAR));
         ClientRegistry.registerKeyBinding(SPYGLASS);
+        SlotPanels.add(new AccessoryPanel());
+        SlotPanels.add(new HeldSlotsPanel());
+        ((IReloadableResourceManager) Minecraft.getMinecraft()
+            .getResourceManager()).registerReloadListener(manager -> SlotOutline.clear());
         MinecraftForge.EVENT_BUS.register(new WornLayers());
         MinecraftForge.EVENT_BUS.register(new ClockHud());
         FMLCommonHandler.instance()

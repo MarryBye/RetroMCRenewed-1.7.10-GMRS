@@ -42,6 +42,10 @@ public final class WornLayers {
         if (quiver != null)
             drawQuiver(model, quiver, hasCape(event.entityPlayer) ? OVER_CAPE : hasChestplate ? OVER_ARMOR : OVER_BODY);
         if (lantern != null) this.drawLantern(model, lantern, hasLeggings || hasChestplate);
+        ItemStack left = accessories.getShown(WornSlot.LEFT_BUNDLE);
+        ItemStack right = accessories.getShown(WornSlot.RIGHT_BUNDLE);
+        if (left != null) drawBundle(model, left, hasLeggings || hasChestplate, 0);
+        if (right != null) drawBundle(model, right, hasLeggings || hasChestplate, 1);
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
     }
 
@@ -60,6 +64,21 @@ public final class WornLayers {
         GL11.glFrontFace(GL11.GL_CCW);
         GL11.glRotatef(180, 0, 1, 0);
         HeldItemTransforms.renderSprite(quiver, quiver.getIconIndex());
+        GL11.glPopMatrix();
+    }
+
+    /** Both on the right side of the belt, across from the lantern: one in front, one behind. */
+    private static void drawBundle(ModelBiped model, ItemStack bundle, boolean hasArmor, int number) {
+        GL11.glPushMatrix();
+        model.bipedBody.postRender(PIXEL);
+        GL11.glTranslatef(-5.4F * PIXEL, 13 * PIXEL, (number == 0 ? -1 : 1) * (hasArmor ? 3.6F : 2.6F) * PIXEL);
+        if (number == 1) GL11.glRotatef(180, 0, 1, 0);
+        GL11.glScalef(-0.4F, -0.4F, 0.8F);
+        GL11.glFrontFace(GL11.GL_CW);
+        GL11.glScalef(-1, 1, 1);
+        GL11.glFrontFace(GL11.GL_CCW);
+        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
+        HeldItemTransforms.renderSprite(bundle, bundle.getIconIndex());
         GL11.glPopMatrix();
     }
 

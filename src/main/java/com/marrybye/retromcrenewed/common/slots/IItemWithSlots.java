@@ -1,0 +1,25 @@
+package com.marrybye.retromcrenewed.common.slots;
+
+import java.util.List;
+
+import net.minecraft.item.ItemStack;
+
+/**
+ * An item that holds others. Its slots open beside it while the mouse is over it, in every screen; see
+ * {@link HeldSlots} for what clicks do.
+ */
+public interface IItemWithSlots {
+
+    /** What is in each slot, null for an empty one. There may be more or fewer slots after a change. */
+    List<ItemStack> getContents(ItemStack holder);
+
+    void setContents(ItemStack holder, List<ItemStack> contents);
+
+    boolean accepts(ItemStack stack);
+
+    /** How many more of these the slot can take, which is empty or has the same. */
+    int getRoom(ItemStack holder, int slot, ItemStack stack);
+
+    /** What an empty slot shows, or null. */
+    ItemStack getExample();
+}

@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.modules.accessories.SlotAccessory;
-import com.marrybye.retromcrenewed.modules.accessories.client.AccessoryPanel;
 
 @Mixin(GuiContainerCreative.class)
 public abstract class GuiContainerCreativeMixin extends InventoryEffectRenderer {
@@ -26,7 +26,7 @@ public abstract class GuiContainerCreativeMixin extends InventoryEffectRenderer 
     /** The screen puts every slot that it does not know below the others. */
     @Inject(method = "setCurrentCreativeTab", at = @At("RETURN"))
     private void accessories$placeSlots(CreativeTabs tab, CallbackInfo ci) {
-        AccessoryPanel.close();
+        SlotPanels.close();
         if (tab != CreativeTabs.tabInventory) return;
         List<Slot> slots = this.mc.thePlayer.inventoryContainer.inventorySlots;
         for (int i = 0; i < slots.size(); i++) {
