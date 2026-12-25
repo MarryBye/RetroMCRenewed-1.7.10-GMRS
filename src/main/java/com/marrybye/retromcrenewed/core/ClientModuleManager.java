@@ -33,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
 import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
+import com.marrybye.retromcrenewed.modules.variants.client.VariantsClientModule;
 import com.marrybye.retromcrenewed.modules.village.client.VillageClientModule;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.WaterloggingClientModule;
 import com.marrybye.retromcrenewed.modules.weather.client.WeatherClientModule;
@@ -184,6 +185,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module accessories() {
         return new AccessoriesClientModule();
+    }
+
+    @Override
+    protected Module variants() {
+        return new VariantsClientModule();
     }
 
     @Override

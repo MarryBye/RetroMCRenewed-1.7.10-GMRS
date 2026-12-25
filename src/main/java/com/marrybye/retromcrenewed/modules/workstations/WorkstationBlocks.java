@@ -6,6 +6,8 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
+import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockBarrel;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockBell;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockBlastFurnace;
@@ -119,7 +121,17 @@ public class WorkstationBlocks {
 
         if (WorkstationsConfig.enableStonecutter) {
             stonecutter = new BlockStonecutter();
-            GameRegistry.registerBlock(stonecutter, "stonecutter");
+            GameRegistry.registerBlock(stonecutter, ItemBlockVariants.class, "stonecutter");
+            MergedBlocks.add("sawmill", stonecutter, BlockStonecutter.SAWMILL, 3);
+            GameRegistry.addRecipe(
+                new ShapedOreRecipe(
+                    new ItemStack(stonecutter, 1, BlockStonecutter.SAWMILL),
+                    " I ",
+                    "###",
+                    'I',
+                    Items.iron_ingot,
+                    '#',
+                    "plankWood"));
             GameRegistry.addRecipe(
                 new ShapedOreRecipe(
                     new ItemStack(stonecutter),

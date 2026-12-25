@@ -54,6 +54,6 @@ public abstract class ShapeBlockMixin extends Block implements IShapeBlock {
 
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
-        ShapeBlocks.list(item, getKind(), getShape(), list);
+        ShapeBlocks.list(item, tab, getKind(), getShape(), list);
     }
 }

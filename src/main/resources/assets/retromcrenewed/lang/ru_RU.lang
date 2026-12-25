@@ -1198,6 +1198,7 @@ tile.retromcrenewed.blast_furnace.name=Доменная печь
 tile.retromcrenewed.smoker.name=Коптильня
 tile.retromcrenewed.barrel.name=Бочка
 tile.retromcrenewed.stonecutter.name=Камнерез
+tile.retromcrenewed.sawmill.name=Лесопилка
 tile.retromcrenewed.cartography_table.name=Стол картографа
 tile.retromcrenewed.loom.name=Ткацкий станок
 tile.retromcrenewed.smithing_table.name=Кузнечный стол
@@ -1763,6 +1764,7 @@ container.retromcrenewed.blast_furnace=Доменная печь
 container.retromcrenewed.smoker=Коптильня
 container.retromcrenewed.barrel=Бочка
 container.retromcrenewed.stonecutter=Камнерез
+container.retromcrenewed.sawmill=Лесопилка
 container.retromcrenewed.cartography_table=Стол картографа
 container.retromcrenewed.loom=Ткацкий станок
 
@@ -2625,6 +2627,19 @@ config.retromcrenewed.nether.generateGold=Золотая руда в Незер�
 config.retromcrenewed.nether.generateGold.tooltip=Только в новых чанках.
 config.retromcrenewed.nether.generateAncientDebris=Древние обломки
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в новых чанках.
+config.retromcrenewed.variants=Камень и дерево
+config.retromcrenewed.variants.patterns=Больше узоров
+config.retromcrenewed.variants.patterns.tooltip=Кирпичи, плитка, резные и другие виды, которых нет в Minecraft 26.4, для всех камней и пород дерева. Делаются на камнерезе и лесопилке. Настройка должна совпадать с сервером. Нужен перезапуск.
+config.retromcrenewed.variants.stones=Камни других модов
+config.retromcrenewed.variants.stones.tooltip=Для них на камнерезе появляются ступени, плиты, стены и узоры. Настройка должна совпадать с сервером. Нужен перезапуск.
+config.retromcrenewed.variants.woods=Доски других модов
+config.retromcrenewed.variants.woods.tooltip=Для них на лесопилке появляются двери, заборы, таблички и всё остальное. Настройка должна совпадать с сервером. Нужен перезапуск.
+config.retromcrenewed.variants.listed=Показывать их в поиске креатива
+config.retromcrenewed.variants.listed.tooltip=Показывает и всё, что сделано из блоков других модов. Нужен перезапуск.
+config.retromcrenewed.variants.added=Дополнительные блоки
+config.retromcrenewed.variants.added.tooltip=Камни и доски, которые не распознаны: modid:block или modid:block/metadata.
+config.retromcrenewed.variants.ignored=Исключённые блоки
+config.retromcrenewed.variants.ignored.tooltip=Блоки без вариантов: modid:block, modid:block/metadata или modid:* для всего мода.
 config.retromcrenewed.depths=Глубины
 config.retromcrenewed.depths.tooltip=Глубинный сланец, породы под землёй и крупные рудные жилы
 config.retromcrenewed.depths.generateDeepslate=Слой глубинного сланца
@@ -3124,6 +3139,8 @@ tile.retromcrenewed.chiseled_tuff.name=Резной туф
 tile.retromcrenewed.chiseled_tuff_bricks.name=Резные туфовые кирпичи
 tile.retromcrenewed.polished_calcite.name=Полированный кальцит
 tile.retromcrenewed.polished_calcite_bricks.name=Полированно-кальцитовые кирпичи
+
+## undefined
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

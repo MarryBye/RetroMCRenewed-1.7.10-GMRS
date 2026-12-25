@@ -9,7 +9,7 @@ import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 import com.marrybye.retromcrenewed.modules.workstations.network.WorkstationsNetwork;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -41,7 +41,7 @@ public class WorkstationsModule extends Module {
 
     @Override
     public void init(FMLInitializationEvent event) {
-        StonecutterRecipes.init();
+        CuttingRecipes.init();
     }
 
     @Override

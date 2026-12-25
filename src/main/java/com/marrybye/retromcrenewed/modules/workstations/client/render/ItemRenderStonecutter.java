@@ -37,7 +37,7 @@ public class ItemRenderStonecutter implements IItemRenderer {
             GL11.glTranslatef(0.0F, -0.2F, 0.0F);
             GL11.glScalef(0.6F, 0.6F, 0.6F);
         }
-        StonecutterBlockRenderer.renderStonecutter(0, -0.5D, -0.5D, -0.5D);
+        StonecutterBlockRenderer.renderStonecutter(item.getItemDamage(), -0.5D, -0.5D, -0.5D);
         GL11.glPopMatrix();
     }
 }

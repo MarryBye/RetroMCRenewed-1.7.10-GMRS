@@ -43,6 +43,10 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
                 .split(" "));
     private static final BlockCubes[] BLOCKS = new BlockCubes[(NUMBERS.size() + PER_BLOCK - 1) / PER_BLOCK];
 
+    public static boolean has(String name) {
+        return NUMBERS.contains(name);
+    }
+
     /** One of the stones. */
     private static final class Cube {
 

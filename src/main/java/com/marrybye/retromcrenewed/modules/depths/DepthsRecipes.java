@@ -5,7 +5,7 @@ import net.minecraft.item.ItemStack;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -57,7 +57,7 @@ final class DepthsRecipes {
     }
 
     private static void cut(ItemStack input, String result) {
-        StonecutterRecipes.add(input, get(result));
+        CuttingRecipes.STONECUTTER.add(input, get(result));
     }
 
     private static void square(ItemStack from, String to) {

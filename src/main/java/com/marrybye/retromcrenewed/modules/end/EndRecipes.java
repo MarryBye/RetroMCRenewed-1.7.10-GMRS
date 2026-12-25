@@ -9,7 +9,7 @@ import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -21,7 +21,7 @@ final class EndRecipes {
     static void init() {
         ItemStack endStone = new ItemStack(Blocks.end_stone);
         add("end_stone_bricks", 4, "##", "##", '#', endStone);
-        StonecutterRecipes.add(endStone, get("end_stone_bricks"));
+        CuttingRecipes.STONECUTTER.add(endStone, get("end_stone_bricks"));
         BuildingParts.cut(endStone, "end_stone_brick");
 
         GameRegistry.addSmelting(EndBlocks.chorusFruit, new ItemStack(EndBlocks.poppedChorusFruit), 0.1F);
@@ -29,7 +29,7 @@ final class EndRecipes {
         add("purpur_pillar", 1, "#", "#", '#', get("purpur_slab"));
         add("purpur_stairs", 4, "#  ", "## ", "###", '#', get("purpur_block"));
         add("purpur_slab", 6, "###", '#', get("purpur_block"));
-        StonecutterRecipes.add(get("purpur_block"), get("purpur_pillar"));
+        CuttingRecipes.STONECUTTER.add(get("purpur_block"), get("purpur_pillar"));
         BuildingParts.cut(get("purpur_block"), "purpur");
         GameRegistry.addShapedRecipe(
             new ItemStack(EndBlocks.endCrystal),

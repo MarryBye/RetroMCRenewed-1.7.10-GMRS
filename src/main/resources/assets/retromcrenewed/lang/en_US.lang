@@ -1198,6 +1198,7 @@ tile.retromcrenewed.blast_furnace.name=Blast Furnace
 tile.retromcrenewed.smoker.name=Smoker
 tile.retromcrenewed.barrel.name=Barrel
 tile.retromcrenewed.stonecutter.name=Stonecutter
+tile.retromcrenewed.sawmill.name=Sawmill
 tile.retromcrenewed.cartography_table.name=Cartography Table
 tile.retromcrenewed.loom.name=Loom
 tile.retromcrenewed.smithing_table.name=Smithing Table
@@ -1763,6 +1764,7 @@ container.retromcrenewed.blast_furnace=Blast Furnace
 container.retromcrenewed.smoker=Smoker
 container.retromcrenewed.barrel=Barrel
 container.retromcrenewed.stonecutter=Stonecutter
+container.retromcrenewed.sawmill=Sawmill
 container.retromcrenewed.cartography_table=Cartography Table
 container.retromcrenewed.loom=Loom
 
@@ -2625,6 +2627,19 @@ config.retromcrenewed.nether.generateGold=Gold ore in the Nether
 config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
 config.retromcrenewed.nether.generateAncientDebris=Ancient debris
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+config.retromcrenewed.variants=Stones and woods
+config.retromcrenewed.variants.patterns=More patterns
+config.retromcrenewed.variants.patterns.tooltip=Bricks, tiles, chiseled and other forms that Minecraft 26.4 does not have, for all stones and woods. They are made in the stonecutter and the sawmill. Has to be the same on the server. Needs a restart.
+config.retromcrenewed.variants.stones=Stones of other mods
+config.retromcrenewed.variants.stones.tooltip=They get stairs, slabs, walls and patterns in the stonecutter. Has to be the same on the server. Needs a restart.
+config.retromcrenewed.variants.woods=Planks of other mods
+config.retromcrenewed.variants.woods.tooltip=They get doors, fences, signs and all other parts in the sawmill. Has to be the same on the server. Needs a restart.
+config.retromcrenewed.variants.listed=Show them in the creative search
+config.retromcrenewed.variants.listed.tooltip=Also lists what is made of the blocks of other mods. Needs a restart.
+config.retromcrenewed.variants.added=Additional blocks
+config.retromcrenewed.variants.added.tooltip=Stones and planks that were not recognised, as modid:block or modid:block/metadata.
+config.retromcrenewed.variants.ignored=Ignored blocks
+config.retromcrenewed.variants.ignored.tooltip=Blocks that get no variants, as modid:block, modid:block/metadata or modid:* for a whole mod.
 config.retromcrenewed.depths=Depths
 config.retromcrenewed.depths.tooltip=Deepslate, stones in the ground and large ore veins
 config.retromcrenewed.depths.generateDeepslate=Deepslate layer
@@ -3124,6 +3139,8 @@ tile.retromcrenewed.chiseled_tuff.name=Chiseled Tuff
 tile.retromcrenewed.chiseled_tuff_bricks.name=Chiseled Tuff Bricks
 tile.retromcrenewed.polished_calcite.name=Polished Calcite
 tile.retromcrenewed.polished_calcite_bricks.name=Polished Calcite Bricks
+
+## undefined
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

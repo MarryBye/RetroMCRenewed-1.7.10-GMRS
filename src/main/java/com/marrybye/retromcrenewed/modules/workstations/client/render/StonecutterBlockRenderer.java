@@ -5,7 +5,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.texture.TextureMap;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.IIcon;
 
 import org.lwjgl.opengl.GL11;
@@ -66,11 +65,10 @@ public class StonecutterBlockRenderer implements ISimpleBlockRenderingHandler {
 
     private static void appendStonecutterGeometry(Tessellator tessellator, int meta, double ox, double oy, double oz) {
         BlockStonecutter block = WorkstationBlocks.stonecutter;
-        IIcon fallback = Blocks.stone.getIcon(0, 0);
-        IIcon top = block != null && block.topIcon != null ? block.topIcon : fallback;
-        IIcon side = block != null && block.sideIcon != null ? block.sideIcon : fallback;
-        IIcon bottom = block != null && block.bottomIcon != null ? block.bottomIcon : fallback;
-        IIcon saw = block != null && block.sawIcon != null ? block.sawIcon : fallback;
+        IIcon top = block.getIcon(1, meta);
+        IIcon side = block.getIcon(2, meta);
+        IIcon bottom = block.getIcon(0, meta);
+        IIcon saw = block.sawIcon;
 
         // 26.4 stonecutter.json base: [0,0,0] to [16,9,16]; the cube is symmetric on all four sides.
         ModelFaceRenderer.appendBox(tessellator, 0, 0, 0, 16, 9, 16, bottom, top, side, side, side, side, ox, oy, oz);

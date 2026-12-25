@@ -7,15 +7,23 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.block.BlockStonecutter;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 public class ContainerStonecutter extends AbstractContainerStation implements ISelectableStation {
 
+    private final CuttingRecipes recipes;
     private int selectedRecipeIndex = 0;
 
     public ContainerStonecutter(InventoryPlayer playerInv, World world, int x, int y, int z) {
         super(playerInv, world, x, y, z);
+        this.recipes = isSawmill() ? CuttingRecipes.SAWMILL : CuttingRecipes.STONECUTTER;
+    }
+
+    public final boolean isSawmill() {
+        return BlockStonecutter.isSawmill(this.worldObj.getBlockMetadata(this.xCoord, this.yCoord, this.zCoord));
     }
 
     @Override
@@ -50,11 +58,11 @@ public class ContainerStonecutter extends AbstractContainerStation implements IS
 
     @Override
     public boolean acceptsInput(int slot, ItemStack stack) {
-        return StonecutterRecipes.hasRecipes(stack);
+        return this.recipes.hasRecipes(stack);
     }
 
     public List<ItemStack> getRecipes() {
-        return StonecutterRecipes.getRecipes(this.getInput(0));
+        return this.recipes.get(this.getInput(0));
     }
 
     public int getSelectedRecipeIndex() {
@@ -90,7 +98,12 @@ public class ContainerStonecutter extends AbstractContainerStation implements IS
 
     @Override
     protected void playCraftSound() {
-        this.worldObj
-            .playSoundEffect(this.xCoord + 0.5D, this.yCoord + 0.5D, this.zCoord + 0.5D, "random.click", 0.8F, 1.0F);
+        this.worldObj.playSoundEffect(
+            this.xCoord + 0.5D,
+            this.yCoord + 0.5D,
+            this.zCoord + 0.5D,
+            RetroMCRenewed.MODID + ":ui.stonecutter.take_result",
+            1.0F,
+            1.0F);
     }
 }

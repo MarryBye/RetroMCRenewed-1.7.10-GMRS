@@ -83,6 +83,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `materials` | `workstations` |
 | `nature` | `waterlogging`, `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
 | `depths` | `building`, `caves`, `ores`, `workstations` |
+| `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
 | `accessories` | `building`, `nature`, `potions` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
@@ -112,6 +113,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Task | Use |
 | --- | --- |
 | Stairs, slab, wall, fence, door, sign... of any material | `shape.ShapeMaterials`, `shape.ShapeMaterial.add`; in recipes and structures `ModernBlocks.find` |
+| Recipes of the stonecutter and the sawmill | `modules.workstations.recipe.CuttingRecipes`; shapes and patterns are there by themselves, see `modules.variants` |
 | Bricks, tiles and other patterns of a material | `shape.ShapePattern`, painted by `client.shape.ShapeTexture` |
 | Decorative full block | `block.BlockCubes` |
 | Old name of a block that shares its id now | `registry.MergedBlocks`, used by old worlds and commands |
@@ -230,6 +232,8 @@ numbers of ore patterns are saved in the configs of players, so new ones go to t
 Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses the transparency of grey and RGB files
 with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also finds
 block and item textures with several frames that lack their `.mcmeta` file.
+
+`tools/SawmillTextures.java` makes the sawmill out of the stonecutter.
 
 `tools/AccessoryTextures.java <arrow.png>` draws what 26.4 has no texture for: belt, quiver and the eye next to a slot.
 

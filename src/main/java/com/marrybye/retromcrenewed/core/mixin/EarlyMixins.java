@@ -22,7 +22,7 @@ public final class EarlyMixins {
         new MixinSet(
             "common.client",
             "EntityDiggingFXMixin GuiButtonMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
-                + "PlayerControllerMPMixin RenderGlobalMixin ShapeBlockMixin").clientOnly(),
+                + "PlayerControllerMPMixin RenderGlobalMixin ShapeBlockMixin ShapeItemMixin").clientOnly(),
         new MixinSet(
             "movement",
             "EntityLivingBaseMixin EntityMixin EntityPlayerMPMixin EntityPlayerMixin "

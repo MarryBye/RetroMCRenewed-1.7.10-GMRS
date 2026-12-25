@@ -93,6 +93,7 @@ public class ArchitectureTest {
         allow("skins");
         allow("ores");
         allow("depths", "building", "caves", "ores", "workstations");
+        allow("variants", "building", "caves", "ocean", "wetlands", "workstations");
         allow("text");
         allow("commands", "text");
         allow("cursor");

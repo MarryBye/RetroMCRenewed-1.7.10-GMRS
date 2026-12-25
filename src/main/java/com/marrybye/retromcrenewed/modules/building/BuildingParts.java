@@ -15,7 +15,7 @@ import com.marrybye.retromcrenewed.modules.building.ModernBlocks.Variant;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFence;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFenceGate;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -113,9 +113,10 @@ public final class BuildingParts {
 
     /** Lets the stonecutter make the parts of another stone, such as polished ones from the raw one. */
     public static void cut(ItemStack from, String name) {
-        StonecutterRecipes.add(from, ModernBlocks.getStack(name + "_slab", 2));
-        StonecutterRecipes.add(from, ModernBlocks.getStack(name + "_stairs", 1));
-        if (ModernBlocks.isOwn(name + "_wall")) StonecutterRecipes.add(from, ModernBlocks.getStack(name + "_wall", 1));
+        CuttingRecipes.STONECUTTER.add(from, ModernBlocks.getStack(name + "_slab", 2));
+        CuttingRecipes.STONECUTTER.add(from, ModernBlocks.getStack(name + "_stairs", 1));
+        if (ModernBlocks.isOwn(name + "_wall"))
+            CuttingRecipes.STONECUTTER.add(from, ModernBlocks.getStack(name + "_wall", 1));
     }
 
     public static void addStairs(String name, Variant full) {

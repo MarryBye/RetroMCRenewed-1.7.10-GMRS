@@ -1,11 +1,14 @@
 package com.marrybye.retromcrenewed.modules.workstations.block;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.MathHelper;
@@ -13,21 +16,25 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.IScreenBlock;
+import com.marrybye.retromcrenewed.common.item.IVariantNames;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BlockStonecutter extends Block implements IScreenBlock {
+/** The sawmill does with wood what the stonecutter of 26.4 does with stone, and shares its id. */
+public class BlockStonecutter extends Block implements IScreenBlock, IVariantNames {
+
+    public static final int SAWMILL = 4;
 
     public static int renderId = -1;
 
     @SideOnly(Side.CLIENT)
-    public IIcon topIcon;
+    private IIcon[] topIcon;
     @SideOnly(Side.CLIENT)
-    public IIcon sideIcon;
+    private IIcon[] sideIcon;
     @SideOnly(Side.CLIENT)
-    public IIcon bottomIcon;
+    private IIcon[] bottomIcon;
     @SideOnly(Side.CLIENT)
     public IIcon sawIcon;
 
@@ -45,7 +52,7 @@ public class BlockStonecutter extends Block implements IScreenBlock {
     @Override
     public void onBlockPlacedBy(World world, int x, int y, int z, EntityLivingBase player, ItemStack stack) {
         int code = MathHelper.floor_double((double) (player.rotationYaw * 4.0F / 360.0F) + 0.5D) & 3;
-        world.setBlockMetadataWithNotify(x, y, z, code, 2);
+        world.setBlockMetadataWithNotify(x, y, z, stack.getItemDamage() & SAWMILL | code, 2);
     }
 
     @Override
@@ -59,7 +66,23 @@ public class BlockStonecutter extends Block implements IScreenBlock {
 
     @Override
     public int damageDropped(int meta) {
-        return 0;
+        return meta & SAWMILL;
+    }
+
+    public static boolean isSawmill(int meta) {
+        return (meta & SAWMILL) != 0;
+    }
+
+    @Override
+    public String getVariantName(int meta) {
+        return isSawmill(meta) ? "sawmill" : "stonecutter";
+    }
+
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
+        list.add(new ItemStack(item, 1, 0));
+        list.add(new ItemStack(item, 1, SAWMILL));
     }
 
     @Override
@@ -80,21 +103,28 @@ public class BlockStonecutter extends Block implements IScreenBlock {
     @SideOnly(Side.CLIENT)
     @Override
     public IIcon getIcon(int side, int meta) {
+        int kind = isSawmill(meta) ? 1 : 0;
         if (side == 1) {
-            return this.topIcon;
+            return this.topIcon[kind];
         }
         if (side == 0) {
-            return this.bottomIcon;
+            return this.bottomIcon[kind];
         }
-        return this.sideIcon;
+        return this.sideIcon[kind];
     }
 
     @SideOnly(Side.CLIENT)
     @Override
     public void registerBlockIcons(IIconRegister register) {
-        this.topIcon = register.registerIcon("retromcrenewed:stonecutter_top");
-        this.sideIcon = register.registerIcon("retromcrenewed:stonecutter_side");
-        this.bottomIcon = register.registerIcon("retromcrenewed:stonecutter_bottom");
+        this.topIcon = new IIcon[2];
+        this.sideIcon = new IIcon[2];
+        this.bottomIcon = new IIcon[2];
+        for (int kind = 0; kind < 2; kind++) {
+            String name = "retromcrenewed:" + getVariantName(kind * SAWMILL);
+            this.topIcon[kind] = register.registerIcon(name + "_top");
+            this.sideIcon[kind] = register.registerIcon(name + "_side");
+            this.bottomIcon[kind] = register.registerIcon(name + "_bottom");
+        }
         this.sawIcon = register.registerIcon("retromcrenewed:stonecutter_saw");
     }
 }

@@ -11,7 +11,7 @@ import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -75,16 +75,16 @@ final class NetherRecipes {
         for (int from = 0; from < BLACKSTONES.length; ++from) {
             ItemStack input = get(BLACKSTONES[from]);
             for (int to = from + 1; to < BLACKSTONES.length; ++to) {
-                StonecutterRecipes.add(input, get(BLACKSTONES[to]));
+                CuttingRecipes.STONECUTTER.add(input, get(BLACKSTONES[to]));
                 BuildingParts.cut(input, BLACKSTONES[to].replace("bricks", "brick"));
             }
-            if (from < 2) StonecutterRecipes.add(input, get("chiseled_polished_blackstone"));
+            if (from < 2) CuttingRecipes.STONECUTTER.add(input, get("chiseled_polished_blackstone"));
         }
-        StonecutterRecipes.add(get("basalt"), get("polished_basalt"));
+        CuttingRecipes.STONECUTTER.add(get("basalt"), get("polished_basalt"));
         ItemStack brick = new ItemStack(Blocks.nether_brick);
-        StonecutterRecipes.add(brick, get("chiseled_nether_bricks"));
-        StonecutterRecipes.add(brick, get("nether_brick_wall"));
-        StonecutterRecipes.add(new ItemStack(Blocks.quartz_block, 1, 0), get("quartz_bricks"));
+        CuttingRecipes.STONECUTTER.add(brick, get("chiseled_nether_bricks"));
+        CuttingRecipes.STONECUTTER.add(brick, get("nether_brick_wall"));
+        CuttingRecipes.STONECUTTER.add(new ItemStack(Blocks.quartz_block, 1, 0), get("quartz_bricks"));
         BuildingParts.cut(get("smooth_quartz"), "smooth_quartz");
     }
 

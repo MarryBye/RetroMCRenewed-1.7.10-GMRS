@@ -32,9 +32,9 @@ public class GuiLoom extends GuiContainer {
     private static final ResourceLocation TEXTURE = new ResourceLocation(
         "retromcrenewed",
         "textures/gui/container/loom.png");
-    private static final ResourceLocation ERROR = UiPatternGrid.sprite("error");
-    private static final ResourceLocation[] EMPTY_SLOTS = { UiPatternGrid.sprite("slot_banner"),
-        UiPatternGrid.sprite("slot_dye"), UiPatternGrid.sprite("slot_pattern") };
+    private static final ResourceLocation ERROR = UiSelectionGrid.sprite("loom", "error");
+    private static final ResourceLocation[] EMPTY_SLOTS = { UiSelectionGrid.sprite("loom", "slot_banner"),
+        UiSelectionGrid.sprite("loom", "slot_dye"), UiSelectionGrid.sprite("loom", "slot_pattern") };
     private static final int VANILLA_TEXT_COLOR = 0xFF404040;
 
     private final ContainerLoom loom;
@@ -75,7 +75,10 @@ public class GuiLoom extends GuiContainer {
 
     @Override
     public void drawScreen(int mouseX, int mouseY, float partialTicks) {
-        this.grid.setPatterns(this.loom.getAvailablePatterns(), this.loom.getSelectedPattern());
+        this.grid.setEntries(
+            this.loom.getAvailablePatterns(),
+            this.loom.getAvailablePatterns()
+                .indexOf(this.loom.getSelectedPattern()));
         super.drawScreen(mouseX, mouseY, partialTicks);
         BannerPattern hovered = this.grid.getHovered(mouseX, mouseY);
         ItemStack dye = this.loom.getInput(ContainerLoom.DYE_SLOT);
@@ -109,7 +112,7 @@ public class GuiLoom extends GuiContainer {
         this.drawTexturedModalRect(this.guiLeft, this.guiTop, 0, 0, this.xSize, this.ySize);
         for (int slot = 0; slot < EMPTY_SLOTS.length; ++slot) {
             if (this.loom.getInput(slot) == null) {
-                UiPatternGrid.drawSprite(
+                UiSelectionGrid.drawSprite(
                     this.mc,
                     EMPTY_SLOTS[slot],
                     this.guiLeft + this.loom.getInputX(slot),
@@ -120,7 +123,7 @@ public class GuiLoom extends GuiContainer {
         }
         this.grid.render(mouseX, mouseY);
         if (this.loom.isBannerFull()) {
-            UiPatternGrid.drawSprite(
+            UiSelectionGrid.drawSprite(
                 this.mc,
                 ERROR,
                 this.guiLeft + this.loom.getResultX() - 5,

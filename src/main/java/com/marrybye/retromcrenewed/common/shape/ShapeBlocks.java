@@ -141,11 +141,16 @@ public final class ShapeBlocks {
         return true;
     }
 
-    /** Every item with this shape, for the creative tabs. */
-    public static void list(Item item, ShapeKind kind, Shape shape, List<ItemStack> list) {
+    /**
+     * Every item with this shape. The creative tabs show only the full blocks of patterns, the search, which has no
+     * tab,
+     * shows everything.
+     */
+    public static void list(Item item, CreativeTabs tab, ShapeKind kind, Shape shape, List<ItemStack> list) {
         for (ShapeMaterial material : ShapeMaterials.getAll()) {
             if (kind != null && material.kind != kind || material.isForeign() && !showForeign) continue;
             if (material.has(shape)) list.add(new ItemStack(item, 1, material.getNumber()));
+            if (tab != null && shape != Shape.CUBE) continue;
             for (ShapeMaterial patterned : material.getPatterns()) {
                 if (patterned.has(shape)) list.add(new ItemStack(item, 1, patterned.getNumber()));
             }

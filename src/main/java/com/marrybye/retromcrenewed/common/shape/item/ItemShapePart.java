@@ -45,6 +45,6 @@ public abstract class ItemShapePart extends Item {
     @Override
     @SideOnly(Side.CLIENT)
     public void getSubItems(Item item, CreativeTabs tab, List<ItemStack> list) {
-        ShapeBlocks.list(item, null, this.shape, list);
+        ShapeBlocks.list(item, tab, null, this.shape, list);
     }
 }

@@ -8,7 +8,7 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.StonecutterRecipes;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -68,14 +68,14 @@ final class CopperRecipes {
             Items.blaze_rod,
             'R',
             "dustRedstone");
-        StonecutterRecipes.add(full, CopperBlocks.cut.getStack(state, 4));
-        StonecutterRecipes.add(full, CopperBlocks.stairs.getStack(state, 4));
-        StonecutterRecipes.add(full, CopperBlocks.slab.getStack(state, 8));
-        StonecutterRecipes.add(full, CopperBlocks.chiseled.getStack(state, 4));
-        StonecutterRecipes.add(full, CopperBlocks.grate.getStack(state, 4));
-        StonecutterRecipes.add(cut, CopperBlocks.stairs.getStack(state, 1));
-        StonecutterRecipes.add(cut, CopperBlocks.slab.getStack(state, 2));
-        StonecutterRecipes.add(cut, CopperBlocks.chiseled.getStack(state, 1));
+        CuttingRecipes.STONECUTTER.add(full, CopperBlocks.cut.getStack(state, 4));
+        CuttingRecipes.STONECUTTER.add(full, CopperBlocks.stairs.getStack(state, 4));
+        CuttingRecipes.STONECUTTER.add(full, CopperBlocks.slab.getStack(state, 8));
+        CuttingRecipes.STONECUTTER.add(full, CopperBlocks.chiseled.getStack(state, 4));
+        CuttingRecipes.STONECUTTER.add(full, CopperBlocks.grate.getStack(state, 4));
+        CuttingRecipes.STONECUTTER.add(cut, CopperBlocks.stairs.getStack(state, 1));
+        CuttingRecipes.STONECUTTER.add(cut, CopperBlocks.slab.getStack(state, 2));
+        CuttingRecipes.STONECUTTER.add(cut, CopperBlocks.chiseled.getStack(state, 1));
     }
 
     private static void shaped(ItemStack result, Object... recipe) {

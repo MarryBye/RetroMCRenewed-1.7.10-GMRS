@@ -10417,5 +10417,26 @@
         "pitch": 1.2
       }
     ]
+  },
+  "ui.stonecutter.take_result": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:ui/stonecutter/cut1",
+      {
+        "name": "retromcrenewed:ui/stonecutter/cut1",
+        "pitch": 0.92
+      },
+      "retromcrenewed:ui/stonecutter/cut2",
+      {
+        "name": "retromcrenewed:ui/stonecutter/cut2",
+        "pitch": 0.92
+      }
+    ]
+  },
+  "ui.stonecutter.select_recipe": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:random/click"
+    ]
   }
 }
