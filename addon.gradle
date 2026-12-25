@@ -1,8 +1,9 @@
-// Release artifact naming: RetroMCRenewed-<version>-1.7.10[-classifier].jar
+// Release artifact naming: RetroMCRenewed-<version>-1.7.10-GMRS[-dev, -source, -api or -migrator].jar
 tasks.withType(org.gradle.jvm.tasks.Jar).configureEach {
     if (name in ["jar", "devJar", "sourcesJar", "apiJar"]) {
         archiveBaseName.set("RetroMCRenewed")
-        archiveVersion.set("${project.version}-1.7.10")
+        archiveVersion.set("${project.version}-1.7.10-GMRS")
+        if (name == "sourcesJar") archiveClassifier.set("source")
     }
 }
 
@@ -19,7 +20,7 @@ def migratorJar = tasks.register("migratorJar", Jar) {
     group = "build"
     description = "Builds the program that converts old worlds."
     archiveBaseName.set("RetroMCRenewed")
-    archiveVersion.set("${project.version}-1.7.10")
+    archiveVersion.set("${project.version}-1.7.10-GMRS")
     archiveClassifier.set("migrator")
     from(sourceSets.migrator.output)
     manifest {

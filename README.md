@@ -69,9 +69,9 @@ Everything can be set up in the game under *Mods → RetroMC Renewed → Config*
 
 ## Coming from the separate mods
 
-1. **Convert the world**: start `RetroMCRenewed-<version>-1.7.10-migrator.jar` with a double click and drop the folder of the
+1. **Convert the world**: start `RetroMCRenewed-<version>-1.7.10-GMRS-migrator.jar` with a double click and drop the folder of the
    world or a zip file into the window. The original stays as it is, the converted world is put next to it. From a
-   console: `java -jar RetroMCRenewed-<version>-1.7.10-migrator.jar <world>`. It needs neither the game nor the mod and also
+   console: `java -jar RetroMCRenewed-<version>-1.7.10-GMRS-migrator.jar <world>`. It needs neither the game nor the mod and also
    takes worlds from older versions of this mod.
 2. Remove the nine old mods and add this one.
 3. The files in `config/retromcrenewed/` start with the values of the old mods.
@@ -95,7 +95,7 @@ Install JDK 25 or let Gradle download it.
 ./gradlew build
 ```
 
-The playable jar is `build/libs/RetroMCRenewed-<version>-1.7.10.jar`; `-migrator` is the program for old worlds, the jars that end in `-dev` and `-sources` are for
+The playable jar is `build/libs/RetroMCRenewed-<version>-1.7.10-GMRS.jar`; `-migrator` is the program for old worlds, the jars that end in `-dev`, `-source` and `-api` are for
 developers. `./gradlew runClient` starts the game. [AGENTS.md](AGENTS.md) explains how the code is organised.
 
 ## Licence and credits
