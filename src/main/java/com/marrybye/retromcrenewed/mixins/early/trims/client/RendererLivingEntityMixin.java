@@ -8,9 +8,8 @@ import net.minecraft.entity.EntityLivingBase;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Constant;
-import org.spongepowered.asm.mixin.injection.ModifyConstant;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.modules.trims.client.TrimRenderer;
@@ -45,9 +44,9 @@ public abstract class RendererLivingEntityMixin {
     }
 
     /** After the armour and its dyed parts, before the glint of enchantments. */
-    @ModifyConstant(
+    @ModifyExpressionValue(
         method = "doRender(Lnet/minecraft/entity/EntityLivingBase;DDDFF)V",
-        constant = @Constant(intValue = 15, ordinal = 0))
+        at = @At(value = "CONSTANT", args = "intValue=15", ordinal = 0))
     private int trims$draw(int glint) {
         if (this.trims$model != null) TrimRenderer.draw(this.trims$model);
         this.trims$model = null;

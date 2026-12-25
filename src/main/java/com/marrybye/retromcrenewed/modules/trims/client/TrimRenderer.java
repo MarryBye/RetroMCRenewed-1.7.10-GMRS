@@ -11,6 +11,8 @@ import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.modules.trims.ArmorTrim;
 
+import cpw.mods.fml.common.Loader;
+
 /**
  * Draws trims over worn armour. Every renderer asks for the texture of a piece just before it is drawn, so this also
  * works for those of other mods, and for armour that only looks like something else.
@@ -19,8 +21,12 @@ public final class TrimRenderer {
 
     private static final int LEGGINGS = 2;
 
+    /** Angelica draws enchanted armour later than the game does, which would cover the trim. */
+    private static final boolean DRAWN_LATER = Loader.isModLoaded("angelica");
+
     /** The trim of the piece that is about to be drawn, or null. */
     private static ResourceLocation next;
+    private static boolean enchanted;
 
     private TrimRenderer() {}
 
@@ -32,6 +38,7 @@ public final class TrimRenderer {
         ItemArmor armor = (ItemArmor) stack.getItem();
         // The patterns only fit the armour of the game.
         if (armor.getArmorModel(living, stack, slot) != null) return;
+        enchanted = stack.isItemEnchanted();
         next = TrimTextures.get(trim, slot == LEGGINGS, trim.material.isDarkerOn(armor.getArmorMaterial()));
     }
 
@@ -49,6 +56,15 @@ public final class TrimRenderer {
             .getTextureManager()
             .bindTexture(texture);
         GL11.glColor4f(1, 1, 1, 1);
+        boolean raised = DRAWN_LATER && enchanted;
+        if (raised) {
+            GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
+            GL11.glPolygonOffset(-1, -10);
+        }
         model.run();
+        if (raised) {
+            GL11.glPolygonOffset(0, 0);
+            GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);
+        }
     }
 }
