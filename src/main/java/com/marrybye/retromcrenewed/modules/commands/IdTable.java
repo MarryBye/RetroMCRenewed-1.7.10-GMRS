@@ -24,6 +24,13 @@ public final class IdTable<T> {
         for (String name : oldNames) this.names.putIfAbsent(name.toLowerCase(Locale.ROOT), value);
     }
 
+    /** Understood as written and, for mods, with a colon. */
+    public void addOldName(String name, T value) {
+        String id = name.toLowerCase(Locale.ROOT);
+        this.names.putIfAbsent(id, value);
+        this.names.putIfAbsent(id.replaceFirst("\\.", ":"), value);
+    }
+
     public T get(String id) {
         String name = id.toLowerCase(Locale.ROOT);
         T value = this.names.get(name);

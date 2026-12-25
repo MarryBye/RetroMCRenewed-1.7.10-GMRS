@@ -52,10 +52,17 @@ public final class GameIds {
     public static IdTable<Class<?>> entities() {
         if (entities == null) {
             entities = new IdTable<>();
+            Map<String, Class<?>> oldNames = new TreeMap<>();
             for (Object entry : new TreeMap<>(EntityList.stringToClassMapping).entrySet()) {
                 String name = (String) ((Map.Entry<?, ?>) entry).getKey();
                 Class<?> type = (Class<?>) ((Map.Entry<?, ?>) entry).getValue();
-                if (Modifier.isAbstract(type.getModifiers()) || entities.id(type) != null) continue;
+                if (Modifier.isAbstract(type.getModifiers())) continue;
+                // Names of old worlds lead to the same class; they are understood, but not suggested.
+                Object ownName = EntityList.classToStringMapping.get(type);
+                if (ownName != null && !ownName.equals(name)) {
+                    oldNames.put(name, type);
+                    continue;
+                }
                 String id = find(ENTITIES, name);
                 // Mods register "modid.Name".
                 int dot = name.indexOf('.');
@@ -63,6 +70,7 @@ public final class GameIds {
                 if (id == null) id = "minecraft:" + IdTable.snakeCase(name);
                 entities.add(id, type, name);
             }
+            oldNames.forEach(entities::addOldName);
             entities.add("minecraft:lightning_bolt", EntityLightningBolt.class, "LightningBolt");
         }
         return entities;
