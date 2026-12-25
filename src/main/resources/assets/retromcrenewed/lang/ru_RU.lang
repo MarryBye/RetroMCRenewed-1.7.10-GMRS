@@ -2499,6 +2499,20 @@ jukebox_song.retromcrenewed.bounce=fingerspit — Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions — Flurry
 
 ## Nether
+entity.retromcrenewed.piglin.name=Пиглин
+item.retromcrenewed.spawn_egg.piglin.name=Яйцо призыва пиглина
+entity.retromcrenewed.piglin_brute.name=Брутальный пиглин
+item.retromcrenewed.spawn_egg.piglin_brute.name=Яйцо призыва брутального пиглина
+entity.retromcrenewed.hoglin.name=Хоглин
+item.retromcrenewed.spawn_egg.hoglin.name=Яйцо призыва хоглина
+entity.retromcrenewed.zoglin.name=Зоглин
+item.retromcrenewed.spawn_egg.zoglin.name=Яйцо призыва зоглина
+entity.retromcrenewed.strider.name=Лавомерка
+item.retromcrenewed.spawn_egg.strider.name=Яйцо призыва лавомерки
+item.retromcrenewed.warped_fungus_on_a_stick.name=Удочка с искажённым грибом
+enchantment.retromcrenewed.soul_speed=Скорость души
+config.retromcrenewed.nether.soulSpeedId=Id чар «Скорость души»
+config.retromcrenewed.nether.soulSpeedId.tooltip=-1 — взять свободный. Нужен перезапуск.
 config.retromcrenewed.nether.modernBiomes=Биомы из 1.16
 config.retromcrenewed.nether.modernBiomes.tooltip=Багровый и искажённый лес, долина песка душ и базальтовые дельты в новых чанках Незера. После изменения загрузите мир заново.
 config.retromcrenewed.nether.soulSandValleyId=Id биома: долина песка душ

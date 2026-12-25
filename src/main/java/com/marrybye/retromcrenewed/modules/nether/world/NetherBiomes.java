@@ -15,6 +15,10 @@ import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.common.world.BiomeIds;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherConfig;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityHoglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
+
+import cpw.mods.fml.common.registry.EntityRegistry;
 
 /** The biomes of the Nether since 1.16. The nether wastes are the biome Hell of 1.7.10. */
 public final class NetherBiomes {
@@ -57,6 +61,9 @@ public final class NetherBiomes {
     }
 
     public static void init() {
+        // The nether wastes, also without the other biomes.
+        EntityRegistry.addSpawn(EntityPiglin.class, 15, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
+        EntityRegistry.addSpawn(EntityEnderman.class, 1, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
         int[] ids = BiomeIds.allocate(
             LOG,
             NetherConfig.soulSandValleyId,
@@ -77,7 +84,9 @@ public final class NetherBiomes {
             .monster(EntityGhast.class, 50, 4, 4)
             .monster(EntityEnderman.class, 1, 4, 4);
         crimsonForest = new Biome(ids[1], "Crimson Forest", 0xDD0808, NetherBlocks.crimsonNylium)
-            .monster(EntityPigZombie.class, 1, 2, 4);
+            .monster(EntityPigZombie.class, 1, 2, 4)
+            .monster(EntityHoglin.class, 9, 3, 4)
+            .monster(EntityPiglin.class, 5, 3, 4);
         warpedForest = new Biome(ids[2], "Warped Forest", 0x49907B, NetherBlocks.warpedNylium)
             .monster(EntityEnderman.class, 1, 4, 4);
         basaltDeltas = new Biome(ids[3], "Basalt Deltas", 0x403636, NetherBlocks.basalt)

@@ -13,7 +13,7 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
- * Spawns mobs around the players of the overworld that the spawner of 1.7.10 cannot place, such as mobs in water. Has
+ * Spawns mobs around the players of one dimension that the spawner of 1.7.10 cannot place, such as mobs in water. Has
  * to
  * be registered on the FML bus.
  */
@@ -25,13 +25,17 @@ public abstract class PlayerAreaSpawner {
     /** @param phase the tick of the current cycle, from 0 to {@link #CYCLE_TICKS} */
     protected abstract void spawn(World world, List<EntityPlayer> players, int phase);
 
+    protected int getDimension() {
+        return 0;
+    }
+
     @SuppressWarnings("unchecked")
     @SubscribeEvent
     public final void onWorldTick(TickEvent.WorldTickEvent event) {
         World world = event.world;
         if (event.phase != TickEvent.Phase.END || world == null
             || world.isRemote
-            || world.provider.dimensionId != 0
+            || world.provider.dimensionId != this.getDimension()
             || world.playerEntities.isEmpty()
             || !world.getGameRules()
                 .getGameRuleBooleanValue("doMobSpawning"))

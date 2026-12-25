@@ -461,6 +461,10 @@ public class ModernTextures {
             write(assets, "items/" + name, read("item/" + name));
         }
         for (String mob : new String[] { "armorstand/armorstand", "projectiles/arrow_tipped", "projectiles/arrow_spectral",
+            "piglin/piglin", "piglin/piglin_baby", "piglin/piglin_brute", "piglin/zombified_piglin",
+            "piglin/zombified_piglin_baby", "hoglin/hoglin", "hoglin/hoglin_baby", "hoglin/zoglin",
+            "hoglin/zoglin_baby", "strider/strider", "strider/strider_baby", "strider/strider_cold",
+            "strider/strider_cold_baby",
             "boat/oak", "boat/spruce", "boat/birch", "boat/jungle", "boat/acacia", "boat/dark_oak", "boat/mangrove",
             "chest_boat/oak", "chest_boat/spruce", "chest_boat/birch", "chest_boat/jungle", "chest_boat/acacia",
             "chest_boat/dark_oak", "chest_boat/mangrove" }) {
@@ -494,7 +498,7 @@ public class ModernTextures {
         }
         write(assets, "items/twisting_vines", read("block/twisting_vines_plant"));
         for (String item : ("nether_sprouts iron_chain soul_lantern soul_campfire crimson_door warped_door "
-            + "crimson_sign warped_sign").split(" ")) {
+            + "crimson_sign warped_sign warped_fungus_on_a_stick").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }
         for (int i = 0; i < 32; ++i) {
@@ -508,6 +512,7 @@ public class ModernTextures {
             + "generic_3 generic_4 generic_5 generic_6 generic_7").split(" ")) {
             write(assets, "blocks/particle/" + particle, read("particle/" + particle));
         }
+        write(assets, "entity/strider/strider_saddle", read("entity/equipment/strider_saddle/saddle"));
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {
             write(assets, "mob_effect/" + effect, read("mob_effect/" + effect));
         }

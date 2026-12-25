@@ -2,7 +2,6 @@ package com.marrybye.retromcrenewed.modules.village.entity;
 
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
-import net.minecraft.entity.IRangedAttackMob;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.ai.EntityAIWander;
 import net.minecraft.entity.ai.EntityAIWatchClosest;
@@ -18,13 +17,14 @@ import net.minecraft.world.World;
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAICrossbowAttack;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAIHoldGround;
+import com.marrybye.retromcrenewed.modules.village.ai.ICrossbowMob;
 import com.marrybye.retromcrenewed.modules.village.item.CrossbowEnchantments;
 import com.marrybye.retromcrenewed.modules.village.item.CrossbowShooting;
 import com.marrybye.retromcrenewed.modules.village.item.VillageItems;
 import com.marrybye.retromcrenewed.modules.village.raid.Raid;
 
 /** Crossbow illager, port of 26.4 Pillager. */
-public class EntityPillager extends EntityIllager implements IRangedAttackMob {
+public class EntityPillager extends EntityIllager implements ICrossbowMob {
 
     /** 26.4 CrossbowItem.MOB_ARROW_POWER. */
     private static final float ARROW_POWER = 1.6F;

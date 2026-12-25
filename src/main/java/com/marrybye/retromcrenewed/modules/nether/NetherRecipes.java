@@ -59,6 +59,14 @@ final class NetherRecipes {
             add("soul_torch", 4, "X", "#", "S", 'X', coal, '#', "stickWood", 'S', soul);
             add("soul_campfire", 1, " S ", "S#S", "LLL", 'S', "stickWood", '#', soul, 'L', "logWood");
         }
+        GameRegistry.addShapedRecipe(
+            new ItemStack(NetherBlocks.warpedFungusOnAStick),
+            "R ",
+            " F",
+            'R',
+            Items.fishing_rod,
+            'F',
+            get("warped_fungus"));
         addTools();
         addStonecutting();
         addCompost();

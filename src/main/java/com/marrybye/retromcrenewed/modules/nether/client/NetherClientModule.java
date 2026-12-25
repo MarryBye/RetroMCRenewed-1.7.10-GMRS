@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.modules.nether.client;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.monster.EntityPigZombie;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
@@ -13,7 +14,16 @@ import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.nether.NetherConfig;
 import com.marrybye.retromcrenewed.modules.nether.NetherModule;
+import com.marrybye.retromcrenewed.modules.nether.client.render.RenderHoglin;
+import com.marrybye.retromcrenewed.modules.nether.client.render.RenderPiglin;
+import com.marrybye.retromcrenewed.modules.nether.client.render.RenderStrider;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityHoglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglinBrute;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityStrider;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityZoglin;
 
+import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
@@ -27,6 +37,12 @@ public class NetherClientModule extends NetherModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MbUiRegistry.register(new OptionScreen(NetherConfig.FILE, UiIcons.TERRAIN));
+        RenderingRegistry.registerEntityRenderingHandler(EntityPiglin.class, new RenderPiglin());
+        RenderingRegistry.registerEntityRenderingHandler(EntityPiglinBrute.class, new RenderPiglin());
+        RenderingRegistry.registerEntityRenderingHandler(EntityPigZombie.class, new RenderPiglin());
+        RenderingRegistry.registerEntityRenderingHandler(EntityHoglin.class, new RenderHoglin("hoglin"));
+        RenderingRegistry.registerEntityRenderingHandler(EntityZoglin.class, new RenderHoglin("zoglin"));
+        RenderingRegistry.registerEntityRenderingHandler(EntityStrider.class, new RenderStrider());
         NetherAtmosphere atmosphere = new NetherAtmosphere();
         MinecraftForge.EVENT_BUS.register(atmosphere);
         FMLCommonHandler.instance()

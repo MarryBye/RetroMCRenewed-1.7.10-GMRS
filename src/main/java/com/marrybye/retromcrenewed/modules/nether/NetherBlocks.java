@@ -33,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.nether.block.BlockPolishedPlate;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockRespawnAnchor;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulFire;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulTorch;
+import com.marrybye.retromcrenewed.modules.nether.item.ItemFungusOnAStick;
 import com.marrybye.retromcrenewed.modules.nether.item.ItemLodestoneCompass;
 import com.marrybye.retromcrenewed.modules.nether.world.HugeFungus;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
@@ -76,6 +77,7 @@ public final class NetherBlocks {
     public static Block lodestone;
     public static Block ironChain;
     public static Item lodestoneCompass;
+    public static Item warpedFungusOnAStick;
 
     private NetherBlocks() {}
 
@@ -107,6 +109,8 @@ public final class NetherBlocks {
         lodestone = add(new BlockLodestone());
         lodestoneCompass = new ItemLodestoneCompass();
         GameRegistry.registerItem(lodestoneCompass, "lodestone_compass");
+        warpedFungusOnAStick = new ItemFungusOnAStick();
+        GameRegistry.registerItem(warpedFungusOnAStick, "warped_fungus_on_a_stick");
     }
 
     private static void addStones() {

@@ -1,9 +1,9 @@
 package com.marrybye.retromcrenewed.modules.village.ai;
 
+import net.minecraft.entity.EntityCreature;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.ai.EntityAIBase;
 
-import com.marrybye.retromcrenewed.modules.village.entity.EntityPillager;
 import com.marrybye.retromcrenewed.modules.village.item.CrossbowShooting;
 import com.marrybye.retromcrenewed.modules.village.item.VillageItems;
 
@@ -17,7 +17,8 @@ public class EntityAICrossbowAttack extends EntityAIBase {
         READY
     }
 
-    private final EntityPillager mob;
+    private final EntityCreature mob;
+    private final ICrossbowMob shooter;
     private final double speed;
     private final float radiusSq;
     private State state = State.UNCHARGED;
@@ -26,8 +27,9 @@ public class EntityAICrossbowAttack extends EntityAIBase {
     private int pathDelay;
     private int drawTicks;
 
-    public EntityAICrossbowAttack(EntityPillager mob, double speed, float radius) {
+    public <T extends EntityCreature & ICrossbowMob> EntityAICrossbowAttack(T mob, double speed, float radius) {
         this.mob = mob;
+        this.shooter = mob;
         this.speed = speed;
         this.radiusSq = radius * radius;
         this.setMutexBits(3);
@@ -45,15 +47,15 @@ public class EntityAICrossbowAttack extends EntityAIBase {
 
     @Override
     public void startExecuting() {
-        this.mob.setAggressive(true);
+        this.shooter.setAggressive(true);
         this.state = CrossbowShooting.isCharged(this.mob.getHeldItem()) ? State.READY : State.UNCHARGED;
     }
 
     @Override
     public void resetTask() {
-        this.mob.setAggressive(false);
+        this.shooter.setAggressive(false);
         this.mob.setAttackTarget(null);
-        this.mob.setChargingCrossbow(false);
+        this.shooter.setChargingCrossbow(false);
         this.seeTime = 0;
         this.attackDelay = 0;
         this.state = State.UNCHARGED;
@@ -94,7 +96,7 @@ public class EntityAICrossbowAttack extends EntityAIBase {
                 if (!mustMove) {
                     this.state = State.CHARGING;
                     this.drawTicks = 0;
-                    this.mob.setChargingCrossbow(true);
+                    this.shooter.setChargingCrossbow(true);
                 }
                 break;
             case CHARGING:
@@ -106,7 +108,7 @@ public class EntityAICrossbowAttack extends EntityAIBase {
                     this.state = State.CHARGED;
                     this.attackDelay = 20 + this.mob.getRNG()
                         .nextInt(20);
-                    this.mob.setChargingCrossbow(false);
+                    this.shooter.setChargingCrossbow(false);
                 }
                 break;
             case CHARGED:
@@ -117,7 +119,7 @@ public class EntityAICrossbowAttack extends EntityAIBase {
                 break;
             default:
                 if (canSee) {
-                    this.mob.attackEntityWithRangedAttack(target, 1.0F);
+                    this.shooter.attackEntityWithRangedAttack(target, 1.0F);
                     this.state = State.UNCHARGED;
                 }
                 break;

@@ -51,9 +51,9 @@ public class ModuleManager {
         add(workstations());
         add(materials());
         add(building());
-        add(nether());
         add(combat());
         add(village());
+        add(nether());
         add(foliage());
         add(weather());
         add(skins());

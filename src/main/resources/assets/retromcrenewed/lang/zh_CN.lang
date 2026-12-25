@@ -216,6 +216,20 @@ jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
 
 ## Nether
+entity.retromcrenewed.piglin.name=猪灵
+item.retromcrenewed.spawn_egg.piglin.name=猪灵刷怪蛋
+entity.retromcrenewed.piglin_brute.name=猪灵蛮兵
+item.retromcrenewed.spawn_egg.piglin_brute.name=猪灵蛮兵刷怪蛋
+entity.retromcrenewed.hoglin.name=疣猪兽
+item.retromcrenewed.spawn_egg.hoglin.name=疣猪兽刷怪蛋
+entity.retromcrenewed.zoglin.name=僵尸疣猪兽
+item.retromcrenewed.spawn_egg.zoglin.name=僵尸疣猪兽刷怪蛋
+entity.retromcrenewed.strider.name=炽足兽
+item.retromcrenewed.spawn_egg.strider.name=炽足兽刷怪蛋
+item.retromcrenewed.warped_fungus_on_a_stick.name=诡异菌钓竿
+enchantment.retromcrenewed.soul_speed=灵魂疾行
+config.retromcrenewed.nether.soulSpeedId=附魔 id：灵魂疾行
+config.retromcrenewed.nether.soulSpeedId.tooltip=-1 表示使用空闲的 id。需要重启。
 config.retromcrenewed.nether.modernBiomes=1.16 的生物群系
 config.retromcrenewed.nether.modernBiomes.tooltip=在下界的新区块中生成绯红森林、诡异森林、灵魂沙峡谷和玄武岩三角洲。更改后请重新载入世界。
 config.retromcrenewed.nether.soulSandValleyId=生物群系 id：灵魂沙峡谷

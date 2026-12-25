@@ -68,9 +68,9 @@ public class ArchitectureTest {
         allow("workstations", "banners", "armorstand");
         allow("materials", "workstations");
         allow("building", "ocean", "workstations");
-        allow("nether", "ocean", "materials", "workstations", "building");
         allow("combat", "banners");
         allow("village", "ocean", "banners", "workstations", "building", "combat", "potions");
+        allow("nether", "ocean", "potions", "materials", "workstations", "building", "village");
         allow("foliage");
         allow("weather", "waterlogging");
         allow("offhand");

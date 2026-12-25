@@ -4,10 +4,18 @@ import net.minecraft.entity.Entity;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityHoglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglinBrute;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityStrider;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityZoglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.StriderSpawner;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherFeatures;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -31,9 +39,20 @@ public class NetherModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         NetherConfig.FILE.load(event.getModConfigurationDirectory());
         NetherBlocks.init();
+        SoulSpeed.init();
+        ModEntityRegistry.registerMob(EntityPiglin.class, "piglin");
+        ModEntityRegistry.registerMob(EntityPiglinBrute.class, "piglin_brute");
+        ModEntityRegistry.registerMob(EntityHoglin.class, "hoglin");
+        ModEntityRegistry.registerMob(EntityZoglin.class, "zoglin");
+        ModEntityRegistry.registerMob(EntityStrider.class, "strider");
         NetherBiomes.init();
         VanillaSounds.init();
         MinecraftForge.EVENT_BUS.register(new AnchorRespawn());
+        MinecraftForge.EVENT_BUS.register(new PiglinAnger());
+        MinecraftForge.EVENT_BUS.register(new SoulSpeed());
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new StriderSpawner());
         MinecraftForge.EVENT_BUS.register(new NetherrackBonemeal());
     }
 

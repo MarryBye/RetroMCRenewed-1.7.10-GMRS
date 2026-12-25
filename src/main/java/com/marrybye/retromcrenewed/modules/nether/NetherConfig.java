@@ -20,6 +20,9 @@ public final class NetherConfig {
         comment = "The biomes of 1.16 in new chunks of the Nether: crimson and warped forest, soul sand valley, basalt deltas. Worlds have to be loaded again after a change.")
     public static boolean modernBiomes = true;
 
+    @Option(category = "ids", comment = "Id of the enchantment Soul Speed. -1 takes a free one.", min = -1, max = 255)
+    public static int soulSpeedId = -1;
+
     @Option(category = "ids", comment = "Biome id of the Soul Sand Valley. -1 takes a free one.", min = -1, max = 254)
     public static int soulSandValleyId = -1;
 
