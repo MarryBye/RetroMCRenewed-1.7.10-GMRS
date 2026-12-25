@@ -2498,6 +2498,15 @@ jukebox_song.retromcrenewed.lava_chicken=Hyper Potions — Lava Chicken
 jukebox_song.retromcrenewed.bounce=fingerspit — Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions — Flurry
 
+## Nether
+config.retromcrenewed.nether.generateGold=Золотая руда в Незере
+config.retromcrenewed.nether.generateGold.tooltip=Только в новых чанках.
+config.retromcrenewed.nether.generateAncientDebris=Древние обломки
+config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в новых чанках.
+tile.retromcrenewed.nether_gold_ore.name=Незерская золотая руда
+tile.retromcrenewed.ancient_debris.name=Древние обломки
+tile.retromcrenewed.netherite_block.name=Незеритовый блок
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»
 retromcrenewed.argument.block.id.invalid=Неизвестный тип блока «%s»

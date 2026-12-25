@@ -215,6 +215,15 @@ jukebox_song.retromcrenewed.lava_chicken=Hyper Potions - Lava Chicken
 jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
 
+## Nether
+config.retromcrenewed.nether.generateGold=下界金矿石
+config.retromcrenewed.nether.generateGold.tooltip=仅在新区块中生成。
+config.retromcrenewed.nether.generateAncientDebris=远古残骸
+config.retromcrenewed.nether.generateAncientDebris.tooltip=仅在新区块中生成。
+tile.retromcrenewed.nether_gold_ore.name=下界金矿石
+tile.retromcrenewed.ancient_debris.name=远古残骸
+tile.retromcrenewed.netherite_block.name=下界合金块
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”
 retromcrenewed.argument.block.id.invalid=未知的方块类型“%s”

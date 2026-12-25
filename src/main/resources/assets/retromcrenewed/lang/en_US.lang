@@ -2498,6 +2498,15 @@ jukebox_song.retromcrenewed.lava_chicken=Hyper Potions - Lava Chicken
 jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
 jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
 
+## Nether
+config.retromcrenewed.nether.generateGold=Gold ore in the Nether
+config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
+config.retromcrenewed.nether.generateAncientDebris=Ancient debris
+config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+tile.retromcrenewed.nether_gold_ore.name=Nether Gold Ore
+tile.retromcrenewed.ancient_debris.name=Ancient Debris
+tile.retromcrenewed.netherite_block.name=Block of Netherite
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'
 retromcrenewed.argument.block.id.invalid=Unknown block type '%s'

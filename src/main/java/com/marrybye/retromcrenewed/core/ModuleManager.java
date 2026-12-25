@@ -16,6 +16,7 @@ import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.materials.MaterialsModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
+import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
@@ -49,6 +50,7 @@ public class ModuleManager {
         add(armorstand());
         add(workstations());
         add(materials());
+        add(nether());
         add(building());
         add(combat());
         add(village());
@@ -158,5 +160,9 @@ public class ModuleManager {
 
     protected Module discs() {
         return new DiscsModule();
+    }
+
+    protected Module nether() {
+        return new NetherModule();
     }
 }

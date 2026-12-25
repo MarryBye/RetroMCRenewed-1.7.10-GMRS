@@ -466,6 +466,10 @@ public class ModernTextures {
             "chest_boat/dark_oak", "chest_boat/mangrove" }) {
             write(assets, "entity/" + mob, read("entity/" + mob));
         }
+        for (String block : new String[] { "nether_gold_ore", "ancient_debris_side", "ancient_debris_top",
+            "netherite_block" }) {
+            write(assets, "blocks/" + block, read("block/" + block));
+        }
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {
             write(assets, "mob_effect/" + effect, read("mob_effect/" + effect));
         }

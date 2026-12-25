@@ -34,6 +34,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `armorstand` | The armour stand with arms, poses and items in both hands |
 | `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
 | `materials` | Copper and netherite with tools and armour, nuggets and dyes of modern Minecraft |
+| `nether` | Ancient debris, gold ore and the block of netherite in the Nether; more of 1.16 follows |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |

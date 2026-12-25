@@ -17,6 +17,7 @@ import com.marrybye.retromcrenewed.modules.hud.client.HudClientModule;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
 import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
+import com.marrybye.retromcrenewed.modules.nether.client.NetherClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
 import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
 import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
@@ -150,5 +151,10 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module boats() {
         return new BoatsClientModule();
+    }
+
+    @Override
+    protected Module nether() {
+        return new NetherClientModule();
     }
 }
