@@ -111,9 +111,13 @@ public final class TextureLayer<E extends EntityLivingBase> {
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, FULL_LIGHT, FULL_LIGHT);
             GL11.glDisable(GL11.GL_LIGHTING);
         }
-        if (this.blended) {
+        // With Angelica the same shape does not get exactly the same depth again, and the body would shine through.
+        boolean raised = this.blended || shape == body;
+        if (raised) {
             GL11.glEnable(GL11.GL_POLYGON_OFFSET_FILL);
             GL11.glPolygonOffset(-1.0F, -2.0F);
+        }
+        if (this.blended) {
             GL11.glEnable(GL11.GL_BLEND);
             GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
         }
@@ -121,18 +125,19 @@ public final class TextureLayer<E extends EntityLivingBase> {
         if (this.glint.test(entity)) {
             GlintLayer.render(shape, entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
         }
-        if (this.blended) {
+        if (raised) {
             // Its pixels lie in front of the body, so the colour of a hurt mob needs the same offset.
             HurtLayer.render(shape, entity, limbSwing, limbAmount, age, headYaw, headPitch, scale);
-            GL11.glDisable(GL11.GL_BLEND);
+            GL11.glPolygonOffset(0.0F, 0.0F);
             GL11.glDisable(GL11.GL_POLYGON_OFFSET_FILL);
         }
+        if (this.blended) GL11.glDisable(GL11.GL_BLEND);
         if (this.glowing) {
             GL11.glEnable(GL11.GL_LIGHTING);
             OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, lightX, lightY);
         }
         if (this.tint != null) GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        return shape == body || this.blended ? null : shape;
+        return raised ? null : shape;
     }
 
     private static void copyPose(ModelBase from, ModelBase to) {
