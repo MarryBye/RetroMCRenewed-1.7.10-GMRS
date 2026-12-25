@@ -183,7 +183,6 @@ potion.retromcrenewed.glowing=发光
 potion.retromcrenewed.levitation=飘浮
 potion.retromcrenewed.slow_falling=缓降
 
-
 ## Boats
 config.retromcrenewed.boats.replaceOldBoats=26.4 的船
 config.retromcrenewed.boats.replaceOldBoats.tooltip=1.7.10 的船会变成 26.4 的橡木船，已有的世界也是如此。其他模组的船保持不变。
@@ -358,6 +357,8 @@ config.retromcrenewed.nature.cherryGroveId=樱花树林生物群系 ID
 config.retromcrenewed.nature.cherryGroveId.tooltip=-1 表示自动分配。需要重启。
 config.retromcrenewed.nature.bambooJungleId=竹林生物群系 ID
 config.retromcrenewed.nature.bambooJungleId.tooltip=-1 表示自动分配。需要重启。
+config.retromcrenewed.nature.generateGeodes=紫水晶洞
+config.retromcrenewed.nature.generateGeodes.tooltip=在新区块中生成紫水晶晶洞。
 config.retromcrenewed.copper=铜
 config.retromcrenewed.copper.oxidation=氧化
 config.retromcrenewed.copper.oxidation.tooltip=未涂蜡的铜方块会随时间氧化。
@@ -762,6 +763,17 @@ tile.retromcrenewed.cut_sandstone_slab.name=切制砂岩台阶
 
 ## Items of 26.4
 item.retromcrenewed.crossbow.projectile=弹射物：%s
+
+## Amethyst
+tile.retromcrenewed.amethyst_block.name=紫水晶块
+tile.retromcrenewed.budding_amethyst.name=紫水晶母岩
+tile.retromcrenewed.small_amethyst_bud.name=小型紫晶芽
+tile.retromcrenewed.medium_amethyst_bud.name=中型紫晶芽
+tile.retromcrenewed.large_amethyst_bud.name=大型紫晶芽
+tile.retromcrenewed.amethyst_cluster.name=紫水晶簇
+tile.retromcrenewed.tinted_glass.name=遮光玻璃
+item.retromcrenewed.amethyst_shard.name=紫水晶碎片
+item.retromcrenewed.spyglass.name=望远镜
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

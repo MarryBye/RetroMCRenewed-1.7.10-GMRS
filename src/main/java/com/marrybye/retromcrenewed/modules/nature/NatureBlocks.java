@@ -13,6 +13,8 @@ import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockAmethyst;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockAmethystCrystal;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockBamboo;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockBambooFence;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockBambooFenceGate;
@@ -22,6 +24,7 @@ import com.marrybye.retromcrenewed.modules.nature.block.BlockCherrySapling;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockLight;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockNaturePlant;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockSegments;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockTintedGlass;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemBamboo;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemLight;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemTinted;
@@ -59,6 +62,10 @@ public final class NatureBlocks {
     public static Block shortDryGrass;
     public static Block tallDryGrass;
     public static Block cactusFlower;
+    public static Block amethystBlock;
+    public static Block buddingAmethyst;
+    /** From the small bud to the cluster. */
+    public static Block[] amethystCrystals;
 
     private NatureBlocks() {}
 
@@ -83,6 +90,14 @@ public final class NatureBlocks {
         shortDryGrass = add("short_dry_grass", new BlockNaturePlant.DryGrass(false));
         tallDryGrass = add("tall_dry_grass", new BlockNaturePlant.DryGrass(true));
         cactusFlower = add("cactus_flower", new BlockNaturePlant.CactusFlower());
+        amethystBlock = add("amethyst_block", new BlockAmethyst("amethyst_block"));
+        buddingAmethyst = add("budding_amethyst", new BlockAmethyst.Budding());
+        amethystCrystals = new Block[] {
+            add("small_amethyst_bud", new BlockAmethystCrystal("small_amethyst_bud", 1, 3, 8)),
+            add("medium_amethyst_bud", new BlockAmethystCrystal("medium_amethyst_bud", 2, 4, 10)),
+            add("large_amethyst_bud", new BlockAmethystCrystal("large_amethyst_bud", 4, 5, 10)),
+            add("amethyst_cluster", new BlockAmethystCrystal("amethyst_cluster", 5, 7, 10)) };
+        add("tinted_glass", new BlockTintedGlass());
         add("light", new BlockLight(), ItemLight.class);
         add("barrier", new BlockBarrier());
         for (Block flower : new Block[] { cherryLeaves, pinkPetals, wildflowers, witherRose, cornflower,

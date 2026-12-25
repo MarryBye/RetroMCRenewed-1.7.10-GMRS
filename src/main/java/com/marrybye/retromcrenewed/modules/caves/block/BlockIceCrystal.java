@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.caves.block;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
@@ -18,15 +19,24 @@ public class BlockIceCrystal extends BlockPlacedModel {
     private static final int[] ROTATION = { 2, 0, 1, 1 | 2 << 2, 1 | 3 << 2, 1 | 1 << 2 };
 
     private final String name;
+    private final float height;
+    private final float margin;
 
     public BlockIceCrystal(String name, int light) {
-        super(CaveMaterial.ICE_DECORATION, name, name);
+        this(name, light, 7, 10, CaveMaterial.ICE_DECORATION);
+        setStepSound(CaveSound.ICE_CRYSTAL);
+    }
+
+    /** AbstractCrystalClusterBlock with the size of its shape in pixels. */
+    protected BlockIceCrystal(String name, int light, int height, int width, Material material) {
+        super(material, name, name);
         this.name = name;
+        this.height = height / 16.0F;
+        this.margin = (16 - width) / 32.0F;
         setHardness(1.5F);
         setResistance(2.5F);
         setHarvestLevel("pickaxe", 0);
         setLightLevel((light + 0.1F) / 15.0F);
-        setStepSound(CaveSound.ICE_CRYSTAL);
     }
 
     @Override
@@ -41,9 +51,8 @@ public class BlockIceCrystal extends BlockPlacedModel {
 
     @Override
     public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
-        float height = 7.0F / 16.0F;
-        float low = 3.0F / 16.0F;
-        float high = 13.0F / 16.0F;
+        float low = this.margin;
+        float high = 1.0F - low;
         switch (world.getBlockMetadata(x, y, z)) {
             case 0 -> setBlockBounds(low, 1.0F - height, low, high, 1.0F, high);
             case 2 -> setBlockBounds(low, low, 1.0F - height, high, high, 1.0F);

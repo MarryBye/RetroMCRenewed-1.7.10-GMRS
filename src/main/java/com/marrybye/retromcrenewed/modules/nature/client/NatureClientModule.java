@@ -8,7 +8,10 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
@@ -17,9 +20,11 @@ import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
+import com.marrybye.retromcrenewed.modules.nature.NatureItems;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
 
+import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class NatureClientModule extends NatureModule {
@@ -59,13 +64,25 @@ public class NatureClientModule extends NatureModule {
             "firefly_bush",
             "short_dry_grass",
             "tall_dry_grass",
-            "cactus_flower");
+            "cactus_flower",
+            "small_amethyst_bud",
+            "medium_amethyst_bud",
+            "large_amethyst_bud",
+            "amethyst_cluster");
+        MinecraftForge.EVENT_BUS.register(new Scope());
+        BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new SpyglassAnimation());
         for (int i = 1; i <= 4; i++) PlacedModels.add(
             "bamboo" + i + "_age0",
             "bamboo" + i + "_age1",
             "pink_petals_" + i,
             "wildflowers_" + i,
             "leaf_litter_" + i);
+    }
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        super.init(event);
+        MinecraftForgeClient.registerItemRenderer(NatureItems.spyglass, new SpyglassRenderer());
     }
 
     @Override

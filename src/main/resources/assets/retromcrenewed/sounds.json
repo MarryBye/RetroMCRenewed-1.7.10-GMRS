@@ -9533,5 +9533,345 @@
         "volume": 0.9
       }
     ]
+  },
+  "block.amethyst_block.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/break1",
+      "retromcrenewed:block/amethyst/break2",
+      "retromcrenewed:block/amethyst/break3",
+      "retromcrenewed:block/amethyst/break4"
+    ]
+  },
+  "block.amethyst_block.chime": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst/shimmer",
+        "volume": 0.2
+      }
+    ]
+  },
+  "block.amethyst_block.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/step1",
+      "retromcrenewed:block/amethyst/step2",
+      "retromcrenewed:block/amethyst/step3",
+      "retromcrenewed:block/amethyst/step4",
+      "retromcrenewed:block/amethyst/step5",
+      "retromcrenewed:block/amethyst/step6",
+      "retromcrenewed:block/amethyst/step7",
+      "retromcrenewed:block/amethyst/step8",
+      "retromcrenewed:block/amethyst/step9",
+      "retromcrenewed:block/amethyst/step10",
+      "retromcrenewed:block/amethyst/step11",
+      "retromcrenewed:block/amethyst/step12"
+    ]
+  },
+  "block.amethyst_block.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/place1",
+      "retromcrenewed:block/amethyst/place2",
+      "retromcrenewed:block/amethyst/place3",
+      "retromcrenewed:block/amethyst/place4"
+    ]
+  },
+  "block.amethyst_block.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/step1",
+      "retromcrenewed:block/amethyst/step2",
+      "retromcrenewed:block/amethyst/step3",
+      "retromcrenewed:block/amethyst/step4",
+      "retromcrenewed:block/amethyst/step5",
+      "retromcrenewed:block/amethyst/step6",
+      "retromcrenewed:block/amethyst/step7",
+      "retromcrenewed:block/amethyst/step8",
+      "retromcrenewed:block/amethyst/step9",
+      "retromcrenewed:block/amethyst/step10",
+      "retromcrenewed:block/amethyst/step11",
+      "retromcrenewed:block/amethyst/step12",
+      "retromcrenewed:block/amethyst/step13",
+      "retromcrenewed:block/amethyst/step14"
+    ]
+  },
+  "block.amethyst_block.resonate": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/resonate1",
+      "retromcrenewed:block/amethyst/resonate2",
+      "retromcrenewed:block/amethyst/resonate3",
+      "retromcrenewed:block/amethyst/resonate4"
+    ]
+  },
+  "block.amethyst_cluster.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break1",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break2",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break3",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break4",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "block.amethyst_cluster.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/step1",
+      "retromcrenewed:block/amethyst/step2",
+      "retromcrenewed:block/amethyst/step3",
+      "retromcrenewed:block/amethyst/step4",
+      "retromcrenewed:block/amethyst/step5",
+      "retromcrenewed:block/amethyst/step6",
+      "retromcrenewed:block/amethyst/step7",
+      "retromcrenewed:block/amethyst/step8",
+      "retromcrenewed:block/amethyst/step9",
+      "retromcrenewed:block/amethyst/step10",
+      "retromcrenewed:block/amethyst/step11",
+      "retromcrenewed:block/amethyst/step12"
+    ]
+  },
+  "block.amethyst_cluster.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place4",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.amethyst_cluster.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/amethyst/step1",
+      "retromcrenewed:block/amethyst/step2",
+      "retromcrenewed:block/amethyst/step3",
+      "retromcrenewed:block/amethyst/step4",
+      "retromcrenewed:block/amethyst/step5",
+      "retromcrenewed:block/amethyst/step6",
+      "retromcrenewed:block/amethyst/step7",
+      "retromcrenewed:block/amethyst/step8",
+      "retromcrenewed:block/amethyst/step9",
+      "retromcrenewed:block/amethyst/step10",
+      "retromcrenewed:block/amethyst/step11",
+      "retromcrenewed:block/amethyst/step12",
+      "retromcrenewed:block/amethyst/step13",
+      "retromcrenewed:block/amethyst/step14"
+    ]
+  },
+  "block.small_amethyst_bud.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break1",
+        "volume": 0.4
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break2",
+        "volume": 0.4
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break3",
+        "volume": 0.4
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break4",
+        "volume": 0.4
+      }
+    ]
+  },
+  "block.small_amethyst_bud.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place1",
+        "volume": 0.4,
+        "pitch": 1.2
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place2",
+        "volume": 0.4,
+        "pitch": 1.2
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place3",
+        "volume": 0.4,
+        "pitch": 1.2
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place4",
+        "volume": 0.4,
+        "pitch": 1.2
+      }
+    ]
+  },
+  "block.medium_amethyst_bud.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break1",
+        "volume": 0.55,
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break2",
+        "volume": 0.55,
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break3",
+        "volume": 0.55,
+        "pitch": 0.95
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break4",
+        "volume": 0.55,
+        "pitch": 0.95
+      }
+    ]
+  },
+  "block.medium_amethyst_bud.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place1",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place2",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place3",
+        "volume": 0.5,
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place4",
+        "volume": 0.5,
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.large_amethyst_bud.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break1",
+        "volume": 0.7,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break2",
+        "volume": 0.7,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break3",
+        "volume": 0.7,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/break4",
+        "volume": 0.7,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "block.large_amethyst_bud.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place1",
+        "volume": 0.75
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place2",
+        "volume": 0.75
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place3",
+        "volume": 0.75
+      },
+      {
+        "name": "retromcrenewed:block/amethyst_cluster/place4",
+        "volume": 0.75
+      }
+    ]
+  },
+  "item.spyglass.use": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/spyglass/use",
+        "volume": 0.5,
+        "pitch": 1.15
+      },
+      {
+        "name": "retromcrenewed:item/spyglass/use",
+        "volume": 0.5,
+        "pitch": 1.33
+      },
+      {
+        "name": "retromcrenewed:item/spyglass/use",
+        "volume": 0.5,
+        "pitch": 1.4
+      },
+      {
+        "name": "retromcrenewed:item/spyglass/use",
+        "volume": 0.5,
+        "pitch": 1.55
+      }
+    ]
+  },
+  "item.spyglass.stop_using": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/spyglass/stop",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:item/spyglass/stop",
+        "volume": 0.5,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:item/spyglass/stop",
+        "volume": 0.5,
+        "pitch": 0.9
+      }
+    ]
   }
 }

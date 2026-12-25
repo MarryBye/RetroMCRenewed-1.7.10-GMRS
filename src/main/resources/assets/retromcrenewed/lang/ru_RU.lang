@@ -1076,7 +1076,6 @@ commands.retromcrenewed.debug.tickspeed=Растения, тики блоков 
 commands.retromcrenewed.debug.spawnspeed=Спавн мобов теперь ускорен в %s раз
 commands.retromcrenewed.debug.clearmobs=Удалено мобов: %s в радиусе %s блоков, оставлено: %s (жители, боссы, питомцы и мобы с именем)
 
-
 # tile
 tile.retromcrenewed.ore.copper.name=Медная руда
 tile.retromcrenewed.ore.iron.name=Железная руда
@@ -2470,7 +2469,6 @@ potion.retromcrenewed.glowing=Свечение
 potion.retromcrenewed.levitation=Левитация
 potion.retromcrenewed.slow_falling=Плавное падение
 
-
 ## Boats
 config.retromcrenewed.boats.replaceOldBoats=Лодки из 26.4
 config.retromcrenewed.boats.replaceOldBoats.tooltip=Лодка из 1.7.10 становится дубовой лодкой из 26.4, в том числе в уже созданных мирах. Лодки других модов не меняются.
@@ -2641,6 +2639,8 @@ config.retromcrenewed.nature.cherryGroveId=ID биома вишнёвой рощ
 config.retromcrenewed.nature.cherryGroveId.tooltip=-1 — взять свободный. Нужен перезапуск.
 config.retromcrenewed.nature.bambooJungleId=ID биома бамбуковых джунглей
 config.retromcrenewed.nature.bambooJungleId.tooltip=-1 — взять свободный. Нужен перезапуск.
+config.retromcrenewed.nature.generateGeodes=Аметистовые жеоды
+config.retromcrenewed.nature.generateGeodes.tooltip=Аметистовые жеоды в новых чанках.
 config.retromcrenewed.copper=Медь
 config.retromcrenewed.copper.oxidation=Окисление
 config.retromcrenewed.copper.oxidation.tooltip=Медные блоки без воска со временем окисляются.
@@ -3045,6 +3045,17 @@ tile.retromcrenewed.cut_sandstone_slab.name=Плита из пиленого п�
 
 ## Items of 26.4
 item.retromcrenewed.crossbow.projectile=Снаряд: %s
+
+## Amethyst
+tile.retromcrenewed.amethyst_block.name=Аметистовый блок
+tile.retromcrenewed.budding_amethyst.name=Цветущий аметист
+tile.retromcrenewed.small_amethyst_bud.name=Малый аметистовый бутон
+tile.retromcrenewed.medium_amethyst_bud.name=Средний аметистовый бутон
+tile.retromcrenewed.large_amethyst_bud.name=Большой аметистовый бутон
+tile.retromcrenewed.amethyst_cluster.name=Аметистовая друза
+tile.retromcrenewed.tinted_glass.name=Тонированное стекло
+item.retromcrenewed.amethyst_shard.name=Осколок аметиста
+item.retromcrenewed.spyglass.name=Подзорная труба
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

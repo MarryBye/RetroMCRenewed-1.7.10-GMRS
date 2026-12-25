@@ -62,7 +62,7 @@ public final class EarlyMixins {
         new MixinSet("animals", "BlockSaplingMixin"),
         new MixinSet("copper", "EntityLightningBoltMixin TileEntityChestMixin WorldServerMixin"),
         new MixinSet("nature", "BlockCactusMixin GenLayerBiomeMixin"),
-        new MixinSet("nature.client", "BlockLeavesMixin").clientOnly(),
+        new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin").clientOnly(),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet(

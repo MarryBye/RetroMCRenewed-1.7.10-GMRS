@@ -17,6 +17,8 @@ public final class NatureConfig {
     @Option(
         comment = "Bamboo jungles in new chunks, and bamboo in other jungles. Worlds have to be loaded again after a change.")
     public static boolean generateBamboo = true;
+    @Option(comment = "Amethyst geodes in new chunks.")
+    public static boolean generateGeodes = true;
     @Option(category = "ids", comment = "Biome id of the Cherry Grove. -1 takes a free one.", min = -1, max = 254)
     public static int cherryGroveId = -1;
     @Option(category = "ids", comment = "Biome id of the Bamboo Jungle. -1 takes a free one.", min = -1, max = 254)

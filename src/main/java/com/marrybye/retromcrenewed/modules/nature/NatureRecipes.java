@@ -6,6 +6,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
+import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
@@ -63,7 +64,17 @@ final class NatureRecipes {
 
         OreDictionary.registerOre("treeSapling", NatureBlocks.cherrySapling);
         OreDictionary.registerOre("treeLeaves", NatureBlocks.cherryLeaves);
+        addAmethyst();
         addCompost();
+    }
+
+    private static void addAmethyst() {
+        ItemStack shard = new ItemStack(NatureItems.amethystShard);
+        GameRegistry.addRecipe(get("amethyst_block", 1), "##", "##", '#', shard);
+        GameRegistry.addRecipe(get("tinted_glass", 2), " # ", "#G#", " # ", '#', shard, 'G', Blocks.glass);
+        // With the copper of any mod.
+        GameRegistry
+            .addRecipe(new ShapedOreRecipe(NatureItems.spyglass, "#", "X", "X", '#', shard, 'X', "ingotCopper"));
     }
 
     private static Item findDye(String name) {

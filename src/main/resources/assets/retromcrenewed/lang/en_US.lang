@@ -1076,7 +1076,6 @@ commands.retromcrenewed.debug.tickspeed=Plants, block ticks and machines now run
 commands.retromcrenewed.debug.spawnspeed=Mob spawning now runs at x%s speed
 commands.retromcrenewed.debug.clearmobs=Removed %s mobs within %s blocks, kept %s (villagers, bosses, pets and named mobs)
 
-
 # tile
 tile.retromcrenewed.ore.copper.name=Copper Ore
 tile.retromcrenewed.ore.iron.name=Iron Ore
@@ -2470,7 +2469,6 @@ potion.retromcrenewed.glowing=Glowing
 potion.retromcrenewed.levitation=Levitation
 potion.retromcrenewed.slow_falling=Slow Falling
 
-
 ## Boats
 config.retromcrenewed.boats.replaceOldBoats=Boats of 26.4
 config.retromcrenewed.boats.replaceOldBoats.tooltip=The boat of 1.7.10 becomes the oak boat of 26.4, also in worlds that exist already. Boats of other mods stay as they are.
@@ -2641,6 +2639,8 @@ config.retromcrenewed.nature.cherryGroveId=Cherry Grove Biome ID
 config.retromcrenewed.nature.cherryGroveId.tooltip=-1 takes a free one. Needs a restart.
 config.retromcrenewed.nature.bambooJungleId=Bamboo Jungle Biome ID
 config.retromcrenewed.nature.bambooJungleId.tooltip=-1 takes a free one. Needs a restart.
+config.retromcrenewed.nature.generateGeodes=Amethyst Geodes
+config.retromcrenewed.nature.generateGeodes.tooltip=Amethyst geodes in new chunks.
 config.retromcrenewed.copper=Copper
 config.retromcrenewed.copper.oxidation=Oxidation
 config.retromcrenewed.copper.oxidation.tooltip=Copper blocks without wax oxidize over time.
@@ -3045,6 +3045,17 @@ tile.retromcrenewed.cut_sandstone_slab.name=Cut Sandstone Slab
 
 ## Items of 26.4
 item.retromcrenewed.crossbow.projectile=Projectile: %s
+
+## Amethyst
+tile.retromcrenewed.amethyst_block.name=Block of Amethyst
+tile.retromcrenewed.budding_amethyst.name=Budding Amethyst
+tile.retromcrenewed.small_amethyst_bud.name=Small Amethyst Bud
+tile.retromcrenewed.medium_amethyst_bud.name=Medium Amethyst Bud
+tile.retromcrenewed.large_amethyst_bud.name=Large Amethyst Bud
+tile.retromcrenewed.amethyst_cluster.name=Amethyst Cluster
+tile.retromcrenewed.tinted_glass.name=Tinted Glass
+item.retromcrenewed.amethyst_shard.name=Amethyst Shard
+item.retromcrenewed.spyglass.name=Spyglass
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

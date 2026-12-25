@@ -7,6 +7,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.nature.world.AmethystGeode;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
 import com.marrybye.retromcrenewed.modules.nature.world.NaturePlants;
 
@@ -15,7 +16,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
-/** Bamboo, cherry trees, the plants and the falling leaves of 26.4, and the blocks light and barrier. */
+/** Amethyst, bamboo, cherry trees, the plants and the falling leaves of 26.4, and the blocks light and barrier. */
 public class NatureModule extends Module {
 
     private static final int DRY_FOLIAGE = 0xA17448;
@@ -34,6 +35,7 @@ public class NatureModule extends Module {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         NatureConfig.FILE.load(event.getModConfigurationDirectory());
+        NatureItems.init();
         NatureBlocks.init();
         NatureBiomes.init();
         MinecraftForge.EVENT_BUS.register(new NatureEvents());
@@ -43,6 +45,7 @@ public class NatureModule extends Module {
     public void init(FMLInitializationEvent event) {
         NatureRecipes.init();
         GameRegistry.registerFuelHandler(fuel -> NatureRecipes.getBurnTime(fuel.getItem()));
+        WorldFeatures.add(WorldFeatures.Stage.UNDERGROUND, AmethystGeode::generate);
         WorldFeatures.add(WorldFeatures.Stage.SURFACE, NaturePlants::generate);
     }
 
