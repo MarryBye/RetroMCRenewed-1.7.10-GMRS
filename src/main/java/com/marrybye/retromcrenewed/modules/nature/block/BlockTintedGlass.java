@@ -4,6 +4,7 @@ import java.util.Random;
 
 import net.minecraft.block.BlockGlass;
 import net.minecraft.block.material.Material;
+import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.world.IBlockAccess;
 
@@ -31,6 +32,13 @@ public class BlockTintedGlass extends BlockGlass {
     @Override
     public boolean isNormalCube(IBlockAccess world, int x, int y, int z) {
         return false;
+    }
+
+    /** Glass of the game always has its own texture. */
+    @Override
+    @SideOnly(Side.CLIENT)
+    public void registerBlockIcons(IIconRegister register) {
+        this.blockIcon = register.registerIcon(this.getTextureName());
     }
 
     @Override
