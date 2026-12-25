@@ -12,7 +12,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Constant;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
@@ -28,6 +30,12 @@ public abstract class EntityLivingBaseMixin extends Entity {
     public EntityLivingBaseMixin(World worldIn) {
 
         super(worldIn);
+    }
+
+    /** The step height of 26.4. With the old one nobody gets from a dirt path or farmland onto stairs. */
+    @ModifyConstant(method = "<init>", constant = @Constant(floatValue = 0.5F))
+    private float movement$stepHeight(float original) {
+        return 0.6F;
     }
 
     @Accessor(value = "isJumping")
