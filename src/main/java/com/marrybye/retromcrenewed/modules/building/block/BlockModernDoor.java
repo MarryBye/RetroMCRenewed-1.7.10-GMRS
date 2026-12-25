@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import java.util.Random;
 
 import net.minecraft.block.BlockDoor;
+import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
@@ -11,16 +12,20 @@ import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** Door of a wood other than oak. */
+/** Door that oak has in 1.7.10, of another material. */
 public class BlockModernDoor extends BlockDoor {
 
     private final String name;
 
     public BlockModernDoor(String wood, ModernBlocks.Variant planks) {
-        super(planks.block.getMaterial());
-        this.name = wood + "_door";
+        this(wood + "_door", planks.block.getMaterial(), planks.block.stepSound);
+    }
+
+    protected BlockModernDoor(String name, Material material, SoundType sound) {
+        super(material);
+        this.name = name;
         this.setHardness(3.0F);
-        this.setStepSound(planks.block.stepSound);
+        this.setStepSound(sound);
         this.disableStats();
         ModernBlocks.setup(this, this.name, null);
     }

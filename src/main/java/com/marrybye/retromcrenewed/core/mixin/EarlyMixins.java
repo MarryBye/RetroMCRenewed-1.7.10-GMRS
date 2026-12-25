@@ -15,7 +15,9 @@ public final class EarlyMixins {
         "com.creativemd.itemphysic.ItemPatchingLoader" };
 
     private static final List<MixinSet> SETS = Arrays.asList(
-        new MixinSet("common", "ClickActionAccessor EntityLivingBaseAccessor EntityTrackerAccessor"),
+        new MixinSet(
+            "common",
+            "ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityTrackerAccessor"),
         new MixinSet("common.client", "GuiButtonMixin GuiScreenAccessor MinecraftAccessor ModelBipedMixin")
             .clientOnly(),
         new MixinSet(
@@ -57,6 +59,8 @@ public final class EarlyMixins {
             "ocean.client",
             "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlocksMixin RenderBoatMixin")
                 .clientOnly(),
+        new MixinSet("animals", "BlockSaplingMixin"),
+        new MixinSet("copper", "EntityLightningBoltMixin TileEntityChestMixin WorldServerMixin"),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet(
@@ -73,7 +77,8 @@ public final class EarlyMixins {
         new MixinSet(
             "building",
             "MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
-                + "MixinPathFinder MixinVillage MixinVillageCollection"),
+                + "MixinPathFinder MixinVillage MixinVillageCollection WorldMixin"),
+        new MixinSet("building.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet("workstations", "MixinItemMap"),
         new MixinSet(
             "combat",

@@ -4,6 +4,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
+import com.marrybye.retromcrenewed.modules.animals.client.AnimalsClientModule;
 import com.marrybye.retromcrenewed.modules.armorstand.client.ArmorStandClientModule;
 import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.boats.client.BoatsClientModule;
@@ -11,6 +12,7 @@ import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
 import com.marrybye.retromcrenewed.modules.commands.client.CommandsClientModule;
+import com.marrybye.retromcrenewed.modules.copper.client.CopperClientModule;
 import com.marrybye.retromcrenewed.modules.cursor.client.CursorClientModule;
 import com.marrybye.retromcrenewed.modules.end.client.EndClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
@@ -162,5 +164,15 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module end() {
         return new EndClientModule();
+    }
+
+    @Override
+    protected Module animals() {
+        return new AnimalsClientModule();
+    }
+
+    @Override
+    protected Module copper() {
+        return new CopperClientModule();
     }
 }

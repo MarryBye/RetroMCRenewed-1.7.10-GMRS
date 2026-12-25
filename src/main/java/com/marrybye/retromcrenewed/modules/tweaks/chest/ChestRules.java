@@ -37,6 +37,16 @@ public final class ChestRules {
         return meta & 7;
     }
 
+    /**
+     * Chests of the types 0 and 1 of 1.7.10 pair only with the same block, since other mods use these types as well.
+     * Blocks that share another type belong together.
+     */
+    private static boolean canPair(Block own, Block other) {
+        if (!(own instanceof BlockChest) || !(other instanceof BlockChest)) return false;
+        int type = ((BlockChest) own).field_149956_a;
+        return own == other || type > 1 && type == ((BlockChest) other).field_149956_a;
+    }
+
     /** Recomputes the partner links for one chest from its saved/synced partner side and the surrounding blocks. */
     public static void refresh(TileEntityChest chest) {
         World world = chest.getWorldObj();
@@ -228,7 +238,7 @@ public final class ChestRules {
         int z = chest.zCoord + dz;
         Block block = world.getBlock(x, y, z);
         Block ownBlock = world.getBlock(chest.xCoord, y, chest.zCoord);
-        if (!(block instanceof BlockChest) || block != ownBlock) {
+        if (!canPair(ownBlock, block)) {
             return null;
         }
 
@@ -282,7 +292,7 @@ public final class ChestRules {
         int y = chest.yCoord;
         int z = chest.zCoord + dz;
         Block ownBlock = world.getBlock(chest.xCoord, y, chest.zCoord);
-        if (world.getBlock(x, y, z) != ownBlock) {
+        if (!canPair(ownBlock, world.getBlock(x, y, z))) {
             return null;
         }
 

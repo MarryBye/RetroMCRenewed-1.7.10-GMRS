@@ -300,7 +300,7 @@ public final class ModernBlocks {
     }
 
     /** Registers a block that is placed by a separate item. */
-    static void registerWithItem(String name, Block block, Item item) {
+    public static void registerWithItem(String name, Block block, Item item) {
         GameRegistry.registerBlock(block, null, name);
         OWN.put(name, new Variant(block, 0));
         GameRegistry.registerItem(item, "item_" + name);

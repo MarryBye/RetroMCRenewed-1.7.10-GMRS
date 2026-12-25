@@ -6,6 +6,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
@@ -37,27 +38,27 @@ public final class TradeItems {
     }
 
     public static ItemStack getRawRabbit(int count) {
-        return new ItemStack(Items.chicken, count);
+        return new ItemStack(AnimalItems.rabbit, count);
     }
 
     public static ItemStack getRabbitFoot(int count) {
-        return new ItemStack(Items.spider_eye, count);
+        return new ItemStack(AnimalItems.rabbitFoot, count);
     }
 
     public static ItemStack getRabbitHide(int count) {
-        return new ItemStack(Items.leather, count);
+        return new ItemStack(AnimalItems.rabbitHide, count);
     }
 
     public static ItemStack getRabbitStew(int count) {
-        return new ItemStack(Items.mushroom_stew, count);
+        return new ItemStack(AnimalItems.rabbitStew, count);
     }
 
     public static ItemStack getRawMutton(int count) {
-        return new ItemStack(Items.beef, count);
+        return new ItemStack(AnimalItems.mutton, count);
     }
 
     public static ItemStack getCookedMutton(int count) {
-        return new ItemStack(Items.cooked_beef, count);
+        return new ItemStack(AnimalItems.cookedMutton, count);
     }
 
     public static ItemStack getLantern(int count) {

@@ -68,16 +68,28 @@ public class ArchitectureTest {
         allow("workstations", "banners", "armorstand");
         allow("materials", "workstations");
         allow("building", "ocean", "workstations");
+        allow("animals", "potions", "building", "caves", "wetlands");
+        allow("tweaks");
+        allow("copper", "animals", "building", "materials", "tweaks", "workstations");
         allow("combat", "banners");
-        allow("village", "ocean", "banners", "workstations", "building", "combat", "potions");
+        allow("village", "ocean", "banners", "workstations", "building", "animals", "combat", "potions");
         allow("nether", "waterlogging", "ocean", "potions", "materials", "workstations", "building", "village");
-        allow("end", "movement", "ocean", "potions", "materials", "workstations", "building", "village", "nether");
+        allow(
+            "end",
+            "movement",
+            "ocean",
+            "potions",
+            "materials",
+            "workstations",
+            "building",
+            "animals",
+            "village",
+            "nether");
         allow("foliage");
         allow("weather", "waterlogging");
         allow("offhand");
         allow("skins");
         allow("ores");
-        allow("tweaks");
         allow("text");
         allow("commands", "text");
         allow("cursor");

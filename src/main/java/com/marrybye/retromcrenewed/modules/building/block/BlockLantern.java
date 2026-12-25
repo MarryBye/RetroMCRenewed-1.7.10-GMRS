@@ -21,12 +21,17 @@ import cpw.mods.fml.relauncher.SideOnly;
 /** Lantern that stands or hangs. */
 public class BlockLantern extends Block implements IModelBlock {
 
-    private static final int HANGING = 1;
-
+    private final int hanging;
     private final String name;
 
     public BlockLantern(String name, int light) {
+        this(name, light, 1);
+    }
+
+    /** @param hanging the bit of the metadata that says that it hangs */
+    protected BlockLantern(String name, int light, int hanging) {
         super(Material.iron);
+        this.hanging = hanging;
         this.setHardness(3.5F);
         this.setLightLevel(light / 15.0F);
         this.name = name;
@@ -35,8 +40,12 @@ public class BlockLantern extends Block implements IModelBlock {
         this.setShape(0);
     }
 
+    protected final boolean isHanging(int meta) {
+        return (meta & this.hanging) != 0;
+    }
+
     private void setShape(int meta) {
-        float bottom = (meta & HANGING) * 0.0625F;
+        float bottom = this.isHanging(meta) ? 0.0625F : 0;
         this.setBlockBounds(0.3125F, bottom, 0.3125F, 0.6875F, bottom + 0.5625F, 0.6875F);
     }
 
@@ -51,8 +60,8 @@ public class BlockLantern extends Block implements IModelBlock {
         return super.getCollisionBoundingBoxFromPool(world, x, y, z);
     }
 
-    private static boolean hasSupport(World world, int x, int y, int z, int meta) {
-        boolean hanging = (meta & HANGING) != 0;
+    private boolean hasSupport(World world, int x, int y, int z, int meta) {
+        boolean hanging = this.isHanging(meta);
         int supportY = hanging ? y + 1 : y - 1;
         Block support = world.getBlock(x, supportY, z);
         return support instanceof BlockFence || support instanceof BlockWall
@@ -63,13 +72,13 @@ public class BlockLantern extends Block implements IModelBlock {
     @Override
     public boolean canPlaceBlockAt(World world, int x, int y, int z) {
         return super.canPlaceBlockAt(world, x, y, z)
-            && (hasSupport(world, x, y, z, 0) || hasSupport(world, x, y, z, HANGING));
+            && (hasSupport(world, x, y, z, 0) || hasSupport(world, x, y, z, this.hanging));
     }
 
     @Override
     public int onBlockPlaced(World world, int x, int y, int z, int side, float hitX, float hitY, float hitZ, int meta) {
-        int wanted = side == 0 ? HANGING : 0;
-        return hasSupport(world, x, y, z, wanted) ? wanted : wanted ^ HANGING;
+        int wanted = side == 0 ? this.hanging : 0;
+        return meta | (this.hasSupport(world, x, y, z, wanted) ? wanted : wanted ^ this.hanging);
     }
 
     @Override
@@ -98,7 +107,7 @@ public class BlockLantern extends Block implements IModelBlock {
 
     @Override
     public String getModel(int meta) {
-        return (meta & HANGING) != 0 ? this.name + "_hanging" : this.name;
+        return this.isHanging(meta) ? this.name + "_hanging" : this.name;
     }
 
     @Override

@@ -7164,5 +7164,1078 @@
         "volume": 0.7
       }
     ]
+  },
+  "entity.rabbit.ambient": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/rabbit/idle1",
+        "volume": 0.25
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/idle2",
+        "volume": 0.25
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/idle3",
+        "volume": 0.25
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/idle4",
+        "volume": 0.25
+      }
+    ]
+  },
+  "entity.rabbit.attack": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/rabbit/attack1",
+      "retromcrenewed:mob/rabbit/attack2",
+      "retromcrenewed:mob/rabbit/attack3",
+      "retromcrenewed:mob/rabbit/attack4"
+    ]
+  },
+  "entity.rabbit.death": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/rabbit/bunnymurder",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.rabbit.hurt": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/rabbit/hurt1",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/hurt2",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/hurt3",
+        "volume": 0.5
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/hurt4",
+        "volume": 0.5
+      }
+    ]
+  },
+  "entity.rabbit.jump": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/rabbit/hop1",
+        "volume": 0.1
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/hop2",
+        "volume": 0.1
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/hop3",
+        "volume": 0.1
+      },
+      {
+        "name": "retromcrenewed:mob/rabbit/hop4",
+        "volume": 0.1
+      }
+    ]
+  },
+  "entity.bee.death": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/bee/death1",
+      "retromcrenewed:mob/bee/death2"
+    ]
+  },
+  "entity.bee.hurt": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/bee/hurt1",
+      {
+        "name": "retromcrenewed:mob/bee/hurt1",
+        "pitch": 1.2
+      },
+      "retromcrenewed:mob/bee/hurt2",
+      {
+        "name": "retromcrenewed:mob/bee/hurt2",
+        "pitch": 1.2
+      },
+      "retromcrenewed:mob/bee/hurt3",
+      {
+        "name": "retromcrenewed:mob/bee/hurt3",
+        "pitch": 1.2
+      }
+    ]
+  },
+  "entity.bee.loop": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/bee/loop1",
+        "volume": 0.6
+      },
+      {
+        "name": "retromcrenewed:mob/bee/loop2",
+        "volume": 0.6
+      },
+      {
+        "name": "retromcrenewed:mob/bee/loop3",
+        "volume": 0.65
+      },
+      {
+        "name": "retromcrenewed:mob/bee/loop4",
+        "volume": 0.65
+      },
+      {
+        "name": "retromcrenewed:mob/bee/loop5",
+        "volume": 0.7
+      },
+      {
+        "name": "retromcrenewed:mob/bee/loop5",
+        "volume": 0.75
+      }
+    ]
+  },
+  "entity.bee.loop_aggressive": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/bee/aggressive1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/bee/aggressive2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/bee/aggressive3",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.bee.pollinate": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:mob/bee/pollinate1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/bee/pollinate2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/bee/pollinate3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:mob/bee/pollinate4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "entity.bee.sting": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:mob/bee/sting",
+      {
+        "name": "retromcrenewed:mob/bee/sting",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "block.beehive.drip": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/beehive/drip1",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip1",
+        "volume": 0.3,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip2",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip2",
+        "volume": 0.3,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip3",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip3",
+        "volume": 0.3,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip4",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip4",
+        "volume": 0.3,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip5",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip5",
+        "volume": 0.3,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip6",
+        "volume": 0.3,
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/drip6",
+        "volume": 0.3,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "block.beehive.enter": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/beehive/enter",
+        "pitch": 0.7
+      },
+      {
+        "name": "retromcrenewed:block/beehive/enter",
+        "pitch": 0.8
+      }
+    ]
+  },
+  "block.beehive.exit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/beehive/exit",
+      {
+        "name": "retromcrenewed:block/beehive/exit",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/beehive/exit",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.beehive.shear": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/beehive/shear",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/beehive/shear",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/beehive/shear",
+        "volume": 0.8,
+        "pitch": 0.9
+      }
+    ]
+  },
+  "block.beehive.work": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/beehive/work1",
+        "volume": 0.6
+      },
+      {
+        "name": "retromcrenewed:block/beehive/work2",
+        "volume": 0.6
+      },
+      {
+        "name": "retromcrenewed:block/beehive/work3",
+        "volume": 0.6
+      },
+      {
+        "name": "retromcrenewed:block/beehive/work4",
+        "volume": 0.6
+      }
+    ]
+  },
+  "block.honey_block.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/honeyblock/break1",
+      "retromcrenewed:block/honeyblock/break2",
+      "retromcrenewed:block/honeyblock/break3",
+      "retromcrenewed:block/honeyblock/break4",
+      "retromcrenewed:block/honeyblock/break5"
+    ]
+  },
+  "block.honey_block.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/honeyblock/step1",
+      "retromcrenewed:block/honeyblock/step2",
+      "retromcrenewed:block/honeyblock/step3",
+      "retromcrenewed:block/honeyblock/step4",
+      "retromcrenewed:block/honeyblock/step5"
+    ]
+  },
+  "block.honey_block.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/honeyblock/step1",
+      "retromcrenewed:block/honeyblock/step2",
+      "retromcrenewed:block/honeyblock/step3",
+      "retromcrenewed:block/honeyblock/step4",
+      "retromcrenewed:block/honeyblock/step5"
+    ]
+  },
+  "block.honey_block.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/honeyblock/break1",
+      "retromcrenewed:block/honeyblock/break2",
+      "retromcrenewed:block/honeyblock/break3",
+      "retromcrenewed:block/honeyblock/break4",
+      "retromcrenewed:block/honeyblock/break5"
+    ]
+  },
+  "block.honey_block.slide": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/honeyblock/slide1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide1",
+        "volume": 0.8,
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide2",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide3",
+        "volume": 0.8,
+        "pitch": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/honeyblock/slide4",
+        "volume": 0.8,
+        "pitch": 0.8
+      }
+    ]
+  },
+  "block.honey_block.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/honeyblock/step1",
+      "retromcrenewed:block/honeyblock/step2",
+      "retromcrenewed:block/honeyblock/step3",
+      "retromcrenewed:block/honeyblock/step4",
+      "retromcrenewed:block/honeyblock/step5"
+    ]
+  },
+  "item.honey_bottle.drink": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bottle/drink_honey1",
+      "retromcrenewed:item/bottle/drink_honey2",
+      {
+        "name": "retromcrenewed:item/bottle/drink_honey3",
+        "volume": 0.35
+      },
+      {
+        "name": "retromcrenewed:item/bottle/drink_honey3",
+        "volume": 0.75
+      }
+    ]
+  },
+  "block.coral_block.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:dig/coral1",
+      "retromcrenewed:dig/coral2",
+      "retromcrenewed:dig/coral3",
+      "retromcrenewed:dig/coral4"
+    ]
+  },
+  "block.coral_block.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/coral1",
+      "retromcrenewed:step/coral2",
+      "retromcrenewed:step/coral3",
+      "retromcrenewed:step/coral4",
+      "retromcrenewed:step/coral5",
+      "retromcrenewed:step/coral6"
+    ]
+  },
+  "block.coral_block.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/coral1",
+      "retromcrenewed:step/coral2",
+      "retromcrenewed:step/coral3",
+      "retromcrenewed:step/coral4",
+      "retromcrenewed:step/coral5",
+      "retromcrenewed:step/coral6"
+    ]
+  },
+  "block.coral_block.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:dig/coral1",
+      "retromcrenewed:dig/coral2",
+      "retromcrenewed:dig/coral3",
+      "retromcrenewed:dig/coral4"
+    ]
+  },
+  "block.coral_block.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:step/coral1",
+      "retromcrenewed:step/coral2",
+      "retromcrenewed:step/coral3",
+      "retromcrenewed:step/coral4",
+      "retromcrenewed:step/coral5",
+      "retromcrenewed:step/coral6"
+    ]
+  },
+  "item.bottle.fill": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bottle/fill1",
+      "retromcrenewed:item/bottle/fill2",
+      "retromcrenewed:item/bottle/fill3",
+      "retromcrenewed:item/bottle/fill4"
+    ]
+  },
+  "item.bottle.empty": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/bottle/empty1",
+      "retromcrenewed:item/bottle/empty2"
+    ]
+  },
+  "block.copper.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper/break1",
+      "retromcrenewed:block/copper/break2",
+      "retromcrenewed:block/copper/break3",
+      "retromcrenewed:block/copper/break4"
+    ]
+  },
+  "block.copper.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper/step1",
+      "retromcrenewed:block/copper/step2",
+      "retromcrenewed:block/copper/step3",
+      "retromcrenewed:block/copper/step4",
+      "retromcrenewed:block/copper/step5",
+      "retromcrenewed:block/copper/step6"
+    ]
+  },
+  "block.copper.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper/step1",
+      "retromcrenewed:block/copper/step2",
+      "retromcrenewed:block/copper/step3",
+      "retromcrenewed:block/copper/step4",
+      "retromcrenewed:block/copper/step5",
+      "retromcrenewed:block/copper/step6"
+    ]
+  },
+  "block.copper.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper/break1",
+      "retromcrenewed:block/copper/break2",
+      "retromcrenewed:block/copper/break3",
+      "retromcrenewed:block/copper/break4"
+    ]
+  },
+  "block.copper.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper/step1",
+      "retromcrenewed:block/copper/step2",
+      "retromcrenewed:block/copper/step3",
+      "retromcrenewed:block/copper/step4",
+      "retromcrenewed:block/copper/step5",
+      "retromcrenewed:block/copper/step6"
+    ]
+  },
+  "block.copper_grate.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_grate/break1",
+      "retromcrenewed:block/copper_grate/break2",
+      "retromcrenewed:block/copper_grate/break3",
+      "retromcrenewed:block/copper_grate/break4"
+    ]
+  },
+  "block.copper_grate.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_grate/step1",
+      "retromcrenewed:block/copper_grate/step2",
+      "retromcrenewed:block/copper_grate/step3",
+      "retromcrenewed:block/copper_grate/step4",
+      "retromcrenewed:block/copper_grate/step5",
+      "retromcrenewed:block/copper_grate/step6"
+    ]
+  },
+  "block.copper_grate.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_grate/step1",
+      "retromcrenewed:block/copper_grate/step2",
+      "retromcrenewed:block/copper_grate/step3",
+      "retromcrenewed:block/copper_grate/step4",
+      "retromcrenewed:block/copper_grate/step5",
+      "retromcrenewed:block/copper_grate/step6"
+    ]
+  },
+  "block.copper_grate.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_grate/break1",
+      {
+        "name": "retromcrenewed:block/copper_grate/break1",
+        "pitch": 0.95
+      },
+      "retromcrenewed:block/copper_grate/break2",
+      "retromcrenewed:block/copper_grate/break3",
+      "retromcrenewed:block/copper_grate/break4"
+    ]
+  },
+  "block.copper_grate.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_grate/step1",
+      "retromcrenewed:block/copper_grate/step2",
+      "retromcrenewed:block/copper_grate/step3",
+      "retromcrenewed:block/copper_grate/step4",
+      "retromcrenewed:block/copper_grate/step5",
+      "retromcrenewed:block/copper_grate/step6"
+    ]
+  },
+  "block.copper_bulb.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_bulb/break1",
+      "retromcrenewed:block/copper_bulb/break2",
+      "retromcrenewed:block/copper_bulb/break3",
+      "retromcrenewed:block/copper_bulb/break4"
+    ]
+  },
+  "block.copper_bulb.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_bulb/step1",
+      "retromcrenewed:block/copper_bulb/step2",
+      "retromcrenewed:block/copper_bulb/step3",
+      "retromcrenewed:block/copper_bulb/step4",
+      "retromcrenewed:block/copper_bulb/step5",
+      "retromcrenewed:block/copper_bulb/step6"
+    ]
+  },
+  "block.copper_bulb.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_bulb/step1",
+      "retromcrenewed:block/copper_bulb/step2",
+      "retromcrenewed:block/copper_bulb/step3",
+      "retromcrenewed:block/copper_bulb/step4",
+      "retromcrenewed:block/copper_bulb/step5",
+      "retromcrenewed:block/copper_bulb/step6"
+    ]
+  },
+  "block.copper_bulb.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_bulb/place1",
+      "retromcrenewed:block/copper_bulb/place2",
+      "retromcrenewed:block/copper_bulb/place3",
+      "retromcrenewed:block/copper_bulb/place4"
+    ]
+  },
+  "block.copper_bulb.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_bulb/step1",
+      "retromcrenewed:block/copper_bulb/step2",
+      "retromcrenewed:block/copper_bulb/step3",
+      "retromcrenewed:block/copper_bulb/step4",
+      "retromcrenewed:block/copper_bulb/step5",
+      "retromcrenewed:block/copper_bulb/step6"
+    ]
+  },
+  "block.copper_bulb.turn_off": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/copper_bulb/toggle",
+        "pitch": 0.75
+      }
+    ]
+  },
+  "block.copper_bulb.turn_on": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_bulb/toggle"
+    ]
+  },
+  "block.copper_chest.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_chest/copper_chest_close1",
+      "retromcrenewed:block/copper_chest/copper_chest_close2",
+      "retromcrenewed:block/copper_chest/copper_chest_close3"
+    ]
+  },
+  "block.copper_chest.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_chest/copper_chest_open1",
+      "retromcrenewed:block/copper_chest/copper_chest_open2",
+      "retromcrenewed:block/copper_chest/copper_chest_open3"
+    ]
+  },
+  "block.copper_chest_oxidized.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_chest/copper_chest_oxidized_close1",
+      "retromcrenewed:block/copper_chest/copper_chest_oxidized_close2",
+      "retromcrenewed:block/copper_chest/copper_chest_oxidized_close3"
+    ]
+  },
+  "block.copper_chest_oxidized.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_chest/copper_chest_oxidized_open1",
+      "retromcrenewed:block/copper_chest/copper_chest_oxidized_open2",
+      "retromcrenewed:block/copper_chest/copper_chest_oxidized_open3"
+    ]
+  },
+  "block.copper_chest_weathered.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_chest/copper_chest_weathered_close1",
+      "retromcrenewed:block/copper_chest/copper_chest_weathered_close2",
+      "retromcrenewed:block/copper_chest/copper_chest_weathered_close3"
+    ]
+  },
+  "block.copper_chest_weathered.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_chest/copper_chest_weathered_open1",
+      "retromcrenewed:block/copper_chest/copper_chest_weathered_open2",
+      "retromcrenewed:block/copper_chest/copper_chest_weathered_open3"
+    ]
+  },
+  "block.copper_door.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_door/toggle1",
+      "retromcrenewed:block/copper_door/toggle2",
+      "retromcrenewed:block/copper_door/toggle3"
+    ]
+  },
+  "block.copper_door.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_door/toggle1",
+      "retromcrenewed:block/copper_door/toggle2",
+      {
+        "name": "retromcrenewed:block/copper_door/toggle2",
+        "pitch": 1.1
+      },
+      "retromcrenewed:block/copper_door/toggle3",
+      {
+        "name": "retromcrenewed:block/copper_door/toggle3",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.copper_trapdoor.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_trapdoor/toggle1",
+      "retromcrenewed:block/copper_trapdoor/toggle2",
+      "retromcrenewed:block/copper_trapdoor/toggle3",
+      "retromcrenewed:block/copper_trapdoor/toggle4"
+    ]
+  },
+  "block.copper_trapdoor.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/copper_trapdoor/toggle1",
+      "retromcrenewed:block/copper_trapdoor/toggle2",
+      "retromcrenewed:block/copper_trapdoor/toggle3",
+      "retromcrenewed:block/copper_trapdoor/toggle4"
+    ]
+  },
+  "block.lantern.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/lantern/break1",
+      "retromcrenewed:block/lantern/break2",
+      "retromcrenewed:block/lantern/break3",
+      "retromcrenewed:block/lantern/break4",
+      "retromcrenewed:block/lantern/break5",
+      "retromcrenewed:block/lantern/break6"
+    ]
+  },
+  "block.lantern.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/lantern/break1",
+      "retromcrenewed:block/lantern/break2",
+      "retromcrenewed:block/lantern/break3",
+      "retromcrenewed:block/lantern/break4",
+      "retromcrenewed:block/lantern/break5",
+      "retromcrenewed:block/lantern/break6"
+    ]
+  },
+  "block.lantern.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/lantern/place1",
+      "retromcrenewed:block/lantern/place2",
+      "retromcrenewed:block/lantern/place3",
+      "retromcrenewed:block/lantern/place4",
+      "retromcrenewed:block/lantern/place5",
+      "retromcrenewed:block/lantern/place6"
+    ]
+  },
+  "block.lantern.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/lantern/place1",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/lantern/place2",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/lantern/place3",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/lantern/place4",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/lantern/place5",
+        "pitch": 1.1
+      },
+      {
+        "name": "retromcrenewed:block/lantern/place6",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.lantern.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/lantern/break1",
+      "retromcrenewed:block/lantern/break2",
+      "retromcrenewed:block/lantern/break3",
+      "retromcrenewed:block/lantern/break4",
+      "retromcrenewed:block/lantern/break5",
+      "retromcrenewed:block/lantern/break6"
+    ]
+  },
+  "item.honeycomb.wax_on": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/honeycomb/wax_on1",
+      {
+        "name": "retromcrenewed:item/honeycomb/wax_on1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/honeycomb/wax_on1",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/honeycomb/wax_on2",
+      {
+        "name": "retromcrenewed:item/honeycomb/wax_on2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/honeycomb/wax_on2",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/honeycomb/wax_on3",
+      {
+        "name": "retromcrenewed:item/honeycomb/wax_on3",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/honeycomb/wax_on3",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "item.axe.scrape": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/axe/scrape1",
+      {
+        "name": "retromcrenewed:item/axe/scrape1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/scrape1",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/axe/scrape2",
+      {
+        "name": "retromcrenewed:item/axe/scrape2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/scrape2",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/axe/scrape3",
+      {
+        "name": "retromcrenewed:item/axe/scrape3",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/scrape3",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "item.axe.wax_off": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/axe/wax_off1",
+      {
+        "name": "retromcrenewed:item/axe/wax_off1",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/wax_off1",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/axe/wax_off2",
+      {
+        "name": "retromcrenewed:item/axe/wax_off2",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/wax_off2",
+        "pitch": 1.1
+      },
+      "retromcrenewed:item/axe/wax_off3",
+      {
+        "name": "retromcrenewed:item/axe/wax_off3",
+        "pitch": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/wax_off3",
+        "pitch": 1.1
+      }
+    ]
+  },
+  "block.wooden_door.close": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/wooden_door/close1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_door/close2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_door/close3",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.wooden_door.open": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/wooden_door/open1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_door/open2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.wooden_trapdoor.close": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/close1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/close2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/close3",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.wooden_trapdoor.open": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/open1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/open2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/open3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/open4",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/wooden_trapdoor/open5",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.fence_gate.close": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/fence_gate/close1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/fence_gate/close2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.fence_gate.open": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/fence_gate/open1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/fence_gate/open2",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.nether_wood_door.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_door/toggle1",
+      "retromcrenewed:block/nether_wood_door/toggle2",
+      "retromcrenewed:block/nether_wood_door/toggle3",
+      "retromcrenewed:block/nether_wood_door/toggle4"
+    ]
+  },
+  "block.nether_wood_door.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_door/toggle1",
+      "retromcrenewed:block/nether_wood_door/toggle2",
+      "retromcrenewed:block/nether_wood_door/toggle3",
+      "retromcrenewed:block/nether_wood_door/toggle4"
+    ]
+  },
+  "block.nether_wood_trapdoor.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_trapdoor/toggle1",
+      "retromcrenewed:block/nether_wood_trapdoor/toggle2",
+      "retromcrenewed:block/nether_wood_trapdoor/toggle3",
+      "retromcrenewed:block/nether_wood_trapdoor/toggle4"
+    ]
+  },
+  "block.nether_wood_trapdoor.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_trapdoor/toggle1",
+      "retromcrenewed:block/nether_wood_trapdoor/toggle2",
+      "retromcrenewed:block/nether_wood_trapdoor/toggle3",
+      "retromcrenewed:block/nether_wood_trapdoor/toggle4"
+    ]
+  },
+  "block.nether_wood_fence_gate.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_fence/toggle1",
+      "retromcrenewed:block/nether_wood_fence/toggle2",
+      "retromcrenewed:block/nether_wood_fence/toggle3",
+      "retromcrenewed:block/nether_wood_fence/toggle4"
+    ]
+  },
+  "block.nether_wood_fence_gate.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/nether_wood_fence/toggle1",
+      "retromcrenewed:block/nether_wood_fence/toggle2",
+      "retromcrenewed:block/nether_wood_fence/toggle3",
+      "retromcrenewed:block/nether_wood_fence/toggle4"
+    ]
   }
 }

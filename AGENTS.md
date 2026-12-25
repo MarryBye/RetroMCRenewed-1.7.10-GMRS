@@ -72,11 +72,13 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `mobs` | `ocean`, `wetlands`, `caves` |
 | `workstations` | `banners`, `armorstand` |
 | `materials` | `workstations` |
-| `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village`, `nether` |
+| `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
+| `animals` | `potions`, `building`, `caves`, `wetlands` |
+| `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `animals`, `village`, `nether` |
 | `boats` | `waterlogging` |
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
-| `village` | `ocean`, `banners`, `workstations`, `building`, `combat`, `potions` |
+| `village` | `ocean`, `banners`, `workstations`, `building`, `animals`, `combat`, `potions` |
 | `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village` |
 | `weather` | `waterlogging` |
 | `textures` | `menu` |
@@ -103,7 +105,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Held item placed as in 26.4 | `client.render.HeldItemTransforms` |
 | JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place `PlacedModels` with `IPlacedModel` |
 | Keyframe animations of a mob | `client.model.Keyframes`, `AnimatedPart` |
-| Particles | `client.particle` |
+| Particles | `client.particle`; dripping liquids `DripParticle`, flames `FlameParticle` |
+| Whether a mob is jumping, and other hidden things of `EntityLivingBase` | `mixins.early.common.EntityLivingAccessor` |
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
@@ -130,6 +133,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
 | Widgets for screens | `ui.widget` |
 | Maps that the cartography table accepts | `item.ICartographyMap` |
+
+Flowers that attract bees are added with `modules.animals.BeeFlowers.add`, doors get their sounds from
+`modules.building.DoorSounds`, copper of all ages is a `modules.copper.CopperFamily`.
 
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 on every item that shows one.

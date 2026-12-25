@@ -7,8 +7,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
+import com.marrybye.retromcrenewed.common.client.particle.DripParticle;
+import com.marrybye.retromcrenewed.common.client.particle.FlameParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
+import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -67,12 +70,13 @@ public class NetherClientModule extends NetherModule {
 
     @Override
     public void showSoulFlame(World world, double x, double y, double z) {
-        if (!ParticleSpriteBatch.isHidden(world)) show(new NetherParticles.Flame(world, x, y, z));
+        if (!ParticleSpriteBatch.isHidden(world)) show(new FlameParticle(world, x, y, z, ParticleSprites.SOUL_FLAME));
     }
 
     @Override
     public void showTear(World world, double x, double y, double z) {
-        if (!ParticleSpriteBatch.isHidden(world)) show(new NetherParticles.Tear(world, x, y, z));
+        if (!ParticleSpriteBatch.isHidden(world))
+            show(new DripParticle(world, x, y, z, DripParticle.Kind.OBSIDIAN_TEAR));
     }
 
     @Override

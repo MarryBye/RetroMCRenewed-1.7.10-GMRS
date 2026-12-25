@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
 import com.marrybye.retromcrenewed.modules.armorstand.ArmorStandModule;
 import com.marrybye.retromcrenewed.modules.banners.BannersModule;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
@@ -11,6 +12,7 @@ import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
+import com.marrybye.retromcrenewed.modules.copper.CopperModule;
 import com.marrybye.retromcrenewed.modules.discs.DiscsModule;
 import com.marrybye.retromcrenewed.modules.end.EndModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
@@ -52,6 +54,9 @@ public class ModuleManager {
         add(workstations());
         add(materials());
         add(building());
+        add(animals());
+        add(tweaks());
+        add(copper());
         add(combat());
         add(village());
         add(nether());
@@ -60,7 +65,6 @@ public class ModuleManager {
         add(weather());
         add(skins());
         add(ores());
-        add(tweaks());
         add(commands());
     }
 
@@ -170,5 +174,13 @@ public class ModuleManager {
 
     protected Module end() {
         return new EndModule();
+    }
+
+    protected Module animals() {
+        return new AnimalsModule();
+    }
+
+    protected Module copper() {
+        return new CopperModule();
     }
 }

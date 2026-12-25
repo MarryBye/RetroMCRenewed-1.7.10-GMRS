@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.nether.block;
+package com.marrybye.retromcrenewed.modules.building.block;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
@@ -38,7 +38,8 @@ public class BlockChain extends BlockPlacedModel {
 
     @Override
     public int getModelRotation(int meta) {
-        return meta == X ? 5 : meta == Z ? 1 : 0;
+        int axis = meta & (X | Z);
+        return axis == X ? 5 : axis == Z ? 1 : 0;
     }
 
     @Override
@@ -48,7 +49,7 @@ public class BlockChain extends BlockPlacedModel {
 
     @Override
     public void setBlockBoundsBasedOnState(IBlockAccess world, int x, int y, int z) {
-        int axis = world.getBlockMetadata(x, y, z);
+        int axis = world.getBlockMetadata(x, y, z) & (X | Z);
         this.setBlockBounds(
             axis == X ? 0 : FROM,
             axis == 0 ? 0 : FROM,

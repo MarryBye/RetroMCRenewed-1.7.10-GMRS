@@ -34,6 +34,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockCampfire extends BlockContainer implements IModelBlock {
 
     static final int OUT = 4;
+    private static final int SMOKE_HEIGHT = 5;
 
     private final String name;
     private final int light;
@@ -54,6 +55,21 @@ public class BlockCampfire extends BlockContainer implements IModelBlock {
 
     static boolean isLit(int meta) {
         return (meta & OUT) == 0;
+    }
+
+    private static boolean isLit(World world, int x, int y, int z) {
+        return world.getBlock(x, y, z) instanceof BlockCampfire && isLit(world.getBlockMetadata(x, y, z));
+    }
+
+    /** Whether the smoke of a campfire below reaches the block. */
+    public static boolean isInSmoke(World world, int x, int y, int z) {
+        for (int i = 1; i <= SMOKE_HEIGHT; i++) {
+            if (isLit(world, x, y - i, z)) return true;
+            if (world.getBlock(x, y - i, z)
+                .getMaterial()
+                .blocksMovement()) return isLit(world, x, y - i - 1, z);
+        }
+        return false;
     }
 
     @Override

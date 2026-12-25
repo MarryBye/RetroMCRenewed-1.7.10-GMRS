@@ -13,6 +13,8 @@ public class AnimatedPart extends ModelRenderer {
     private final float restX;
     private final float restY;
     private final float restZ;
+    private float restAngleX;
+    private float restAngleY;
     private float scaleX = 1.0F;
     private float scaleY = 1.0F;
     private float scaleZ = 1.0F;
@@ -25,10 +27,17 @@ public class AnimatedPart extends ModelRenderer {
         setRotationPoint(x, y, z);
     }
 
+    /** Lets the part rest turned. In radians, as in the model classes of 26.4. */
+    public AnimatedPart rest(float angleX, float angleY) {
+        this.restAngleX = this.rotateAngleX = angleX;
+        this.restAngleY = this.rotateAngleY = angleY;
+        return this;
+    }
+
     public void reset() {
         setRotationPoint(this.restX, this.restY, this.restZ);
-        this.rotateAngleX = 0.0F;
-        this.rotateAngleY = 0.0F;
+        this.rotateAngleX = this.restAngleX;
+        this.rotateAngleY = this.restAngleY;
         this.rotateAngleZ = 0.0F;
         this.scaleX = 1.0F;
         this.scaleY = 1.0F;

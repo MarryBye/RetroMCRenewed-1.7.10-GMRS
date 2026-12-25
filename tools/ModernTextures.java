@@ -50,10 +50,10 @@ public class ModernTextures {
         write("blocks/bed_head_top", rotate(read("block/red_bed_head_up")));
         sign();
         for (String chest : new String[] { "normal", "trapped", "christmas" }) {
-            chest(chest);
-            doubleChest(chest);
+            write("entity/chest/" + chest, chest(chest));
+            write("entity/chest/" + chest + "_double", doubleChest(chest));
         }
-        chest("ender");
+        write("entity/chest/ender", chest("ender"));
         own();
         strip("clock", 64);
         strip("compass", 32);
@@ -361,7 +361,7 @@ public class ModernTextures {
     private static final int[][] CHEST = { { 0, 0, 14, 5, 14 }, { 0, 19, 14, 10, 14 }, { 0, 0, 2, 4, 1 } };
 
     /** Since 1.15 the boxes of chests stand on their head: every side is turned and the front is at the back. */
-    private static void chest(String name) throws IOException {
+    private static BufferedImage chest(String name) throws IOException {
         BufferedImage from = read("entity/chest/" + name);
         BufferedImage to = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
         for (int[] box : CHEST) {
@@ -377,11 +377,11 @@ public class ModernTextures {
             turn(from, u + depth + width, v + depth, depth, height, to, u + depth + width);
             turn(from, u + depth, v + depth, width, height, to, u + 2 * depth + width);
         }
-        write("entity/chest/" + name, to);
+        return to;
     }
 
     /** 26.4 has one texture for each half. */
-    private static void doubleChest(String name) throws IOException {
+    private static BufferedImage doubleChest(String name) throws IOException {
         BufferedImage left = read("entity/chest/" + name + "_left");
         BufferedImage right = read("entity/chest/" + name + "_right");
         BufferedImage to = new BufferedImage(128, 64, BufferedImage.TYPE_INT_ARGB);
@@ -403,7 +403,7 @@ public class ModernTextures {
             turn(right, u, v + depth, depth, height, to, u);
             turn(left, u + depth + half, v + depth, depth, height, to, u + depth + width);
         }
-        write("entity/chest/" + name + "_double", to);
+        return to;
     }
 
     /** Copies a part of a texture, upside down if wanted. */
@@ -522,6 +522,24 @@ public class ModernTextures {
         write(assets, "blocks/shulker_box", read("block/shulker_box"));
         write(assets, "entity/shulker/shulker", read("entity/shulker/shulker"));
         write(assets, "entity/shulker/spark", read("entity/shulker/spark"));
+        copper(assets);
+        for (String item : ("rabbit cooked_rabbit rabbit_stew rabbit_foot rabbit_hide mutton cooked_mutton honeycomb "
+            + "honey_bottle").split(" ")) {
+            write(assets, "items/" + item, read("item/" + item));
+        }
+        for (String block : ("bee_nest_bottom bee_nest_front bee_nest_front_honey bee_nest_side bee_nest_top "
+            + "beehive_end beehive_front beehive_front_honey beehive_side honey_block_bottom honey_block_side "
+            + "honey_block_top honeycomb_block").split(" ")) {
+            write(assets, "blocks/" + block, read("block/" + block));
+        }
+        for (String age : new String[] { "", "_baby" }) {
+            for (String rabbit : "black brown caerbannog gold salt toast white white_splotched".split(" ")) {
+                write(assets, "entity/rabbit/rabbit_" + rabbit + age, read("entity/rabbit/rabbit_" + rabbit + age));
+            }
+            for (String bee : new String[] { "bee", "bee_angry", "bee_nectar", "bee_angry_nectar" }) {
+                write(assets, "entity/bee/" + bee + age, read("entity/bee/" + bee + age));
+            }
+        }
         write(assets, "entity/endermite/endermite", read("entity/endermite/endermite"));
         write(assets, "entity/enderdragon/dragon_fireball", read("entity/enderdragon/dragon_fireball"));
         write(assets, "entity/elytra", read("entity/equipment/wings/elytra"));
@@ -840,6 +858,31 @@ public class ModernTextures {
         try (InputStream in = old.getInputStream(meta)) {
             Files.copy(in, OUT.resolve(name + ".png.mcmeta"), StandardCopyOption.REPLACE_EXISTING);
         }
+    }
+
+    /** Copper in its four ages; wax is not to be seen. */
+    private static void copper(Path assets) throws IOException {
+        for (String age : new String[] { "", "exposed_", "weathered_", "oxidized_" }) {
+            for (String kind : ("cut_copper chiseled_copper copper_grate copper_bulb copper_bulb_lit "
+                + "copper_bulb_powered copper_bulb_lit_powered copper_trapdoor copper_bars copper_chain "
+                + "copper_lantern lightning_rod").split(" ")) {
+                write(assets, "blocks/" + age + kind, read("block/" + age + kind));
+            }
+            String full = age.isEmpty() ? "copper_block" : age + "copper";
+            write(assets, "blocks/" + full, read("block/" + full));
+            write(assets, "blocks/" + age + "copper_door_upper", read("block/" + age + "copper_door_top"));
+            write(assets, "blocks/" + age + "copper_door_lower", read("block/" + age + "copper_door_bottom"));
+            for (String item : new String[] { "copper_door", "copper_chain", "copper_lantern" }) {
+                write(assets, "items/" + age + item, read("item/" + age + item));
+            }
+            String chest = age.isEmpty() ? "copper" : "copper_" + age.substring(0, age.length() - 1);
+            write(assets, "entity/chest/" + chest, chest(chest));
+            write(assets, "entity/chest/" + chest + "_double", doubleChest(chest));
+        }
+        write(assets, "blocks/lightning_rod_on", read("block/lightning_rod_on"));
+        write(assets, "blocks/copper_torch", read("block/copper_torch"));
+        write(assets, "blocks/particle/copper_fire_flame", read("particle/copper_fire_flame"));
+        write(assets, "blocks/particle/glow", read("particle/glow"));
     }
 
     private static BufferedImage rotate(BufferedImage image) {

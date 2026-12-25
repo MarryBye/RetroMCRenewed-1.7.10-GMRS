@@ -22,7 +22,7 @@ public final class SpawnEggIcons {
     private static final Set<String> MOBS = new HashSet<>(
         Arrays.asList(
             ("bat blaze cave_spider chicken cow creeper enderman ghast horse magma_cube mooshroom ocelot pig sheep "
-                + "silverfish skeleton slime spider squid villager witch wolf zombie zombified_piglin endermite shulker piglin piglin_brute hoglin zoglin strider "
+                + "silverfish skeleton slime spider squid villager witch wolf zombie zombified_piglin endermite shulker rabbit bee piglin piglin_brute hoglin zoglin strider "
                 + "axolotl bogged cod drowned elder_guardian frog frostbite guardian husk parched pufferfish salmon stray "
                 + "sulfur_cube tadpole tropical_fish turtle evoker pillager ravager vex vindicator").split(" ")));
 

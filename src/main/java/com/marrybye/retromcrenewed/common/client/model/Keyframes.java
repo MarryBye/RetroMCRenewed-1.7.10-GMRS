@@ -35,8 +35,25 @@ public final class Keyframes {
         return add(part, Target.SCALE, smooth, frames);
     }
 
+    /** With one letter per frame for the way that leads to it: L is straight, C a Catmull-Rom curve. */
+    public Keyframes turn(String part, String curves, float... frames) {
+        return add(part, Target.ANGLE, curves, frames);
+    }
+
+    public Keyframes move(String part, String curves, float... frames) {
+        return add(part, Target.POSITION, curves, frames);
+    }
+
+    public Keyframes scale(String part, String curves, float... frames) {
+        return add(part, Target.SCALE, curves, frames);
+    }
+
     private Keyframes add(String part, Target target, boolean smooth, float[] frames) {
-        this.channels.add(new Channel(part, target, smooth, frames));
+        return add(part, target, smooth ? "C" : "L", frames);
+    }
+
+    private Keyframes add(String part, Target target, String curves, float[] frames) {
+        this.channels.add(new Channel(part, target, curves, frames));
         return this;
     }
 
@@ -55,13 +72,13 @@ public final class Keyframes {
 
         private final String part;
         private final Target target;
-        private final boolean smooth;
+        private final String curves;
         private final float[] frames;
 
-        private Channel(String part, Target target, boolean smooth, float[] frames) {
+        private Channel(String part, Target target, String curves, float[] frames) {
             this.part = part;
             this.target = target;
-            this.smooth = smooth;
+            this.curves = curves;
             this.frames = frames;
         }
 
@@ -93,7 +110,7 @@ public final class Keyframes {
         private float value(int previous, int next, int last, float alpha, int axis) {
             float b = value(previous, axis);
             float c = value(next, axis);
-            if (!this.smooth) return b + (c - b) * alpha;
+            if (this.curves.charAt(Math.min(next, this.curves.length() - 1)) != 'C') return b + (c - b) * alpha;
             float a = value(Math.max(0, previous - 1), axis);
             float d = value(Math.min(last, next + 1), axis);
             // Catmull-Rom.

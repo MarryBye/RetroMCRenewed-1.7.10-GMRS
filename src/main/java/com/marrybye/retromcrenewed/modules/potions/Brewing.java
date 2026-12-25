@@ -53,7 +53,6 @@ public final class Brewing {
     }
 
     static void init() {
-        addPotion(null, PotionType.LEAPING, PotionType.LONG_LEAPING, PotionType.STRONG_LEAPING);
         addPotion(null, PotionType.TURTLE_MASTER, PotionType.LONG_TURTLE_MASTER, PotionType.STRONG_TURTLE_MASTER);
         addPotion(PotionItems.phantomMembrane, PotionType.SLOW_FALLING, PotionType.LONG_SLOW_FALLING, null);
         add(
