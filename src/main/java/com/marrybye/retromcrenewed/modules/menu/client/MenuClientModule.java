@@ -8,12 +8,16 @@ import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.menu.client.screen.ModernScreens;
+import com.marrybye.retromcrenewed.modules.menu.client.screen.NewWorldRules;
+import com.marrybye.retromcrenewed.modules.menu.client.screen.WorldIcons;
 
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/** Backgrounds of newer versions for the main menu. */
+/** Backgrounds of newer versions for the main menu, and the other menus arranged as in 26.4. */
 public class MenuClientModule extends Module {
 
     public MenuClientModule() {
@@ -24,6 +28,13 @@ public class MenuClientModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         MenuConfig.FILE.load(event.getModConfigurationDirectory());
         MinecraftForge.EVENT_BUS.register(this);
+        ModernScreens screens = new ModernScreens();
+        MinecraftForge.EVENT_BUS.register(screens);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(screens);
+        MinecraftForge.EVENT_BUS.register(new NewWorldRules());
+        MinecraftForge.EVENT_BUS.register(new WorldIcons());
         MbUiRegistry.register(new OptionScreen(MenuConfig.FILE, UiIcons.HOME));
     }
 

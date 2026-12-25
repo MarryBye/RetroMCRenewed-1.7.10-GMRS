@@ -17,5 +17,13 @@ public final class MenuConfig {
         comment = "Menus outside of worlds have more than 30 frames per second, and all screens react to the mouse and the keyboard in every frame.")
     public static boolean smoothMenus = true;
 
+    @Option(
+        comment = "The screens for worlds, servers, resource packs, languages, controls and options are arranged as in 26.4.")
+    public static boolean modernScreens = true;
+
+    @Option(
+        comment = "Angelica shows its own screens for graphics and shaders instead of screens in the style of 26.4.")
+    public static boolean angelicaScreens = false;
+
     private MenuConfig() {}
 }

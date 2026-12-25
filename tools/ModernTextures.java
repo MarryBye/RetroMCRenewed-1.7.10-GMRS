@@ -568,6 +568,14 @@ public class ModernTextures {
             + "leggings boots").split(" ")) {
             write(assets, "gui/sprites/container/slot/" + slot, read("gui/sprites/container/slot/" + slot));
         }
+        write(assets, "gui/tab_header_background", read("gui/tab_header_background"));
+        write(assets, "misc/unknown_server", read("misc/unknown_server"));
+        for (String sprite : ("widget/tab widget/tab_highlighted widget/tab_selected widget/tab_selected_highlighted "
+            + "world_list/join world_list/join_highlighted world_list/error world_list/error_highlighted "
+            + "server_list/join server_list/join_highlighted server_list/move_up server_list/move_up_highlighted "
+            + "server_list/move_down server_list/move_down_highlighted").split(" ")) {
+            write(assets, "gui/sprites/" + sprite, read("gui/sprites/" + sprite));
+        }
         write(assets, "font/accented", read("font/accented"));
         write(assets, "font/ascii", read("font/ascii"));
         write(assets, "font/nonlatin_european", read("font/nonlatin_european"));

@@ -137,8 +137,12 @@ public final class EarlyMixins {
             .without(ANGELICA),
         new MixinSet(
             "menu.client",
-            "GuiMainMenuMixin MinecraftMixin PlayerCountDataMixin ServerListEntryNormalMixin ServerStatusResponseMixin ThreadLanServerFindMixin")
-                .clientOnly(),
+            "CategoryEntryMixin GuiControlsAccessor GuiCreateWorldAccessor GuiCreateWorldMixin GuiKeyBindingListMixin "
+                + "GuiMainMenuMixin GuiMultiplayerAccessor GuiRenameWorldAccessor GuiResourcePackListMixin GuiScreenInvoker "
+                + "GuiScreenMixin GuiScreenResourcePacksAccessor GuiSelectWorldAccessor KeyEntryMixin "
+                + "MinecraftMixin PlayerCountDataMixin ResourcePackListEntryDefaultMixin ResourcePackListEntryInvoker "
+                + "ScreenTitleMixin ServerListEntryNormalMixin ServerStatusResponseMixin ThreadLanServerFindMixin")
+                    .clientOnly(),
         new MixinSet(
             "potions",
             "EntityArrowMixin EntityLivingBaseMixin ItemBowMixin ItemPotionMixin NetHandlerPlayServerMixin "

@@ -22,6 +22,15 @@ public final class GuiSprite {
         return new GuiSprite(new ResourceLocation(RetroMCRenewed.MODID, path(name)), width, height, border, border);
     }
 
+    public static GuiSprite own(String name, int width, int height, int border, int bottomBorder) {
+        return new GuiSprite(
+            new ResourceLocation(RetroMCRenewed.MODID, path(name)),
+            width,
+            height,
+            border,
+            bottomBorder);
+    }
+
     private static String path(String name) {
         return "textures/gui/sprites/" + name + ".png";
     }
