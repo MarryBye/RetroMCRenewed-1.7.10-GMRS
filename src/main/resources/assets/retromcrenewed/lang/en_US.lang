@@ -2463,6 +2463,41 @@ potion.retromcrenewed.levitation=Levitation
 potion.retromcrenewed.slow_falling=Slow Falling
 
 
+## Boats
+config.retromcrenewed.boats.replaceOldBoats=Boats of 26.4
+config.retromcrenewed.boats.replaceOldBoats.tooltip=The boat of 1.7.10 becomes the oak boat of 26.4, also in worlds that exist already. Boats of other mods stay as they are.
+item.retromcrenewed.oak_boat.name=Oak Boat
+item.retromcrenewed.spruce_boat.name=Spruce Boat
+item.retromcrenewed.birch_boat.name=Birch Boat
+item.retromcrenewed.jungle_boat.name=Jungle Boat
+item.retromcrenewed.acacia_boat.name=Acacia Boat
+item.retromcrenewed.dark_oak_boat.name=Dark Oak Boat
+item.retromcrenewed.mangrove_boat.name=Mangrove Boat
+item.retromcrenewed.oak_chest_boat.name=Oak Boat with Chest
+item.retromcrenewed.spruce_chest_boat.name=Spruce Boat with Chest
+item.retromcrenewed.birch_chest_boat.name=Birch Boat with Chest
+item.retromcrenewed.jungle_chest_boat.name=Jungle Boat with Chest
+item.retromcrenewed.acacia_chest_boat.name=Acacia Boat with Chest
+item.retromcrenewed.dark_oak_chest_boat.name=Dark Oak Boat with Chest
+item.retromcrenewed.mangrove_chest_boat.name=Mangrove Boat with Chest
+entity.retromcrenewed.boat.name=Oak Boat
+entity.retromcrenewed.chest_boat.name=Oak Boat with Chest
+
+## Music discs
+item.retromcrenewed.disc_fragment_5.name=Disc Fragment
+item.retromcrenewed.disc_fragment_5.desc=Music Disc - 5
+jukebox_song.retromcrenewed.otherside=Lena Raine - otherside
+jukebox_song.retromcrenewed.5=Samuel Åberg - 5
+jukebox_song.retromcrenewed.pigstep=Lena Raine - Pigstep
+jukebox_song.retromcrenewed.relic=Aaron Cherof - Relic
+jukebox_song.retromcrenewed.creator=Lena Raine - Creator
+jukebox_song.retromcrenewed.creator_music_box=Lena Raine - Creator (Music Box)
+jukebox_song.retromcrenewed.precipice=Aaron Cherof - Precipice
+jukebox_song.retromcrenewed.tears=Amos Roddy - Tears
+jukebox_song.retromcrenewed.lava_chicken=Hyper Potions - Lava Chicken
+jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
+jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'
 retromcrenewed.argument.block.id.invalid=Unknown block type '%s'

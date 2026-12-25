@@ -6,10 +6,12 @@ import java.util.function.Consumer;
 
 import com.marrybye.retromcrenewed.modules.armorstand.ArmorStandModule;
 import com.marrybye.retromcrenewed.modules.banners.BannersModule;
+import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
+import com.marrybye.retromcrenewed.modules.discs.DiscsModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.materials.MaterialsModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
@@ -35,6 +37,7 @@ public class ModuleManager {
     public void create() {
         add(offhand());
         add(waterlogging());
+        add(boats());
         add(movement());
         add(potions());
         add(ocean());
@@ -42,6 +45,7 @@ public class ModuleManager {
         add(caves());
         add(mobs());
         add(banners());
+        add(discs());
         add(armorstand());
         add(workstations());
         add(materials());
@@ -146,5 +150,13 @@ public class ModuleManager {
 
     protected Module potions() {
         return new PotionsModule();
+    }
+
+    protected Module boats() {
+        return new BoatsModule();
+    }
+
+    protected Module discs() {
+        return new DiscsModule();
     }
 }

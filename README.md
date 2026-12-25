@@ -22,12 +22,14 @@ There are no other dependencies. Both the server and its clients need the mod.
 | Module | What it does |
 | --- | --- |
 | `waterlogging` | Slabs, stairs, fences and other blocks hold water |
+| `boats` | Boats and rafts of 26.4 for every wood, also with a chest; two can sit in one |
 | `movement` | Swimming, crawling, modern sneaking, water physics and the poses of the player |
 | `ocean` | Ocean biomes, corals, kelp, monuments, shipwrecks, ruins and treasure maps, fish, guardians and drowned, tridents, conduits, bubble columns, modern fishing |
 | `wetlands` | Mangrove swamps, mud, frogs and tadpoles |
 | `caves` | Large caves; lush, dripstone, ice, hot and sulfur caves; axolotls and geysers |
 | `mobs` | Zombies, skeletons, spiders, creepers, endermen, slimes and animals that differ between biomes |
 | `banners` | Banners and their patterns, used by the loom, shields and raiders |
+| `discs` | The music discs after 1.7.10 |
 | `potions` | Glowing, levitation and slow falling, newer potions, lingering potions, tipped and spectral arrows |
 | `armorstand` | The armour stand with arms, poses and items in both hands |
 | `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |

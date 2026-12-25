@@ -6,6 +6,7 @@ import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.modules.armorstand.client.ArmorStandClientModule;
 import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
+import com.marrybye.retromcrenewed.modules.boats.client.BoatsClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
@@ -144,5 +145,10 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module potions() {
         return new PotionsClientModule();
+    }
+
+    @Override
+    protected Module boats() {
+        return new BoatsClientModule();
     }
 }

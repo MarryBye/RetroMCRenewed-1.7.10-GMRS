@@ -55,13 +55,15 @@ public class ArchitectureTest {
 
     static {
         allow("waterlogging");
+        allow("boats", "waterlogging");
         allow("potions");
         allow("movement", "waterlogging");
         allow("ocean", "waterlogging", "movement", "potions");
-        allow("wetlands", "waterlogging", "ocean");
+        allow("wetlands", "waterlogging", "ocean", "boats");
         allow("caves", "waterlogging", "ocean", "wetlands");
         allow("mobs", "ocean", "wetlands", "caves");
         allow("banners");
+        allow("discs");
         allow("armorstand");
         allow("workstations", "banners", "armorstand");
         allow("materials", "workstations");

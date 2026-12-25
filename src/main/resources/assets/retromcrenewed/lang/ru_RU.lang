@@ -2463,6 +2463,41 @@ potion.retromcrenewed.levitation=Левитация
 potion.retromcrenewed.slow_falling=Плавное падение
 
 
+## Boats
+config.retromcrenewed.boats.replaceOldBoats=Лодки из 26.4
+config.retromcrenewed.boats.replaceOldBoats.tooltip=Лодка из 1.7.10 становится дубовой лодкой из 26.4, в том числе в уже созданных мирах. Лодки других модов не меняются.
+item.retromcrenewed.oak_boat.name=Дубовая лодка
+item.retromcrenewed.spruce_boat.name=Еловая лодка
+item.retromcrenewed.birch_boat.name=Берёзовая лодка
+item.retromcrenewed.jungle_boat.name=Лодка из джунглевого дерева
+item.retromcrenewed.acacia_boat.name=Акациевая лодка
+item.retromcrenewed.dark_oak_boat.name=Лодка из тёмного дуба
+item.retromcrenewed.mangrove_boat.name=Мангровая лодка
+item.retromcrenewed.oak_chest_boat.name=Дубовая грузовая лодка
+item.retromcrenewed.spruce_chest_boat.name=Еловая грузовая лодка
+item.retromcrenewed.birch_chest_boat.name=Берёзовая грузовая лодка
+item.retromcrenewed.jungle_chest_boat.name=Грузовая лодка из джунглевого дерева
+item.retromcrenewed.acacia_chest_boat.name=Акациевая грузовая лодка
+item.retromcrenewed.dark_oak_chest_boat.name=Грузовая лодка из тёмного дуба
+item.retromcrenewed.mangrove_chest_boat.name=Мангровая грузовая лодка
+entity.retromcrenewed.boat.name=Дубовая лодка
+entity.retromcrenewed.chest_boat.name=Дубовая грузовая лодка
+
+## Music discs
+item.retromcrenewed.disc_fragment_5.name=Осколок пластинки
+item.retromcrenewed.disc_fragment_5.desc=Пластинка — 5
+jukebox_song.retromcrenewed.otherside=Лена Рейн — otherside
+jukebox_song.retromcrenewed.5=Самуель Оберг — 5
+jukebox_song.retromcrenewed.pigstep=Лена Рейн — Pigstep
+jukebox_song.retromcrenewed.relic=Аарон Шероф — Relic
+jukebox_song.retromcrenewed.creator=Лена Рейн — Creator
+jukebox_song.retromcrenewed.creator_music_box=Лена Рейн — Creator (Музыкальная шкатулка)
+jukebox_song.retromcrenewed.precipice=Аарон Шероф — Precipice
+jukebox_song.retromcrenewed.tears=Эймос Родди — Tears
+jukebox_song.retromcrenewed.lava_chicken=Hyper Potions — Lava Chicken
+jukebox_song.retromcrenewed.bounce=fingerspit — Bounce
+jukebox_song.retromcrenewed.flurry=Hyper Potions — Flurry
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»
 retromcrenewed.argument.block.id.invalid=Неизвестный тип блока «%s»

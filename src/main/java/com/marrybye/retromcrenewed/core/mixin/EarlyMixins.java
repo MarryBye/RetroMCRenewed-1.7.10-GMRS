@@ -135,6 +135,9 @@ public final class EarlyMixins {
             "potions",
             "EntityArrowMixin EntityLivingBaseMixin ItemBowMixin ItemPotionMixin TileEntityBrewingStandMixin"),
         new MixinSet("potions.client", "ItemPotionMixin RenderArrowMixin").clientOnly(),
+        new MixinSet("boats", "EntityLivingBaseMixin ItemBoatMixin"),
+        new MixinSet("boats.client", "ItemRendererMixin MinecraftMixin").clientOnly(),
+        new MixinSet("discs", "BlockJukeboxMixin"),
         new MixinSet("materials", "EntityItemMixin EntityLivingBaseMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
         new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());
 

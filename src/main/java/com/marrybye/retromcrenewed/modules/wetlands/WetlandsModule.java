@@ -1,10 +1,12 @@
 package com.marrybye.retromcrenewed.modules.wetlands;
 
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityFrog;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityTadpole;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.FrogSpawner;
@@ -29,6 +31,7 @@ public class WetlandsModule extends Module {
         WetlandsConfig.FILE.load(event.getModConfigurationDirectory());
         WetlandBlocks.register();
         WetlandItems.register();
+        BoatWoods.add("mangrove", false, new ItemStack(WetlandBlocks.mangrovePlanks));
         ModEntityRegistry.registerMob(EntityFrog.class, "frog");
         ModEntityRegistry.registerMob(EntityTadpole.class, "tadpole");
         WetlandBiomes.init();

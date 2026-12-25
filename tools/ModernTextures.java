@@ -452,10 +452,18 @@ public class ModernTextures {
         write(assets, "items/empty_slot_shield", read("gui/sprites/container/slot/shield"));
         for (String name : ("iron_nugget copper_ingot copper_nugget netherite_scrap netherite_ingot "
             + "netherite_upgrade_smithing_template white_dye blue_dye brown_dye black_dye armor_stand "
-            + "dragon_breath lingering_potion tipped_arrow_head tipped_arrow_base spectral_arrow").split(" ")) {
+            + "dragon_breath lingering_potion tipped_arrow_head tipped_arrow_base spectral_arrow "
+            + "spruce_boat birch_boat jungle_boat acacia_boat dark_oak_boat mangrove_boat oak_chest_boat "
+            + "spruce_chest_boat birch_chest_boat jungle_chest_boat acacia_chest_boat dark_oak_chest_boat "
+            + "mangrove_chest_boat disc_fragment_5 music_disc_otherside music_disc_5 music_disc_pigstep "
+            + "music_disc_relic music_disc_creator music_disc_creator_music_box music_disc_precipice "
+            + "music_disc_tears music_disc_lava_chicken music_disc_bounce music_disc_flurry").split(" ")) {
             write(assets, "items/" + name, read("item/" + name));
         }
-        for (String mob : new String[] { "armorstand/armorstand", "projectiles/arrow_tipped", "projectiles/arrow_spectral" }) {
+        for (String mob : new String[] { "armorstand/armorstand", "projectiles/arrow_tipped", "projectiles/arrow_spectral",
+            "boat/oak", "boat/spruce", "boat/birch", "boat/jungle", "boat/acacia", "boat/dark_oak", "boat/mangrove",
+            "chest_boat/oak", "chest_boat/spruce", "chest_boat/birch", "chest_boat/jungle", "chest_boat/acacia",
+            "chest_boat/dark_oak", "chest_boat/mangrove" }) {
             write(assets, "entity/" + mob, read("entity/" + mob));
         }
         for (String effect : new String[] { "glowing", "levitation", "slow_falling" }) {

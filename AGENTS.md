@@ -64,14 +64,15 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud`, `armorstand`, `potions` | - |
+| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud`, `armorstand`, `potions`, `discs` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement`, `potions` |
-| `wetlands` | `waterlogging`, `ocean` |
+| `wetlands` | `waterlogging`, `ocean`, `boats` |
 | `caves` | `waterlogging`, `ocean`, `wetlands` |
 | `mobs` | `ocean`, `wetlands`, `caves` |
 | `workstations` | `banners`, `armorstand` |
 | `materials` | `workstations` |
+| `boats` | `waterlogging` |
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `combat`, `potions` |

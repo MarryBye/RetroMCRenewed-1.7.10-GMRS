@@ -4023,5 +4023,152 @@
       "retromcrenewed:item/bottle/fill_dragonbreath1",
       "retromcrenewed:item/bottle/fill_dragonbreath2"
     ]
+  },
+  "entity.boat.paddle_land": {
+    "category": "neutral",
+    "sounds": [
+      "retromcrenewed:entity/boat/paddle_land1",
+      "retromcrenewed:entity/boat/paddle_land2",
+      "retromcrenewed:entity/boat/paddle_land3",
+      "retromcrenewed:entity/boat/paddle_land4",
+      "retromcrenewed:entity/boat/paddle_land5",
+      "retromcrenewed:entity/boat/paddle_land6"
+    ]
+  },
+  "entity.boat.paddle_water": {
+    "category": "neutral",
+    "sounds": [
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water6",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water7",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:entity/boat/paddle_water8",
+        "volume": 0.8
+      }
+    ]
+  },
+  "music_disc.otherside": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/otherside",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.5": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/5",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.pigstep": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/pigstep",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.relic": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/relic",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.creator": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/creator",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.creator_music_box": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/creator_music_box",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.precipice": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/precipice",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.tears": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/tears",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.lava_chicken": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/lava_chicken",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.bounce": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/bounce",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.flurry": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "retromcrenewed:records/flurry",
+        "stream": true
+      }
+    ]
   }
 }

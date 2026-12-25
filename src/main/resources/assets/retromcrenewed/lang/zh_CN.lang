@@ -180,6 +180,41 @@ potion.retromcrenewed.levitation=飘浮
 potion.retromcrenewed.slow_falling=缓降
 
 
+## Boats
+config.retromcrenewed.boats.replaceOldBoats=26.4 的船
+config.retromcrenewed.boats.replaceOldBoats.tooltip=1.7.10 的船会变成 26.4 的橡木船，已有的世界也是如此。其他模组的船保持不变。
+item.retromcrenewed.oak_boat.name=橡木船
+item.retromcrenewed.spruce_boat.name=云杉木船
+item.retromcrenewed.birch_boat.name=白桦木船
+item.retromcrenewed.jungle_boat.name=丛林木船
+item.retromcrenewed.acacia_boat.name=金合欢木船
+item.retromcrenewed.dark_oak_boat.name=深色橡木船
+item.retromcrenewed.mangrove_boat.name=红树木船
+item.retromcrenewed.oak_chest_boat.name=橡木运输船
+item.retromcrenewed.spruce_chest_boat.name=云杉木运输船
+item.retromcrenewed.birch_chest_boat.name=白桦木运输船
+item.retromcrenewed.jungle_chest_boat.name=丛林木运输船
+item.retromcrenewed.acacia_chest_boat.name=金合欢木运输船
+item.retromcrenewed.dark_oak_chest_boat.name=深色橡木运输船
+item.retromcrenewed.mangrove_chest_boat.name=红树木运输船
+entity.retromcrenewed.boat.name=橡木船
+entity.retromcrenewed.chest_boat.name=橡木运输船
+
+## Music discs
+item.retromcrenewed.disc_fragment_5.name=唱片残片
+item.retromcrenewed.disc_fragment_5.desc=音乐唱片 - 5
+jukebox_song.retromcrenewed.otherside=Lena Raine - otherside
+jukebox_song.retromcrenewed.5=Samuel Åberg - 5
+jukebox_song.retromcrenewed.pigstep=Lena Raine - Pigstep
+jukebox_song.retromcrenewed.relic=Aaron Cherof - Relic
+jukebox_song.retromcrenewed.creator=Lena Raine - Creator
+jukebox_song.retromcrenewed.creator_music_box=Lena Raine - Creator（八音盒）
+jukebox_song.retromcrenewed.precipice=Aaron Cherof - Precipice
+jukebox_song.retromcrenewed.tears=Amos Roddy - Tears
+jukebox_song.retromcrenewed.lava_chicken=Hyper Potions - Lava Chicken
+jukebox_song.retromcrenewed.bounce=fingerspit - Bounce
+jukebox_song.retromcrenewed.flurry=Hyper Potions - Flurry
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”
 retromcrenewed.argument.block.id.invalid=未知的方块类型“%s”
