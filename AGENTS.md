@@ -8,6 +8,8 @@ One modular Minecraft 1.7.10 mod, merged from nine mods. New features are ports 
 **26.4**. Keep behaviour, numbers and textures as they are there unless 1.7.10 makes it impossible, and say so in a
 comment when they differ.
 
+`PLAN.md` lists the ports that are planned. An item is ticked after it has been tried in the game.
+
 ## Rules
 
 1. **No dependencies** besides Minecraft 1.7.10, Forge 10.13.4.1614 and UniMixins 0.3.2. Not as an optional one either:
@@ -62,7 +64,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu` | - |
+| `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement` |
 | `wetlands` | `waterlogging`, `ocean` |
@@ -81,7 +83,7 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu` and `textures` exist only on the client. They have no common class, and only
+`text`, `cursor`, `menu`, `hud` and `textures` exist only on the client. They have no common class, and only
 `ClientModuleManager` adds them.
 
 ### Shared systems in `common`

@@ -114,7 +114,11 @@ public final class EarlyMixins {
         // It has a font renderer of its own, with an option for the modern font.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()
             .without(ANGELICA),
-        new MixinSet("menu.client", "GuiMainMenuMixin").clientOnly());
+        new MixinSet(
+            "menu.client",
+            "GuiMainMenuMixin MinecraftMixin PlayerCountDataMixin ServerListEntryNormalMixin ServerStatusResponseMixin ThreadLanServerFindMixin")
+                .clientOnly(),
+        new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());
 
     private EarlyMixins() {}
 

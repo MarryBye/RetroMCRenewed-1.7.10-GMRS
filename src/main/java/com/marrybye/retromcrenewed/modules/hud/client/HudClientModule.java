@@ -1,0 +1,34 @@
+package com.marrybye.retromcrenewed.modules.hud.client;
+
+import net.minecraftforge.client.event.RenderGameOverlayEvent;
+import net.minecraftforge.common.MinecraftForge;
+
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
+import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.core.Module;
+
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+
+/** What the game shows over the world, and the effects next to the inventory. */
+public class HudClientModule extends Module {
+
+    public HudClientModule() {
+        super("hud");
+    }
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        HudConfig.FILE.load(event.getModConfigurationDirectory());
+        MinecraftForge.EVENT_BUS.register(this);
+        MbUiRegistry.register(new OptionScreen(HudConfig.FILE, UiIcons.LAYERS));
+    }
+
+    @SubscribeEvent
+    public void onOverlay(RenderGameOverlayEvent.Pre event) {
+        if (event.type == RenderGameOverlayEvent.ElementType.TEXT) {
+            EffectIconsOverlay.render(event.resolution.getScaledWidth());
+        }
+    }
+}

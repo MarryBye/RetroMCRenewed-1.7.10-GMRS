@@ -41,7 +41,8 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode and the menu of F3 + F4 |
 | `text` | The font of 26.4 for all languages, also in books of other mods; text in input fields is selected with the mouse |
 | `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
-| `menu` | Backgrounds of the main menu from different versions, chosen with a button in the menu or in the config |
+| `menu` | Backgrounds of the main menu from different versions, menus without the limit of 30 frames that react at once, a server list that does not wait for dead servers |
+| `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory |
 
 Everything can be set up in the game under *Mods → RetroMC Renewed → Config*. Every module has a file of its own in
 `config/retromcrenewed/`.

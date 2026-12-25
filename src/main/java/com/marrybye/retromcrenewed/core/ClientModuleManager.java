@@ -11,6 +11,7 @@ import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
 import com.marrybye.retromcrenewed.modules.commands.client.CommandsClientModule;
 import com.marrybye.retromcrenewed.modules.cursor.client.CursorClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
+import com.marrybye.retromcrenewed.modules.hud.client.HudClientModule;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
 import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
@@ -38,6 +39,7 @@ public class ClientModuleManager extends ModuleManager {
         add(new TextClientModule());
         add(new CursorClientModule());
         add(new MenuClientModule());
+        add(new HudClientModule());
         add(new TexturesClientModule());
     }
 

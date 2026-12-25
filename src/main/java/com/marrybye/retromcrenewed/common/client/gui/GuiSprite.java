@@ -6,6 +6,8 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
+
 /** A picture of 26.4 with a border that keeps its size, while the middle is repeated. */
 public final class GuiSprite {
 
@@ -15,12 +17,25 @@ public final class GuiSprite {
     private final int border;
     private final int bottomBorder;
 
+    /** One that is among the assets of the mod, for things that 1.7.10 does not have at all. */
+    public static GuiSprite own(String name, int width, int height, int border) {
+        return new GuiSprite(new ResourceLocation(RetroMCRenewed.MODID, path(name)), width, height, border, border);
+    }
+
+    private static String path(String name) {
+        return "textures/gui/sprites/" + name + ".png";
+    }
+
     GuiSprite(String name, int width, int height, int border) {
         this(name, width, height, border, border);
     }
 
     GuiSprite(String name, int width, int height, int border, int bottomBorder) {
-        this.texture = new ResourceLocation("textures/gui/sprites/" + name + ".png");
+        this(new ResourceLocation(path(name)), width, height, border, bottomBorder);
+    }
+
+    private GuiSprite(ResourceLocation texture, int width, int height, int border, int bottomBorder) {
+        this.texture = texture;
         this.width = width;
         this.height = height;
         this.border = border;

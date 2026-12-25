@@ -2318,6 +2318,18 @@ config.retromcrenewed.menu.background=Background
 config.retromcrenewed.menu.background.tooltip=Version of the game whose background the main menu shows.
 config.retromcrenewed.menu.backgroundButton=Background Button
 config.retromcrenewed.menu.backgroundButton.tooltip=Shows a small button in the main menu that changes the background.
+config.retromcrenewed.menu.smoothMenus=Smooth Menus
+config.retromcrenewed.menu.smoothMenus.tooltip=More than 30 frames per second in menus. Screens react to the mouse and the keyboard at once.
+config.retromcrenewed.hud.title=On-Screen Display
+config.retromcrenewed.hud.category.general=General
+config.retromcrenewed.hud.hotbarOffset=Hotbar Offset
+config.retromcrenewed.hud.hotbarOffset.tooltip=Distance of the hotbar and its bars from the lower edge of the screen.
+config.retromcrenewed.hud.effectIcons=Effect Icons
+config.retromcrenewed.hud.effectIcons.tooltip=Where the icons of active effects are shown. 26.4 has them on the right.
+config.retromcrenewed.hud.effectDuration=Effect Duration
+config.retromcrenewed.hud.effectDuration.tooltip=Shows the time that is left below the icons of the effects.
+config.retromcrenewed.hud.compactInventoryEffects=Compact Effects in Inventory
+config.retromcrenewed.hud.compactInventoryEffects.tooltip=Effects are small tiles to the left of the inventory that open under the mouse. The inventory stays in the middle.
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

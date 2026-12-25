@@ -74,6 +74,7 @@ public class ArchitectureTest {
         allow("commands", "text");
         allow("cursor");
         allow("menu");
+        allow("hud");
         allow("textures", "menu");
     }
 

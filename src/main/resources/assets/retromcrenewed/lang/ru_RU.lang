@@ -2318,6 +2318,18 @@ config.retromcrenewed.menu.background=Фон
 config.retromcrenewed.menu.background.tooltip=Версия игры, фон которой показывает главное меню.
 config.retromcrenewed.menu.backgroundButton=Кнопка смены фона
 config.retromcrenewed.menu.backgroundButton.tooltip=Показывает в главном меню маленькую кнопку, которая меняет фон.
+config.retromcrenewed.menu.smoothMenus=Плавные меню
+config.retromcrenewed.menu.smoothMenus.tooltip=Больше 30 кадров в секунду в меню. Экраны сразу реагируют на мышь и клавиатуру.
+config.retromcrenewed.hud.title=Экран игры
+config.retromcrenewed.hud.category.general=Общие
+config.retromcrenewed.hud.hotbarOffset=Отступ панели быстрого доступа
+config.retromcrenewed.hud.hotbarOffset.tooltip=Расстояние от панели и полосок над ней до нижнего края экрана.
+config.retromcrenewed.hud.effectIcons=Значки эффектов
+config.retromcrenewed.hud.effectIcons.tooltip=Где показывать значки действующих эффектов. В 26.4 они справа.
+config.retromcrenewed.hud.effectDuration=Время эффектов
+config.retromcrenewed.hud.effectDuration.tooltip=Показывает под значками эффектов оставшееся время.
+config.retromcrenewed.hud.compactInventoryEffects=Компактные эффекты в инвентаре
+config.retromcrenewed.hud.compactInventoryEffects.tooltip=Эффекты показаны маленькими плитками слева от инвентаря и раскрываются при наведении. Инвентарь остаётся посередине.
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

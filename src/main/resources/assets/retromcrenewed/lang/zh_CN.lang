@@ -34,6 +34,18 @@ config.retromcrenewed.menu.background=背景
 config.retromcrenewed.menu.background.tooltip=主菜单显示哪个游戏版本的背景。
 config.retromcrenewed.menu.backgroundButton=背景按钮
 config.retromcrenewed.menu.backgroundButton.tooltip=在主菜单中显示用于更换背景的小按钮。
+config.retromcrenewed.menu.smoothMenus=流畅菜单
+config.retromcrenewed.menu.smoothMenus.tooltip=菜单帧率不再限制为 30，界面会立即响应鼠标和键盘。
+config.retromcrenewed.hud.title=游戏界面
+config.retromcrenewed.hud.category.general=常规
+config.retromcrenewed.hud.hotbarOffset=快捷栏偏移
+config.retromcrenewed.hud.hotbarOffset.tooltip=快捷栏及其上方状态条与屏幕底边的距离。
+config.retromcrenewed.hud.effectIcons=效果图标
+config.retromcrenewed.hud.effectIcons.tooltip=当前效果图标的显示位置。26.4 中位于右侧。
+config.retromcrenewed.hud.effectDuration=效果时间
+config.retromcrenewed.hud.effectDuration.tooltip=在效果图标下方显示剩余时间。
+config.retromcrenewed.hud.compactInventoryEffects=物品栏紧凑效果
+config.retromcrenewed.hud.compactInventoryEffects.tooltip=效果以小方块显示在物品栏左侧，鼠标悬停时展开。物品栏保持居中。
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

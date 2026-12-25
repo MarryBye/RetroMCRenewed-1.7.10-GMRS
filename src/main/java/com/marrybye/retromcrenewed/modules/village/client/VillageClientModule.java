@@ -16,7 +16,6 @@ import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
-import com.marrybye.retromcrenewed.modules.village.client.gui.GuiPotionOverlay;
 import com.marrybye.retromcrenewed.modules.village.client.gui.GuiRaidBarOverlay;
 import com.marrybye.retromcrenewed.modules.village.client.render.ItemRenderCrossbow;
 import com.marrybye.retromcrenewed.modules.village.client.render.TotemAnimation;
@@ -62,7 +61,6 @@ public class VillageClientModule extends VillageModule {
         super.init(event);
         MinecraftForge.EVENT_BUS.register(new ClientGuiEventHandler());
         MinecraftForge.EVENT_BUS.register(new GuiRaidBarOverlay());
-        MinecraftForge.EVENT_BUS.register(new GuiPotionOverlay());
         MinecraftForge.EVENT_BUS.register(this.totemAnimation);
         FMLCommonHandler.instance()
             .bus()
