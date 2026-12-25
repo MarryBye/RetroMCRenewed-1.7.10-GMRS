@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import net.minecraft.launchwrapper.Launch;
+
 import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
 import com.marrybye.retromcrenewed.core.mixin.EarlyMixins;
 
@@ -14,6 +16,15 @@ import cpw.mods.fml.relauncher.IFMLLoadingPlugin;
 @IFMLLoadingPlugin.Name("RetroMC Renewed")
 @IFMLLoadingPlugin.MCVersion("1.7.10")
 public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
+
+    /**
+     * FML would register the transformer when it is our turn. The core mod of Thaumcraft can be earlier, and
+     * {@link BaublesFallback} has to change it before it starts.
+     */
+    public RetroCore() {
+        Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
+        if (!BaublesFallback.isInstalled()) BaublesFallback.reachDownloaders();
+    }
 
     @Override
     public String getMixinConfig() {
@@ -30,7 +41,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[] { BaublesFallback.class.getName() };
+        return null;
     }
 
     @Override

@@ -33,12 +33,32 @@ public class BaublesFallbackTest {
         assertFalse(constants.contains(BRIDGE + "original"));
     }
 
+    /** Stands for the downloader in Thaumcraft. */
+    public static class Downloader {
+
+        public static Object search(String path) {
+            return Downloader.class.getResource(path);
+        }
+    }
+
+    @Test
+    public void theSearchOfDownloadersIsRedirected() throws IOException {
+        String name = Downloader.class.getName()
+            .replace('.', '/');
+        String changed = new String(BaublesFallback.redirectSearch(read(name)), StandardCharsets.ISO_8859_1);
+        assertTrue(changed.contains("com/marrybye/retromcrenewed/core/BaublesFallback"));
+    }
+
     private static ClassReader relocate(String name) throws IOException {
-        try (InputStream in = BaublesFallbackTest.class.getResourceAsStream("/" + BRIDGE + name + ".class")) {
+        return new ClassReader(BaublesFallback.relocate(read(BRIDGE + name)));
+    }
+
+    private static byte[] read(String name) throws IOException {
+        try (InputStream in = BaublesFallbackTest.class.getResourceAsStream("/" + name + ".class")) {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096];
             for (int count = in.read(buffer); count >= 0; count = in.read(buffer)) bytes.write(buffer, 0, count);
-            return new ClassReader(BaublesFallback.relocate(bytes.toByteArray()));
+            return bytes.toByteArray();
         }
     }
 }

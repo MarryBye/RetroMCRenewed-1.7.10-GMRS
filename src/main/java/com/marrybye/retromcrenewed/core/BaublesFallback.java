@@ -6,10 +6,21 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.File;
 import java.io.IOException;
+import java.lang.reflect.Field;
+import java.net.URL;
+import java.util.Set;
 import java.util.zip.ZipFile;
 
 import net.minecraft.launchwrapper.IClassTransformer;
 import net.minecraft.launchwrapper.Launch;
+import net.minecraft.launchwrapper.LaunchClassLoader;
+
+import org.apache.logging.log4j.LogManager;
+import org.objectweb.asm.ClassReader;
+import org.objectweb.asm.ClassVisitor;
+import org.objectweb.asm.ClassWriter;
+import org.objectweb.asm.MethodVisitor;
+import org.objectweb.asm.Opcodes;
 
 import com.google.common.eventbus.EventBus;
 
@@ -28,9 +39,14 @@ public class BaublesFallback implements IClassTransformer {
     private static final String OURS = BRIDGE + "original.";
     private static final String MAIN_CLASS = "baubles/common/Baubles.class";
 
+    /** The end of the name: every mod has its copy in another package. */
+    private static final String CORE_MOD = ".DepLoader";
+    private static final String DOWNLOADER = CORE_MOD + "$DepLoadInst";
+
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
         try {
+            if (bytes != null && name.endsWith(DOWNLOADER)) return redirectSearch(bytes);
             if (bytes == null && name.startsWith(REAL)) {
                 if (Launch.classLoader.getResource(MAIN_CLASS) != null) return null;
                 byte[] ours = Launch.classLoader.getClassBytes(OURS + name.substring(REAL.length()));
@@ -76,6 +92,61 @@ public class BaublesFallback implements IClassTransformer {
         in.readFully(rest);
         out.write(rest);
         return result.toByteArray();
+    }
+
+    /**
+     * Thaumcraft brings a downloader that looks for the file of Baubles before Forge knows any mod, and stops the game
+     * because the address does not exist any more. Its search goes through {@link #getResource}.
+     */
+    static byte[] redirectSearch(byte[] bytes) {
+        ClassReader reader = new ClassReader(bytes);
+        ClassWriter writer = new ClassWriter(reader, 0);
+        reader.accept(new ClassVisitor(Opcodes.ASM5, writer) {
+
+            @Override
+            public MethodVisitor visitMethod(int access, String name, String desc, String signature, String[] thrown) {
+                return new MethodVisitor(Opcodes.ASM5, super.visitMethod(access, name, desc, signature, thrown)) {
+
+                    @Override
+                    public void visitMethodInsn(int opcode, String owner, String name, String desc, boolean itf) {
+                        if (opcode == Opcodes.INVOKEVIRTUAL && owner.equals("java/lang/Class")
+                            && name.equals("getResource")) {
+                            super.visitMethodInsn(
+                                Opcodes.INVOKESTATIC,
+                                BaublesFallback.class.getName()
+                                    .replace('.', '/'),
+                                name,
+                                "(Ljava/lang/Class;Ljava/lang/String;)Ljava/net/URL;",
+                                false);
+                        } else super.visitMethodInsn(opcode, owner, name, desc, itf);
+                    }
+                };
+            }
+        }, 0);
+        return writer.toByteArray();
+    }
+
+    /** FML keeps transformers away from core mods and everything whose name starts like theirs. */
+    static void reachDownloaders() {
+        try {
+            Field exceptions = LaunchClassLoader.class.getDeclaredField("transformerExceptions");
+            exceptions.setAccessible(true);
+            ((Set<?>) exceptions.get(Launch.classLoader)).removeIf(
+                name -> name.toString()
+                    .endsWith(CORE_MOD));
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            LogManager.getLogger("RetroMC Renewed")
+                .warn("Mods that download Baubles themselves may need it installed", e);
+        }
+    }
+
+    /** Called by the downloader. Our own classes count as Baubles unless the mod itself is there. */
+    public static URL getResource(Class<?> type, String path) {
+        URL found = type.getResource(path);
+        if (found != null || !path.equals("/" + MAIN_CLASS) || isInstalled()) return found;
+        return type.getResource(
+            "/" + BaublesFallback.class.getName()
+                .replace('.', '/') + ".class");
     }
 
     /** Whether Baubles is among the mods. Asked before they are on the class path. */
