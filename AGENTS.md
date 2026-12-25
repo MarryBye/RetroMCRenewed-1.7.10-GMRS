@@ -83,7 +83,8 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu`, `hud` and `textures` exist only on the client. They have no common class, and only
+`text`, `cursor`, `menu`, `hud` and `textures` exist only on the client. They have no common class (limits that a server
+checks are common mixins of `text`), and only
 `ClientModuleManager` adds them.
 
 ### Shared systems in `common`

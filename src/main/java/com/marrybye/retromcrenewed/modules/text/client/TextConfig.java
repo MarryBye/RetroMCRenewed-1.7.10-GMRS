@@ -12,7 +12,7 @@ public final class TextConfig {
     public static boolean modernFont = true;
 
     @Option(
-        comment = "Select text in input fields with the mouse: by dragging, with a double click on a word or with Shift. Works in the screens of all mods.")
+        comment = "Select text in input fields with the mouse: by dragging, with a double click on a word or with Shift. Works in the screens of all mods. Books and signs get the screens of 26.4.")
     public static boolean textSelection = true;
 
     private TextConfig() {}

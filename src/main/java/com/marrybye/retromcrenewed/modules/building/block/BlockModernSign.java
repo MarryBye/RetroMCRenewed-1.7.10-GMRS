@@ -9,6 +9,7 @@ import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.IWoodenSign;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.client.model.IModelBlock;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
@@ -17,7 +18,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** Sign of a wood other than oak. The renderer of the tile entity draws the board and the text. */
-public class BlockModernSign extends BlockSign implements IModelBlock {
+public class BlockModernSign extends BlockSign implements IModelBlock, IWoodenSign {
 
     /** Models of standing signs, the other directions are quarter turns of them. */
     private static final int TURNED_MODELS = 4;
@@ -25,6 +26,7 @@ public class BlockModernSign extends BlockSign implements IModelBlock {
     /** Quarter turns by the metadata of wall signs. */
     private static final int[] WALL_ROTATION = { 0, 0, 2, 0, 1, 3, 0, 0 };
 
+    private final String name;
     private final String item;
     private final String wallModel;
     private final int wood;
@@ -32,6 +34,7 @@ public class BlockModernSign extends BlockSign implements IModelBlock {
 
     public BlockModernSign(String name, int wood, boolean standing) {
         super(TileEntityModernSign.class, standing);
+        this.name = name;
         this.item = name + "_sign";
         this.wallModel = name + "_wall_sign";
         this.wood = wood;
@@ -40,6 +43,11 @@ public class BlockModernSign extends BlockSign implements IModelBlock {
         this.setStepSound(soundTypeWood);
         this.disableStats();
         ModernBlocks.setup(this, this.item, null);
+    }
+
+    @Override
+    public String getWood() {
+        return this.name;
     }
 
     @Override
