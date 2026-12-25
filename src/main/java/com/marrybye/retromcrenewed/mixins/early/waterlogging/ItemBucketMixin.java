@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.mixins.early.waterlogging;
 
-import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -20,6 +19,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 
 /**
  * Water buckets fill the clicked waterloggable block itself, and an empty bucket picks the water back up. This mirrors

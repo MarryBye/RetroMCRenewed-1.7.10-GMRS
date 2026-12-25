@@ -24,7 +24,8 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Shows the light of the lanterns that players carry. The dynamic lights of Angelica ask for it in
- * {@code DynamicLightsMixin}; without them this puts shining air next to the players, only into the world of the client.
+ * {@code DynamicLightsMixin}; without them this puts shining air next to the players, only into the world of the
+ * client.
  */
 public final class LanternLights {
 

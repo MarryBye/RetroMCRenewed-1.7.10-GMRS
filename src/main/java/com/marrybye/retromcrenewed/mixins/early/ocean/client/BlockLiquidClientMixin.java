@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.mixins.early.ocean.client;
 
-import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
@@ -16,6 +15,7 @@ import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
 import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingConfig;
 
 /**

@@ -1,12 +1,9 @@
 package com.marrybye.retromcrenewed.modules.ocean.client;
 
-import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
-import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import java.util.Arrays;
 import java.util.HashSet;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
@@ -25,6 +22,8 @@ import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
 import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

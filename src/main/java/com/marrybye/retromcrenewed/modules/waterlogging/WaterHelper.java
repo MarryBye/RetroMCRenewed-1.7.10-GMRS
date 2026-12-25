@@ -1,11 +1,11 @@
 package com.marrybye.retromcrenewed.modules.waterlogging;
 
-import net.minecraft.init.Blocks;
-import net.minecraftforge.fluids.IFluidBlock;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.init.Blocks;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.IFluidBlock;
 
 /**
  * Small helpers shared by the ocean content and the fluid logging system.

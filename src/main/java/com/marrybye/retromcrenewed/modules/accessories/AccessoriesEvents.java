@@ -56,7 +56,9 @@ public class AccessoriesEvents {
     /** EntityMob.isValidLightLevel of 1.7.10, as if the lanterns were blocks. The Nether does not ask for light. */
     @SubscribeEvent
     public void onSpawn(LivingSpawnEvent.CheckSpawn event) {
-        if (!AccessoriesConfig.lanternStopsMonsters || event.world.isRemote || event.world.provider.isHellWorld || !(event.entityLiving instanceof EntityMob)) return;
+        if (!AccessoriesConfig.lanternStopsMonsters || event.world.isRemote
+            || event.world.provider.isHellWorld
+            || !(event.entityLiving instanceof EntityMob)) return;
         int light = CarriedLight.getLight(
             event.world,
             MathHelper.floor_float(event.x),

@@ -14,7 +14,8 @@ import net.minecraft.world.World;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /**
- * The light of a lantern on the belt. The server never puts it into the world: it only counts it when a monster wants to
+ * The light of a lantern on the belt. The server never puts it into the world: it only counts it when a monster wants
+ * to
  * spawn. How it looks is up to each client, which either has Angelica or puts this shining air into its own copy of the
  * world. The metadata is the light.
  */

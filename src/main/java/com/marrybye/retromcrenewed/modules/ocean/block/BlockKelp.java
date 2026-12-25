@@ -97,7 +97,13 @@ public class BlockKelp extends Block implements IWaterCellBlock, IGrowable, IGro
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbour) {
         if (!canBlockStay(world, x, y, z)) {
             dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
-            world.setBlock(x, y, z, WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air, 0, 2);
+            world.setBlock(
+                x,
+                y,
+                z,
+                WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air,
+                0,
+                2);
         }
     }
 
@@ -120,8 +126,7 @@ public class BlockKelp extends Block implements IWaterCellBlock, IGrowable, IGro
     @Override
     public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
         Block above = world.getBlock(x, y + 1, z);
-        return (world.getBlockMetadata(x, y, z) & 15) < MAX_AGE
-            && WaterHelper.isLiquid(above);
+        return (world.getBlockMetadata(x, y, z) & 15) < MAX_AGE && WaterHelper.isLiquid(above);
     }
 
     @Override
@@ -140,14 +145,21 @@ public class BlockKelp extends Block implements IWaterCellBlock, IGrowable, IGro
     public void onBlockAdded(World world, int x, int y, int z) {
         if (!world.isRemote && !canBlockStay(world, x, y, z)) {
             dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
-            world.setBlock(x, y, z, WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air, 0, 2);
+            world.setBlock(
+                x,
+                y,
+                z,
+                WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air,
+                0,
+                2);
         }
     }
 
     @Override
     public boolean removedByPlayer(World world, net.minecraft.entity.player.EntityPlayer player, int x, int y, int z,
         boolean willHarvest) {
-        Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air;
+        Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z)
+            : Blocks.air;
         Boolean previous = AQUA$DROP_UPPER_KELP.get();
         AQUA$DROP_UPPER_KELP.set(player == null || !player.capabilities.isCreativeMode);
         try {

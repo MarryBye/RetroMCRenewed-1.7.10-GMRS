@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.mixins.early.ocean.client;
 
-import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import net.minecraft.world.IBlockAccess;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -13,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 
 /**
  * Angelica answers {@code colorMultiplier} of water from its own biome blend and colours every vertex again later. Only

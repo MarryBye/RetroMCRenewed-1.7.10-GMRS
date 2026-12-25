@@ -1,7 +1,5 @@
 package com.marrybye.retromcrenewed.modules.ocean.world;
 
-import net.minecraftforge.common.BiomeDictionary;
-import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
@@ -10,9 +8,11 @@ import java.util.concurrent.ConcurrentHashMap;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraftforge.common.BiomeDictionary;
 
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -78,10 +78,11 @@ public abstract class BiomeWaterFogColors {
     };
     //spotless:on
     /** Biomes that 26.4 does not have, by a word of their name, take the water of a similar one: colour and fog. */
-    private static final String[][] RELATED = { { "cherry", "0x5DB7EF", "0x5DB7EF" }, { "mangrove", "0x3A7A6A", "0x4D7A60" },
-        { "meadow", "0x0E4ECF", "0x050533" }, { "coral", "0x43D5EE", "0x041F33" }, { "tropics", "0x43D5EE", "0x041F33" },
-        { "maple", "0x375154", "0x375154" }, { "seasonal", "0x375154", "0x375154" },
-        { "autumn", "0x375154", "0x375154" }, { "dappled", "0x375154", "0x375154" } };
+    private static final String[][] RELATED = { { "cherry", "0x5DB7EF", "0x5DB7EF" },
+        { "mangrove", "0x3A7A6A", "0x4D7A60" }, { "meadow", "0x0E4ECF", "0x050533" },
+        { "coral", "0x43D5EE", "0x041F33" }, { "tropics", "0x43D5EE", "0x041F33" }, { "maple", "0x375154", "0x375154" },
+        { "seasonal", "0x375154", "0x375154" }, { "autumn", "0x375154", "0x375154" },
+        { "dappled", "0x375154", "0x375154" } };
     private static final int FROZEN = 0x3938C9;
     private static final int COLD = 0x3D57D6;
     private static final int LUKEWARM = 0x45ADF2;
@@ -114,10 +115,10 @@ public abstract class BiomeWaterFogColors {
         }
         boolean isOpen = is(biome, BiomeDictionary.Type.OCEAN) || is(biome, BiomeDictionary.Type.RIVER);
         if (is(biome, BiomeDictionary.Type.NETHER) || is(biome, BiomeDictionary.Type.END)) return normal;
-        if (is(biome, BiomeDictionary.Type.SNOWY))
-            return new int[] { isOpen ? FROZEN : COLD, DEFAULT_WATER_FOG_COLOR };
+        if (is(biome, BiomeDictionary.Type.SNOWY)) return new int[] { isOpen ? FROZEN : COLD, DEFAULT_WATER_FOG_COLOR };
         // Some mods call every wet meadow a swamp.
-        if (is(biome, BiomeDictionary.Type.SWAMP) && !is(biome, BiomeDictionary.Type.PLAINS)) return new int[] { SWAMP, SWAMP_FOG };
+        if (is(biome, BiomeDictionary.Type.SWAMP) && !is(biome, BiomeDictionary.Type.PLAINS))
+            return new int[] { SWAMP, SWAMP_FOG };
         if (is(biome, BiomeDictionary.Type.DEAD) && is(biome, BiomeDictionary.Type.FOREST))
             return new int[] { PALE, PALE_FOG };
         if (is(biome, BiomeDictionary.Type.HOT) && (isOpen || is(biome, BiomeDictionary.Type.BEACH)))
@@ -221,7 +222,8 @@ public abstract class BiomeWaterFogColors {
         if (biome.waterColorMultiplier == UNTINTED) fog = findRelated(biome)[1];
         else {
             int water = multiply(biome.waterColorMultiplier, LEGACY_WATER_COLOR);
-            fog = (water >> 16 & 255) / FOG_SHARE << 16 | (water >> 8 & 255) / FOG_SHARE << 8 | (water & 255) / FOG_SHARE;
+            fog = (water >> 16 & 255) / FOG_SHARE << 16 | (water >> 8 & 255) / FOG_SHARE << 8
+                | (water & 255) / FOG_SHARE;
         }
         FOG_CACHE.put(biome, Optional.of(fog));
         return fog;

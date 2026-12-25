@@ -1,14 +1,13 @@
 package com.marrybye.retromcrenewed.mixins.early.waterlogging;
 
-import net.minecraftforge.fluids.BlockFluidClassic;
-import net.minecraftforge.fluids.BlockFluidFinite;
-import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
+import net.minecraftforge.fluids.BlockFluidClassic;
+import net.minecraftforge.fluids.BlockFluidFinite;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -20,6 +19,7 @@ import com.marrybye.retromcrenewed.modules.waterlogging.BlockChangeListener;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogData;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 
 @Mixin(World.class)
 public class WorldMixin {

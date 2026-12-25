@@ -26,7 +26,8 @@ import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 
 /**
- * Water of other mods. What the player lists in the options is drawn like the water of 26.4. Mods that borrow the texture
+ * Water of other mods. What the player lists in the options is drawn like the water of 26.4. Mods that borrow the
+ * texture
  * of vanilla water get its colour without that, because the texture is grey now.
  */
 @Mixin(value = RenderBlockFluid.class, remap = false)
@@ -111,8 +112,8 @@ public abstract class RenderBlockFluidMixin {
     @Inject(method = "getFluidHeightForRender", at = @At("HEAD"), cancellable = true)
     private void ocean$keepHeight(IBlockAccess world, int x, int y, int z, BlockFluidBase block,
         CallbackInfoReturnable<Float> cir) {
-        if (!ModWaters.contains(block) || world.getBlock(x, y, z) == block
-            || !WaterHelper.isWaterCell(world, x, y, z)) return;
+        if (!ModWaters.contains(block) || world.getBlock(x, y, z) == block || !WaterHelper.isWaterCell(world, x, y, z))
+            return;
         cir.setReturnValue(WaterHelper.isWaterCell(world, x, y + 1, z) ? 1.0F : ocean$SURFACE);
     }
 }

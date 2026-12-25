@@ -46,6 +46,7 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
     /** What the clients know. */
     private final ItemStack[] sent = new ItemStack[SIZE];
     private long sentHidden;
+
     /** Where the lantern shines now. */
 
     public static PlayerAccessories get(EntityPlayer player) {

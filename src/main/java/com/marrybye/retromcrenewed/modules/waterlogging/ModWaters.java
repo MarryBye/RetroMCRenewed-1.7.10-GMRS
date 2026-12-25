@@ -12,8 +12,10 @@ import net.minecraftforge.fluids.IFluidBlock;
 import cpw.mods.fml.common.registry.GameData;
 
 /**
- * Fluids of other mods that are water. Honey, blood and poison of 1.7.10 mods are made of the material water as well, so
- * the material alone does not tell. Fluids with "water" in their name are known by themselves and keep their look; those
+ * Fluids of other mods that are water. Honey, blood and poison of 1.7.10 mods are made of the material water as well,
+ * so
+ * the material alone does not tell. Fluids with "water" in their name are known by themselves and keep their look;
+ * those
  * that the player lists in the options look like the water of 26.4.
  */
 public final class ModWaters {

@@ -108,7 +108,8 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbour) {
         if (!canBlockStay(world, x, y, z)) {
-            Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air;
+            Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z)
+                : Blocks.air;
             world.setBlock(x, y, z, replacement, 0, 2);
         }
     }
@@ -116,7 +117,8 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     @Override
     public boolean removedByPlayer(World world, net.minecraft.entity.player.EntityPlayer player, int x, int y, int z,
         boolean willHarvest) {
-        Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air;
+        Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z)
+            : Blocks.air;
         return world.setBlock(x, y, z, replacement, 0, 3);
     }
 
@@ -143,8 +145,7 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
         if ((world.getBlockMetadata(x, y, z) & 15) != 0) return false;
         Block above = world.getBlock(x, y + 1, z);
-        return WaterHelper.isLiquid(above)
-            && world.getBlockMetadata(x, y + 1, z) == 0;
+        return WaterHelper.isLiquid(above) && world.getBlockMetadata(x, y + 1, z) == 0;
     }
 
     @Override
