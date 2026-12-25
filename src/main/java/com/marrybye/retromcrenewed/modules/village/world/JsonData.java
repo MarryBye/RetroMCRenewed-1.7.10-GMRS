@@ -10,11 +10,11 @@ import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
 /** Data files of 26.4 in the mod jar. */
-final class JsonData {
+public final class JsonData {
 
     private JsonData() {}
 
-    static boolean exists(String path) {
+    public static boolean exists(String path) {
         return JsonData.class.getResource(getFile(path)) != null;
     }
 
@@ -23,7 +23,7 @@ final class JsonData {
     }
 
     /** @param path path in the assets of the mod without extension */
-    static JsonObject read(String path) {
+    public static JsonObject read(String path) {
         String file = getFile(path);
         try (InputStream stream = JsonData.class.getResourceAsStream(file)) {
             if (stream == null) {
@@ -37,7 +37,7 @@ final class JsonData {
         }
     }
 
-    static String stripDomain(String id) {
+    public static String stripDomain(String id) {
         return id.substring(id.indexOf(':') + 1);
     }
 }

@@ -470,7 +470,7 @@ public class ModernTextures {
             "chest_boat/dark_oak", "chest_boat/mangrove" }) {
             write(assets, "entity/" + mob, read("entity/" + mob));
         }
-        for (String block : ("nether_gold_ore ancient_debris_side ancient_debris_top netherite_block blackstone "
+        for (String block : ("bone_block_side bone_block_top nether_gold_ore ancient_debris_side ancient_debris_top netherite_block blackstone "
             + "blackstone_top gilded_blackstone polished_blackstone polished_blackstone_bricks "
             + "cracked_polished_blackstone_bricks chiseled_polished_blackstone basalt_side basalt_top "
             + "polished_basalt_side polished_basalt_top smooth_basalt red_nether_bricks "

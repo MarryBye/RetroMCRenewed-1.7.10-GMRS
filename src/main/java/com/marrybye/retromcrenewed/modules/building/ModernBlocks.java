@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -19,6 +20,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.modules.building.block.BlockBeetroots;
 import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
@@ -32,6 +34,8 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockModernSlab;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernStairs;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernStone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernWall;
+import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
+import com.marrybye.retromcrenewed.modules.building.block.BlockPlainWall;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSmoothStone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSweetBerryBush;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
@@ -90,6 +94,8 @@ public final class ModernBlocks {
     private static final Map<String, Variant> OWN = new LinkedHashMap<String, Variant>();
     /** Items of blocks that have no item of their own, and items without a block. */
     private static final Map<String, Item> ITEMS = new HashMap<String, Item>();
+
+    private static final int BONE_MEAL = 15;
 
     private ModernBlocks() {}
 
@@ -237,6 +243,25 @@ public final class ModernBlocks {
         for (int i = 0; i < names.length; ++i) {
             names[i] = WALLS[i] + "_wall";
         }
+        BuildingParts.addStone("mossy_stone_brick", new Variant(Blocks.stonebrick, 1));
+        for (Block brick : new Block[] { Blocks.stonebrick, Blocks.brick_block }) {
+            String wall = brick == Blocks.stonebrick ? "stone_brick_wall" : "brick_wall";
+            register(wall, new BlockPlainWall(wall, new Variant(brick, 0)));
+            GameRegistry.addShapedRecipe(getStack(wall, 6), "###", "###", '#', new ItemStack(brick, 1, 0));
+        }
+        Block bone = new BlockPillar(
+            "bone_block",
+            Material.rock,
+            "bone_block_side",
+            "bone_block_top",
+            2,
+            2,
+            "pickaxe",
+            new ModernSound("bone_block"));
+        register("bone_block", bone);
+        GameRegistry
+            .addShapedRecipe(new ItemStack(bone), "###", "###", "###", '#', new ItemStack(Items.dye, 1, BONE_MEAL));
+        GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 9, BONE_MEAL), bone);
         registerVariants("stone_wall", new BlockModernWall(names), ItemBlockVariants.class, names);
     }
 

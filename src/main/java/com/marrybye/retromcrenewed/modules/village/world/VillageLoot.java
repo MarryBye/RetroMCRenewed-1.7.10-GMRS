@@ -5,7 +5,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.function.BiFunction;
 
+import net.minecraft.enchantment.Enchantment;
+import net.minecraft.enchantment.EnchantmentData;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.IInventory;
@@ -17,8 +20,11 @@ import com.google.gson.JsonObject;
 import com.marrybye.retromcrenewed.modules.village.trade.TradeItems;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 
-/** Loot tables of the village chests of 26.4 without the items that 1.7.10 and the installed mods do not have. */
-final class VillageLoot {
+/**
+ * Loot tables of 26.4 for the chests of villages and other structures without the items that 1.7.10 and the installed
+ * mods do not have.
+ */
+public final class VillageLoot {
 
     private static final class Entry {
 
@@ -27,6 +33,9 @@ final class VillageLoot {
         private final int weight;
         private final int min;
         private final int max;
+
+        /** What else is done to the item: enchanting, wearing out. */
+        private final List<BiFunction<ItemStack, Random, ItemStack>> modifiers = new ArrayList<>();
 
         private Entry(ItemStack stack, int weight, int min, int max) {
             this.stack = stack;
@@ -73,15 +82,22 @@ final class VillageLoot {
         RENAMED.put("stone_bricks", new ItemStack(Blocks.stonebrick));
         RENAMED.put("snow_block", new ItemStack(Blocks.snow));
         RENAMED.put("map", new ItemStack(Items.map));
+        RENAMED.put("enchanted_golden_apple", new ItemStack(Items.golden_apple, 1, 1));
+        RENAMED.put("glistering_melon_slice", new ItemStack(Items.speckled_melon));
     }
 
     private VillageLoot() {}
 
     /** @param table name of the loot table without its folder */
     static void fill(IInventory chest, Random random, String table) {
+        fillFrom(chest, random, "village/" + table);
+    }
+
+    /** @param table path below the folder loot */
+    public static void fillFrom(IInventory chest, Random random, String table) {
         List<Pool> pools = CACHE.get(table);
         if (pools == null) {
-            pools = read(JsonData.read("loot/village/" + table));
+            pools = read(JsonData.read("loot/" + table));
             CACHE.put(table, pools);
         }
         for (Pool pool : pools) {
@@ -100,6 +116,8 @@ final class VillageLoot {
                 if (entry.stack != null) {
                     ItemStack stack = entry.stack.copy();
                     stack.stackSize = entry.min + random.nextInt(entry.max - entry.min + 1);
+                    for (BiFunction<ItemStack, Random, ItemStack> modifier : entry.modifiers)
+                        stack = modifier.apply(stack, random);
                     StructureLoot.put(chest, random, stack);
                 }
                 return;
@@ -131,16 +149,84 @@ final class VillageLoot {
                 }
                 int weight = entry.has("weight") ? entry.get("weight")
                     .getAsInt() : 1;
-                int[] count = entry.has("modifier") ? readRange(
-                    entry.getAsJsonObject("modifier")
-                        .get("count"))
-                    : new int[] { 1, 1 };
-                pool.entries.add(new Entry(stack, weight, count[0], count[1]));
+                List<JsonObject> modifiers = getModifiers(entry);
+                int[] count = { 1, 1 };
+                for (JsonObject modifier : modifiers) {
+                    if (modifier.has("count")) {
+                        count = readRange(modifier.get("count"));
+                    }
+                }
+                Entry result = new Entry(stack, weight, count[0], count[1]);
+                for (JsonObject modifier : modifiers) {
+                    addModifier(result, modifier);
+                }
+                pool.entries.add(result);
                 pool.totalWeight += weight;
             }
             pools.add(pool);
         }
         return pools;
+    }
+
+    private static List<JsonObject> getModifiers(JsonObject entry) {
+        List<JsonObject> modifiers = new ArrayList<JsonObject>();
+        JsonElement json = entry.get("modifier");
+        if (json != null && json.isJsonArray()) {
+            for (JsonElement modifier : json.getAsJsonArray()) {
+                modifiers.add(modifier.getAsJsonObject());
+            }
+        } else if (json != null) {
+            modifiers.add(json.getAsJsonObject());
+        }
+        return modifiers;
+    }
+
+    private static void addModifier(Entry entry, JsonObject modifier) {
+        String type = JsonData.stripDomain(
+            modifier.get("type")
+                .getAsString());
+        if ("enchant_randomly".equals(type)) {
+            boolean soulSpeed = modifier.get("options")
+                .getAsString()
+                .endsWith("soul_speed");
+            entry.modifiers.add((stack, random) -> enchant(stack, random, soulSpeed));
+        } else if ("set_damage".equals(type)) {
+            // The part of the durability that is left.
+            JsonObject range = modifier.getAsJsonObject("damage");
+            float min = range.get("min")
+                .getAsFloat();
+            float max = range.get("max")
+                .getAsFloat();
+            entry.modifiers.add((stack, random) -> {
+                float left = min + random.nextFloat() * (max - min);
+                stack.setItemDamage((int) ((1 - left) * stack.getMaxDamage()));
+                return stack;
+            });
+        }
+    }
+
+    /** EnchantRandomlyFunction. Soul speed belongs to the Nether and is only found where the table names it. */
+    private static ItemStack enchant(ItemStack stack, Random random, boolean soulSpeed) {
+        boolean book = stack.getItem() == Items.book;
+        List<Enchantment> choices = new ArrayList<Enchantment>();
+        for (Enchantment enchantment : Enchantment.enchantmentsList) {
+            if (enchantment != null && enchantment.getName()
+                .endsWith("soul_speed") == soulSpeed && (book || enchantment.canApply(stack))) {
+                choices.add(enchantment);
+            }
+        }
+        if (choices.isEmpty()) {
+            return stack;
+        }
+        Enchantment enchantment = choices.get(random.nextInt(choices.size()));
+        int level = 1 + random.nextInt(enchantment.getMaxLevel());
+        if (!book) {
+            stack.addEnchantment(enchantment, level);
+            return stack;
+        }
+        ItemStack enchanted = new ItemStack(Items.enchanted_book);
+        Items.enchanted_book.addEnchantment(enchanted, new EnchantmentData(enchantment, level));
+        return enchanted;
     }
 
     private static int[] readRange(JsonElement number) {
@@ -163,6 +249,9 @@ final class VillageLoot {
             return new ItemStack(WorkstationBlocks.barrel);
         }
         Object item = Item.itemRegistry.getObject("minecraft:" + name);
+        if (!(item instanceof Item)) {
+            item = Item.itemRegistry.getObject("retromcrenewed:" + name);
+        }
         return item instanceof Item ? new ItemStack((Item) item) : TradeItems.getModern(name, 1, null);
     }
 }

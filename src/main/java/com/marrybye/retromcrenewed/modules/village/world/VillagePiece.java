@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Random;
 
 import net.minecraft.block.Block;
+import net.minecraft.init.Blocks;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
@@ -28,7 +29,7 @@ public class VillagePiece extends StructureComponent {
 
     public VillagePiece() {}
 
-    VillagePiece(TemplatePool.Element element, int x, int y, int z, int rotation, StructureBoundingBox box) {
+    protected VillagePiece(TemplatePool.Element element, int x, int y, int z, int rotation, StructureBoundingBox box) {
         super(0);
         this.name = element.name;
         this.feature = element.feature;
@@ -66,9 +67,32 @@ public class VillagePiece extends StructureComponent {
         this.rotation = tag.getByte("Rot") & 3;
     }
 
+    /** Whether the air of the templates replaces what is there. */
+    protected boolean placesAir() {
+        return false;
+    }
+
+    protected String getLootFolder() {
+        return "village/";
+    }
+
+    /** Where the structure begins, for rules that depend on the height. */
+    protected int getStartHeight() {
+        return this.y;
+    }
+
+    protected void spawnResident(World world, double x, double y, double z, NBTTagCompound tag) {
+        VillageResidents.spawn(world, x, y, z, tag);
+    }
+
     @Override
     public boolean addComponentParts(World world, Random random, StructureBoundingBox area) {
-        this.place(world, random, area, new VillageGround(world, area, Collections.<GroundPad>emptyList()));
+        boolean needsGround = this.feature || !this.rigid;
+        this.place(
+            world,
+            random,
+            area,
+            needsGround ? new VillageGround(world, area, Collections.<GroundPad>emptyList()) : null);
         return true;
     }
 
@@ -109,12 +133,16 @@ public class VillagePiece extends StructureComponent {
         if (block.isJigsaw() && entry.tile != null) {
             block = TemplateBlock.parse(getFinalState(entry.tile));
         }
-        if (block.isAir() || block.isVoid() || block.isMarker()) {
+        if (block.isAir() && !this.placesAir() || block.isVoid() || block.isMarker()) {
             return;
         }
         Block current = world.getBlock(blockX, blockY, blockZ);
-        TemplateBlock changed = blockRules.apply(block, current, blockX, blockY, blockZ);
+        TemplateBlock changed = blockRules
+            .apply(block, current, blockX, blockY, blockZ, blockY - this.getStartHeight());
         if (changed.isAir()) {
+            if (this.placesAir()) {
+                world.setBlock(blockX, blockY, blockZ, Blocks.air, 0, 2);
+            }
             return;
         }
         world.restoringBlockSnapshots = true;
@@ -135,7 +163,10 @@ public class VillagePiece extends StructureComponent {
             TileEntity tile = world.getTileEntity(blockX, blockY, blockZ);
             String table = entry.tile.getString("LootTable");
             if (tile instanceof IInventory && !table.isEmpty()) {
-                VillageLoot.fill((IInventory) tile, random, table.substring(table.lastIndexOf('/') + 1));
+                VillageLoot.fillFrom(
+                    (IInventory) tile,
+                    random,
+                    this.getLootFolder() + table.substring(table.lastIndexOf('/') + 1));
             }
         }
     }
@@ -152,7 +183,7 @@ public class VillagePiece extends StructureComponent {
                 MathHelper.floor_double(entityX),
                 MathHelper.floor_double(this.y + resident.y),
                 MathHelper.floor_double(entityZ))) {
-                VillageResidents.spawn(world, entityX, this.y + resident.y, entityZ, resident.tag);
+                this.spawnResident(world, entityX, this.y + resident.y, entityZ, resident.tag);
             }
         }
     }

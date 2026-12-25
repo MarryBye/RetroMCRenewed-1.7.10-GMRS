@@ -6782,5 +6782,85 @@
         "volume": 0.2
       }
     ]
+  },
+  "block.bone_block.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/bone_block/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break4",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break5",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.bone_block.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/bone_block/step1",
+      "retromcrenewed:block/bone_block/step2",
+      "retromcrenewed:block/bone_block/step3",
+      "retromcrenewed:block/bone_block/step4",
+      "retromcrenewed:block/bone_block/step5"
+    ]
+  },
+  "block.bone_block.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/bone_block/step1",
+      "retromcrenewed:block/bone_block/step2",
+      "retromcrenewed:block/bone_block/step3",
+      "retromcrenewed:block/bone_block/step4",
+      "retromcrenewed:block/bone_block/step5"
+    ]
+  },
+  "block.bone_block.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/bone_block/break1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break4",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:block/bone_block/break5",
+        "volume": 0.9
+      }
+    ]
+  },
+  "block.bone_block.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/bone_block/step1",
+      "retromcrenewed:block/bone_block/step2",
+      "retromcrenewed:block/bone_block/step3",
+      "retromcrenewed:block/bone_block/step4",
+      "retromcrenewed:block/bone_block/step5"
+    ]
   }
 }

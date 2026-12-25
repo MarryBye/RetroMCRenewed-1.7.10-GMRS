@@ -3,26 +3,26 @@ package com.marrybye.retromcrenewed.modules.village.world;
 import net.minecraft.nbt.NBTTagCompound;
 
 /** Jigsaw block of a template: the place where another template of a pool can be attached. */
-final class Jigsaw {
+public final class Jigsaw {
 
     private static final int UP = 4;
     private static final int DOWN = 5;
     private static final String EMPTY = "minecraft:empty";
 
-    final int x;
-    final int y;
-    final int z;
+    public final int x;
+    public final int y;
+    public final int z;
     /** Horizontal direction as in {@link Orientation}, or {@link #UP} or {@link #DOWN}. */
     private final int front;
     private final int top;
-    final String name;
-    final String target;
-    final String pool;
+    public final String name;
+    public final String target;
+    public final String pool;
     private final boolean rollable;
-    final int placementPriority;
-    final int selectionPriority;
+    public final int placementPriority;
+    public final int selectionPriority;
     /** Block that takes the place of the jigsaw block. */
-    final TemplateBlock finalState;
+    public final TemplateBlock finalState;
 
     Jigsaw(int x, int y, int z, TemplateBlock block, NBTTagCompound tag) {
         this.x = x;
@@ -73,7 +73,7 @@ final class Jigsaw {
         this.finalState = TemplateBlock.parse("minecraft:air");
     }
 
-    static final Jigsaw FEATURE = new Jigsaw();
+    public static final Jigsaw FEATURE = new Jigsaw();
 
     private static String getString(NBTTagCompound tag, String key) {
         String value = tag.getString(key);
@@ -89,28 +89,28 @@ final class Jigsaw {
     }
 
     /** The jigsaw block of a template that is placed at a position. */
-    Jigsaw place(int x, int y, int z, int rotation) {
+    public Jigsaw place(int x, int y, int z, int rotation) {
         return new Jigsaw(this, x, y, z, rotation);
     }
 
-    int stepX() {
+    public int stepX() {
         return this.front >= UP ? 0 : Orientation.stepX(this.front);
     }
 
-    int stepY() {
+    public int stepY() {
         return this.front == UP ? 1 : this.front == DOWN ? -1 : 0;
     }
 
-    int stepZ() {
+    public int stepZ() {
         return this.front >= UP ? 0 : Orientation.stepZ(this.front);
     }
 
     /** Horizontal direction the block faces, or -1. */
-    int getHorizontalFront() {
+    public int getHorizontalFront() {
         return this.front >= UP ? -1 : this.front;
     }
 
-    boolean canAttach(Jigsaw other) {
+    public boolean canAttach(Jigsaw other) {
         boolean opposite = this.front >= UP ? other.front == UP + DOWN - this.front
             : other.front == Orientation.opposite(this.front);
         return opposite && (this.rollable || this.top == other.top) && this.target.equals(other.name);

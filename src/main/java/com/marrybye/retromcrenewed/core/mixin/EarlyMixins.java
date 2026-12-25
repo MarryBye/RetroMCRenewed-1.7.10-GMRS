@@ -139,7 +139,7 @@ public final class EarlyMixins {
         new MixinSet("boats.client", "ItemRendererMixin MinecraftMixin").clientOnly(),
         new MixinSet(
             "nether",
-            "BlockFireMixin BlockLiquidMixin BlockSoulSandMixin ChunkProviderHellMixin ServerConfigurationManagerMixin WorldMixin WorldProviderHellMixin"),
+            "BlockFireMixin BlockLiquidMixin BlockSoulSandMixin ChunkProviderHellMixin MapGenNetherBridgeMixin ServerConfigurationManagerMixin WorldMixin WorldProviderHellMixin"),
         new MixinSet("nether.client", "WorldProviderHellMixin").clientOnly(),
         new MixinSet("discs", "BlockJukeboxMixin"),
         new MixinSet("materials", "EntityItemMixin EntityLivingBaseMixin RecipeFireworksMixin RecipesArmorDyesMixin"),

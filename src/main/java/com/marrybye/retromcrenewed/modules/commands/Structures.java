@@ -29,7 +29,8 @@ public final class Structures {
     private static final int RADIUS = 1024;
 
     private static final String[] IDS = { "Village", "village", "Stronghold", "stronghold", "Mineshaft", "mineshaft",
-        "Fortress", "fortress", "VTB_Mansion", "mansion", "VTB_Outpost", "pillager_outpost" };
+        "Fortress", "fortress", "VTB_Mansion", "mansion", "VTB_Outpost", "pillager_outpost", "RMC_Bastion",
+        "bastion_remnant" };
     /** One generator of 1.7.10 makes all of these. The class of the first piece tells which one it is. */
     private static final String[] TEMPLES = { "DesertPyramid", "desert_pyramid", "JunglePyramid", "jungle_pyramid",
         "SwampHut", "swamp_hut" };
@@ -85,7 +86,7 @@ public final class Structures {
     public static Set<String> ids(World world) {
         Set<String> ids = new TreeSet<>();
         for (MapGenStructure structure : generators(world)) ids.addAll(idsOf(structure));
-        if (world.provider.dimensionId == 0) for (String id : StructurePlaces.all()
+        for (String id : StructurePlaces.in(world.provider.dimensionId)
             .keySet()) ids.add(Ids.withNamespace(id));
         return ids;
     }
@@ -93,7 +94,7 @@ public final class Structures {
     /** Returns the chunk of the nearest one, or null. */
     public static ChunkCoordIntPair find(World world, String id, int chunkX, int chunkZ) {
         List<StructurePlaces.Place> places = new ArrayList<>();
-        if (world.provider.dimensionId == 0) StructurePlaces.all()
+        StructurePlaces.in(world.provider.dimensionId)
             .forEach(
                 (name, place) -> {
                     if (Ids.withNamespace(name)

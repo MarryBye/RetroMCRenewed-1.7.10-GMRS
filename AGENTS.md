@@ -76,7 +76,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `combat`, `potions` |
-| `nether` | `ocean`, `potions`, `materials`, `workstations`, `building`, `village` |
+| `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village` |
 | `weather` | `waterlogging` |
 | `textures` | `menu` |
 | `commands` | `text` (only on the client) |

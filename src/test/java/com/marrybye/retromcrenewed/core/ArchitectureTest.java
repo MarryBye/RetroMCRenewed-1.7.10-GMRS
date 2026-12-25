@@ -70,7 +70,7 @@ public class ArchitectureTest {
         allow("building", "ocean", "workstations");
         allow("combat", "banners");
         allow("village", "ocean", "banners", "workstations", "building", "combat", "potions");
-        allow("nether", "ocean", "potions", "materials", "workstations", "building", "village");
+        allow("nether", "waterlogging", "ocean", "potions", "materials", "workstations", "building", "village");
         allow("foliage");
         allow("weather", "waterlogging");
         allow("offhand");

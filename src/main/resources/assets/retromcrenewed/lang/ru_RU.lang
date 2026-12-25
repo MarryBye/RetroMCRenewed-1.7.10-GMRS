@@ -2515,6 +2515,12 @@ config.retromcrenewed.nether.soulSpeedId=Id чар «Скорость души»
 config.retromcrenewed.nether.soulSpeedId.tooltip=-1 — взять свободный. Нужен перезапуск.
 config.retromcrenewed.nether.modernBiomes=Биомы из 1.16
 config.retromcrenewed.nether.modernBiomes.tooltip=Багровый и искажённый лес, долина песка душ и базальтовые дельты в новых чанках Незера. После изменения загрузите мир заново.
+config.retromcrenewed.nether.generateBastions=Бастионы
+config.retromcrenewed.nether.generateBastions.tooltip=Развалины бастионов в новых чанках Незера. Крепости тогда стоят с ними на одной сетке, как в 26.4.
+config.retromcrenewed.nether.generateRuinedPortals=Разрушенные порталы
+config.retromcrenewed.nether.generateRuinedPortals.tooltip=Разрушенные порталы в новых чанках обычного мира и Незера.
+config.retromcrenewed.nether.generateFossils=Окаменелости Незера
+config.retromcrenewed.nether.generateFossils.tooltip=Окаменелости в новых чанках долины песка душ.
 config.retromcrenewed.nether.soulSandValleyId=Id биома: долина песка душ
 config.retromcrenewed.nether.soulSandValleyId.tooltip=-1 — взять свободный. Нужен перезапуск.
 config.retromcrenewed.nether.crimsonForestId=Id биома: багровый лес
@@ -2614,6 +2620,14 @@ config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в но�
 tile.retromcrenewed.nether_gold_ore.name=Незерская золотая руда
 tile.retromcrenewed.ancient_debris.name=Древние обломки
 tile.retromcrenewed.netherite_block.name=Незеритовый блок
+
+## Bone block and walls and stairs of bricks
+tile.retromcrenewed.bone_block.name=Костный блок
+tile.retromcrenewed.stone_brick_wall.name=Ограда из каменного кирпича
+tile.retromcrenewed.brick_wall.name=Кирпичная ограда
+tile.retromcrenewed.mossy_stone_brick_slab.name=Плита из замшелого каменного кирпича
+tile.retromcrenewed.mossy_stone_brick_stairs.name=Ступеньки из замшелого каменного кирпича
+tile.retromcrenewed.mossy_stone_brick_wall.name=Ограда из замшелого каменного кирпича
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

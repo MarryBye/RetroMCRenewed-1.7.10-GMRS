@@ -2515,6 +2515,12 @@ config.retromcrenewed.nether.soulSpeedId=Enchantment id: Soul Speed
 config.retromcrenewed.nether.soulSpeedId.tooltip=-1 takes a free one. Needs a restart.
 config.retromcrenewed.nether.modernBiomes=Biomes of 1.16
 config.retromcrenewed.nether.modernBiomes.tooltip=Crimson and warped forest, soul sand valley and basalt deltas in new chunks of the Nether. Load the world again after a change.
+config.retromcrenewed.nether.generateBastions=Bastions
+config.retromcrenewed.nether.generateBastions.tooltip=Bastion remnants in new chunks of the Nether. Fortresses then stand on the same grid with them, as in 26.4.
+config.retromcrenewed.nether.generateRuinedPortals=Ruined portals
+config.retromcrenewed.nether.generateRuinedPortals.tooltip=Ruined portals in new chunks of the overworld and the Nether.
+config.retromcrenewed.nether.generateFossils=Nether fossils
+config.retromcrenewed.nether.generateFossils.tooltip=Nether fossils in new chunks of the soul sand valley.
 config.retromcrenewed.nether.soulSandValleyId=Biome id: Soul Sand Valley
 config.retromcrenewed.nether.soulSandValleyId.tooltip=-1 takes a free one. Needs a restart.
 config.retromcrenewed.nether.crimsonForestId=Biome id: Crimson Forest
@@ -2614,6 +2620,14 @@ config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
 tile.retromcrenewed.nether_gold_ore.name=Nether Gold Ore
 tile.retromcrenewed.ancient_debris.name=Ancient Debris
 tile.retromcrenewed.netherite_block.name=Block of Netherite
+
+## Bone block and walls and stairs of bricks
+tile.retromcrenewed.bone_block.name=Bone Block
+tile.retromcrenewed.stone_brick_wall.name=Stone Brick Wall
+tile.retromcrenewed.brick_wall.name=Brick Wall
+tile.retromcrenewed.mossy_stone_brick_slab.name=Mossy Stone Brick Slab
+tile.retromcrenewed.mossy_stone_brick_stairs.name=Mossy Stone Brick Stairs
+tile.retromcrenewed.mossy_stone_brick_wall.name=Mossy Stone Brick Wall
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

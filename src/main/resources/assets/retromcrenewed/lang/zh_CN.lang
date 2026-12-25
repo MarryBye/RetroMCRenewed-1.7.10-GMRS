@@ -232,6 +232,12 @@ config.retromcrenewed.nether.soulSpeedId=附魔 id：灵魂疾行
 config.retromcrenewed.nether.soulSpeedId.tooltip=-1 表示使用空闲的 id。需要重启。
 config.retromcrenewed.nether.modernBiomes=1.16 的生物群系
 config.retromcrenewed.nether.modernBiomes.tooltip=在下界的新区块中生成绯红森林、诡异森林、灵魂沙峡谷和玄武岩三角洲。更改后请重新载入世界。
+config.retromcrenewed.nether.generateBastions=堡垒遗迹
+config.retromcrenewed.nether.generateBastions.tooltip=在下界的新区块中生成堡垒遗迹。下界要塞会像26.4一样与其共用同一网格。
+config.retromcrenewed.nether.generateRuinedPortals=废弃传送门
+config.retromcrenewed.nether.generateRuinedPortals.tooltip=在主世界和下界的新区块中生成废弃传送门。
+config.retromcrenewed.nether.generateFossils=下界化石
+config.retromcrenewed.nether.generateFossils.tooltip=在灵魂沙峡谷的新区块中生成下界化石。
 config.retromcrenewed.nether.soulSandValleyId=生物群系 id：灵魂沙峡谷
 config.retromcrenewed.nether.soulSandValleyId.tooltip=-1 表示使用空闲的 id。需要重启。
 config.retromcrenewed.nether.crimsonForestId=生物群系 id：绯红森林
@@ -331,6 +337,14 @@ config.retromcrenewed.nether.generateAncientDebris.tooltip=仅在新区块中生
 tile.retromcrenewed.nether_gold_ore.name=下界金矿石
 tile.retromcrenewed.ancient_debris.name=远古残骸
 tile.retromcrenewed.netherite_block.name=下界合金块
+
+## Bone block and walls and stairs of bricks
+tile.retromcrenewed.bone_block.name=骨块
+tile.retromcrenewed.stone_brick_wall.name=石砖墙
+tile.retromcrenewed.brick_wall.name=红砖墙
+tile.retromcrenewed.mossy_stone_brick_slab.name=苔石砖台阶
+tile.retromcrenewed.mossy_stone_brick_stairs.name=苔石砖楼梯
+tile.retromcrenewed.mossy_stone_brick_wall.name=苔石砖墙
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

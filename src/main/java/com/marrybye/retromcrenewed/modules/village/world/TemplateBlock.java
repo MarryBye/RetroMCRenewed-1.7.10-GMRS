@@ -20,6 +20,7 @@ import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockBell;
@@ -27,7 +28,7 @@ import com.marrybye.retromcrenewed.modules.workstations.block.BlockBell;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /** Block state of 26.4 and its counterpart in 1.7.10. */
-final class TemplateBlock {
+public final class TemplateBlock {
 
     private static final Set<String> ATTACHED = new HashSet<String>(
         Arrays.asList(
@@ -136,11 +137,18 @@ final class TemplateBlock {
         SIMPLE.put("glass_pane", Blocks.glass_pane);
         SIMPLE.put("crafting_table", Blocks.crafting_table);
         SIMPLE.put("spawner", Blocks.mob_spawner);
+        SIMPLE.put("netherrack", Blocks.netherrack);
+        SIMPLE.put("soul_sand", Blocks.soul_sand);
+        SIMPLE.put("glowstone", Blocks.glowstone);
+        SIMPLE.put("gold_block", Blocks.gold_block);
+        SIMPLE.put("quartz_block", Blocks.quartz_block);
+        SIMPLE.put("fire", Blocks.fire);
+        SIMPLE.put("end_stone", Blocks.end_stone);
     }
 
     /** Mod of the block; "minecraft" stands for 26.4. */
     private final String domain;
-    final String name;
+    public final String name;
     private final Map<String, String> properties = new HashMap<String, String>();
 
     private TemplateBlock(String id) {
@@ -158,7 +166,7 @@ final class TemplateBlock {
     }
 
     /** Reads a state in the notation of commands: {@code minecraft:oak_stairs[facing=east,half=bottom]}. */
-    static TemplateBlock parse(String state) {
+    public static TemplateBlock parse(String state) {
         int start = state.indexOf('[');
         if (start < 0) {
             return new TemplateBlock(state);
@@ -172,34 +180,39 @@ final class TemplateBlock {
         return create(state.substring(0, start), properties);
     }
 
-    static TemplateBlock create(String id, Map<String, String> properties) {
+    public static TemplateBlock create(String id, Map<String, String> properties) {
         TemplateBlock block = new TemplateBlock(id);
         block.properties.putAll(properties);
         return block;
     }
 
-    boolean isAir() {
+    /** Another block with the same state. */
+    public TemplateBlock rename(String name) {
+        return create(this.domain + ":" + name, this.properties);
+    }
+
+    public boolean isAir() {
         return "air".equals(this.name) || "jigsaw".equals(this.name);
     }
 
-    boolean isMarker() {
+    public boolean isMarker() {
         return "structure_block".equals(this.name);
     }
 
-    boolean isJigsaw() {
+    public boolean isJigsaw() {
         return "jigsaw".equals(this.name);
     }
 
     /** Leaves the world as it is. */
-    boolean isVoid() {
+    public boolean isVoid() {
         return "structure_void".equals(this.name);
     }
 
-    boolean isDoor() {
+    public boolean isDoor() {
         return this.name.endsWith("_door");
     }
 
-    boolean hasProperties(Map<String, String> expected) {
+    public boolean hasProperties(Map<String, String> expected) {
         for (Map.Entry<String, String> property : expected.entrySet()) {
             if (!this.is(property.getKey(), property.getValue())) {
                 return false;
@@ -208,11 +221,11 @@ final class TemplateBlock {
         return true;
     }
 
-    String getProperty(String property) {
+    public String getProperty(String property) {
         return this.properties.get(property);
     }
 
-    boolean needsSupport() {
+    public boolean needsSupport() {
         if (ATTACHED.contains(this.name)) {
             return true;
         }
@@ -256,7 +269,7 @@ final class TemplateBlock {
         return true;
     }
 
-    void place(World world, int x, int y, int z, int mirror, int rotation, NBTTagCompound tileData) {
+    public void place(World world, int x, int y, int z, int mirror, int rotation, NBTTagCompound tileData) {
         if (!"minecraft".equals(this.domain)) {
             Block block = GameRegistry.findBlock(this.domain, this.name);
             if (block != null) {
@@ -290,12 +303,21 @@ final class TemplateBlock {
                 TileEntity tile = world.getTileEntity(x, y, z);
                 if (tile instanceof TileEntityMobSpawner) {
                     ((TileEntityMobSpawner) tile).func_145881_a()
-                        .setEntityName("Spider");
+                        .setEntityName(getSpawned(tileData));
                 }
             }
             return;
         }
         this.placeWithMetadata(world, x, y, z, mirror, rotation);
+    }
+
+    /** What a spawner of a template makes; the ones of mansions leave it out. */
+    private static String getSpawned(NBTTagCompound tileData) {
+        String id = tileData == null ? ""
+            : tileData.getCompoundTag("SpawnData")
+                .getCompoundTag("entity")
+                .getString("id");
+        return "minecraft:magma_cube".equals(id) ? "LavaSlime" : "Spider";
     }
 
     private void placeWithMetadata(World world, int x, int y, int z, int mirror, int rotation) {
@@ -628,6 +650,21 @@ final class TemplateBlock {
                 }
                 break;
             }
+            case "mossy_stone_bricks":
+                set(world, x, y, z, Blocks.stonebrick, 1);
+                break;
+            case "cracked_stone_bricks":
+                set(world, x, y, z, Blocks.stonebrick, 2);
+                break;
+            case "chiseled_stone_bricks":
+                set(world, x, y, z, Blocks.stonebrick, 3);
+                break;
+            case "magma_block":
+                set(world, x, y, z, OceanBlocks.magmaBlock, 0);
+                break;
+            case "nether_wart":
+                set(world, x, y, z, Blocks.nether_wart, this.getInt("age"));
+                break;
             case "sea_pickle":
                 placeModern(world, x, y, z, this.name, Math.max(1, this.getInt("pickles")) - 1);
                 break;
@@ -732,7 +769,7 @@ final class TemplateBlock {
             default: {
                 Block block = findModern(this.name, GameRegistry.findBlock("minecraft", this.name));
                 if (block != null) {
-                    set(world, x, y, z, block, 0);
+                    set(world, x, y, z, block, this.getAxis(rotation));
                 } else {
                     this.reportUnknown();
                 }

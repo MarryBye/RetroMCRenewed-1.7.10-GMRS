@@ -20,6 +20,16 @@ public final class NetherConfig {
         comment = "The biomes of 1.16 in new chunks of the Nether: crimson and warped forest, soul sand valley, basalt deltas. Worlds have to be loaded again after a change.")
     public static boolean modernBiomes = true;
 
+    @Option(
+        comment = "Bastion remnants in new chunks of the Nether. Fortresses then stand on the same grid with them, as in 26.4.")
+    public static boolean generateBastions = true;
+
+    @Option(comment = "Ruined portals in new chunks of the overworld and the Nether.")
+    public static boolean generateRuinedPortals = true;
+
+    @Option(comment = "Nether fossils in new chunks of the soul sand valley.")
+    public static boolean generateFossils = true;
+
     @Option(category = "ids", comment = "Id of the enchantment Soul Speed. -1 takes a free one.", min = -1, max = 255)
     public static int soulSpeedId = -1;
 

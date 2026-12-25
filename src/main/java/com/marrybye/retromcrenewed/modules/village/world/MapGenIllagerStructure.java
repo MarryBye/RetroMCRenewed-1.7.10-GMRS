@@ -12,13 +12,13 @@ import net.minecraft.world.gen.structure.StructureStart;
 import com.marrybye.retromcrenewed.common.world.StructurePlaces;
 
 /** Structure that vanilla spreads over a grid of regions with one attempt each. */
-abstract class MapGenIllagerStructure extends MapGenStructure {
+public abstract class MapGenIllagerStructure extends MapGenStructure {
 
     private final int salt;
     private final int separation;
     private final boolean triangular;
 
-    MapGenIllagerStructure(World world, int salt, int separation, boolean triangular) {
+    protected MapGenIllagerStructure(World world, int salt, int separation, boolean triangular) {
         this.worldObj = world;
         this.salt = salt;
         this.separation = separation;
@@ -44,7 +44,7 @@ abstract class MapGenIllagerStructure extends MapGenStructure {
     }
 
     /** The box around the whole structure of this kind at a position, or null. */
-    StructureBoundingBox getBoxAt(int x, int y, int z) {
+    public StructureBoundingBox getBoxAt(int x, int y, int z) {
         // Also loads the structures saved with the world.
         this.func_142038_b(x, y, z);
         for (Object value : this.structureMap.values()) {
@@ -72,7 +72,7 @@ abstract class MapGenIllagerStructure extends MapGenStructure {
     }
 
     /** Plans the structures around a chunk and places the parts that lie in it. */
-    void generate(int chunkX, int chunkZ) {
+    public void generate(int chunkX, int chunkZ) {
         this.func_151539_a(null, this.worldObj, chunkX, chunkZ, null);
         Random random = new Random(this.worldObj.getSeed() + this.salt);
         long factorX = random.nextLong() / 2L * 2L + 1L;

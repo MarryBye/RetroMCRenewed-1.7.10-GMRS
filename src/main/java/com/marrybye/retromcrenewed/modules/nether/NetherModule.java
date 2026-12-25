@@ -14,6 +14,7 @@ import com.marrybye.retromcrenewed.modules.nether.entity.EntityZoglin;
 import com.marrybye.retromcrenewed.modules.nether.entity.StriderSpawner;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherFeatures;
+import com.marrybye.retromcrenewed.modules.nether.world.structure.NetherStructures;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -65,6 +66,7 @@ public class NetherModule extends Module {
     public void init(FMLInitializationEvent event) {
         NetherRecipes.init();
         GameRegistry.registerWorldGenerator(new NetherFeatures(), 0);
+        NetherStructures.init();
     }
 
     /** The particle soul_fire_flame; like the others only on the client. */

@@ -13,20 +13,24 @@ import net.minecraft.init.Blocks;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 
-/** Processor list of 26.4 that varies the blocks of a template; only the kinds of rules that villages use. */
-final class BlockRules {
+/** Processor list of 26.4 that varies the blocks of a template; only the kinds of rules that our structures use. */
+public final class BlockRules {
 
-    static final String NONE = "";
+    public static final String NONE = "";
+    private static final String ANY = "*";
 
     private static final class Rule {
 
-        /** Block that is replaced, or null for doors. */
+        /** Block that is replaced; null for doors and {@link #ANY} for all. */
         private final String input;
         private final Map<String, String> inputProperties;
         private final float probability;
         /** Block in the world that is needed, or null. */
         private final String location;
         private final TemplateBlock output;
+        /** axis_aligned_linear_pos: the higher above the start of the structure, the more likely; 0 for always. */
+        private final float heightChance;
+        private final int maxHeight;
 
         private Rule(JsonObject json) {
             JsonObject inputJson = json.getAsJsonObject("input_predicate");
@@ -44,6 +48,9 @@ final class BlockRules {
                             .get("id"));
                     properties = getProperties(inputJson.getAsJsonObject("block_state"));
                     break;
+                case "always_true":
+                    block = ANY;
+                    break;
                 case "tag_match":
                     if (!"doors".equals(getPath(inputJson.get("tag")))) {
                         throw new IllegalArgumentException("Unknown block tag in " + json);
@@ -57,6 +64,13 @@ final class BlockRules {
             this.probability = inputJson.has("probability") ? inputJson.get("probability")
                 .getAsFloat() : 1.0F;
             this.location = "always_true".equals(getType(locationJson)) ? null : getPath(locationJson.get("block"));
+            JsonObject position = json.getAsJsonObject("position_predicate");
+            this.heightChance = position == null ? 0
+                : position.get("max_chance")
+                    .getAsFloat();
+            this.maxHeight = position == null ? 0
+                : position.get("max_dist")
+                    .getAsInt();
             JsonElement state = json.get("output_state");
             this.output = state.isJsonPrimitive() ? TemplateBlock.parse(state.getAsString())
                 : TemplateBlock.create(
@@ -66,9 +80,12 @@ final class BlockRules {
                     getProperties(state.getAsJsonObject()));
         }
 
-        private boolean matches(TemplateBlock block, Block current, Random random) {
+        private boolean matches(TemplateBlock block, Block current, int height, Random random) {
+            if (this.heightChance > 0
+                && random.nextFloat() > this.heightChance * Math.min((float) Math.abs(height) / this.maxHeight, 1))
+                return false;
             return (this.input == null ? block.isDoor()
-                : this.input.equals(block.name) && block.hasProperties(this.inputProperties))
+                : ANY.equals(this.input) || this.input.equals(block.name) && block.hasProperties(this.inputProperties))
                 && (this.probability >= 1.0F || random.nextFloat() < this.probability)
                 && (this.location == null || isLocation(current));
         }
@@ -86,7 +103,7 @@ final class BlockRules {
 
     private BlockRules() {}
 
-    static BlockRules get(String id) {
+    public static BlockRules get(String id) {
         if (NONE.equals(id)) {
             return EMPTY;
         }
@@ -128,13 +145,18 @@ final class BlockRules {
     }
 
     /** The first matching rule decides; a position always gives the same result. */
-    TemplateBlock apply(TemplateBlock block, Block current, int x, int y, int z) {
+    public TemplateBlock apply(TemplateBlock block, Block current, int x, int y, int z) {
+        return this.apply(block, current, x, y, z, 0);
+    }
+
+    /** @param height above the start of the structure */
+    public TemplateBlock apply(TemplateBlock block, Block current, int x, int y, int z, int height) {
         if (this.rules.isEmpty()) {
             return block;
         }
         Random random = new Random((long) (x * 3129871) ^ (long) z * 116129781L ^ (long) y);
         for (Rule rule : this.rules) {
-            if (rule.matches(block, current, random)) {
+            if (rule.matches(block, current, height, random)) {
                 return rule.output;
             }
         }

@@ -17,17 +17,17 @@ import net.minecraft.nbt.NBTTagList;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 
 /** Structure file of 26.4 from the jar of this mod or, for the buildings other mods add, from theirs. */
-final class StructureTemplate {
+public final class StructureTemplate {
 
     /** Block of a template with its state in the names of 26.4. */
-    static final class Entry {
+    public static final class Entry {
 
-        final int x;
-        final int y;
-        final int z;
-        final TemplateBlock block;
+        public final int x;
+        public final int y;
+        public final int z;
+        public final TemplateBlock block;
         /** Tile entity data, or null. */
-        final NBTTagCompound tile;
+        public final NBTTagCompound tile;
 
         private Entry(int x, int y, int z, TemplateBlock block, NBTTagCompound tile) {
             this.x = x;
@@ -39,12 +39,12 @@ final class StructureTemplate {
     }
 
     /** Entity of a template. */
-    static final class Resident {
+    public static final class Resident {
 
-        final double x;
-        final double y;
-        final double z;
-        final NBTTagCompound tag;
+        public final double x;
+        public final double y;
+        public final double z;
+        public final NBTTagCompound tag;
 
         private Resident(NBTTagList pos, NBTTagCompound tag) {
             this.x = pos.func_150309_d(0);
@@ -72,14 +72,14 @@ final class StructureTemplate {
             "grindstone"));
     private static final Map<String, StructureTemplate> CACHE = new HashMap<String, StructureTemplate>();
 
-    final int sizeX;
-    final int sizeY;
-    final int sizeZ;
+    public final int sizeX;
+    public final int sizeY;
+    public final int sizeZ;
     /** Blocks that hold others come first, so that torches, doors and carpets find their support. */
-    final List<Entry> entries;
+    public final List<Entry> entries;
     /** Connections to other templates. */
-    final List<Jigsaw> jigsaws = new ArrayList<Jigsaw>();
-    final List<Resident> residents = new ArrayList<Resident>();
+    public final List<Jigsaw> jigsaws = new ArrayList<Jigsaw>();
+    public final List<Resident> residents = new ArrayList<Resident>();
 
     private StructureTemplate(int sizeX, int sizeY, int sizeZ, List<Entry> entries) {
         this.sizeX = sizeX;
@@ -89,7 +89,7 @@ final class StructureTemplate {
     }
 
     /** @param name path in the structures folder, with the domain of the mod in front unless it is this one */
-    static StructureTemplate get(String name) {
+    public static StructureTemplate get(String name) {
         StructureTemplate template = CACHE.get(name);
         if (template == null) {
             template = load(name);
@@ -98,7 +98,7 @@ final class StructureTemplate {
         return template;
     }
 
-    boolean hasWorkstation() {
+    public boolean hasWorkstation() {
         for (Entry entry : this.entries) {
             if (WORKSTATIONS.contains(entry.block.name)) {
                 return true;

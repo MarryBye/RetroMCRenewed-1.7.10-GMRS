@@ -12,19 +12,19 @@ import com.google.gson.JsonObject;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 
 /** Template pool of 26.4: the weighted choice of templates for the jigsaw blocks that name it. */
-final class TemplatePool {
+public final class TemplatePool {
 
     /** One choice of a pool. */
-    static final class Element {
+    public static final class Element {
 
         /** Name of the template or feature, or null for nothing. */
-        final String name;
+        public final String name;
         /** Trees, hay piles and similar decorations instead of a template. */
-        final boolean feature;
-        final String rules;
+        public final boolean feature;
+        public final String rules;
         /** Templates that are not rigid follow the ground column by column. */
-        final boolean rigid;
-        final int weight;
+        public final boolean rigid;
+        public final int weight;
 
         Element(String name, boolean feature, String rules, boolean rigid, int weight) {
             this.name = name;
@@ -65,12 +65,12 @@ final class TemplatePool {
             }
         }
 
-        boolean isEmpty() {
+        public boolean isEmpty() {
             return this.name == null;
         }
 
         /** Jigsaw blocks in the order of the file. */
-        List<Jigsaw> getJigsaws(int x, int y, int z, int rotation) {
+        public List<Jigsaw> getJigsaws(int x, int y, int z, int rotation) {
             List<Jigsaw> jigsaws = new ArrayList<Jigsaw>();
             if (this.feature) {
                 jigsaws.add(Jigsaw.FEATURE.place(x, y, z, rotation));
@@ -82,7 +82,7 @@ final class TemplatePool {
             return jigsaws;
         }
 
-        StructureBoundingBox getBox(int x, int y, int z, int rotation) {
+        public StructureBoundingBox getBox(int x, int y, int z, int rotation) {
             return this.feature ? new StructureBoundingBox(x, y, z, x, y, z)
                 : TemplatePiece.getBox(this.name, x, y, z, rotation, Orientation.MIRROR_NONE);
         }
@@ -90,14 +90,14 @@ final class TemplatePool {
 
     private static final Map<String, TemplatePool> CACHE = new HashMap<String, TemplatePool>();
 
-    final List<Element> elements = new ArrayList<Element>();
+    public final List<Element> elements = new ArrayList<Element>();
     private String fallback;
     private int maxHeight = -1;
 
     private TemplatePool() {}
 
     /** @param id name of the pool without its domain; {@code empty} is a pool without elements */
-    static TemplatePool get(String id) {
+    public static TemplatePool get(String id) {
         TemplatePool pool = CACHE.get(id);
         if (pool == null) {
             pool = new TemplatePool();
@@ -127,11 +127,11 @@ final class TemplatePool {
     }
 
     /** Pool that is used where nothing of this one fits. */
-    TemplatePool getFallback() {
+    public TemplatePool getFallback() {
         return get(this.fallback != null ? this.fallback : "empty");
     }
 
-    int getTotalWeight() {
+    public int getTotalWeight() {
         int total = 0;
         for (Element element : this.elements) {
             total += element.weight;
@@ -140,7 +140,7 @@ final class TemplatePool {
     }
 
     /** Height of the highest template. */
-    int getMaxHeight() {
+    public int getMaxHeight() {
         if (this.maxHeight < 0) {
             this.maxHeight = 0;
             for (Element element : this.elements) {

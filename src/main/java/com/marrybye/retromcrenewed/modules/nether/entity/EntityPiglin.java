@@ -135,12 +135,17 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowMob {
             this.setCurrentItemOrArmor(
                 0,
                 this.rand.nextBoolean() ? VillageItems.createCrossbow(1) : new ItemStack(Items.golden_sword));
-            this.maybeWear(4, Items.golden_helmet);
-            this.maybeWear(3, Items.golden_chestplate);
-            this.maybeWear(2, Items.golden_leggings);
-            this.maybeWear(1, Items.golden_boots);
+            this.wearRandomArmor();
         }
         return super.onSpawnWithEgg(data);
+    }
+
+    /** Also for the piglins of bastions. */
+    public void wearRandomArmor() {
+        this.maybeWear(4, Items.golden_helmet);
+        this.maybeWear(3, Items.golden_chestplate);
+        this.maybeWear(2, Items.golden_leggings);
+        this.maybeWear(1, Items.golden_boots);
     }
 
     private void maybeWear(int slot, ItemArmor armor) {
