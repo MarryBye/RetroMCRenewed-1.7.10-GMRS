@@ -183,6 +183,7 @@ potion.retromcrenewed.glowing=发光
 potion.retromcrenewed.levitation=飘浮
 potion.retromcrenewed.slow_falling=缓降
 
+
 ## Boats
 config.retromcrenewed.boats.replaceOldBoats=26.4 的船
 config.retromcrenewed.boats.replaceOldBoats.tooltip=1.7.10 的船会变成 26.4 的橡木船，已有的世界也是如此。其他模组的船保持不变。
@@ -337,6 +338,15 @@ config.retromcrenewed.nether.generateGold=下界金矿石
 config.retromcrenewed.nether.generateGold.tooltip=仅在新区块中生成。
 config.retromcrenewed.nether.generateAncientDebris=远古残骸
 config.retromcrenewed.nether.generateAncientDebris.tooltip=仅在新区块中生成。
+config.retromcrenewed.accessories=饰品
+config.retromcrenewed.accessories.cosmeticArmor=装饰盔甲
+config.retromcrenewed.accessories.cosmeticArmor.tooltip=在盔甲槽旁显示仅作外观的盔甲槽。
+config.retromcrenewed.accessories.accessories=饰品槽
+config.retromcrenewed.accessories.accessories.tooltip=望远镜、箭袋、时钟、腰带以及使用 Baubles 的模组物品的槽位。
+config.retromcrenewed.accessories.clockCorner=时钟位置
+config.retromcrenewed.accessories.clockCorner.tooltip=佩戴的时钟显示时间的位置。
+config.retromcrenewed.accessories.lanternLight=灯笼照明
+config.retromcrenewed.accessories.lanternLight.tooltip=腰带上的灯笼会照亮周围。由服务器决定。
 config.retromcrenewed.materials=材料
 config.retromcrenewed.materials.swapArmor=交换盔甲
 config.retromcrenewed.materials.swapArmor.tooltip=使用盔甲时与已穿戴的盔甲交换。
@@ -774,6 +784,33 @@ tile.retromcrenewed.amethyst_cluster.name=紫水晶簇
 tile.retromcrenewed.tinted_glass.name=遮光玻璃
 item.retromcrenewed.amethyst_shard.name=紫水晶碎片
 item.retromcrenewed.spyglass.name=望远镜
+
+## Accessories
+item.retromcrenewed.belt.name=腰带
+item.retromcrenewed.belt.info=佩戴时可挂灯笼
+item.retromcrenewed.quiver.name=箭袋
+item.retromcrenewed.quiver.info=使用以收集箭，潜行使用以取出
+key.retromcrenewed.spyglass=使用佩戴的望远镜
+gui.retromcrenewed.accessories.hide=隐藏
+gui.retromcrenewed.accessories.show=显示
+tooltip.retromcrenewed.accessory.shift=按住 Shift 查看槽位
+slot.retromcrenewed.cosmetic=装饰盔甲
+slot.retromcrenewed.spyglass=望远镜
+slot.retromcrenewed.quiver=箭袋
+slot.retromcrenewed.clock=时钟
+slot.retromcrenewed.belt=腰带
+slot.retromcrenewed.lantern=灯笼
+slot.retromcrenewed.ring=戒指
+slot.retromcrenewed.amulet=护身符
+slot.retromcrenewed.universal=任意饰品
+slot.retromcrenewed.head=头部
+slot.retromcrenewed.body=身体
+slot.retromcrenewed.charm=挂饰
+slot.retromcrenewed.cape=披风
+slot.retromcrenewed.shield=盾牌
+slot.retromcrenewed.gauntlet=手套
+slot.retromcrenewed.earring=耳环
+slot.retromcrenewed.wings=翅膀
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

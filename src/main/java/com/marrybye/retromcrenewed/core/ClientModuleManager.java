@@ -4,6 +4,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
+import com.marrybye.retromcrenewed.modules.accessories.client.AccessoriesClientModule;
 import com.marrybye.retromcrenewed.modules.animals.client.AnimalsClientModule;
 import com.marrybye.retromcrenewed.modules.armorstand.client.ArmorStandClientModule;
 import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
@@ -175,6 +176,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module copper() {
         return new CopperClientModule();
+    }
+
+    @Override
+    protected Module accessories() {
+        return new AccessoriesClientModule();
     }
 
     @Override

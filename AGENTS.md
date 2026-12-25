@@ -24,7 +24,8 @@ comment when they differ.
 6. `docs/` is reference material for ports. `docs/legacy-mods/` (clones of the old mods) and `ref/` (Mojang jars) are not
    committed.
 
-`ArchitectureTest` and `MixinListsTest` check 1, 2, 4 and the mixin lists.
+`ArchitectureTest`, `ServerSideTest` and `MixinListsTest` check 1, 2, 4 and the mixin lists. `ServerSideTest` finds calls of
+methods that Minecraft marks as client only, which compile and work in single player but fail on a dedicated server.
 
 ## Commands
 
@@ -72,7 +73,8 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `mobs` | `ocean`, `wetlands`, `caves` |
 | `workstations` | `banners`, `armorstand` |
 | `materials` | `workstations` |
-| `nature` | `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
+| `nature` | `waterlogging`, `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
+| `accessories` | `building`, `nature`, `potions` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
 | `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `animals`, `village`, `nether` |
@@ -136,10 +138,16 @@ Look here before writing something new. If two modules need the same thing, it m
 | Messages | `network.ModuleChannel` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
 | Widgets for screens | `ui.widget` |
+| Another place where bows find arrows | `modules.potions.Arrows.setStore` |
 | Maps that the cartography table accepts | `item.ICartographyMap` |
 
 Flowers that attract bees are added with `modules.animals.BeeFlowers.add`, doors get their sounds from
 `modules.building.DoorSounds`, copper of all ages is a `modules.copper.CopperFamily`.
+
+Accessories of other mods use the API of Baubles. Our own version of it is in `modules.accessories.baubles.original`;
+`core/BaublesFallback` gives its classes the package `baubles` while the game loads them, and only if Baubles itself is not
+installed. Its public names and signatures must stay as they are there. A place for one more item of ours is a value at the
+end of `WornSlot`.
 
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 on every item that shows one.
@@ -207,6 +215,8 @@ numbers of ore patterns are saved in the configs of players, so new ones go to t
 Save textures from 26.4 with an alpha channel (RGBA) or a palette. Java 8 loses the transparency of grey and RGB files
 with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also finds
 block and item textures with several frames that lack their `.mcmeta` file.
+
+`tools/AccessoryTextures.java <arrow.png>` draws what 26.4 has no texture for: belt, quiver and the eye next to a slot.
 
 `tools/ModernTextures.java` copies the textures of 26.4 for the content of 1.7.10 into `resources/modern_textures`, a
 resource pack that the `textures` module turns on, and the font and the spawn eggs into the assets of the mod. For

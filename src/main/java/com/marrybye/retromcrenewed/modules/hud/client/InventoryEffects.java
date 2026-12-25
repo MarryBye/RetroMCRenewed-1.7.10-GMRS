@@ -10,6 +10,7 @@ import net.minecraft.potion.PotionEffect;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.gui.GuiSprite;
 
 /**
@@ -42,7 +43,8 @@ public final class InventoryEffects {
         for (int i = 0; i < effects.size(); i++) {
             int x = left(right, i / rows);
             int y = top + i % rows * step;
-            if (mouseX >= x && mouseX < x + TILE && mouseY >= y && mouseY < y + TILE) hovered = i;
+            if (!Cursors.isCovered() && mouseX >= x && mouseX < x + TILE && mouseY >= y && mouseY < y + TILE)
+                hovered = i;
             drawSmall(gui, effects.get(i), x, y);
         }
         if (hovered >= 0) {

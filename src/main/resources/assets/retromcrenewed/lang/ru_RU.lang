@@ -1076,6 +1076,7 @@ commands.retromcrenewed.debug.tickspeed=Растения, тики блоков 
 commands.retromcrenewed.debug.spawnspeed=Спавн мобов теперь ускорен в %s раз
 commands.retromcrenewed.debug.clearmobs=Удалено мобов: %s в радиусе %s блоков, оставлено: %s (жители, боссы, питомцы и мобы с именем)
 
+
 # tile
 tile.retromcrenewed.ore.copper.name=Медная руда
 tile.retromcrenewed.ore.iron.name=Железная руда
@@ -2469,6 +2470,7 @@ potion.retromcrenewed.glowing=Свечение
 potion.retromcrenewed.levitation=Левитация
 potion.retromcrenewed.slow_falling=Плавное падение
 
+
 ## Boats
 config.retromcrenewed.boats.replaceOldBoats=Лодки из 26.4
 config.retromcrenewed.boats.replaceOldBoats.tooltip=Лодка из 1.7.10 становится дубовой лодкой из 26.4, в том числе в уже созданных мирах. Лодки других модов не меняются.
@@ -2623,6 +2625,15 @@ config.retromcrenewed.nether.generateGold=Золотая руда в Незер�
 config.retromcrenewed.nether.generateGold.tooltip=Только в новых чанках.
 config.retromcrenewed.nether.generateAncientDebris=Древние обломки
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Только в новых чанках.
+config.retromcrenewed.accessories=Аксессуары
+config.retromcrenewed.accessories.cosmeticArmor=Косметическая броня
+config.retromcrenewed.accessories.cosmeticArmor.tooltip=Слоты для брони, которую только видно, рядом со слотами обычной.
+config.retromcrenewed.accessories.accessories=Слоты аксессуаров
+config.retromcrenewed.accessories.accessories.tooltip=Слоты для подзорной трубы, колчана, часов и пояса и для предметов модов под Baubles.
+config.retromcrenewed.accessories.clockCorner=Место часов
+config.retromcrenewed.accessories.clockCorner.tooltip=Где надетые часы показывают время.
+config.retromcrenewed.accessories.lanternLight=Свет фонаря
+config.retromcrenewed.accessories.lanternLight.tooltip=Фонарь на поясе освещает путь. Решает сервер.
 config.retromcrenewed.materials=Материалы
 config.retromcrenewed.materials.swapArmor=Обмен брони
 config.retromcrenewed.materials.swapArmor.tooltip=Правая кнопка с бронёй в руке меняет её с надетой.
@@ -3056,6 +3067,33 @@ tile.retromcrenewed.amethyst_cluster.name=Аметистовая друза
 tile.retromcrenewed.tinted_glass.name=Тонированное стекло
 item.retromcrenewed.amethyst_shard.name=Осколок аметиста
 item.retromcrenewed.spyglass.name=Подзорная труба
+
+## Accessories
+item.retromcrenewed.belt.name=Пояс
+item.retromcrenewed.belt.info=Держит фонарь, пока надет
+item.retromcrenewed.quiver.name=Колчан
+item.retromcrenewed.quiver.info=ПКМ собирает стрелы, крадучись - достаёт
+key.retromcrenewed.spyglass=Смотреть в надетую подзорную трубу
+gui.retromcrenewed.accessories.hide=Спрятать
+gui.retromcrenewed.accessories.show=Показать
+tooltip.retromcrenewed.accessory.shift=Shift - показать слот
+slot.retromcrenewed.cosmetic=Косметическая броня
+slot.retromcrenewed.spyglass=Подзорная труба
+slot.retromcrenewed.quiver=Колчан
+slot.retromcrenewed.clock=Часы
+slot.retromcrenewed.belt=Пояс
+slot.retromcrenewed.lantern=Фонарь
+slot.retromcrenewed.ring=Кольцо
+slot.retromcrenewed.amulet=Амулет
+slot.retromcrenewed.universal=Любой аксессуар
+slot.retromcrenewed.head=Голова
+slot.retromcrenewed.body=Тело
+slot.retromcrenewed.charm=Талисман
+slot.retromcrenewed.cape=Плащ
+slot.retromcrenewed.shield=Щит
+slot.retromcrenewed.gauntlet=Перчатка
+slot.retromcrenewed.earring=Серьга
+slot.retromcrenewed.wings=Крылья
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»

@@ -36,6 +36,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `materials` | Copper and netherite with tools and armour, nuggets and dyes of modern Minecraft |
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils |
 | `nature` | Bamboo, cherry groves, new flowers and plants, amethyst geodes, spyglass, leaf litter, falling leaves, light and barrier blocks |
+| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern, quiver, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `animals` | Rabbits, bees with their nests, hives and honey, mutton |

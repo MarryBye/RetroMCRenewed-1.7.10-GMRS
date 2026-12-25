@@ -30,12 +30,12 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public String[] getASMTransformerClass() {
-        return new String[0];
+        return new String[] { BaublesFallback.class.getName() };
     }
 
     @Override
     public String getModContainerClass() {
-        return null;
+        return BaublesFallback.isInstalled() ? null : "com.marrybye.retromcrenewed.core.BaublesFallback$Container";
     }
 
     @Override

@@ -1076,6 +1076,7 @@ commands.retromcrenewed.debug.tickspeed=Plants, block ticks and machines now run
 commands.retromcrenewed.debug.spawnspeed=Mob spawning now runs at x%s speed
 commands.retromcrenewed.debug.clearmobs=Removed %s mobs within %s blocks, kept %s (villagers, bosses, pets and named mobs)
 
+
 # tile
 tile.retromcrenewed.ore.copper.name=Copper Ore
 tile.retromcrenewed.ore.iron.name=Iron Ore
@@ -2469,6 +2470,7 @@ potion.retromcrenewed.glowing=Glowing
 potion.retromcrenewed.levitation=Levitation
 potion.retromcrenewed.slow_falling=Slow Falling
 
+
 ## Boats
 config.retromcrenewed.boats.replaceOldBoats=Boats of 26.4
 config.retromcrenewed.boats.replaceOldBoats.tooltip=The boat of 1.7.10 becomes the oak boat of 26.4, also in worlds that exist already. Boats of other mods stay as they are.
@@ -2623,6 +2625,15 @@ config.retromcrenewed.nether.generateGold=Gold ore in the Nether
 config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
 config.retromcrenewed.nether.generateAncientDebris=Ancient debris
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+config.retromcrenewed.accessories=Accessories
+config.retromcrenewed.accessories.cosmeticArmor=Cosmetic Armor
+config.retromcrenewed.accessories.cosmeticArmor.tooltip=Slots for armor that is only seen, next to those of the armor.
+config.retromcrenewed.accessories.accessories=Accessory Slots
+config.retromcrenewed.accessories.accessories.tooltip=Slots for spyglass, quiver, clock and belt and for the items of mods that use Baubles.
+config.retromcrenewed.accessories.clockCorner=Clock Position
+config.retromcrenewed.accessories.clockCorner.tooltip=Where a worn clock shows the time.
+config.retromcrenewed.accessories.lanternLight=Lantern Light
+config.retromcrenewed.accessories.lanternLight.tooltip=A lantern on the belt lights the way. The server decides.
 config.retromcrenewed.materials=Materials
 config.retromcrenewed.materials.swapArmor=Swap armour by using it
 config.retromcrenewed.materials.swapArmor.tooltip=Using armour swaps it with the piece that is worn.
@@ -3056,6 +3067,33 @@ tile.retromcrenewed.amethyst_cluster.name=Amethyst Cluster
 tile.retromcrenewed.tinted_glass.name=Tinted Glass
 item.retromcrenewed.amethyst_shard.name=Amethyst Shard
 item.retromcrenewed.spyglass.name=Spyglass
+
+## Accessories
+item.retromcrenewed.belt.name=Belt
+item.retromcrenewed.belt.info=Holds a lantern while worn
+item.retromcrenewed.quiver.name=Quiver
+item.retromcrenewed.quiver.info=Use to collect arrows, sneak to take them out
+key.retromcrenewed.spyglass=Look through worn spyglass
+gui.retromcrenewed.accessories.hide=Hide
+gui.retromcrenewed.accessories.show=Show
+tooltip.retromcrenewed.accessory.shift=Hold Shift for the slot
+slot.retromcrenewed.cosmetic=Cosmetic Armor
+slot.retromcrenewed.spyglass=Spyglass
+slot.retromcrenewed.quiver=Quiver
+slot.retromcrenewed.clock=Clock
+slot.retromcrenewed.belt=Belt
+slot.retromcrenewed.lantern=Lantern
+slot.retromcrenewed.ring=Ring
+slot.retromcrenewed.amulet=Amulet
+slot.retromcrenewed.universal=Any Accessory
+slot.retromcrenewed.head=Head
+slot.retromcrenewed.body=Body
+slot.retromcrenewed.charm=Charm
+slot.retromcrenewed.cape=Cape
+slot.retromcrenewed.shield=Shield
+slot.retromcrenewed.gauntlet=Gauntlet
+slot.retromcrenewed.earring=Earring
+slot.retromcrenewed.wings=Wings
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

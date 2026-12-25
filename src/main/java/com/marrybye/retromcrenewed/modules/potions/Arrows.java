@@ -35,7 +35,23 @@ public final class Arrows {
         int potions$getColor();
     }
 
+    /** Another place where a player keeps arrows: the quiver. */
+    public interface Store {
+
+        /** A copy of the next arrow, or null. */
+        ItemStack find(EntityPlayer player);
+
+        /** Takes one of these away. */
+        void consume(EntityPlayer player, ItemStack arrow);
+    }
+
+    private static Store store;
+
     private Arrows() {}
+
+    public static void setStore(Store arrows) {
+        store = arrows;
+    }
 
     public static boolean isSpecial(ItemStack stack) {
         return stack != null
@@ -78,10 +94,19 @@ public final class Arrows {
         }
     }
 
-    /** The arrow that a player would shoot: one in the hands first, then the first one in the inventory. */
+    public static boolean isInHands(EntityPlayer player) {
+        return isArrow(Offhand.getItem(player)) || isArrow(player.getHeldItem());
+    }
+
+    /**
+     * The arrow that a player would shoot: one in the hands first, then that of the quiver and the
+     * first one in the inventory.
+     */
     public static ItemStack find(EntityPlayer player) {
         if (isArrow(Offhand.getItem(player))) return Offhand.getItem(player);
         if (isArrow(player.getHeldItem())) return player.getHeldItem();
+        ItemStack stored = store == null ? null : store.find(player);
+        if (stored != null) return stored;
         for (ItemStack stack : player.inventory.mainInventory) {
             if (isArrow(stack)) return stack;
         }
@@ -90,14 +115,17 @@ public final class Arrows {
 
     /** Takes one away from what {@link #find} returned. */
     public static void consume(EntityPlayer player, ItemStack arrow) {
-        if (arrow == null || --arrow.stackSize > 0) return;
+        if (arrow == null) return;
         if (Offhand.getItem(player) == arrow) {
-            Offhand.setItem(player, null);
+            if (--arrow.stackSize <= 0) Offhand.setItem(player, null);
             return;
         }
         ItemStack[] slots = player.inventory.mainInventory;
         for (int slot = 0; slot < slots.length; ++slot) {
-            if (slots[slot] == arrow) slots[slot] = null;
+            if (slots[slot] != arrow) continue;
+            if (--arrow.stackSize <= 0) slots[slot] = null;
+            return;
         }
+        if (store != null) store.consume(player, arrow);
     }
 }

@@ -60,6 +60,9 @@ public final class EarlyMixins {
             "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlocksMixin RenderBoatMixin")
                 .clientOnly(),
         new MixinSet("animals", "BlockSaplingMixin"),
+        new MixinSet("accessories", "ContainerPlayerMixin InventoryPlayerMixin NetHandlerPlayServerMixin"),
+        new MixinSet("accessories.client", "GuiContainerCreativeMixin GuiContainerMixin RenderPlayerMixin")
+            .clientOnly(),
         new MixinSet("copper", "EntityLightningBoltMixin TileEntityChestMixin WorldServerMixin"),
         new MixinSet("nature", "BlockCactusMixin GenLayerBiomeMixin"),
         new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin").clientOnly(),

@@ -10,7 +10,18 @@ public final class Cursors {
 
     private static CursorType requested;
 
+    private static boolean covered;
+
     private Cursors() {}
+
+    /** Something lies over the screen at the mouse, so that what is below does not react to it. */
+    public static void setCovered(boolean isCovered) {
+        covered = isCovered;
+    }
+
+    public static boolean isCovered() {
+        return covered;
+    }
 
     public static void request(CursorType type) {
         requested = type;

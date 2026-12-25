@@ -1,0 +1,75 @@
+package com.marrybye.retromcrenewed.modules.accessories;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Items;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.oredict.ShapedOreRecipe;
+
+import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
+import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
+import com.marrybye.retromcrenewed.modules.potions.Arrows;
+
+import cpw.mods.fml.common.FMLCommonHandler;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.registry.GameRegistry;
+
+/** Armour that is only looked at, and things that are worn beside it, in the inventory of the game. */
+public class AccessoriesModule extends Module {
+
+    private static AccessoriesModule instance;
+
+    public AccessoriesModule() {
+        super("accessories");
+        instance = this;
+    }
+
+    public static AccessoriesModule get() {
+        return instance;
+    }
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        AccessoriesConfig.FILE.load(event.getModConfigurationDirectory());
+        AccessoryItems.init();
+        CarriedLight.init();
+        AccessoriesNetwork.init();
+        Baubles.init();
+        Arrows.setStore(new Quiver());
+        AccessoriesEvents events = new AccessoriesEvents();
+        MinecraftForge.EVENT_BUS.register(events);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(events);
+    }
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        GameRegistry
+            .addRecipe(new ShapedOreRecipe(AccessoryItems.belt, "LLL", "LIL", 'L', Items.leather, 'I', "ingotIron"));
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                AccessoryItems.quiver,
+                "SLL",
+                "SAL",
+                "SLL",
+                'S',
+                Items.string,
+                'L',
+                Items.leather,
+                'A',
+                Items.arrow));
+    }
+
+    @Override
+    public void postInit(FMLPostInitializationEvent event) {
+        AccessoryItems.findBaubles();
+    }
+
+    /** The player with this entity id in the world of this client. */
+    public EntityPlayer findPlayer(int id) {
+        return null;
+    }
+}

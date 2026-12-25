@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Consumer;
 
+import com.marrybye.retromcrenewed.modules.accessories.AccessoriesModule;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
 import com.marrybye.retromcrenewed.modules.armorstand.ArmorStandModule;
 import com.marrybye.retromcrenewed.modules.banners.BannersModule;
@@ -62,6 +63,7 @@ public class ModuleManager {
         add(village());
         add(nether());
         add(nature());
+        add(accessories());
         add(end());
         add(foliage());
         add(weather());
@@ -184,6 +186,10 @@ public class ModuleManager {
 
     protected Module copper() {
         return new CopperModule();
+    }
+
+    protected Module accessories() {
+        return new AccessoriesModule();
     }
 
     protected Module nature() {
