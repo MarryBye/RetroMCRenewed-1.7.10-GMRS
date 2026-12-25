@@ -29,6 +29,18 @@ public final class OceanConfig {
 
     @Option(
         category = "water",
+        comment = "Biomes of mods without a water colour of their own take that of a similar biome of 26.4.",
+        redraw = true)
+    public static boolean relatedWaterColors = true;
+
+    @Option(
+        category = "water",
+        comment = "Fluids of other mods that look and behave like the water of 26.4, as modname:block,color,fogcolor entries. Without colours they have those of the biome.",
+        redraw = true)
+    public static String[] modWaters = new String[0];
+
+    @Option(
+        category = "water",
         comment = "WorldProvider class names where the custom fog is disabled.",
         legacy = "miscellaneous.providerFogBlacklist")
     public static String[] providerFogBlacklist = new String[] {

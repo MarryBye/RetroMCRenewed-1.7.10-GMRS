@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.ocean.client;
 
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import net.minecraft.world.IBlockAccess;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,7 +30,8 @@ public class BiomeVertexBlenderMixin {
     private static void aqua$keepOwnWaterColor(IBlockAccess world, @Coerce Object type, int x, int y, int z,
         CallbackInfoReturnable<Long> cir) {
         if (!"WATER".equals(((Enum<?>) type).name())) return;
-        if (!OceanConfig.newWaterColors || WaterTints.isTinted(x, y, z)) {
+        if (!OceanConfig.newWaterColors || WaterTints.isTinted(x, y, z)
+            || ModWaters.getColorAround(world, x, y, z) != ModWaters.BIOME) {
             cir.setReturnValue(aqua$NOT_BLENDED);
         }
     }

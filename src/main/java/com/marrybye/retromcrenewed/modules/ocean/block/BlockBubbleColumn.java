@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.ocean.block;
 
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 import java.util.Map;
 import java.util.Random;
 import java.util.concurrent.ConcurrentHashMap;
@@ -73,7 +74,7 @@ public class BlockBubbleColumn extends Block implements IWaterCellBlock {
             || isBubbleUpSource(previous)
             || isBubbleDownSource(previous)) {
             updateColumn(world, x, y + 1, z);
-        } else if ((block == Blocks.water || block == Blocks.flowing_water) && meta == 0 && y > 0) {
+        } else if (WaterHelper.isLiquid(block) && meta == 0 && y > 0) {
             Block below = world.getBlock(x, y - 1, z);
             if (below == OceanBlocks.bubbleColumn || isBubbleUpSource(below) || isBubbleDownSource(below)) {
                 updateColumn(world, x, y, z);
@@ -137,7 +138,7 @@ public class BlockBubbleColumn extends Block implements IWaterCellBlock {
         if (y <= 0 || y >= 255) return false;
         Block b = world.getBlock(x, y, z);
         if (b == OceanBlocks.bubbleColumn) return true;
-        return (b == Blocks.water || b == Blocks.flowing_water) && world.getBlockMetadata(x, y, z) == 0;
+        return WaterHelper.isLiquid(b) && world.getBlockMetadata(x, y, z) == 0;
     }
 
     /** Exact port of Minecraft 26.4 {@code BubbleColumnBlock.updateColumn}. */

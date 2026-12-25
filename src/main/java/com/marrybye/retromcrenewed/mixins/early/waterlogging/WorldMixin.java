@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.mixins.early.waterlogging;
 
+import net.minecraftforge.fluids.BlockFluidClassic;
+import net.minecraftforge.fluids.BlockFluidFinite;
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
@@ -63,7 +66,8 @@ public class WorldMixin {
             && FluidlogManager.getWaterLevel(world, x, y, z) >= 0) {
             int waterLevel = FluidlogManager.getWaterLevel(world, x, y, z);
             FluidlogManager.discardWaterlog(world, x, y, z);
-            Block replacement = waterLevel == 0 && world.isRemote ? Blocks.water : Blocks.flowing_water;
+            Block replacement = waterLevel == 0 ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.flowing_water;
+            if (replacement == Blocks.water && !world.isRemote) replacement = Blocks.flowing_water;
             cir.setReturnValue(world.setBlock(x, y, z, replacement, waterLevel, flags));
             return;
         }
@@ -161,8 +165,9 @@ public class WorldMixin {
     /** Level of the water that fills the cell of a block by itself, or -1. */
     @Unique
     private static int aqua$waterCellLevel(Block block, int meta) {
-        if (block.getMaterial() != Material.water) return -1;
-        return block instanceof net.minecraft.block.BlockLiquid ? meta & 15 : 0;
+        if (!WaterHelper.isWater(block)) return -1;
+        if (block instanceof BlockFluidFinite) return 0;
+        return block instanceof net.minecraft.block.BlockLiquid || block instanceof BlockFluidClassic ? meta & 15 : 0;
     }
 
     private static boolean aqua$hasWaterNeighbour(World world, int x, int y, int z) {

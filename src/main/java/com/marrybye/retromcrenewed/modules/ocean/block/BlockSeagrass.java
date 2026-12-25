@@ -83,7 +83,7 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     @Override
     public boolean canBlockStay(World world, int x, int y, int z) {
         Block current = world.getBlock(x, y, z);
-        if (current != this && current.getMaterial() != Material.water) return false;
+        if (current != this && !WaterHelper.isWater(current)) return false;
         int meta = current == this ? world.getBlockMetadata(x, y, z) : 0;
         Block below = world.getBlock(x, y - 1, z);
         if (meta == 2) {
@@ -108,7 +108,7 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     @Override
     public void onNeighborBlockChange(World world, int x, int y, int z, Block neighbour) {
         if (!canBlockStay(world, x, y, z)) {
-            Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? Blocks.water : Blocks.air;
+            Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air;
             world.setBlock(x, y, z, replacement, 0, 2);
         }
     }
@@ -116,7 +116,7 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     @Override
     public boolean removedByPlayer(World world, net.minecraft.entity.player.EntityPlayer player, int x, int y, int z,
         boolean willHarvest) {
-        Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? Blocks.water : Blocks.air;
+        Block replacement = WaterHelper.isTouchingWater(world, x, y, z) ? WaterHelper.getWaterAround(world, x, y, z) : Blocks.air;
         return world.setBlock(x, y, z, replacement, 0, 3);
     }
 
@@ -143,7 +143,7 @@ public class BlockSeagrass extends Block implements IWaterCellBlock, IShearable,
     public boolean func_149851_a(World world, int x, int y, int z, boolean isClient) {
         if ((world.getBlockMetadata(x, y, z) & 15) != 0) return false;
         Block above = world.getBlock(x, y + 1, z);
-        return above.getMaterial() == Material.water && (above == Blocks.water || above == Blocks.flowing_water)
+        return WaterHelper.isLiquid(above)
             && world.getBlockMetadata(x, y + 1, z) == 0;
     }
 

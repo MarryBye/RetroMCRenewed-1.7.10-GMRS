@@ -45,7 +45,7 @@ public final class EarlyMixins {
                 + "PlayerControllerMPMixin PlayerUseAccessor RenderFishMixin RenderPlayerMixin").clientOnly(),
         new MixinSet(
             "waterlogging",
-            "BlockDynamicLiquidMixin BlockFarmlandMixin BlockLiquidMixin BlockReedMixin "
+            "BlockFluidBaseMixin BlockDynamicLiquidMixin BlockFarmlandMixin BlockLiquidMixin BlockReedMixin "
                 + "ChunkCacheAccessor ItemBucketMixin ItemInvoker WorldMixin"),
         new MixinSet(
             "waterlogging.client",
@@ -61,7 +61,8 @@ public final class EarlyMixins {
             .with(ANGELICA),
         new MixinSet(
             "ocean.client",
-            "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlocksMixin RenderBoatMixin")
+            "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlockFluidMixin RenderBlocksMixin "
+                + "RenderBoatMixin")
                 .clientOnly(),
         new MixinSet("animals", "BlockSaplingMixin"),
         new MixinSet("accessories", "ContainerPlayerMixin InventoryPlayerMixin NetHandlerPlayServerMixin"),

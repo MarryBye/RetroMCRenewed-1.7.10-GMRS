@@ -1430,3 +1430,7 @@ item.retromcrenewed.cherry_hanging_sign.name=悬挂式樱花木告示牌
 item.retromcrenewed.bamboo_hanging_sign.name=悬挂式竹告示牌
 item.retromcrenewed.crimson_hanging_sign.name=悬挂式绯红木告示牌
 item.retromcrenewed.warped_hanging_sign.name=悬挂式诡异木告示牌
+config.retromcrenewed.ocean.relatedWaterColors=相似生物群系的水
+config.retromcrenewed.ocean.relatedWaterColors.tooltip=没有自定义水色的模组生物群系使用 26.4 中相似生物群系的水色。
+config.retromcrenewed.ocean.modWaters=其他模组的水
+config.retromcrenewed.ocean.modWaters.tooltip=外观与行为类似 26.4 水的流体，格式为 modname:block,color,fogcolor，以分号分隔。不填颜色则使用生物群系的颜色。

@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.ocean.client;
 
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLiquid;
 import net.minecraft.block.material.Material;
@@ -47,6 +48,11 @@ public abstract class BlockLiquidClientMixin extends Block {
     private void aqua$blendedWaterColor(IBlockAccess world, int x, int y, int z, CallbackInfoReturnable<Integer> cir) {
         if (!OceanConfig.newWaterColors) return;
         if (((BlockLiquid) (Object) this).getMaterial() != Material.water) return;
+        int own = ModWaters.getColorAround(world, x, y, z);
+        if (own != ModWaters.BIOME && !(world.getBlock(x, y, z) instanceof BlockLiquid)) {
+            cir.setReturnValue(own);
+            return;
+        }
         cir.setReturnValue(WaterTints.tint(BiomeWaterFogColors.getBlendedWaterColor(world, x, y, z), x, y, z));
     }
 

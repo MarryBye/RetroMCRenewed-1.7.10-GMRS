@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.waterlogging;
 
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayer;
@@ -36,7 +37,7 @@ public abstract class ItemBucketMixin {
         CallbackInfoReturnable<ItemStack> cir) {
         if (!FluidlogManager.enabled()) return;
 
-        boolean filling = this.isFull != null && this.isFull.getMaterial() == Material.water;
+        boolean filling = this.isFull != null && WaterHelper.isWater(this.isFull);
         boolean emptying = this.isFull == Blocks.air;
         if (!filling && !emptying) return;
 

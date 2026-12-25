@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.ocean.client;
 
+import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
+import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import java.util.Arrays;
 import java.util.HashSet;
 
@@ -57,7 +59,7 @@ public class FogHandler {
         Entity eventEntity = event.entity;
         if (eventEntity instanceof EntityLivingBase
             && ((EntityLivingBase) eventEntity).isPotionActive(Potion.blindness)) return;
-        if (event.block.getMaterial() == Material.water && !shouldSkipFogOverride(eventEntity.worldObj)) {
+        if (WaterHelper.isWater(event.block) && !shouldSkipFogOverride(eventEntity.worldObj)) {
             GL11.glFogi(GL11.GL_FOG_MODE, GL11.GL_EXP2);
             float density = 0.05f;
             if (eventEntity instanceof EntityPlayer) {
@@ -81,7 +83,7 @@ public class FogHandler {
     public void onRenderFogColor(EntityViewRenderEvent.FogColors event) {
         if (!OceanConfig.newWaterColors) return;
         Block blockInside = event.block;
-        if ((event.block.getMaterial() == Material.water) && event.entity instanceof EntityPlayer
+        if (WaterHelper.isWater(event.block) && event.entity instanceof EntityPlayer
             && !shouldSkipFogOverride(event.entity.worldObj)) {
             float fogRed, fogGreen, fogBlue;
             EntityPlayer playerEntity = (EntityPlayer) event.entity;
@@ -89,7 +91,8 @@ public class FogHandler {
             int playerX = MathHelper.floor_double(playerEntity.posX);
             int playerZ = MathHelper.floor_double(playerEntity.posZ);
             int eyeY = MathHelper.floor_double(playerEntity.boundingBox.minY + playerEntity.getEyeHeight());
-            int j = WaterTints.tintFog(
+            int j = ModWaters.getFogColor(blockInside);
+            if (j == ModWaters.BIOME) j = WaterTints.tintFog(
                 BiomeWaterFogColors
                     .getWaterFogColorForBiome(playerEntity.worldObj.getBiomeGenForCoords(playerX, playerZ)),
                 playerX,
