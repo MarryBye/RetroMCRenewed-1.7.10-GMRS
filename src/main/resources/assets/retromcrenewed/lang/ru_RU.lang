@@ -2916,6 +2916,10 @@ item.retromcrenewed.cherry_chest_boat.name=Вишнёвая грузовая л�
 item.retromcrenewed.bamboo_raft.name=Бамбуковый плот
 item.retromcrenewed.bamboo_chest_raft.name=Грузовой бамбуковый плот
 
+## 
+item.retromcrenewed.spawn_egg.rabbit.name=Яйцо призыва кролика
+item.retromcrenewed.spawn_egg.bee.name=Яйцо призыва пчелы
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»
 retromcrenewed.argument.block.id.invalid=Неизвестный тип блока «%s»

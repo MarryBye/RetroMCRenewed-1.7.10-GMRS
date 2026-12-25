@@ -633,6 +633,10 @@ item.retromcrenewed.cherry_chest_boat.name=樱花木运输船
 item.retromcrenewed.bamboo_raft.name=竹筏
 item.retromcrenewed.bamboo_chest_raft.name=运输竹筏
 
+## 
+item.retromcrenewed.spawn_egg.rabbit.name=兔子刷怪蛋
+item.retromcrenewed.spawn_egg.bee.name=蜜蜂刷怪蛋
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”
 retromcrenewed.argument.block.id.invalid=未知的方块类型“%s”

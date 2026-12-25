@@ -30,6 +30,8 @@ final class ShulkerBoxRenderer extends TileEntitySpecialRenderer implements IIte
         GL11.glPushMatrix();
         GL11.glTranslated(x + 0.5D, y + 0.5D, z + 0.5D);
         this.draw(block, BlockShulkerBox.getFacing(box.getBlockMetadata()), box.getProgress(partialTicks));
+        // Not after icons: those that follow would become dark.
+        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         GL11.glPopMatrix();
     }
 
@@ -47,7 +49,6 @@ final class ShulkerBoxRenderer extends TileEntitySpecialRenderer implements IIte
         GL11.glTranslatef(0, -1, 0);
         this.model.renderBox(progress, PIXEL);
         GL11.glEnable(GL11.GL_CULL_FACE);
-        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
     }
 
     @Override

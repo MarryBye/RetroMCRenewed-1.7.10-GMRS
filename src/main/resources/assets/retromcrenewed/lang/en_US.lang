@@ -2916,6 +2916,10 @@ item.retromcrenewed.cherry_chest_boat.name=Cherry Boat with Chest
 item.retromcrenewed.bamboo_raft.name=Bamboo Raft
 item.retromcrenewed.bamboo_chest_raft.name=Bamboo Raft with Chest
 
+## 
+item.retromcrenewed.spawn_egg.rabbit.name=Rabbit Spawn Egg
+item.retromcrenewed.spawn_egg.bee.name=Bee Spawn Egg
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'
 retromcrenewed.argument.block.id.invalid=Unknown block type '%s'

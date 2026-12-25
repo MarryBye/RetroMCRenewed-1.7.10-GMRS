@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.hud.client;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -14,7 +15,11 @@ import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.client.gui.GuiSprite;
 
-/** Hud.extractEffects of 26.4. There the icons are always on the right side and without the time. */
+/**
+ * Hud.extractEffects of 26.4. There the icons are always on the right side and without the time, and the harmful ones
+ * are
+ * in a second row. The dark tiles are those of 1.21: 26.4 has grey ones.
+ */
 final class EffectIconsOverlay {
 
     private static final GuiSprite BACKGROUND = GuiSprite.own("hud/effect_background", 24, 24, 4);
@@ -36,18 +41,25 @@ final class EffectIconsOverlay {
         // With the time below them the tiles need a little more room.
         int columnWidth = HudConfig.effectDuration ? TILE + 3 : TILE + 1;
         int rowHeight = HudConfig.effectDuration ? TILE + 2 + TEXT_HEIGHT : TILE + 2;
-        int beneficial = 0;
-        int harmful = 0;
-        for (int i = effects.size() - 1; i >= 0; i--) {
-            PotionEffect effect = effects.get(i);
-            Potion potion = Effects.potion(effect);
-            int column = potion.isBadEffect() ? harmful++ : beneficial++;
+        // The harmful ones after the others, in one row while there is room.
+        List<PotionEffect> row = new ArrayList<>();
+        for (int i = effects.size() - 1; i >= 0; i--) if (!isHarmful(effects.get(i))) row.add(effects.get(i));
+        for (int i = effects.size() - 1; i >= 0; i--) if (isHarmful(effects.get(i))) row.add(effects.get(i));
+        int columns = Math.max(1, screenWidth / 2 / columnWidth);
+        for (int i = 0; i < row.size(); i++) {
+            PotionEffect effect = row.get(i);
+            int column = i % columns;
             int x = left ? 1 + columnWidth * column : screenWidth - columnWidth * (column + 1);
-            int y = potion.isBadEffect() ? 1 + rowHeight : 1;
+            int y = 1 + i / columns * rowHeight;
             (effect.getIsAmbient() ? AMBIENT : BACKGROUND).draw(x, y, TILE, TILE);
             Effects.drawIcon(GUI, effect, x + 3, y + 3, alpha(effect));
             if (HudConfig.effectDuration) drawDuration(minecraft.fontRenderer, effect, x, y + TILE + 1);
         }
+    }
+
+    private static boolean isHarmful(PotionEffect effect) {
+        return Effects.potion(effect)
+            .isBadEffect();
     }
 
     /** The icon blinks in the last ten seconds, and faster towards the end. */

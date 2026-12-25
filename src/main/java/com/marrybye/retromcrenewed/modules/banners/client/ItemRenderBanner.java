@@ -51,7 +51,7 @@ public class ItemRenderBanner implements IItemRenderer {
             GL11.glTranslatef(0.0F, -0.5F, 0.0F);
             BannerRenderer.renderStack(item);
         });
-        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        // It stays on: the icons that follow would become dark without it.
         GL11.glPopMatrix();
         if (type == ItemRenderType.INVENTORY) {
             GL11.glEnable(GL11.GL_BLEND);

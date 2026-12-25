@@ -72,7 +72,7 @@ final class CopperChestRenderer extends TileEntityChestRenderer implements IItem
         GL11.glTranslatef(-0.5F, -0.5F, -0.5F);
         this.model.chestLid.rotateAngleX = 0;
         this.model.renderAll();
-        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
+        // Rescaling stays on: the icons that follow would become dark without it.
         GL11.glPopMatrix();
     }
 }

@@ -26,6 +26,8 @@ import javax.imageio.ImageIO;
 public class ModernTextures {
 
     private static final Path OUT = Path.of("src/main/resources/modern_textures/assets/minecraft/textures");
+    private static final String DARK_EFFECT = "src/main/resources/assets/retromcrenewed/textures/gui/sprites/container/inventory/"
+        + "effect_background.png";
     private static final String ROOT = "assets/minecraft/textures/";
     private static final String[] COLORS = { "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
         "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black" };
@@ -688,8 +690,8 @@ public class ModernTextures {
 
         sheet = readOld("gui/container/inventory");
         clear(sheet, 0, 166, 140, 32);
-        // The game draws 140 pixels, but only 120 fit beside the window.
-        blend(sheet, slice(read("gui/sprites/container/inventory/effect_background"), 120, 32, 4), 0, 166);
+        // The game draws 140 pixels, but only 120 fit beside the window. The dark tile is that of 1.21.
+        blend(sheet, slice(ImageIO.read(new File(DARK_EFFECT)), 120, 32, 4), 0, 166);
         String[] effects = { "speed 0 0", "slowness 1 0", "haste 2 0", "mining_fatigue 3 0", "strength 4 0",
             "weakness 5 0", "poison 6 0", "regeneration 7 0", "invisibility 0 1", "hunger 1 1", "jump_boost 2 1",
             "nausea 3 1", "night_vision 4 1", "blindness 5 1", "resistance 6 1", "fire_resistance 7 1",

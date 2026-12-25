@@ -57,6 +57,8 @@ public class StonecutterBlockRenderer implements ISimpleBlockRenderingHandler {
 
         Tessellator tessellator = Tessellator.instance;
         tessellator.startDrawingQuads();
+        // Items are lit by their normals and not by the shades of the world.
+        tessellator.disableColor();
         appendStonecutterGeometry(tessellator, meta, 0.0D, 0.0D, 0.0D);
         tessellator.draw();
         GL11.glPopMatrix();
