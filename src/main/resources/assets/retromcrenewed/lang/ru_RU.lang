@@ -3182,6 +3182,44 @@ enchantment.retromcrenewed.lunge=Рывок
 death.attack.retromcrenewed.spear=%1$s был проткнут %2$s
 death.attack.retromcrenewed.spear.item=%1$s был проткнут %2$s с помощью %3$s
 
+## ## Armour trims
+item.retromcrenewed.copper_horse_armor.name=Медная конская броня
+item.retromcrenewed.netherite_horse_armor.name=Незеритовая конская броня
+item.retromcrenewed.armor_trim_smithing_template.name=Кузнечный шаблон
+item.retromcrenewed.smithing_template.upgrade=Улучшение: 
+item.retromcrenewed.smithing_template.armor_trim.applies_to=Доспехам
+item.retromcrenewed.smithing_template.armor_trim.ingredients=Слитки и кристаллы
+item.retromcrenewed.smithing_template.armor_trim.base_slot_description=Поместите элемент брони
+item.retromcrenewed.smithing_template.armor_trim.additions_slot_description=Поместите слиток или кристалл
+trim_pattern.retromcrenewed.bolt=Отделка «Ось»
+trim_pattern.retromcrenewed.coast=Отделка «Берег»
+trim_pattern.retromcrenewed.dune=Отделка «Дюна»
+trim_pattern.retromcrenewed.eye=Отделка «Око»
+trim_pattern.retromcrenewed.flow=Отделка «Поток»
+trim_pattern.retromcrenewed.host=Отделка «Вождь»
+trim_pattern.retromcrenewed.raiser=Отделка «Собиратель»
+trim_pattern.retromcrenewed.rib=Отделка «Ребро»
+trim_pattern.retromcrenewed.sentry=Отделка «Страж»
+trim_pattern.retromcrenewed.shaper=Отделка «Скульптор»
+trim_pattern.retromcrenewed.silence=Отделка «Тишина»
+trim_pattern.retromcrenewed.snout=Отделка «Рыло»
+trim_pattern.retromcrenewed.spire=Отделка «Шпиль»
+trim_pattern.retromcrenewed.tide=Отделка «Прилив»
+trim_pattern.retromcrenewed.vex=Отделка «Вредина»
+trim_pattern.retromcrenewed.ward=Отделка «Хранитель»
+trim_pattern.retromcrenewed.wayfinder=Отделка «Искатель»
+trim_pattern.retromcrenewed.wild=Отделка «Дебри»
+trim_material.retromcrenewed.amethyst=Аметистовая
+trim_material.retromcrenewed.copper=Медная
+trim_material.retromcrenewed.diamond=Алмазная
+trim_material.retromcrenewed.emerald=Изумрудная
+trim_material.retromcrenewed.gold=Золотая
+trim_material.retromcrenewed.iron=Железная
+trim_material.retromcrenewed.lapis=Лазуритовая
+trim_material.retromcrenewed.netherite=Незеритовая
+trim_material.retromcrenewed.quartz=Кварцевая
+trim_material.retromcrenewed.redstone=Редстоуновая
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Неверная точка привязки «%s»
 retromcrenewed.argument.block.id.invalid=Неизвестный тип блока «%s»

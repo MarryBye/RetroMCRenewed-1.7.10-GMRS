@@ -92,6 +92,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
 | `spears` | `combat`, `materials`, `movement`, `workstations` |
+| `trims` | `building`, `materials`, `ocean`, `workstations` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `animals`, `combat`, `potions` |
 | `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village`, `spears` |
 | `weather` | `waterlogging` |
@@ -136,6 +137,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Lines above and below the list of a screen | `client.gui.MenuTextures` |
 | Sprite of 26.4 that is stretched, also from our own assets | `client.gui.GuiSprite` |
 | Colours of dyes, the colour of a dye item | `util.DyeColors` |
+| Something of 26.4 in the chests of 1.7.10, also of fortresses | `world.ChestLoot` |
+| Another kind of work for the smithing table | `modules.workstations.recipe.SmithingRecipe`, `modules.workstations.item.ItemSmithingTemplate` |
+| An icon that is painted from others | `client.render.PaintedSprite` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
 | The noise of 26.4 | `world.NormalNoise` |
@@ -239,6 +243,9 @@ with a `tRNS` chunk and draws it black; `TextureFormatTest` finds them. It also 
 block and item textures with several frames that lack their `.mcmeta` file.
 
 `tools/SawmillTextures.java` makes the sawmill out of the stonecutter.
+
+`tools/HorseArmorTextures.java <1.7.10 client.jar> <26.4 client.jar>` gives the horse armour of 1.7.10 the colours of
+copper and netherite.
 
 `tools/AccessoryTextures.java <arrow.png>` draws what 26.4 has no texture for: belt, quiver and the eye next to a slot.
 

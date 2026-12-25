@@ -897,6 +897,44 @@ enchantment.retromcrenewed.lunge=突进
 death.attack.retromcrenewed.spear=%1$s被%2$s刺穿了
 death.attack.retromcrenewed.spear.item=%1$s被%2$s用%3$s刺穿了
 
+## ## Armour trims
+item.retromcrenewed.copper_horse_armor.name=铜马铠
+item.retromcrenewed.netherite_horse_armor.name=下界合金马铠
+item.retromcrenewed.armor_trim_smithing_template.name=锻造模板
+item.retromcrenewed.smithing_template.upgrade=已有升级：
+item.retromcrenewed.smithing_template.armor_trim.applies_to=盔甲
+item.retromcrenewed.smithing_template.armor_trim.ingredients=锭或晶体
+item.retromcrenewed.smithing_template.armor_trim.base_slot_description=放入盔甲
+item.retromcrenewed.smithing_template.armor_trim.additions_slot_description=放入锭或晶体
+trim_pattern.retromcrenewed.bolt=镶铆盔甲纹饰
+trim_pattern.retromcrenewed.coast=海岸盔甲纹饰
+trim_pattern.retromcrenewed.dune=沙丘盔甲纹饰
+trim_pattern.retromcrenewed.eye=眼眸盔甲纹饰
+trim_pattern.retromcrenewed.flow=涡流盔甲纹饰
+trim_pattern.retromcrenewed.host=雇主盔甲纹饰
+trim_pattern.retromcrenewed.raiser=牧民盔甲纹饰
+trim_pattern.retromcrenewed.rib=肋骨盔甲纹饰
+trim_pattern.retromcrenewed.sentry=哨兵盔甲纹饰
+trim_pattern.retromcrenewed.shaper=塑造盔甲纹饰
+trim_pattern.retromcrenewed.silence=幽静盔甲纹饰
+trim_pattern.retromcrenewed.snout=猪鼻盔甲纹饰
+trim_pattern.retromcrenewed.spire=尖塔盔甲纹饰
+trim_pattern.retromcrenewed.tide=潮汐盔甲纹饰
+trim_pattern.retromcrenewed.vex=恼鬼盔甲纹饰
+trim_pattern.retromcrenewed.ward=监守盔甲纹饰
+trim_pattern.retromcrenewed.wayfinder=向导盔甲纹饰
+trim_pattern.retromcrenewed.wild=荒野盔甲纹饰
+trim_material.retromcrenewed.amethyst=紫水晶质
+trim_material.retromcrenewed.copper=铜质
+trim_material.retromcrenewed.diamond=钻石质
+trim_material.retromcrenewed.emerald=绿宝石质
+trim_material.retromcrenewed.gold=金质
+trim_material.retromcrenewed.iron=铁质
+trim_material.retromcrenewed.lapis=青金石质
+trim_material.retromcrenewed.netherite=下界合金质
+trim_material.retromcrenewed.quartz=石英质
+trim_material.retromcrenewed.redstone=红石质
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”
 retromcrenewed.argument.block.id.invalid=未知的方块类型“%s”

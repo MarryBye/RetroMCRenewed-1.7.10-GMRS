@@ -4,10 +4,12 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.world.ChestLoot;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -20,6 +22,7 @@ final class MaterialRecipes {
     private MaterialRecipes() {}
 
     static void init() {
+        addLoot();
         nuggets(MaterialItems.ironNugget, "nuggetIron", Items.iron_ingot, "ingotIron");
         nuggets(MaterialItems.copperNugget, "nuggetCopper", MaterialItems.copperIngot, "ingotCopper");
         tools(MaterialItems.copper, "ingotCopper");
@@ -54,9 +57,11 @@ final class MaterialRecipes {
         for (int i = 0; i < diamond.length; ++i) {
             SmithingRecipes.add(diamond[i], netherite[i]);
         }
+        SmithingRecipes.add(Items.diamond_horse_armor, MaterialItems.netheriteHorseArmor);
         SmithingRecipes.setTemplate(MaterialItems.netheriteUpgrade);
 
         recycle(MaterialItems.copperNugget, MaterialItems.copper.all());
+        recycle(MaterialItems.copperNugget, MaterialItems.copperHorseArmor);
         recycle(
             MaterialItems.ironNugget,
             Items.iron_sword,
@@ -85,6 +90,16 @@ final class MaterialRecipes {
             Items.golden_leggings,
             Items.golden_boots,
             Items.golden_horse_armor);
+    }
+
+    /** The parts of the tables of 26.4 that are copper horse armour. */
+    private static void addLoot() {
+        ItemStack armor = new ItemStack(MaterialItems.copperHorseArmor);
+        ChestLoot.add(ChestGenHooks.DUNGEON_CHEST, armor, 1, 1, 15 / 144.0D);
+        ChestLoot.add(ChestGenHooks.PYRAMID_DESERT_CHEST, armor, 1, 1, 15 / 247.0D);
+        ChestLoot.add(ChestGenHooks.PYRAMID_JUNGLE_CHEST, armor, 1, 1, 1 / 89.0D);
+        ChestLoot.add(ChestGenHooks.STRONGHOLD_CORRIDOR, armor, 1, 1, 1 / 101.0D);
+        ChestLoot.add(ChestLoot.NETHER_FORTRESS, armor, 1, 1, 5 / 78.0D);
     }
 
     private static void nuggets(Item nugget, String nuggetName, Item ingot, String ingotName) {

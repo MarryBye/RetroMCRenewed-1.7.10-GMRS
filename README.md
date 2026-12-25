@@ -33,7 +33,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `potions` | Glowing, levitation and slow falling, newer potions, lingering potions, tipped and spectral arrows |
 | `armorstand` | The armour stand with arms, poses and items in both hands |
 | `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
-| `materials` | Copper and netherite with tools and armour, nuggets and dyes of modern Minecraft |
+| `materials` | Copper and netherite with tools, armour and horse armour, nuggets and dyes of modern Minecraft |
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils; happy ghasts that carry four riders |
 | `depths` | Deepslate layer, granite, diorite, andesite and tuff in the ground, large ore veins, blocks of deepslate, tuff and calcite |
 | `variants` | Sawmill recipes, all shapes and patterns for every stone and wood, also for those of other mods |
@@ -45,6 +45,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `spears` | Spears of seven materials: stabs, charges with the speed of the player or the horse, the enchantment Lunge; zombies and piglins with spears |
+| `trims` | Armour trims with the templates of 26.4 and where they are found |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |
 | `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |

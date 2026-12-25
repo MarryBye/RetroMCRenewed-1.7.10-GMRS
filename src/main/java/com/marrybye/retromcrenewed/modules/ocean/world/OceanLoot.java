@@ -74,6 +74,7 @@ public final class OceanLoot {
 
     public static void fillShipwreckMap(TileEntityChest chest, Random random) {
         clear(chest);
+        addTrim(chest, random);
         ItemStack treasureMap = createTreasureMap(chest);
         if (treasureMap != null) putRandomSlot(chest, random, treasureMap);
         for (int i = 0; i < 3; i++) {
@@ -89,6 +90,7 @@ public final class OceanLoot {
 
     public static void fillShipwreckTreasure(TileEntityChest chest, Random random) {
         clear(chest);
+        addTrim(chest, random);
         int rolls = 3 + random.nextInt(4);
         for (int i = 0; i < rolls; i++) {
             int roll = random.nextInt(150);
@@ -108,6 +110,7 @@ public final class OceanLoot {
 
     public static void fillShipwreckSupply(TileEntityChest chest, Random random) {
         clear(chest);
+        addTrim(chest, random);
         int rolls = 3 + random.nextInt(8);
         for (int i = 0; i < rolls; i++) {
             int roll = random.nextInt(65);
@@ -126,6 +129,11 @@ public final class OceanLoot {
             else if (roll < 62) put(chest, random, enchantRandomly(Items.leather_leggings, random));
             else put(chest, random, enchantRandomly(Items.leather_boots, random));
         }
+    }
+
+    /** Every chest of a shipwreck. */
+    private static void addTrim(TileEntityChest chest, Random random) {
+        if (random.nextInt(6) == 0) put(chest, random, ModernItems.find("coast_armor_trim_smithing_template", 2));
     }
 
     public static void fillBuriedTreasure(TileEntityChest chest, Random random) {

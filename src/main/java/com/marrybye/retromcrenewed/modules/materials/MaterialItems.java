@@ -12,8 +12,8 @@ import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
 import com.marrybye.retromcrenewed.modules.materials.item.ItemMaterialArmor;
 import com.marrybye.retromcrenewed.modules.materials.item.ItemModernDye;
-import com.marrybye.retromcrenewed.modules.materials.item.ItemUpgradeTemplate;
 import com.marrybye.retromcrenewed.modules.materials.item.MaterialTools;
+import com.marrybye.retromcrenewed.modules.workstations.item.ItemSmithingTemplate;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -26,9 +26,9 @@ public final class MaterialItems {
     public static final ToolMaterial COPPER_TOOLS = EnumHelper.addToolMaterial("RETROMC_COPPER", 1, 190, 5, 1, 13);
     public static final ToolMaterial NETHERITE_TOOLS = EnumHelper
         .addToolMaterial("RETROMC_NETHERITE", 4, 2031, 9, 4, 15);
-    static final ArmorMaterial COPPER_ARMOR = EnumHelper
+    public static final ArmorMaterial COPPER_ARMOR = EnumHelper
         .addArmorMaterial("RETROMC_COPPER", 11, new int[] { 2, 4, 3, 1 }, 8);
-    static final ArmorMaterial NETHERITE_ARMOR = EnumHelper
+    public static final ArmorMaterial NETHERITE_ARMOR = EnumHelper
         .addArmorMaterial("RETROMC_NETHERITE", 37, new int[] { 3, 8, 6, 3 }, 15);
 
     public static Item ironNugget;
@@ -37,6 +37,8 @@ public final class MaterialItems {
     public static Item netheriteScrap;
     public static Item netheriteIngot;
     public static Item netheriteUpgrade;
+    public static Item copperHorseArmor;
+    public static Item netheriteHorseArmor;
     public static Set copper;
     public static Set netherite;
 
@@ -82,11 +84,17 @@ public final class MaterialItems {
         netheriteIngot = material("netherite_ingot", NETHERITE_INGOT);
         netheriteUpgrade = register(
             "netherite_upgrade_smithing_template",
-            new ItemUpgradeTemplate(),
+            new ItemSmithingTemplate(
+                "netherite_upgrade",
+                new String[] { "helmet", "sword", "chestplate", "pickaxe", "leggings", "axe", "boots", "hoe", "shovel",
+                    "spear" },
+                new String[] { "ingot" }),
             CreativeTabs.tabMaterials);
         copper = new Set("copper", COPPER_TOOLS, COPPER_ARMOR, 0, COPPER_INGOT);
         netherite = new Set("netherite", NETHERITE_TOOLS, NETHERITE_ARMOR, 0.1F, NETHERITE_INGOT);
-        FireproofItems.add(netheriteScrap, netheriteIngot);
+        copperHorseArmor = register("copper_horse_armor", new Item().setMaxStackSize(1), CreativeTabs.tabMisc);
+        netheriteHorseArmor = register("netherite_horse_armor", new Item().setMaxStackSize(1), CreativeTabs.tabMisc);
+        FireproofItems.add(netheriteScrap, netheriteIngot, netheriteHorseArmor);
         FireproofItems.add(netherite.all());
         ItemModernDye.registerAll();
     }

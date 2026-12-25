@@ -12,6 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.village.item.VillageItems;
 
 /** Loot tables chests/woodland_mansion and chests/pillager_outpost of 26.4 without the items 1.7.10 does not have. */
@@ -64,6 +65,7 @@ final class StructureLoot {
         roll(chest, random, MANSION_TREASURE, 1 + random.nextInt(3));
         roll(chest, random, MANSION_SUPPLIES, 1 + random.nextInt(4));
         roll(chest, random, MANSION_REMAINS, 3);
+        if (random.nextBoolean()) put(chest, random, ModernItems.find("vex_armor_trim_smithing_template", 1));
     }
 
     static void fillOutpostChest(IInventory chest, Random random) {
@@ -73,6 +75,7 @@ final class StructureLoot {
         roll(chest, random, OUTPOST_FOOD, 2 + random.nextInt(2));
         roll(chest, random, OUTPOST_LOGS, 1 + random.nextInt(3));
         roll(chest, random, OUTPOST_SUPPLIES, 2 + random.nextInt(2));
+        if (random.nextInt(4) == 0) put(chest, random, ModernItems.find("sentry_armor_trim_smithing_template", 2));
     }
 
     private static void roll(IInventory chest, Random random, Entry[] pool, int rolls) {

@@ -73,6 +73,7 @@ public class ArchitectureTest {
         allow("copper", "animals", "building", "materials", "tweaks", "workstations");
         allow("combat", "banners");
         allow("spears", "combat", "materials", "movement", "workstations");
+        allow("trims", "building", "materials", "ocean", "workstations");
         allow("village", "ocean", "banners", "workstations", "building", "animals", "combat", "potions");
         allow(
             "nether",

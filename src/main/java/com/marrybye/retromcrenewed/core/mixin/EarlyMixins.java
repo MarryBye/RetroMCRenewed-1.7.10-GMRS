@@ -18,7 +18,7 @@ public final class EarlyMixins {
         new MixinSet(
             "common",
             "AnvilChunkLoaderMixin ClickActionAccessor EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
-                + "ItemBlockMixin ItemStackMixin ShapeBlockMixin"),
+                + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin"),
         new MixinSet(
             "common.client",
             "EntityDiggingFXMixin GuiButtonMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
@@ -180,7 +180,9 @@ public final class EarlyMixins {
         new MixinSet("armorstand", "ArmoredMobMixin"),
         new MixinSet(
             "materials",
-            "EntityItemMixin EntityLivingBaseMixin ItemArmorMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
+            "EntityHorseMixin EntityItemMixin EntityLivingBaseMixin ItemArmorMixin RecipeFireworksMixin RecipesArmorDyesMixin"),
+        new MixinSet("materials.client", "EntityHorseMixin").clientOnly(),
+        new MixinSet("trims.client", "ItemArmorMixin RenderBipedMixin RendererLivingEntityMixin").clientOnly(),
         new MixinSet("hud.client", "GuiContainerMixin GuiIngameForgeMixin InventoryEffectRendererMixin").clientOnly());
 
     private EarlyMixins() {}

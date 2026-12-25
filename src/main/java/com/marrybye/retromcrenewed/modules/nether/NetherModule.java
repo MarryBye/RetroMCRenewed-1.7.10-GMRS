@@ -1,10 +1,13 @@
 package com.marrybye.retromcrenewed.modules.nether;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
+import com.marrybye.retromcrenewed.common.world.ChestLoot;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityHappyGhast;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityHoglin;
@@ -71,6 +74,7 @@ public class NetherModule extends Module {
         NetherRecipes.init();
         GameRegistry.registerWorldGenerator(new NetherFeatures(), 0);
         NetherStructures.init();
+        ChestLoot.add(ChestLoot.NETHER_FORTRESS, new ItemStack(Blocks.obsidian), 2, 4, 2 / 78.0D);
     }
 
     /** The particle soul_fire_flame; like the others only on the client. */

@@ -48,8 +48,8 @@ public class ContainerSmithingTable extends AbstractContainerStation {
     public boolean acceptsInput(int slot, ItemStack stack) {
         return switch (slot) {
             case 0 -> SmithingRecipes.isTemplate(stack);
-            case 1 -> SmithingRecipes.isUpgradeable(stack);
-            default -> SmithingRecipes.isUpgradeMaterial(stack);
+            case 1 -> SmithingRecipes.isBase(stack);
+            default -> SmithingRecipes.isAddition(stack);
         };
     }
 

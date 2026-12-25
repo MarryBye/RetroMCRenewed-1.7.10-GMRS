@@ -3182,6 +3182,44 @@ enchantment.retromcrenewed.lunge=Lunge
 death.attack.retromcrenewed.spear=%1$s was speared by %2$s
 death.attack.retromcrenewed.spear.item=%1$s was speared by %2$s using %3$s
 
+## ## Armour trims
+item.retromcrenewed.copper_horse_armor.name=Copper Horse Armor
+item.retromcrenewed.netherite_horse_armor.name=Netherite Horse Armor
+item.retromcrenewed.armor_trim_smithing_template.name=Smithing Template
+item.retromcrenewed.smithing_template.upgrade=Upgrade: 
+item.retromcrenewed.smithing_template.armor_trim.applies_to=Armor
+item.retromcrenewed.smithing_template.armor_trim.ingredients=Ingots & Crystals
+item.retromcrenewed.smithing_template.armor_trim.base_slot_description=Add a piece of armor
+item.retromcrenewed.smithing_template.armor_trim.additions_slot_description=Add ingot or crystal
+trim_pattern.retromcrenewed.bolt=Bolt Armor Trim
+trim_pattern.retromcrenewed.coast=Coast Armor Trim
+trim_pattern.retromcrenewed.dune=Dune Armor Trim
+trim_pattern.retromcrenewed.eye=Eye Armor Trim
+trim_pattern.retromcrenewed.flow=Flow Armor Trim
+trim_pattern.retromcrenewed.host=Host Armor Trim
+trim_pattern.retromcrenewed.raiser=Raiser Armor Trim
+trim_pattern.retromcrenewed.rib=Rib Armor Trim
+trim_pattern.retromcrenewed.sentry=Sentry Armor Trim
+trim_pattern.retromcrenewed.shaper=Shaper Armor Trim
+trim_pattern.retromcrenewed.silence=Silence Armor Trim
+trim_pattern.retromcrenewed.snout=Snout Armor Trim
+trim_pattern.retromcrenewed.spire=Spire Armor Trim
+trim_pattern.retromcrenewed.tide=Tide Armor Trim
+trim_pattern.retromcrenewed.vex=Vex Armor Trim
+trim_pattern.retromcrenewed.ward=Ward Armor Trim
+trim_pattern.retromcrenewed.wayfinder=Wayfinder Armor Trim
+trim_pattern.retromcrenewed.wild=Wild Armor Trim
+trim_material.retromcrenewed.amethyst=Amethyst Material
+trim_material.retromcrenewed.copper=Copper Material
+trim_material.retromcrenewed.diamond=Diamond Material
+trim_material.retromcrenewed.emerald=Emerald Material
+trim_material.retromcrenewed.gold=Gold Material
+trim_material.retromcrenewed.iron=Iron Material
+trim_material.retromcrenewed.lapis=Lapis Material
+trim_material.retromcrenewed.netherite=Netherite Material
+trim_material.retromcrenewed.quartz=Quartz Material
+trim_material.retromcrenewed.redstone=Redstone Material
+
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'
 retromcrenewed.argument.block.id.invalid=Unknown block type '%s'

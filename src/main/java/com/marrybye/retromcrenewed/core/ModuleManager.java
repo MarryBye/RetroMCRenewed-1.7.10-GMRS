@@ -32,6 +32,7 @@ import com.marrybye.retromcrenewed.modules.ores.OresModule;
 import com.marrybye.retromcrenewed.modules.potions.PotionsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
+import com.marrybye.retromcrenewed.modules.trims.TrimsModule;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 import com.marrybye.retromcrenewed.modules.variants.VariantsModule;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
@@ -81,6 +82,7 @@ public class ModuleManager {
         add(depths());
         add(variants());
         add(commands());
+        add(trims());
     }
 
     protected final void add(Module module) {
@@ -149,6 +151,10 @@ public class ModuleManager {
 
     protected Module spears() {
         return new SpearsModule();
+    }
+
+    protected Module trims() {
+        return new TrimsModule();
     }
 
     protected Module village() {

@@ -33,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.spears.client.SpearsClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
+import com.marrybye.retromcrenewed.modules.trims.client.TrimsClientModule;
 import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
 import com.marrybye.retromcrenewed.modules.variants.client.VariantsClientModule;
 import com.marrybye.retromcrenewed.modules.village.client.VillageClientModule;
@@ -96,6 +97,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module spears() {
         return new SpearsClientModule();
+    }
+
+    @Override
+    protected Module trims() {
+        return new TrimsClientModule();
     }
 
     @Override

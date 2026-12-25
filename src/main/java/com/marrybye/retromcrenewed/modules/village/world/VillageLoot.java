@@ -18,6 +18,7 @@ import net.minecraft.item.ItemStack;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.village.trade.TradeItems;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 
@@ -254,10 +255,8 @@ public final class VillageLoot {
         if ("barrel".equals(name) && WorkstationBlocks.barrel != null) {
             return new ItemStack(WorkstationBlocks.barrel);
         }
-        Object item = Item.itemRegistry.getObject("minecraft:" + name);
-        if (!(item instanceof Item)) {
-            item = Item.itemRegistry.getObject("retromcrenewed:" + name);
-        }
-        return item instanceof Item ? new ItemStack((Item) item) : TradeItems.getModern(name, 1, null);
+        if (Item.itemRegistry.getObject("minecraft:" + name) instanceof Item vanilla) return new ItemStack(vanilla);
+        ItemStack own = ModernItems.find(name, 1);
+        return own != null ? own : TradeItems.getModern(name, 1, null);
     }
 }

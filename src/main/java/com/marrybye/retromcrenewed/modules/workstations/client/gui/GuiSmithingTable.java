@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
@@ -14,15 +15,13 @@ import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.client.gui.GuiSprite;
 import com.marrybye.retromcrenewed.modules.armorstand.client.StandPreview;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerSmithingTable;
+import com.marrybye.retromcrenewed.modules.workstations.item.ItemSmithingTemplate;
 
 /** SmithingScreen of 26.4: pictures and hints in the empty slots, a cross if nothing comes of the three items. */
 public class GuiSmithingTable extends GuiStationContainer {
 
     private static final String[] NO_ICONS = {};
-    private static final String[] TEMPLATES = { "smithing_template_netherite_upgrade" };
-    private static final String[] BASES = { "helmet", "sword", "chestplate", "pickaxe", "leggings", "axe", "boots",
-        "hoe", "shovel" };
-    private static final String[] ADDITIONS = { "ingot" };
+    private static final String[] TEMPLATES = { "smithing_template_armor_trim", "smithing_template_netherite_upgrade" };
     private static final int ICON_TICKS = 30;
     private static final float TRANSITION_TICKS = 4;
     private static final GuiSprite ERROR = GuiSprite.own("container/smithing/error", 28, 21, 0);
@@ -54,15 +53,20 @@ public class GuiSmithingTable extends GuiStationContainer {
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
         super.drawGuiContainerBackgroundLayer(partialTicks, mouseX, mouseY);
-        boolean hasTemplate = this.table.getInput(0) != null;
+        ItemSmithingTemplate template = this.getTemplate();
         this.drawEmptySlot(0, TEMPLATES, partialTicks);
-        this.drawEmptySlot(1, hasTemplate ? BASES : NO_ICONS, partialTicks);
-        this.drawEmptySlot(2, hasTemplate ? ADDITIONS : NO_ICONS, partialTicks);
+        this.drawEmptySlot(1, template != null ? template.baseIcons : NO_ICONS, partialTicks);
+        this.drawEmptySlot(2, template != null ? template.additionIcons : NO_ICONS, partialTicks);
         if (this.table.hasRecipeError()) ERROR.draw(this.guiLeft + ERROR_X, this.guiTop + ERROR_Y, 28, 21);
         this.preview.setItem(
             this.table.getSlot(RESULT)
                 .getStack());
         this.preview.draw(this.guiLeft + 141, this.guiTop + 75);
+    }
+
+    private ItemSmithingTemplate getTemplate() {
+        ItemStack stack = this.table.getInput(0);
+        return stack != null && stack.getItem() instanceof ItemSmithingTemplate template ? template : null;
     }
 
     private void drawEmptySlot(int index, String[] icons, float partialTicks) {
@@ -102,11 +106,11 @@ public class GuiSmithingTable extends GuiStationContainer {
                 ? "container.retromcrenewed.upgrade.error_tooltip"
                 : null;
         }
-        boolean hasTemplate = this.table.getInput(0) != null;
+        ItemSmithingTemplate template = this.getTemplate();
         List<String> hints = Arrays.asList(
             "container.retromcrenewed.upgrade.missing_template_tooltip",
-            hasTemplate ? "item.retromcrenewed.smithing_template.netherite_upgrade.base_slot_description" : null,
-            hasTemplate ? "item.retromcrenewed.smithing_template.netherite_upgrade.additions_slot_description" : null);
+            template != null ? template.getBaseHint() : null,
+            template != null ? template.getAdditionHint() : null);
         for (int i = 0; i < hints.size(); ++i) {
             Slot slot = this.table.getSlot(i);
             if (!slot.getHasStack() && x >= slot.xDisplayPosition - 1
