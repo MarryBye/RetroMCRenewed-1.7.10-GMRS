@@ -30,6 +30,7 @@ import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
 import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
 import com.marrybye.retromcrenewed.modules.potions.client.PotionsClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
+import com.marrybye.retromcrenewed.modules.spears.client.SpearsClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
 import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
@@ -90,6 +91,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module mobs() {
         return new MobsClientModule();
+    }
+
+    @Override
+    protected Module spears() {
+        return new SpearsClientModule();
     }
 
     @Override

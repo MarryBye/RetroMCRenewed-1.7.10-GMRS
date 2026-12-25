@@ -98,6 +98,8 @@ public final class EarlyMixins {
                 + "MixinExplosion MixinFoodStats MixinItemStack MixinItemSword MixinNetHandlerPlayServer"),
         new MixinSet("combat.client", "AccessorGuiIngame MixinItemRenderer MixinMinecraft MixinPlayerControllerMP")
             .clientOnly(),
+        new MixinSet("spears", "EntityLivingBaseMixin EntityZombieMixin EnumEnchantmentTypeMixin"),
+        new MixinSet("spears.client", "ItemRendererMixin ModelZombieMixin").clientOnly(),
         new MixinSet(
             "village",
             "AccessorEntityLiving AccessorEntityVillager AccessorMerchantRecipe "

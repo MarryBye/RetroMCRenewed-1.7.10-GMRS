@@ -21,6 +21,7 @@ import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.SoulSpeed;
 import com.marrybye.retromcrenewed.modules.potions.PotionItems;
+import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 
 /** What piglins think of items: the item tags of 26.4 and the table of what they give for gold. */
 public final class PiglinItems {
@@ -45,6 +46,7 @@ public final class PiglinItems {
             || item == Items.speckled_melon
             || item == Items.golden_apple
             || item == Items.golden_horse_armor
+            || item == SpearsModule.golden
             || item == Items.golden_sword
             || item == Items.golden_pickaxe
             || item == Items.golden_shovel

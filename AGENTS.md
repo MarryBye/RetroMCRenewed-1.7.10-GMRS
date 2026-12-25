@@ -91,8 +91,9 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `boats` | `waterlogging` |
 | `building` | `ocean`, `workstations` |
 | `combat` | `banners` |
+| `spears` | `combat`, `materials`, `movement`, `workstations` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `animals`, `combat`, `potions` |
-| `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village` |
+| `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village`, `spears` |
 | `weather` | `waterlogging` |
 | `textures` | `menu` |
 | `commands` | `text` (only on the client) |
@@ -125,6 +126,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Held item placed as in 26.4 | `client.render.HeldItemTransforms` |
 | JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place, with tints and glowing faces, `PlacedModels` with `IPlacedModel` |
 | Plants of 26.4 on certain ground | `modules.building.block.BlockModernPlant`; the ground is in `modules.nature.Soils` |
+| Curves for animations | `client.animation.Ease` |
 | Keyframe animations of a mob | `client.model.Keyframes`, `AnimatedPart` |
 | Particles | `client.particle`; dripping liquids `DripParticle`, flames `FlameParticle` |
 | Whether a mob is jumping, and other hidden things of `EntityLivingBase` | `mixins.early.common.EntityLivingAccessor` |
@@ -146,6 +148,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |
 | Entities, GUIs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `item.SpawnEggs` |
 | Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
+| A weapon with its own left click, or one that is used without slowing down | `modules.combat.IPiercingWeapon`, `item.IFreeUse` |
+| Seats for several riders on one entity | `entity.EntitySeat`, `entity.ISeatVehicle` |
+| Our item with a name of 26.4, also from a module further up (loot) | `item.ModernItems` |
 | Items that fire does not destroy | `item.FireproofItems` |
 | Whether an item has an ore dictionary name | `item.OreNames` |
 | Ids of new effects | `registry.PotionIds` |

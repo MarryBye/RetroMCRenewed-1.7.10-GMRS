@@ -31,6 +31,7 @@ import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
 import com.marrybye.retromcrenewed.modules.potions.PotionsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
+import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 import com.marrybye.retromcrenewed.modules.variants.VariantsModule;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
@@ -67,6 +68,7 @@ public class ModuleManager {
         add(tweaks());
         add(copper());
         add(combat());
+        add(spears());
         add(village());
         add(nether());
         add(nature());
@@ -143,6 +145,10 @@ public class ModuleManager {
 
     protected Module combat() {
         return new CombatModule();
+    }
+
+    protected Module spears() {
+        return new SpearsModule();
     }
 
     protected Module village() {

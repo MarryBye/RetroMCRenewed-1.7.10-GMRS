@@ -15,6 +15,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.storage.MapData;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemTreasureMap;
 
@@ -32,10 +33,11 @@ public final class OceanLoot {
         if (large) {
             int rolls = 2 + random.nextInt(7);
             for (int i = 0; i < rolls; i++) {
-                int roll = random.nextInt(31);
+                int roll = random.nextInt(33);
                 if (roll < 10) put(chest, random, new ItemStack(Items.coal, 1 + random.nextInt(4)));
                 else if (roll < 20) put(chest, random, new ItemStack(Items.gold_nugget, 1 + random.nextInt(3)));
                 else if (roll < 21) put(chest, random, new ItemStack(Items.emerald));
+                else if (roll < 23) put(chest, random, ModernItems.find("stone_spear", 1));
                 else put(chest, random, new ItemStack(Items.wheat, 2 + random.nextInt(2)));
             }
             int special = random.nextInt(23);
@@ -52,11 +54,12 @@ public final class OceanLoot {
         }
         int rolls = 2 + random.nextInt(7);
         for (int i = 0; i < rolls; i++) {
-            int roll = random.nextInt(28);
+            int roll = random.nextInt(30);
             if (roll < 10) put(chest, random, new ItemStack(Items.coal, 1 + random.nextInt(4)));
             else if (roll < 12) put(chest, random, new ItemStack(Items.stone_axe));
-            else if (roll < 17) put(chest, random, new ItemStack(Items.rotten_flesh));
-            else if (roll < 18) put(chest, random, new ItemStack(Items.emerald));
+            else if (roll < 14) put(chest, random, ModernItems.find("stone_spear", 1));
+            else if (roll < 19) put(chest, random, new ItemStack(Items.rotten_flesh));
+            else if (roll < 20) put(chest, random, new ItemStack(Items.emerald));
             else put(chest, random, new ItemStack(Items.wheat, 2 + random.nextInt(2)));
         }
         int special = random.nextInt(12);
@@ -143,10 +146,12 @@ public final class OceanLoot {
             else put(chest, random, new ItemStack(OceanItems.prismarineCrystals, 1 + random.nextInt(5)));
         }
         if (random.nextInt(2) == 0) {
-            put(
+            int equipment = random.nextInt(3);
+            if (equipment == 0) put(chest, random, new ItemStack(Items.leather_chestplate));
+            else put(
                 chest,
                 random,
-                random.nextBoolean() ? new ItemStack(Items.leather_chestplate) : new ItemStack(Items.iron_sword));
+                equipment == 1 ? new ItemStack(Items.iron_sword) : ModernItems.find("iron_spear", 1));
         }
         for (int i = 0; i < 2; i++) {
             put(

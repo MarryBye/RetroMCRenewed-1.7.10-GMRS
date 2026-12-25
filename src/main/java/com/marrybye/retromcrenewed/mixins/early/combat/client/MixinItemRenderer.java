@@ -19,6 +19,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
+import com.marrybye.retromcrenewed.modules.combat.IPiercingWeapon;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
 import com.marrybye.retromcrenewed.modules.combat.item.ItemShield;
 
@@ -83,7 +84,9 @@ public abstract class MixinItemRenderer {
 
         float targetProgress = 0.0F;
         if (sameItem) {
-            if (player instanceof ICombatPlayer) {
+            // 26.4 only lowers the hand when the item changes; with these the attack itself has to be seen.
+            boolean piercing = currentItem != null && currentItem.getItem() instanceof IPiercingWeapon;
+            if (player instanceof ICombatPlayer && !piercing) {
                 float charge = ((ICombatPlayer) player).getCooledAttackStrength(1.0F);
                 targetProgress = charge * charge * charge;
             } else {

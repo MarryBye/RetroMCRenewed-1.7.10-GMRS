@@ -6,16 +6,19 @@ import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.multiplayer.PlayerControllerMP;
 import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.entity.Entity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.MovingObjectPosition;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
+import com.marrybye.retromcrenewed.modules.combat.IPiercingWeapon;
 import com.marrybye.retromcrenewed.modules.combat.SwingThroughGrassHelper;
 import com.marrybye.retromcrenewed.modules.combat.client.ClientMiningHandler;
 import com.marrybye.retromcrenewed.modules.combat.network.CombatNetwork;
@@ -46,8 +49,21 @@ public abstract class MixinMinecraft {
     @Shadow
     public net.minecraft.util.Timer timer;
 
+    /** Piercing weapons do not mine. */
+    @ModifyVariable(method = "func_147115_a", at = @At("HEAD"), argsOnly = true)
+    private boolean combat$mine(boolean leftClick) {
+        ItemStack held = this.thePlayer == null ? null : this.thePlayer.getHeldItem();
+        return leftClick && !(held != null && held.getItem() instanceof IPiercingWeapon);
+    }
+
     @Inject(method = "func_147116_af", at = @At("HEAD"), cancellable = true)
     private void combat$onLeftClick(CallbackInfo ci) {
+        ItemStack held = this.thePlayer == null ? null : this.thePlayer.getHeldItem();
+        if (held != null && held.getItem() instanceof IPiercingWeapon weapon) {
+            weapon.onLeftClick(this.thePlayer);
+            ci.cancel();
+            return;
+        }
         if (CombatConfig.enableSwingThroughGrass && this.leftClickCounter <= 0
             && this.thePlayer != null
             && this.theWorld != null

@@ -338,6 +338,11 @@ config.retromcrenewed.nether.generateGold=下界金矿石
 config.retromcrenewed.nether.generateGold.tooltip=仅在新区块中生成。
 config.retromcrenewed.nether.generateAncientDebris=远古残骸
 config.retromcrenewed.nether.generateAncientDebris.tooltip=仅在新区块中生成。
+config.retromcrenewed.spears=长矛
+config.retromcrenewed.spears.mobsWithSpears=持矛生物
+config.retromcrenewed.spears.mobsWithSpears.tooltip=部分僵尸、僵尸猪人和猪灵会手持长矛冲锋。
+config.retromcrenewed.spears.lungeId=突进附魔ID
+config.retromcrenewed.spears.lungeId.tooltip=突进附魔的ID。-1表示使用空闲ID。
 config.retromcrenewed.variants=石材与木材
 config.retromcrenewed.variants.patterns=更多纹样
 config.retromcrenewed.variants.patterns.tooltip=为所有石材和木材提供 Minecraft 26.4 中没有的砖、瓦、雕纹等样式,由切石机和锯木机制作。必须与服务器一致,需要重启。
@@ -879,6 +884,18 @@ item.retromcrenewed.red_harness.name=红色挽具
 item.retromcrenewed.black_harness.name=黑色挽具
 entity.retromcrenewed.happy_ghast.name=快乐恶魂
 item.retromcrenewed.spawn_egg.happy_ghast.name=快乐恶魂刷怪蛋
+
+## ## Spears
+item.retromcrenewed.wooden_spear.name=木矛
+item.retromcrenewed.stone_spear.name=石矛
+item.retromcrenewed.copper_spear.name=铜矛
+item.retromcrenewed.iron_spear.name=铁矛
+item.retromcrenewed.golden_spear.name=金矛
+item.retromcrenewed.diamond_spear.name=钻石矛
+item.retromcrenewed.netherite_spear.name=下界合金矛
+enchantment.retromcrenewed.lunge=突进
+death.attack.retromcrenewed.spear=%1$s被%2$s刺穿了
+death.attack.retromcrenewed.spear.item=%1$s被%2$s用%3$s刺穿了
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=无效的实体锚点“%s”

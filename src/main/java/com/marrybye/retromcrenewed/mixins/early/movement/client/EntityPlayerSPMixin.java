@@ -28,8 +28,10 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.marrybye.retromcrenewed.common.item.IFreeUse;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
@@ -274,7 +276,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
             --this.aqua$movementStorage.sprintToggleTimer;
         }
 
-        if (this.isUsingItem() && !this.isRiding()) {
+        if (this.aqua$isSlowedByItem() && !this.isRiding()) {
 
             this.aqua$movementStorage.sprintToggleTimer = 0;
         }
@@ -384,6 +386,19 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
     }
 
     @Unique
+    private boolean aqua$isSlowedByItem() {
+        return this.aqua$isSlowedByItem(this.isUsingItem());
+    }
+
+    @ModifyExpressionValue(
+        method = "onLivingUpdate",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/entity/EntityPlayerSP;isUsingItem()Z"))
+    private boolean aqua$isSlowedByItem(boolean using) {
+        return using && !(this.getItemInUse()
+            .getItem() instanceof IFreeUse);
+    }
+
+    @Unique
     private void aqua$startSprinting(boolean isSaturated) {
 
         boolean wasSneaking = this.aqua$movementStorage.sneak;
@@ -394,7 +409,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
             && !wasSwimming
             && this.isUsingSwimmingAnimation()
             && !this.isSprinting()
-            && !this.isUsingItem()
+            && !this.aqua$isSlowedByItem()
             && isSaturated
             && !this.isPotionActive(Potion.blindness)) {
 
@@ -410,7 +425,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
 
         if (!this.isSprinting() && (!this.isInWater() || this.canSwim())
             && this.isUsingSwimmingAnimation()
-            && !this.isUsingItem()
+            && !this.aqua$isSlowedByItem()
             && isSaturated
             && !this.isPotionActive(Potion.blindness)
             && this.mc.gameSettings.keyBindSprint.getIsKeyPressed()) {
@@ -429,7 +444,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
             boolean isNotMoving = !moving || !isSaturated;
             boolean movingFastOnGround = this.movementInput.moveForward >= 0.8F || sidewaysSprinting;
             boolean shouldStop = isNotMoving || this.isCollidedHorizontally
-                || this.isUsingItem()
+                || this.aqua$isSlowedByItem()
                 || this.isRiding()
                 || this.isPotionActive(Potion.blindness)
                 || (this.onGround && (!movingFastOnGround || this.movementInput.sneak));

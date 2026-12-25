@@ -34,16 +34,17 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `armorstand` | The armour stand with arms, poses and items in both hands |
 | `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
 | `materials` | Copper and netherite with tools and armour, nuggets and dyes of modern Minecraft |
-| `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils |
+| `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils; happy ghasts that carry four riders |
 | `depths` | Deepslate layer, granite, diorite, andesite and tuff in the ground, large ore veins, blocks of deepslate, tuff and calcite |
 | `variants` | Sawmill recipes, all shapes and patterns for every stone and wood, also for those of other mods |
 | `nature` | Bamboo, cherry groves, new flowers and plants, amethyst geodes, spyglass, leaf litter, falling leaves, light and barrier blocks |
 | `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern, quiver, and everything made for Baubles |
-| `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra |
+| `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `animals` | Rabbits, bees with their nests, hives and honey, mutton |
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
+| `spears` | Spears of seven materials: stabs, charges with the speed of the player or the horse, the enchantment Lunge; zombies and piglins with spears |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, mansions, outposts, crossbows, totems |
 | `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |

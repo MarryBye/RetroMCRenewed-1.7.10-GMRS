@@ -2627,6 +2627,11 @@ config.retromcrenewed.nether.generateGold=Gold ore in the Nether
 config.retromcrenewed.nether.generateGold.tooltip=Only in new chunks.
 config.retromcrenewed.nether.generateAncientDebris=Ancient debris
 config.retromcrenewed.nether.generateAncientDebris.tooltip=Only in new chunks.
+config.retromcrenewed.spears=Spears
+config.retromcrenewed.spears.mobsWithSpears=Mobs with spears
+config.retromcrenewed.spears.mobsWithSpears.tooltip=Some zombies, zombie pigmen and piglins carry spears and charge with them.
+config.retromcrenewed.spears.lungeId=Lunge id
+config.retromcrenewed.spears.lungeId.tooltip=Id of the enchantment Lunge. -1 takes a free one.
 config.retromcrenewed.variants=Stones and woods
 config.retromcrenewed.variants.patterns=More patterns
 config.retromcrenewed.variants.patterns.tooltip=Bricks, tiles, chiseled and other forms that Minecraft 26.4 does not have, for all stones and woods. They are made in the stonecutter and the sawmill. Has to be the same on the server. Needs a restart.
@@ -3164,6 +3169,18 @@ item.retromcrenewed.red_harness.name=Red Harness
 item.retromcrenewed.black_harness.name=Black Harness
 entity.retromcrenewed.happy_ghast.name=Happy Ghast
 item.retromcrenewed.spawn_egg.happy_ghast.name=Happy Ghast Spawn Egg
+
+## ## Spears
+item.retromcrenewed.wooden_spear.name=Wooden Spear
+item.retromcrenewed.stone_spear.name=Stone Spear
+item.retromcrenewed.copper_spear.name=Copper Spear
+item.retromcrenewed.iron_spear.name=Iron Spear
+item.retromcrenewed.golden_spear.name=Golden Spear
+item.retromcrenewed.diamond_spear.name=Diamond Spear
+item.retromcrenewed.netherite_spear.name=Netherite Spear
+enchantment.retromcrenewed.lunge=Lunge
+death.attack.retromcrenewed.spear=%1$s was speared by %2$s
+death.attack.retromcrenewed.spear.item=%1$s was speared by %2$s using %3$s
 
 ## Texts of commands from 26.4
 retromcrenewed.argument.anchor.invalid=Invalid entity anchor position '%s'

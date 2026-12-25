@@ -33,6 +33,9 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 
+import com.marrybye.retromcrenewed.modules.spears.EntityAISpearUse;
+import com.marrybye.retromcrenewed.modules.spears.SpearsConfig;
+import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAICrossbowAttack;
 import com.marrybye.retromcrenewed.modules.village.ai.ICrossbowMob;
 import com.marrybye.retromcrenewed.modules.village.item.CrossbowShooting;
@@ -89,6 +92,18 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowMob {
         this.tasks.addTask(0, new EntityAISwimming(this));
         this.tasks.addTask(1, new Admire());
         this.tasks.addTask(2, new Flee());
+        this.tasks.addTask(2, new EntityAISpearUse(this, 1, 10, 2) {
+
+            @Override
+            public boolean shouldExecute() {
+                return EntityPiglin.this.canFight() && super.shouldExecute();
+            }
+
+            @Override
+            public boolean continueExecuting() {
+                return EntityPiglin.this.canFight() && super.continueExecuting();
+            }
+        });
         this.tasks.addTask(3, new EntityAICrossbowAttack(this, 1, 8) {
 
             @Override
@@ -132,12 +147,16 @@ public class EntityPiglin extends EntityAbstractPiglin implements ICrossbowMob {
     public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
         if (this.rand.nextFloat() < 0.2F) this.setChild(true);
         else {
-            this.setCurrentItemOrArmor(
-                0,
-                this.rand.nextBoolean() ? VillageItems.createCrossbow(1) : new ItemStack(Items.golden_sword));
+            this.setCurrentItemOrArmor(0, this.createWeapon());
             this.wearRandomArmor();
         }
         return super.onSpawnWithEgg(data);
+    }
+
+    private ItemStack createWeapon() {
+        if (this.rand.nextBoolean()) return VillageItems.createCrossbow(1);
+        boolean spear = SpearsConfig.mobsWithSpears && this.rand.nextInt(10) == 0;
+        return new ItemStack(spear ? SpearsModule.golden : Items.golden_sword);
     }
 
     /** Also for the piglins of bastions. */

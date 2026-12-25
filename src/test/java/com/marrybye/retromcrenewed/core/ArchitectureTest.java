@@ -72,8 +72,18 @@ public class ArchitectureTest {
         allow("tweaks");
         allow("copper", "animals", "building", "materials", "tweaks", "workstations");
         allow("combat", "banners");
+        allow("spears", "combat", "materials", "movement", "workstations");
         allow("village", "ocean", "banners", "workstations", "building", "animals", "combat", "potions");
-        allow("nether", "waterlogging", "ocean", "potions", "materials", "workstations", "building", "village");
+        allow(
+            "nether",
+            "waterlogging",
+            "ocean",
+            "potions",
+            "materials",
+            "workstations",
+            "building",
+            "village",
+            "spears");
         allow("nature", "waterlogging", "wetlands", "caves", "boats", "building", "workstations", "animals", "nether");
         allow("accessories", "building", "nature", "potions");
         allow(

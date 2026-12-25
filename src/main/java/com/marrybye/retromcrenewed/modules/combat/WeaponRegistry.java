@@ -104,6 +104,10 @@ public class WeaponRegistry {
     }
 
     private static float calculateAttackSpeed(Item item, ItemStack stack) {
+        if (item instanceof IPiercingWeapon weapon) {
+            return weapon.getAttackSpeed();
+        }
+
         // Standard Vanilla Swords
         if (item instanceof ItemSword) {
             return 1.6F;
