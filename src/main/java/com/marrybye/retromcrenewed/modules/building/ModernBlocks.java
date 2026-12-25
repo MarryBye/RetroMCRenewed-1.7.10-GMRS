@@ -174,6 +174,7 @@ public final class ModernBlocks {
         setFireInfo();
         ModernRecipes.init();
         MinecraftForge.EVENT_BUS.register(new ModernToolHandler());
+        MinecraftForge.EVENT_BUS.register(new BouncyBeds());
         BuildingModule.LOG.debug("Registered {} blocks of newer versions", OWN.size());
     }
 

@@ -1,7 +1,9 @@
 package com.marrybye.retromcrenewed.modules.building.block;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 import net.minecraft.block.BlockBush;
 import net.minecraft.block.IGrowable;
@@ -18,6 +20,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -30,13 +33,20 @@ public class BlockSweetBerryBush extends BlockBush implements IGrowable {
     private static final int BONE_MEAL = 15;
     private static final DamageSource THORNS = new DamageSource(RetroMCRenewed.MODID + ".sweetBerryBush");
 
+    private static final Set<Class<? extends Entity>> IMMUNE = new HashSet<>();
+
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
 
     public BlockSweetBerryBush() {
-        this.setStepSound(soundTypeGrass);
+        this.setStepSound(new ModernSound("sweet_berry_bush", soundTypeGrass));
         this.disableStats();
         ModernBlocks.setup(this, "sweet_berry_bush", null);
+    }
+
+    /** Mobs that thorns neither hurt nor stop. */
+    public static void addImmune(Class<? extends Entity> mob) {
+        IMMUNE.add(mob);
     }
 
     @Override
@@ -59,7 +69,7 @@ public class BlockSweetBerryBush extends BlockBush implements IGrowable {
 
     @Override
     public void onEntityCollidedWithBlock(World world, int x, int y, int z, Entity entity) {
-        if (!(entity instanceof EntityLivingBase)) {
+        if (!(entity instanceof EntityLivingBase) || IMMUNE.contains(entity.getClass())) {
             return;
         }
         double movedX = Math.abs(entity.posX - entity.lastTickPosX);
@@ -89,7 +99,7 @@ public class BlockSweetBerryBush extends BlockBush implements IGrowable {
                 x + 0.5D,
                 y + 0.5D,
                 z + 0.5D,
-                this.stepSound.getBreakSound(),
+                RetroMCRenewed.MODID + ":block.sweet_berry_bush.pick_berries",
                 1.0F,
                 0.8F + world.rand.nextFloat() * 0.4F);
         }

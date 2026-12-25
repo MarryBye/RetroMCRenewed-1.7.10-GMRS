@@ -5,7 +5,9 @@ import java.util.function.Supplier;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.item.EnumAction;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.ItemSword;
 
 /**
  * The second hand of players. While something is done with it, the two hands have exchanged their items: everything
@@ -74,6 +76,13 @@ public final class Offhand {
 
     public static ItemStack getItem(EntityPlayer player) {
         return player == null ? null : inventory(player).offhand$get();
+    }
+
+    /** Whether the player rather raises a shield in the second hand than works with the main one: sneaking works. */
+    public static boolean wantsShield(EntityPlayer player) {
+        if (player == null || isActive(player) || player.isSneaking()) return false;
+        ItemStack stack = getItem(player);
+        return stack != null && stack.getItemUseAction() == EnumAction.block && !(stack.getItem() instanceof ItemSword);
     }
 
     public static void setItem(EntityPlayer player, ItemStack stack) {

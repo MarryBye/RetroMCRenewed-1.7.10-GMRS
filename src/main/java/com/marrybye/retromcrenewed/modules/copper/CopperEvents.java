@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -33,7 +34,7 @@ public final class CopperEvents {
         if (opens && !player.isSneaking()) return;
         int state = family.getState(block, world.getBlockMetadata(event.x, event.y, event.z));
         boolean waxed = (state & CopperFamily.WAXED) != 0;
-        if (wax ? waxed : state == 0) return;
+        if ((wax ? waxed : state == 0) || Offhand.wantsShield(player)) return;
         CopperModule.Change change = wax ? CopperModule.Change.WAX_ON
             : waxed ? CopperModule.Change.WAX_OFF : CopperModule.Change.SCRAPE;
         if (world.isRemote) {

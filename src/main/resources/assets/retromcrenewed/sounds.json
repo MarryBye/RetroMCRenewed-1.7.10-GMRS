@@ -9333,5 +9333,120 @@
         "volume": 4
       }
     ]
+  },
+  "item.axe.strip": {
+    "category": "player",
+    "sounds": [
+      {
+        "name": "retromcrenewed:item/axe/strip1",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip1",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip2",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip2",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip3",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip3",
+        "volume": 0.9,
+        "pitch": 0.85
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip4",
+        "volume": 0.9
+      },
+      {
+        "name": "retromcrenewed:item/axe/strip4",
+        "volume": 0.9,
+        "pitch": 0.85
+      }
+    ]
+  },
+  "item.shovel.flatten": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/shovel/flatten1",
+      "retromcrenewed:item/shovel/flatten2",
+      "retromcrenewed:item/shovel/flatten3",
+      "retromcrenewed:item/shovel/flatten4"
+    ]
+  },
+  "item.hoe.till": {
+    "category": "player",
+    "sounds": [
+      "retromcrenewed:item/hoe/till1",
+      "retromcrenewed:item/hoe/till2",
+      "retromcrenewed:item/hoe/till3",
+      "retromcrenewed:item/hoe/till4"
+    ]
+  },
+  "block.growing_plant.crop": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:mob/sheep/shear"
+    ]
+  },
+  "block.sweet_berry_bush.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/break1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/break2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/break3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/break4",
+        "volume": 0.8
+      }
+    ]
+  },
+  "block.sweet_berry_bush.place": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/place1",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/place2",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/place3",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/place4",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/place5",
+        "volume": 0.8
+      },
+      {
+        "name": "retromcrenewed:block/sweet_berry_bush/place6",
+        "volume": 0.8
+      }
+    ]
   }
 }

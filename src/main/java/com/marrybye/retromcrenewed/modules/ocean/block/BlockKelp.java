@@ -13,6 +13,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.IGrowingTip;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
@@ -21,7 +22,7 @@ import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BlockKelp extends Block implements IWaterCellBlock, IGrowable {
+public class BlockKelp extends Block implements IWaterCellBlock, IGrowable, IGrowingTip {
 
     public static final int MAX_AGE = 15;
 
@@ -108,6 +109,12 @@ public class BlockKelp extends Block implements IWaterCellBlock, IGrowable {
         if (meta >= MAX_AGE || (above != Blocks.water && above != Blocks.flowing_water)) return;
         if (random.nextDouble() >= 0.14D) return;
         world.setBlock(x, y + 1, z, this, meta + 1, 2);
+    }
+
+    @Override
+    public boolean cutTip(World world, int x, int y, int z) {
+        if (world.getBlock(x, y + 1, z) == this || world.getBlockMetadata(x, y, z) >= MAX_AGE) return false;
+        return world.setBlockMetadataWithNotify(x, y, z, MAX_AGE, 3);
     }
 
     @Override

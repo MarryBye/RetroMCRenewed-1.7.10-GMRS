@@ -10,6 +10,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
+import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
 
@@ -45,6 +46,7 @@ final class NatureRecipes {
             for (String burnt : new String[] { "mangrove_wood", "cherry_log", "cherry_wood" })
                 GameRegistry.addSmelting(get(prefix + burnt, 1), new ItemStack(Items.coal, 1, CHARCOAL), 0.15F);
         }
+        ModernToolHandler.addEarth(CaveBlocks.rootedDirt);
         ModernToolHandler
             .addStripped(ModernBlocks.findBlock("mangrove_wood"), ModernBlocks.findBlock("stripped_mangrove_wood"));
 

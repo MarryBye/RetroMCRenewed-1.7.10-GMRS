@@ -14,13 +14,14 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.IGrowingTip;
 import com.marrybye.retromcrenewed.modules.caves.CaveItems;
 
 /**
  * Cave vines with glow berries. Bit 0 of the metadata is the berries. The other three bits are the age of the tip:
  * 26.4 counts 25 steps, eight fit here, so a new tip only sometimes gets older and the vines grow equally long.
  */
-public class BlockCaveVines extends BlockPlacedModel implements IGrowable {
+public class BlockCaveVines extends BlockPlacedModel implements IGrowable, IGrowingTip {
 
     public static final int BERRIES = 1;
     private static final int MAX_AGE = 7;
@@ -87,6 +88,13 @@ public class BlockCaveVines extends BlockPlacedModel implements IGrowable {
         if (age >= MAX_AGE) return;
         if (random.nextInt(MODERN_MAX_AGE) < MAX_AGE) age++;
         world.setBlock(x, y - 1, z, this, age << 1 | (random.nextFloat() < BERRY_CHANCE ? BERRIES : 0), 3);
+    }
+
+    @Override
+    public boolean cutTip(World world, int x, int y, int z) {
+        int meta = world.getBlockMetadata(x, y, z);
+        if (world.getBlock(x, y - 1, z) == this || meta >> 1 >= MAX_AGE) return false;
+        return world.setBlockMetadataWithNotify(x, y, z, MAX_AGE << 1 | meta & BERRIES, 3);
     }
 
     private void setBerries(World world, int x, int y, int z, boolean berries) {

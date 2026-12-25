@@ -16,6 +16,7 @@ import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityBee;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
 import com.marrybye.retromcrenewed.modules.animals.world.BeeNests;
+import com.marrybye.retromcrenewed.modules.building.block.BlockSweetBerryBush;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -49,6 +50,7 @@ public class AnimalsModule extends Module {
     public void init(FMLInitializationEvent event) {
         BeeFlowers.init();
         AnimalRecipes.init();
+        BlockSweetBerryBush.addImmune(EntityBee.class);
         AnimalItems.addDispensing();
         WorldFeatures.add(WorldFeatures.Stage.SURFACE, BeeNests::generate);
     }

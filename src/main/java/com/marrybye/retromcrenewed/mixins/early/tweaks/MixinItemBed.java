@@ -1,6 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.tweaks;
 
-import net.minecraft.block.BlockBed;
+import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemBed;
@@ -13,6 +13,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.marrybye.retromcrenewed.common.item.IBedItem;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 /**
@@ -23,6 +25,14 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
  */
 @Mixin(ItemBed.class)
 public class MixinItemBed {
+
+    /** Beds of other colours. */
+    @ModifyExpressionValue(
+        method = "onItemUse",
+        at = @At(value = "FIELD", target = "Lnet/minecraft/init/Blocks;bed:Lnet/minecraft/block/Block;"))
+    private Block tweaks$getBed(Block red) {
+        return this instanceof IBedItem item ? item.getBed() : red;
+    }
 
     @Inject(method = "onItemUse", at = @At("HEAD"), cancellable = true)
     private void tweaks$placeFromSide(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
@@ -118,7 +128,7 @@ public class MixinItemBed {
             }
         }
 
-        BlockBed bed = (BlockBed) Blocks.bed;
+        Block bed = this.tweaks$getBed(Blocks.bed);
         boolean footPlaced = world.setBlock(targetX, targetY, targetZ, bed, facing, 3);
         if (!footPlaced || world.getBlock(targetX, targetY, targetZ) != bed) {
             cir.setReturnValue(false);
@@ -131,6 +141,13 @@ public class MixinItemBed {
             return;
         }
 
+        world.playSoundEffect(
+            targetX + 0.5D,
+            targetY + 0.5D,
+            targetZ + 0.5D,
+            bed.stepSound.func_150496_b(),
+            (bed.stepSound.getVolume() + 1.0F) / 2.0F,
+            bed.stepSound.getPitch() * 0.8F);
         --stack.stackSize;
         cir.setReturnValue(true);
     }

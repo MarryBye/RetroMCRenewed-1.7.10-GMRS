@@ -20,6 +20,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.IGrowingTip;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 
 import cpw.mods.fml.relauncher.Side;
@@ -29,7 +30,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Weeping and twisting vines: GrowingPlantHeadBlock and GrowingPlantBodyBlock of 26.4. The age of the tip goes to 25
  * there and only to 15 here, so it passes more slowly and the vines become as long.
  */
-public class BlockNetherVines extends BlockPlacedModel implements IGrowable {
+public class BlockNetherVines extends BlockPlacedModel implements IGrowable, IGrowingTip {
 
     private static final int OLD = 15;
     private static final int MODERN_OLD = 25;
@@ -125,6 +126,12 @@ public class BlockNetherVines extends BlockPlacedModel implements IGrowable {
         if (!world.isAirBlock(x, y + this.growth, z)) return;
         if (random.nextInt(MODERN_OLD) < OLD) ++age;
         world.setBlock(x, y + this.growth, z, this, age, 3);
+    }
+
+    @Override
+    public boolean cutTip(World world, int x, int y, int z) {
+        if (!this.tip || world.getBlockMetadata(x, y, z) >= OLD) return false;
+        return world.setBlockMetadataWithNotify(x, y, z, OLD, 3);
     }
 
     @Override

@@ -1,31 +1,60 @@
 package com.marrybye.retromcrenewed.modules.building;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemAxe;
+import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
+import net.minecraftforge.event.entity.player.UseHoeEvent;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.IGrowingTip;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
 
+import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
-/** Axes strip logs and shovels make paths. */
+/** What axes, shovels and hoes turn blocks into, the data in {@code block_transformer} of 26.4, and ShearsItem. */
 public class ModernToolHandler {
 
+    public static final String TILL = RetroMCRenewed.MODID + ":item.hoe.till";
+    private static final String STRIP = RetroMCRenewed.MODID + ":item.axe.strip";
+    private static final String FLATTEN = RetroMCRenewed.MODID + ":item.shovel.flatten";
+    private static final String CROP = RetroMCRenewed.MODID + ":block.growing_plant.crop";
+
     private static final int AXIS = 12;
+    private static final int COARSE_DIRT = 1;
+    private static final int PODZOL = 2;
+
     private static final Map<Block, Block> STRIPPED = new HashMap<>();
+    private static final Set<Block> EARTH = new HashSet<>();
+
+    static {
+        EARTH.add(Blocks.grass);
+        EARTH.add(Blocks.dirt);
+        EARTH.add(Blocks.mycelium);
+    }
 
     /** A log of its own block, and what an axe makes of it. The bits of the axis are the same. */
     public static void addStripped(Block log, Block stripped) {
         STRIPPED.put(log, stripped);
+    }
+
+    /** A block that a shovel turns into a path. */
+    public static void addEarth(Block block) {
+        EARTH.add(block);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -38,18 +67,22 @@ public class ModernToolHandler {
             return;
         }
         World world = event.world;
+        if (held.getItem() instanceof ItemShears) {
+            this.cutTip(event, held);
+            return;
+        }
         Block block = world.getBlock(event.x, event.y, event.z);
-        int meta = world.getBlockMetadata(event.x, event.y, event.z);
         ModernBlocks.Variant result = null;
-        if (held.getItem() instanceof ItemAxe) {
-            result = getStripped(block, meta);
-        } else if (held.getItem() instanceof ItemSpade && event.face != 0
-            && isEarth(block)
+        Item tool = held.getItem();
+        if (tool instanceof ItemAxe) {
+            result = getStripped(block, world.getBlockMetadata(event.x, event.y, event.z));
+        } else if (tool instanceof ItemSpade && event.face != 0
+            && EARTH.contains(block)
             && world.isAirBlock(event.x, event.y + 1, event.z)
             && ModernBlocks.isOwn("dirt_path")) {
                 result = ModernBlocks.find("dirt_path");
             }
-        if (result == null) {
+        if (result == null || Offhand.wantsShield(player)) {
             return;
         }
         if (world.isRemote) {
@@ -57,22 +90,45 @@ public class ModernToolHandler {
             return;
         }
         world.setBlock(event.x, event.y, event.z, result.block, result.meta, 3);
-        world.playSoundEffect(
-            event.x + 0.5D,
-            event.y + 0.5D,
-            event.z + 0.5D,
-            block.stepSound.getStepResourcePath(),
-            1.0F,
-            block.stepSound.getPitch() * 0.8F);
+        playSound(world, event.x, event.y, event.z, tool instanceof ItemAxe ? STRIP : FLATTEN);
         held.damageItem(1, player);
         event.setCanceled(true);
     }
 
-    private static boolean isEarth(Block block) {
-        return block == Blocks.grass || block == Blocks.dirt || block == Blocks.mycelium;
+    private void cutTip(PlayerInteractEvent event, ItemStack shears) {
+        World world = event.world;
+        if (!(world.getBlock(event.x, event.y, event.z) instanceof IGrowingTip plant)) return;
+        if (world.isRemote || !plant.cutTip(world, event.x, event.y, event.z)) return;
+        event.entityPlayer.swingItem();
+        playSound(world, event.x, event.y, event.z, CROP);
+        shears.damageItem(1, event.entityPlayer);
+        event.setCanceled(true);
     }
 
-    /** Only the own stripped logs: Et Futurum Requiem strips by itself. */
+    /** What 1.7.10 does not till: paths. Coarse dirt becomes dirt first, and podzol stays. */
+    @SubscribeEvent
+    public void onHoe(UseHoeEvent event) {
+        if (Offhand.wantsShield(event.entityPlayer)) {
+            event.setCanceled(true);
+            return;
+        }
+        World world = event.world;
+        Block block = world.getBlock(event.x, event.y, event.z);
+        int meta = world.getBlockMetadata(event.x, event.y, event.z);
+        boolean path = ModernBlocks.isOwn("dirt_path") && block == ModernBlocks.findBlock("dirt_path");
+        boolean coarse = BuildingConfig.modernHoes && block == Blocks.dirt && meta == COARSE_DIRT;
+        if (BuildingConfig.modernHoes && block == Blocks.dirt && meta == PODZOL) event.setCanceled(true);
+        if (!path && !coarse || !world.isAirBlock(event.x, event.y + 1, event.z)) return;
+        event.setResult(Event.Result.ALLOW);
+        if (world.isRemote) return;
+        world.setBlock(event.x, event.y, event.z, path ? Blocks.farmland : Blocks.dirt);
+        playSound(world, event.x, event.y, event.z, TILL);
+    }
+
+    private static void playSound(World world, int x, int y, int z, String sound) {
+        world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, sound, 1, 1);
+    }
+
     private static ModernBlocks.Variant getStripped(Block block, int meta) {
         if (STRIPPED.containsKey(block)) return new ModernBlocks.Variant(STRIPPED.get(block), meta);
         String kind;

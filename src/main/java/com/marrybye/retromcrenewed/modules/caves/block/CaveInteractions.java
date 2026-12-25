@@ -10,6 +10,7 @@ import net.minecraftforge.event.entity.player.UseHoeEvent;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.modules.caves.CaveItems;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -82,15 +83,14 @@ public class CaveInteractions {
     public void onHoe(UseHoeEvent event) {
         if (event.world.getBlock(event.x, event.y, event.z) != CaveBlocks.rootedDirt) return;
         event.setResult(Event.Result.ALLOW);
-        Block.SoundType sound = Blocks.gravel.stepSound;
+        if (event.world.isRemote) return;
         event.world.playSoundEffect(
             event.x + 0.5D,
             event.y + 0.5D,
             event.z + 0.5D,
-            sound.getStepResourcePath(),
-            (sound.getVolume() + 1.0F) / 2.0F,
-            sound.getPitch() * 0.8F);
-        if (event.world.isRemote) return;
+            RetroMCRenewed.MODID + ":item.hoe.till",
+            1,
+            1);
         event.world.setBlock(event.x, event.y, event.z, Blocks.dirt);
         event.world.spawnEntityInWorld(
             new EntityItem(

@@ -17,5 +17,13 @@ public final class BuildingConfig {
         comment = "Register the building blocks of newer versions that villages are made of. Without them villages use blocks of 1.7.10.")
     public static boolean enableModernBlocks = true;
 
+    @Option(
+        category = "blocks",
+        comment = "Beds throw back what falls on them and halve the damage, unless one sneaks.")
+    public static boolean bouncyBeds = true;
+
+    @Option(category = "blocks", comment = "Hoes turn coarse dirt into dirt and do not till podzol.")
+    public static boolean modernHoes = true;
+
     private BuildingConfig() {}
 }
