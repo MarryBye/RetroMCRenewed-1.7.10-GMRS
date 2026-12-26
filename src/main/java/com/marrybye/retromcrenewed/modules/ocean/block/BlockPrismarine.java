@@ -11,11 +11,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 
 import com.marrybye.retromcrenewed.common.client.render.InterpolatedSprite;
+import com.marrybye.retromcrenewed.common.item.IVariantNames;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-public class BlockPrismarine extends Block {
+public class BlockPrismarine extends Block implements IVariantNames {
 
     public static final int NORMAL = 0;
     public static final int BRICKS = 1;
@@ -29,6 +30,15 @@ public class BlockPrismarine extends Block {
         setHardness(1.5F);
         setResistance(10.0F);
         setStepSound(soundTypeStone);
+    }
+
+    @Override
+    public String getVariantName(int meta) {
+        return switch (meta) {
+            case BRICKS -> "prismarine_bricks";
+            case DARK -> "dark_prismarine";
+            default -> "prismarine";
+        };
     }
 
     @Override

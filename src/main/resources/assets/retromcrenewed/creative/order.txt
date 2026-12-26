@@ -342,13 +342,14 @@ tile.retromcrenewed.red_sandstone_tiles
 tile.retromcrenewed.chiseled_red_sandstone
 tile.retromcrenewed.engraved_red_sandstone
 tile.sea_lantern
-tile.prismarine
+tile.retromcrenewed.prismarine
 tile.retromcrenewed.prismarine_stairs
 tile.retromcrenewed.prismarine_slab
 tile.retromcrenewed.prismarine_wall
 tile.retromcrenewed.cobbled_prismarine
 tile.retromcrenewed.smooth_prismarine
 tile.retromcrenewed.polished_prismarine
+tile.retromcrenewed.prismarine_bricks
 tile.retromcrenewed.prismarine_brick_stairs
 tile.retromcrenewed.prismarine_brick_slab
 tile.retromcrenewed.prismarine_brick_wall
@@ -356,6 +357,7 @@ tile.retromcrenewed.cracked_prismarine_bricks
 tile.retromcrenewed.prismarine_tiles
 tile.retromcrenewed.chiseled_prismarine
 tile.retromcrenewed.engraved_prismarine
+tile.retromcrenewed.dark_prismarine
 tile.retromcrenewed.dark_prismarine_stairs
 tile.retromcrenewed.dark_prismarine_slab
 tile.retromcrenewed.dark_prismarine_wall

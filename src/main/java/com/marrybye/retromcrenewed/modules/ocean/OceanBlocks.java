@@ -6,6 +6,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.item.ItemBlockMetadata;
+import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBlueIce;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockBubbleColumn;
@@ -114,7 +115,7 @@ public final class OceanBlocks {
 
         prismarine = new BlockPrismarine().setBlockName("prismarine")
             .setCreativeTab(CreativeTabs.tabBlock);
-        GameRegistry.registerBlock(prismarine, ItemBlockMetadata.class, "prismarine");
+        GameRegistry.registerBlock(prismarine, ItemBlockVariants.class, "prismarine");
 
         blueIce = new BlockBlueIce().setBlockName("blue_ice")
             .setCreativeTab(CreativeTabs.tabBlock);
