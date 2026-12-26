@@ -22,7 +22,9 @@ public enum TerrainKind {
 
     public static final int BANDS = 5;
 
-    private static final double[] TEMPERATURES = { -0.45, -0.15, 0.2, 0.55 };
+    /** It is frozen below this temperature. */
+    static final double FROZEN = -0.45;
+    private static final double[] TEMPERATURES = { FROZEN, -0.15, 0.2, 0.55 };
     private static final double[] HUMIDITIES = { -0.35, -0.1, 0.1, 0.3 };
     private static final double[] EROSIONS = { -0.78, -0.375, -0.2225, 0.05, 0.45, 0.55 };
 

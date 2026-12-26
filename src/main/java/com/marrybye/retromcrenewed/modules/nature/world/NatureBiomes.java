@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.nature.world;
 
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.gen.layer.IntCache;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeManager;
 
@@ -18,6 +19,9 @@ public final class NatureBiomes {
     private static final int COLD_TAIGA_WEIGHT = 10;
     /** One of so many climate zones has the jungles, mega taigas and mesas. */
     private static final int RARE_ZONES = 7;
+    /** Climate zones of GenLayerEdge. */
+    private static final int COOL_ZONE = 3;
+    private static final int COLD_ZONE = 4;
 
     public static BiomeGenBase cherryGrove;
     public static BiomeGenBase bambooJungle;
@@ -76,6 +80,27 @@ public final class NatureBiomes {
         list(BiomeManager.BiomeType.WARM, cherryEntry, NatureConfig.generateCherryGroves);
         list(BiomeManager.BiomeType.COOL, dappledEntry, NatureConfig.generateDappledForests);
         list(BiomeManager.BiomeType.ICY, COLD_TAIGA, NatureConfig.evenBiomes);
+    }
+
+    /**
+     * Neighbouring cold zones became winters of several thousand blocks. A cold zone that touches another
+     * one in the west or north is cool instead, like the zones around it.
+     *
+     * @param zones begins one row and one column before the result and is two columns wider
+     */
+    public static int[] breakCold(int[] zones, int width, int depth) {
+        int[] result = IntCache.getIntCache(width * depth);
+        int row = width + 2;
+        for (int z = 0; z < depth; z++) {
+            for (int x = 0; x < width; x++) {
+                int i = x + 1 + (z + 1) * row;
+                boolean joined = zones[i - 1] == COLD_ZONE || zones[i - row - 1] == COLD_ZONE
+                    || zones[i - row] == COLD_ZONE
+                    || zones[i - row + 1] == COLD_ZONE;
+                result[x + z * width] = zones[i] == COLD_ZONE && joined ? COOL_ZONE : zones[i];
+            }
+        }
+        return result;
     }
 
     public static int getRareZones(int vanilla) {

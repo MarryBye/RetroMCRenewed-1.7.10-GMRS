@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.entity.passive.EntityChicken;
+import net.minecraft.entity.passive.EntityCow;
+import net.minecraft.entity.passive.EntityPig;
+import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -78,6 +82,7 @@ public class AnimalsModule extends Module {
 
     @Override
     public void postInit(FMLPostInitializationEvent event) {
+        if (AnimalsConfig.farmAnimalsInSnow) addFarmAnimalsToSnow();
         if (AnimalsConfig.spawnRabbits) addRabbits();
         if (AnimalsConfig.spawnArmadillos) addArmadillos();
         if (AnimalsConfig.spawnCamels) EntityRegistry.addSpawn(
@@ -100,6 +105,20 @@ public class AnimalsModule extends Module {
                 EntityRegistry.addSpawn(EntityArmadillo.class, 10, 2, 3, EnumCreatureType.creature, biomes[id]);
             else if (biomes[id] instanceof BiomeGenMesa || base instanceof BiomeGenMesa)
                 EntityRegistry.addSpawn(EntityArmadillo.class, 6, 1, 2, EnumCreatureType.creature, biomes[id]);
+        }
+    }
+
+    /**
+     * Neither 1.7.10 nor 26.4 has farm animals in the ice plains, which leaves whole regions without them. They have
+     * half of their usual weights here, so that rabbits stay the most common animal.
+     */
+    private static void addFarmAnimalsToSnow() {
+        for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
+            if (!(biome instanceof BiomeGenSnow)) continue;
+            EntityRegistry.addSpawn(EntitySheep.class, 6, 4, 4, EnumCreatureType.creature, biome);
+            EntityRegistry.addSpawn(EntityPig.class, 5, 4, 4, EnumCreatureType.creature, biome);
+            EntityRegistry.addSpawn(EntityChicken.class, 5, 4, 4, EnumCreatureType.creature, biome);
+            EntityRegistry.addSpawn(EntityCow.class, 4, 4, 4, EnumCreatureType.creature, biome);
         }
     }
 

@@ -7,6 +7,8 @@ public final class AnimalsConfig {
 
     public static final OptionFile FILE = new OptionFile("animals", AnimalsConfig.class);
 
+    @Option(comment = "Sheep, cows, pigs and chickens also live in ice plains, where Minecraft has only rabbits.")
+    public static boolean farmAnimalsInSnow = true;
     @Option(comment = "Rabbits appear in deserts, snow, taigas and flower forests.")
     public static boolean spawnRabbits = true;
 

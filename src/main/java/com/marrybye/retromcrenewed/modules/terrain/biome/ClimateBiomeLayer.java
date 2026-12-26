@@ -13,6 +13,10 @@ public final class ClimateBiomeLayer extends GenLayer {
 
     private static final int REGION = 512;
     private static final double BORDER_NOISE = 96.0;
+    private static final double COLD_LIMIT = -0.6;
+    private static final double COLD_VARIATION = 1.0;
+    /** Frozen parts are about six hundred blocks apart. */
+    private static final double COLD_SCALE = 1.0 / 72.0;
 
     private final TerrainFunctions functions;
     private final BiomeTable table;
@@ -41,6 +45,7 @@ public final class ClimateBiomeLayer extends GenLayer {
                 int blockX = areaX + x << 2;
                 int blockZ = areaZ + z << 2;
                 functions.sampleClimate(p, blockX, blockZ, climate);
+                breakCold(climate, blockX, blockZ);
                 result[x + z * width] = table.pick(
                     TerrainKind.of(climate),
                     TerrainKind.temperatureBand(climate),
@@ -50,6 +55,17 @@ public final class ClimateBiomeLayer extends GenLayer {
             }
         }
         return result;
+    }
+
+    /**
+     * The temperature changes so slowly that one winter would cover half a continent. Another noise leaves only parts
+     * of
+     * it frozen, and the cool biomes that surround it anyway lie between them.
+     */
+    private void breakCold(Climate climate, int x, int z) {
+        if (climate.temperature >= TerrainKind.FROZEN) return;
+        double limit = COLD_LIMIT + COLD_VARIATION * border.sample(x * COLD_SCALE, 2000.0, z * COLD_SCALE);
+        if (climate.temperature >= limit) climate.temperature = TerrainKind.FROZEN;
     }
 
     /** Random number of the region a column belongs to. Regions are the areas nearest to randomly placed centres. */
