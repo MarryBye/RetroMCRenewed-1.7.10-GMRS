@@ -165,21 +165,23 @@ public class VillagePiece extends StructureComponent {
             }
             return;
         }
-        if (this.placeOwn(world, blockX, blockY, blockZ, changed, this.rotation)) return;
-        world.restoringBlockSnapshots = true;
-        try {
-            // Without drops of blocks that have no support yet.
-            changed.place(
-                world,
-                blockX,
-                blockY,
-                blockZ,
-                Orientation.MIRROR_NONE,
-                this.rotation,
-                changed == entry.block ? entry.tile : null);
-        } finally {
-            world.restoringBlockSnapshots = false;
+        if (!this.placeOwn(world, blockX, blockY, blockZ, changed, this.rotation)) {
+            world.restoringBlockSnapshots = true;
+            try {
+                // Without drops of blocks that have no support yet.
+                changed.place(
+                    world,
+                    blockX,
+                    blockY,
+                    blockZ,
+                    Orientation.MIRROR_NONE,
+                    this.rotation,
+                    changed == entry.block ? entry.tile : null);
+            } finally {
+                world.restoringBlockSnapshots = false;
+            }
         }
+        // Chests of our own as well: the copper ones of camps hold the maps to large structures.
         if (changed == entry.block && entry.tile != null) {
             TileEntity tile = world.getTileEntity(blockX, blockY, blockZ);
             String table = entry.tile.getString("LootTable");

@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.camps.world;
 
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.inventory.IInventory;
@@ -11,9 +12,6 @@ import com.marrybye.retromcrenewed.modules.camps.item.ExplorerTarget;
 /** The maps in the loot tables abandoned_camp_common_chest and abandoned_camp_secret_chest of 26.4. */
 final class CampMaps {
 
-    private static final CampBiome[] CAMPS = { CampBiome.BAMBOO_JUNGLE, CampBiome.CHERRY_GROVE, CampBiome.BIRCH_FOREST,
-        CampBiome.DAPPLED_FOREST, CampBiome.FLOWER_FOREST, CampBiome.PALE_GARDEN, CampBiome.SWAMP,
-        CampBiome.WINDSWEPT_FOREST };
     /** Without ancient cities and trial chambers. */
     private static final ExplorerTarget[] SECRETS = { ExplorerTarget.MINESHAFT, ExplorerTarget.DESERT_PYRAMID,
         ExplorerTarget.JUNGLE_PYRAMID, ExplorerTarget.WARM_OCEAN_RUINS, ExplorerTarget.WOODLAND_MANSION };
@@ -24,9 +22,10 @@ final class CampMaps {
     static void add(IInventory chest, Random random, String table, String biome) {
         ItemStack map;
         if (table.endsWith("common_chest")) {
-            CampBiome target;
-            do target = CAMPS[random.nextInt(CAMPS.length)]; while (target.id.equals(biome));
-            map = CampsModule.explorerMap.createForCamp(target.id);
+            List<String> camps = CampBiome.ON_MAPS;
+            String target;
+            do target = camps.get(random.nextInt(camps.size())); while (target.equals(biome));
+            map = CampsModule.explorerMap.createForCamp(target);
         } else if (table.endsWith("secret_chest")) {
             map = CampsModule.explorerMap.create(SECRETS[random.nextInt(SECRETS.length)]);
         } else return;

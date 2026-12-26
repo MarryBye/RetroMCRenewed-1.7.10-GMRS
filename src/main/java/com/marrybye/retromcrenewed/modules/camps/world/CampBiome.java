@@ -3,6 +3,8 @@ package com.marrybye.retromcrenewed.modules.camps.world;
 import static net.minecraft.world.biome.BiomeGenBase.*;
 
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -42,6 +44,17 @@ public enum CampBiome {
     private static final int SEPARATION = 8;
     private static final int SALT = 91231127;
     private static final String PREFIX = "abandoned_camp_";
+    /** Biomes whose camps have maps, see abandoned_camp_common_chest. */
+    public static final List<String> ON_MAPS = Collections.unmodifiableList(
+        Arrays.asList(
+            BAMBOO_JUNGLE.id,
+            CHERRY_GROVE.id,
+            BIRCH_FOREST.id,
+            DAPPLED_FOREST.id,
+            FLOWER_FOREST.id,
+            PALE_GARDEN.id,
+            SWAMP.id,
+            WINDSWEPT_FOREST.id));
 
     final String id = this.name()
         .toLowerCase(Locale.ROOT);
@@ -83,6 +96,12 @@ public enum CampBiome {
                 for (int own : this.biomes) if (own == biome.biomeID) return true;
                 return false;
         }
+    }
+
+    /** Id of the biome of the camp that begins in a chunk, or null. */
+    public static String getIdAt(World world, int chunkX, int chunkZ) {
+        CampBiome kind = find(world, chunkX, chunkZ);
+        return kind == null ? null : kind.id;
     }
 
     private boolean isAt(World world, int chunkX, int chunkZ) {

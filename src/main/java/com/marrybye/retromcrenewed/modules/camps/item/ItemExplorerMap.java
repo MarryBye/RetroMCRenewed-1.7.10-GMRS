@@ -17,6 +17,7 @@ import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.modules.camps.world.CampBiome;
 import com.marrybye.retromcrenewed.modules.commands.Structures;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemTreasureMap;
 
@@ -92,6 +93,20 @@ public class ItemExplorerMap extends ItemTreasureMap {
                 from[0] >> 4,
                 from[1] >> 4,
                 targetWorld == world ? MIN_DISTANCE : 0);
+        if (chunk == null && target.dimension == 0 && targetWorld != null) {
+            // 26.4 gives an empty map. The nearest camp of another kind has a map as well, so the journey goes on.
+            chunk = Structures.find(
+                targetWorld,
+                ExplorerTarget.CAMP.getStructures(""),
+                from[0] >> 4,
+                from[1] >> 4,
+                targetWorld == world ? MIN_DISTANCE : 0);
+            if (chunk != null) {
+                NBTTagCompound tag = stack.getTagCompound();
+                tag.setString(TAG_TARGET, ExplorerTarget.CAMP.name);
+                tag.setString(TAG_BIOME, CampBiome.getIdAt(targetWorld, chunk.chunkXPos, chunk.chunkZPos));
+            }
+        }
         if (chunk == null) drawEmpty(stack, world, holder);
         else draw(stack, targetWorld, chunk.chunkXPos * 16 + 8, chunk.chunkZPos * 16 + 8, SCALE);
     }
@@ -127,7 +142,11 @@ public class ItemExplorerMap extends ItemTreasureMap {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings({ "rawtypes", "unchecked" })
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (ExplorerTarget target : ExplorerTarget.values()) list.add(this.create(target));
+        for (ExplorerTarget target : ExplorerTarget.values()) {
+            list.add(this.create(target));
+            if (target == ExplorerTarget.CAMP)
+                for (String biome : CampBiome.ON_MAPS) list.add(this.createForCamp(biome));
+        }
     }
 
     @Override
