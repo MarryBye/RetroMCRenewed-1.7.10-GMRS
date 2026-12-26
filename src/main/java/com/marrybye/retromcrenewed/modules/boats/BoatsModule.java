@@ -25,6 +25,7 @@ public class BoatsModule extends Module {
     private static final int FUEL_TICKS = 1200;
 
     private static BoatsModule instance;
+    static ItemModernBoat boats;
 
     public BoatsModule() {
         super("boats");
@@ -39,6 +40,7 @@ public class BoatsModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         BoatsConfig.FILE.load(event.getModConfigurationDirectory());
         BoatsNetwork.register();
+        boats = new ItemModernBoat();
         BoatWoods.init();
         ModEntityRegistry.register(EntityModernBoat.class, "boat", 160, 3, false);
         ModEntityRegistry.register(EntityChestBoat.class, "chest_boat", 160, 3, false);
@@ -50,7 +52,7 @@ public class BoatsModule extends Module {
             .register(old);
         if (BoatsConfig.replaceOldBoats) {
             Items.boat.setUnlocalizedName("retromcrenewed.oak_boat");
-            BlockDispenser.dispenseBehaviorRegistry.putObject(Items.boat, new DispenseBoat(BoatWoods.oak(), false));
+            BlockDispenser.dispenseBehaviorRegistry.putObject(Items.boat, new DispenseBoat());
         }
     }
 

@@ -14,6 +14,8 @@ public final class NatureConfig {
     public static boolean generatePlants = true;
     @Option(comment = "Cherry groves in new chunks. Worlds have to be loaded again after a change.")
     public static boolean generateCherryGroves = true;
+    @Option(comment = "Dappled forests with poplars in new chunks. Worlds have to be loaded again after a change.")
+    public static boolean generateDappledForests = true;
     @Option(
         comment = "Bamboo jungles in new chunks, and bamboo in other jungles. Worlds have to be loaded again after a change.")
     public static boolean generateBamboo = true;
@@ -22,6 +24,8 @@ public final class NatureConfig {
     @Option(
         comment = "A right click harvests a grown plant and plants it again, also crops of other mods. Client and server need the same value.")
     public static boolean harvestByClick = true;
+    @Option(category = "ids", comment = "Biome id of the Dappled Forest. -1 takes a free one.", min = -1, max = 254)
+    public static int dappledForestId = -1;
     @Option(category = "ids", comment = "Biome id of the Cherry Grove. -1 takes a free one.", min = -1, max = 254)
     public static int cherryGroveId = -1;
     @Option(category = "ids", comment = "Biome id of the Bamboo Jungle. -1 takes a free one.", min = -1, max = 254)

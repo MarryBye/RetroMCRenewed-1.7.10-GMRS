@@ -43,9 +43,11 @@ public final class BuildingParts {
         addShapes(wood, Shape.BUTTON, Shape.PRESSURE_PLATE, Shape.SIGN, Shape.WALL_SIGN, Shape.HANGING_SIGN);
     }
 
-    /** Button, pressure plate and sign with their recipes, for a wood that has everything else. */
-    public static void addSmallParts(String wood, Variant planks) {
-        registerSmallParts(ShapeMaterials.add(wood, planks.block, planks.meta));
+    /** Everything that is made of planks, with the recipes. */
+    public static void addParts(String wood, Variant planks) {
+        registerWood(ShapeMaterials.add(wood, planks.block, planks.meta));
+        addStairs(wood, planks);
+        addSlab(wood, planks);
         ModernRecipes.addWoodParts(wood, planks.toStack(1));
     }
 
@@ -57,21 +59,19 @@ public final class BuildingParts {
      *              trunk only gives two planks
      * @param fence blocks of its own that look different, or null
      */
-    public static void addWood(String wood, Block planks, String log, String bark, Block.SoundType logSound,
+    public static void addWood(String wood, Variant full, String log, String bark, Block.SoundType logSound,
         BlockModernFence fence, BlockModernFenceGate gate) {
-        Variant full = new Variant(planks, 0);
         ItemStack stack = full.toStack(1);
-        ShapeMaterial material = ShapeMaterials.add(wood, planks, 0);
         if (fence == null) {
-            registerWood(material);
+            addParts(wood, full);
         } else {
             ModernBlocks.register(wood + "_fence", fence);
             ModernBlocks.register(wood + "_fence_gate", gate);
-            registerWoodWithoutFence(material);
+            registerWoodWithoutFence(ShapeMaterials.add(wood, full.block, full.meta));
+            addStairs(wood, full);
+            addSlab(wood, full);
+            ModernRecipes.addWoodParts(wood, stack);
         }
-        addStairs(wood, full);
-        addSlab(wood, full);
-        ModernRecipes.addWoodParts(wood, stack);
         OreDictionary.registerOre("plankWood", stack);
         String trunk = wood + "_" + log;
         String stripped = "stripped_" + trunk;
@@ -79,7 +79,7 @@ public final class BuildingParts {
         String all = wood + "_" + bark;
         if (bark != null) trunks = new String[][] { trunks[0], trunks[1], { all, trunk, trunk },
             { "stripped_" + all, stripped, stripped } };
-        ModernBlocks.registerPillar(new BlockPillar(planks.getMaterial(), 2, 2, "axe", logSound, trunks));
+        ModernBlocks.registerPillar(new BlockPillar(full.block.getMaterial(), 2, 2, "axe", logSound, trunks));
         for (String[] variant : trunks) {
             ItemStack pillar = ModernBlocks.getStack(variant[0], 1);
             GameRegistry.addShapelessRecipe(full.toStack(bark == null ? 2 : 4), pillar);
@@ -90,7 +90,7 @@ public final class BuildingParts {
         ModernRecipes.addSquare(ModernBlocks.getStack(stripped, 1), "stripped_" + all, 3);
     }
 
-    public static void addWood(String wood, Block planks, String log, String bark, Block.SoundType logSound) {
+    public static void addWood(String wood, Variant planks, String log, String bark, Block.SoundType logSound) {
         addWood(wood, planks, log, bark, logSound, null, null);
     }
 

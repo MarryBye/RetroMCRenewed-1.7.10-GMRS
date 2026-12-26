@@ -65,7 +65,7 @@ public class SlotAccessory extends Slot {
     public boolean isAvailable() {
         if (getHasStack()) return true;
         if (isCosmetic()) return AccessoriesConfig.cosmeticArmor;
-        if (!AccessoriesConfig.accessories) return false;
+        if (!AccessoriesConfig.accessories || getWornSlot() == WornSlot.RIGHT_BUNDLE) return false;
         if (!isBauble()) return !getWornSlot().isOnBelt() || getAccessories().get(WornSlot.BELT) != null;
         String type = Baubles.getSlotType(getBauble());
         return type != null && AccessoryItems.hasBaubles(type);

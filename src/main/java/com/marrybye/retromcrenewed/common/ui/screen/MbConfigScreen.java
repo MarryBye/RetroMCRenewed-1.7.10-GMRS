@@ -16,6 +16,7 @@ import org.lwjgl.input.Mouse;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigCategory;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigEntry;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigScreenBuilder;
+import com.marrybye.retromcrenewed.common.ui.config.MbConfigScreenProvider;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.widget.UiAccordion;
 import com.marrybye.retromcrenewed.common.ui.widget.UiBreadcrumb;
@@ -42,6 +43,7 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiTooltip;
 public class MbConfigScreen extends GuiScreen {
 
     private final GuiScreen parentScreen;
+    private final MbConfigScreenProvider provider;
     private MbConfigScreenBuilder builder;
     private UiConfigLayout layout;
 
@@ -68,7 +70,13 @@ public class MbConfigScreen extends GuiScreen {
     private final List<UiOptionRow> rows = new ArrayList<UiOptionRow>();
 
     public MbConfigScreen(GuiScreen parentScreen) {
+        this(parentScreen, null);
+    }
+
+    /** The options of another mod, which are not among ours. */
+    protected MbConfigScreen(GuiScreen parentScreen, MbConfigScreenProvider provider) {
         this.parentScreen = parentScreen;
+        this.provider = provider;
     }
 
     @Override
@@ -77,7 +85,7 @@ public class MbConfigScreen extends GuiScreen {
         buttonList.clear();
 
         if (builder == null) {
-            builder = MbUiRegistry.build();
+            builder = provider == null ? MbUiRegistry.build() : MbUiRegistry.build(provider);
             categoriesBuilt = false;
         }
         layout = UiConfigLayout.compute(width, height);

@@ -16,6 +16,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
@@ -76,6 +77,22 @@ final class StoneVariants {
         }
         for (ShapeMaterial material : new ArrayList<>(ShapeMaterials.getAll())) {
             if (material.kind == ShapeKind.STONE) complete(material);
+        }
+        merge();
+    }
+
+    /** These were blocks of the ocean and the wetlands. */
+    private static void merge() {
+        ShapeMaterial mud = ShapeMaterials.byId("mud_brick");
+        for (Shape shape : new Shape[] { Shape.STAIRS, Shape.SLAB, Shape.DOUBLE_SLAB, Shape.WALL })
+            MergedBlocks.add(mud, shape);
+        ShapeMaterial[] prismarine = { ShapeMaterials.byId("prismarine"), ShapeMaterials.byId("prismarine_brick"),
+            ShapeMaterials.byId("dark_prismarine") };
+        String[] stairs = { "prismarine_stairs", "prismarine_bricks_stairs", "dark_prismarine_stairs" };
+        for (int i = 0; i < stairs.length; i++) MergedBlocks.add(stairs[i], stairs[i], Shape.STAIRS, prismarine[i]);
+        for (Shape shape : new Shape[] { Shape.SLAB, Shape.DOUBLE_SLAB }) {
+            String name = "prismarine" + shape.suffix;
+            MergedBlocks.add(name, name, shape, prismarine);
         }
     }
 

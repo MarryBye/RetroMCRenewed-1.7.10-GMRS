@@ -10,7 +10,9 @@ public enum ShapeKind {
     STONE("stone", Material.rock, "pickaxe"),
     WOOD("wooden", Material.wood, "axe"),
     /** Crimson and warped wood neither burns nor is it fuel. */
-    FIREPROOF_WOOD("fireproof", new Material(MapColor.netherrackColor), "axe");
+    FIREPROOF_WOOD("fireproof", new Material(MapColor.netherrackColor), "axe"),
+    /** Only stairs and slabs. */
+    WOOL("woolen", Material.cloth, "shears");
 
     final String prefix;
     public final Material material;
@@ -23,11 +25,12 @@ public enum ShapeKind {
     }
 
     public boolean isWooden() {
-        return this != STONE;
+        return this == WOOD || this == FIREPROOF_WOOD;
     }
 
     static ShapeKind of(Block block) {
         return block.getMaterial() == Material.wood ? WOOD
-            : block.getMaterial() == FIREPROOF_WOOD.material ? FIREPROOF_WOOD : STONE;
+            : block.getMaterial() == Material.cloth ? WOOL
+                : block.getMaterial() == FIREPROOF_WOOD.material ? FIREPROOF_WOOD : STONE;
     }
 }

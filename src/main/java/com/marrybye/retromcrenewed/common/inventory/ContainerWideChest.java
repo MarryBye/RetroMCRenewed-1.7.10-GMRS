@@ -27,8 +27,8 @@ public class ContainerWideChest extends ContainerChest {
         this.rows = (size + this.columns - 1) / this.columns;
         this.inventorySlots.clear();
         this.inventoryItemStacks.clear();
-        for (int i = 0; i < size; i++)
-            this.addSlotToContainer(new Slot(chest, i, 8 + i % this.columns * SLOT, SLOT + i / this.columns * SLOT));
+        for (int i = 0; i < size; i++) this
+            .addSlotToContainer(new CheckedSlot(chest, i, 8 + i % this.columns * SLOT, SLOT + i / this.columns * SLOT));
         int left = 8 + (this.columns - VANILLA_COLUMNS) * SLOT / 2;
         int top = 31 + this.rows * SLOT;
         for (int i = 0; i < 27; i++) this.addSlotToContainer(
@@ -79,10 +79,24 @@ public class ContainerWideChest extends ContainerChest {
         ItemStack stack = slot.getStack();
         ItemStack before = stack.copy();
         boolean moved = index < size ? this.mergeItemStack(stack, size, this.inventorySlots.size(), true)
-            : this.mergeItemStack(stack, 0, size, false);
+            : this.getSlot(0)
+                .isItemValid(stack) && this.mergeItemStack(stack, 0, size, false);
         if (!moved) return null;
         if (stack.stackSize == 0) slot.putStack(null);
         else slot.onSlotChanged();
         return before;
+    }
+
+    /** Asks the chest, which the slots of 1.7.10 do not do. */
+    private static final class CheckedSlot extends Slot {
+
+        CheckedSlot(IInventory chest, int index, int x, int y) {
+            super(chest, index, x, y);
+        }
+
+        @Override
+        public boolean isItemValid(ItemStack stack) {
+            return this.inventory.isItemValidForSlot(this.getSlotIndex(), stack);
+        }
     }
 }

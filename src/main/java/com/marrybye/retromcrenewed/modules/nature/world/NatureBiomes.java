@@ -13,14 +13,18 @@ public final class NatureBiomes {
     private static final ModuleLogger LOG = new ModuleLogger("nature", () -> false);
     /** The biomes of 1.7.10 in the same climate have 10. */
     private static final int CHERRY_WEIGHT = 3;
+    private static final int DAPPLED_WEIGHT = 3;
 
     public static BiomeGenBase cherryGrove;
     public static BiomeGenBase bambooJungle;
+    public static BiomeGenBase dappledForest;
     private static BiomeManager.BiomeEntry cherryEntry;
+    private static BiomeManager.BiomeEntry dappledEntry;
 
     private NatureBiomes() {}
 
     public static void init() {
+        initDappledForest();
         int[] ids = BiomeIds.allocate(LOG, NatureConfig.cherryGroveId, NatureConfig.bambooJungleId);
         if (ids == null) {
             LOG.error("No free biome ids for the cherry grove and the bamboo jungle; they are disabled.");
@@ -46,14 +50,34 @@ public final class NatureBiomes {
         updateForgeList();
     }
 
+    private static void initDappledForest() {
+        int[] ids = BiomeIds.allocate(LOG, NatureConfig.dappledForestId);
+        if (ids == null) {
+            LOG.error("No free biome id for the dappled forest; it is disabled.");
+            return;
+        }
+        NatureConfig.dappledForestId = ids[0];
+        NatureConfig.FILE.save();
+        dappledForest = new BiomeGenDappledForest(ids[0]);
+        BiomeDictionary.registerBiomeType(dappledForest, BiomeDictionary.Type.FOREST);
+        dappledEntry = new BiomeManager.BiomeEntry(dappledForest, DAPPLED_WEIGHT);
+        updateForgeList();
+    }
+
     /** At the start and after a change of the options. Worlds keep the biomes that they were loaded with. */
     public static void updateForgeList() {
-        if (cherryEntry == null) return;
-        BiomeManager.removeBiome(BiomeManager.BiomeType.WARM, cherryEntry);
-        if (NatureConfig.generateCherryGroves) BiomeManager.addBiome(BiomeManager.BiomeType.WARM, cherryEntry);
+        list(BiomeManager.BiomeType.WARM, cherryEntry, NatureConfig.generateCherryGroves);
+        list(BiomeManager.BiomeType.COOL, dappledEntry, NatureConfig.generateDappledForests);
+    }
+
+    private static void list(BiomeManager.BiomeType climate, BiomeManager.BiomeEntry entry, boolean isGenerated) {
+        if (entry == null) return;
+        BiomeManager.removeBiome(climate, entry);
+        if (isGenerated) BiomeManager.addBiome(climate, entry);
     }
 
     public static void checkIds() {
+        if (dappledForest != null) BiomeIds.check(LOG, dappledForest);
         if (cherryGrove == null) return;
         BiomeIds.check(LOG, cherryGrove);
         BiomeIds.check(LOG, bambooJungle);

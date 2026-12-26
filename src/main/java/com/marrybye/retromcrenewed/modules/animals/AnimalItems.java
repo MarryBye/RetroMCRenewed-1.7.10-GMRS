@@ -22,6 +22,8 @@ import com.marrybye.retromcrenewed.modules.animals.block.BlockBeehive;
 import com.marrybye.retromcrenewed.modules.animals.block.BlockHoney;
 import com.marrybye.retromcrenewed.modules.animals.block.TileEntityBeehive;
 import com.marrybye.retromcrenewed.modules.animals.item.ItemHoneyBottle;
+import com.marrybye.retromcrenewed.modules.animals.item.ItemSaddlebags;
+import com.marrybye.retromcrenewed.modules.animals.item.ItemWolfArmor;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -38,6 +40,10 @@ public final class AnimalItems {
     public static Item cookedMutton;
     public static Item honeycomb;
     public static Item honeyBottle;
+    /** For horses and camels; the damage is the colour. */
+    public static Item saddlebags;
+    public static Item armadilloScute;
+    public static Item wolfArmor;
     public static Block beeNest;
     public static Block beehive;
     public static Block honeyBlock;
@@ -55,6 +61,9 @@ public final class AnimalItems {
         rabbitHide = register("rabbit_hide", new ItemSimple("rabbit_hide", CreativeTabs.tabMaterials));
         honeycomb = register("honeycomb", new ItemSimple("honeycomb", CreativeTabs.tabMaterials));
         honeyBottle = register("honey_bottle", new ItemHoneyBottle());
+        saddlebags = register("saddlebags", new ItemSaddlebags());
+        armadilloScute = register("armadillo_scute", new ItemSimple("armadillo_scute", CreativeTabs.tabMaterials));
+        wolfArmor = register("wolf_armor", new ItemWolfArmor());
         beeNest = register("bee_nest", new BlockBeehive("bee_nest", true));
         beehive = register("beehive", new BlockBeehive("beehive", false));
         GameRegistry.registerTileEntity(TileEntityBeehive.class, "RMC_Beehive");

@@ -17,7 +17,7 @@ public final class OffhandLayer {
     private OffhandLayer() {}
 
     public static void render(RenderPlayer renderer, AbstractClientPlayer player) {
-        if (Offhand.getItem(player) == null) return;
+        if (Offhand.getItem(player) == null || Hands.isBlocked(player, true)) return;
         Hands.draw(player, true, () -> {
             GL11.glPushMatrix();
             renderer.modelBipedMain.bipedLeftArm.postRender(0.0625F);

@@ -28,7 +28,7 @@ import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
-/** The music discs that came after 1.7.10. Those found in structures that 1.7.10 lacks come with the structures. */
+/** The music discs that came after 1.7.10. Those of structures that do not exist here are in others. */
 public class DiscsModule extends Module {
 
     private static final Map<String, Item> DISCS = new HashMap<>();
@@ -97,6 +97,15 @@ public class DiscsModule extends Module {
         addLoot(ChestGenHooks.DUNGEON_CHEST, "otherside", 1);
         addLoot(ChestGenHooks.STRONGHOLD_CORRIDOR, "otherside", 1);
         addLoot(ChestGenHooks.MINESHAFT_CORRIDOR, "bounce", 3);
+        // From trail ruins, trial chambers, igloos and the ancient city.
+        addLoot(ChestGenHooks.PYRAMID_DESERT_CHEST, "relic", 1);
+        addLoot(ChestGenHooks.PYRAMID_JUNGLE_CHEST, "precipice", 1);
+        addLoot(ChestGenHooks.STRONGHOLD_CROSSING, "creator", 1);
+        addLoot(ChestGenHooks.STRONGHOLD_LIBRARY, "creator_music_box", 1);
+        addLoot(ChestGenHooks.DUNGEON_CHEST, "flurry", 1);
+        ChestGenHooks.addItem(
+            ChestGenHooks.STRONGHOLD_CORRIDOR,
+            new WeightedRandomChestContent(new ItemStack(fragment), 1, 3, 4));
     }
 
     private static void addLoot(String chest, String song, int weight) {

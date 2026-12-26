@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.village.world;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
@@ -13,10 +14,10 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
  * Ground of a village in one chunk area. 26.4 bends the terrain to the houses while it is generated; here the finished
  * ground is leveled below the houses and gets a slope around them.
  */
-final class VillageGround {
+public final class VillageGround {
 
     /** Width of the slope around a house. */
-    static final int SLOPE = 5;
+    public static final int SLOPE = 5;
 
     private final StructureBoundingBox area;
     /** Topmost block of the ground by column, taken before the first building is placed. */
@@ -33,6 +34,13 @@ final class VillageGround {
                 this.heights[this.getIndex(x, z)] = findGround(world, x, z);
             }
         }
+    }
+
+    /** Levels the ground below and around the boxes of another structure. */
+    public static void level(World world, StructureBoundingBox area, List<StructureBoundingBox> boxes, int groundY) {
+        List<GroundPad> pads = new ArrayList<>();
+        for (StructureBoundingBox box : boxes) pads.add(new GroundPad(box, groundY));
+        new VillageGround(world, area, pads);
     }
 
     private int getIndex(int x, int z) {

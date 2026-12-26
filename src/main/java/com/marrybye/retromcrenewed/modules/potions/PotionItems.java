@@ -10,6 +10,7 @@ import net.minecraft.entity.projectile.EntityArrow;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraftforge.oredict.RecipeSorter;
 
@@ -73,6 +74,15 @@ public final class PotionItems {
             RecipeTippedArrow.class,
             RecipeSorter.Category.SHAPED,
             "after:minecraft:shaped");
+    }
+
+    /** Arrows with the effects of a potion of any kind. */
+    public static ItemStack dipArrows(ItemStack potion, int count) {
+        ItemStack arrows = new ItemStack(tippedArrow, count, potion.getItemDamage() & ~16384 | 8192);
+        if (potion.hasTagCompound()) arrows.setTagCompound(
+            (NBTTagCompound) potion.getTagCompound()
+                .copy());
+        return arrows;
     }
 
     /** Like vanilla arrows. The behaviour does not tell its projectile what the item was, so it remembers it. */

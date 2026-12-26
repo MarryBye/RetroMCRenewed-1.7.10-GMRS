@@ -6,6 +6,7 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.util.IIcon;
 
+import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
@@ -20,7 +21,7 @@ public class BlockModernFenceGate extends BlockFenceGate {
         this.planks = planks;
         this.setHardness(2.0F);
         this.setResistance(5.0F);
-        this.setStepSound(planks.block.stepSound);
+        this.setStepSound(BlockCubes.getSound(planks.block, planks.meta));
         ModernBlocks.setup(this, name + "_fence_gate", CreativeTabs.tabRedstone);
     }
 

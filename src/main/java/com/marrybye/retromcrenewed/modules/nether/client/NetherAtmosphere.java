@@ -17,7 +17,6 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.EnumSkyBlock;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
-import net.minecraftforge.client.event.sound.PlaySoundEvent17;
 
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
 
@@ -176,18 +175,6 @@ public final class NetherAtmosphere {
                 ash || dark ? new NetherParticles.Ash(world, atX, atY, atZ, ash)
                     : new NetherParticles.Spore(world, atX, atY, atZ, crimson));
         }
-    }
-
-    /** The music of 1.7.10 is the same in the whole Nether. */
-    @SubscribeEvent
-    public void onSound(PlaySoundEvent17 event) {
-        if (!"music.game.nether".equals(event.name)) return;
-        EntityClientPlayerMP player = Minecraft.getMinecraft().thePlayer;
-        String biome = player == null ? null : getName(player.worldObj, getBiome(player));
-        if (biome == null) return;
-        // The warped forest is silent.
-        event.result = biome.equals("warped_forest") ? null
-            : PositionedSoundRecord.func_147673_a(new ResourceLocation("retromcrenewed", "music.nether." + biome));
     }
 
     /** Everywhere the same, wherever the player goes. */

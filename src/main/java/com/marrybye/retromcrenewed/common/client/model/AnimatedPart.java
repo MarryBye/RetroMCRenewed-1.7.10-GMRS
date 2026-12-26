@@ -20,6 +20,8 @@ public class AnimatedPart extends ModelRenderer {
     private float scaleX = 1.0F;
     private float scaleY = 1.0F;
     private float scaleZ = 1.0F;
+    /** Draws only the parts that belong to this one, as {@code skipDraw} of 26.4. */
+    public boolean skipDraw;
 
     public AnimatedPart(ModelBase model, int u, int v, float x, float y, float z) {
         super(model, u, v);
@@ -72,7 +74,7 @@ public class AnimatedPart extends ModelRenderer {
 
     @Override
     public void render(float scale) {
-        if (this.scaleX == 1.0F && this.scaleY == 1.0F && this.scaleZ == 1.0F) {
+        if (!this.skipDraw && this.scaleX == 1.0F && this.scaleY == 1.0F && this.scaleZ == 1.0F) {
             super.render(scale);
             return;
         }
@@ -93,7 +95,8 @@ public class AnimatedPart extends ModelRenderer {
         this.rotateAngleX = 0.0F;
         this.rotateAngleY = 0.0F;
         this.rotateAngleZ = 0.0F;
-        super.render(scale);
+        if (!this.skipDraw) super.render(scale);
+        else if (this.childModels != null) for (Object child : this.childModels) ((ModelRenderer) child).render(scale);
         setRotationPoint(x, y, z);
         this.rotateAngleX = angleX;
         this.rotateAngleY = angleY;

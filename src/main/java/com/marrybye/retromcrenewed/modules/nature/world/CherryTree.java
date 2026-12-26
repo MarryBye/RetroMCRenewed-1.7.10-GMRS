@@ -5,19 +5,15 @@ import java.util.Random;
 import java.util.Set;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
-import net.minecraft.init.Blocks;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
-import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.modules.animals.world.BeeNests;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
-import com.marrybye.retromcrenewed.modules.nature.Soils;
 
 /** CherryTrunkPlacer and CherryFoliagePlacer of 26.4 with the numbers of the feature cherry. */
-public class CherryTree extends WorldGenAbstractTree {
+public class CherryTree extends ModernTree {
 
     private static final float BEES = 0.05F;
     private static final int RADIUS = 4;
@@ -27,21 +23,13 @@ public class CherryTree extends WorldGenAbstractTree {
     private static final float HANGING = 0.16666667F;
     private static final float LONG_HANGING = 0.33333334F;
     private static final int MAX_LEAF_DISTANCE = 7;
-    private static final int AXIS_X = 4;
-    private static final int AXIS_Z = 8;
-    private static final ForgeDirection[] SIDES = { ForgeDirection.NORTH, ForgeDirection.EAST, ForgeDirection.SOUTH,
-        ForgeDirection.WEST };
 
-    private final int flags;
     private final boolean bees;
-    private World world;
-    private Random random;
     private Set<ChunkCoordinates> leaves;
 
     /** @param bees whether a nest may hang on it */
     public CherryTree(boolean notify, boolean bees) {
-        super(notify);
-        this.flags = notify ? 3 : 2;
+        super(notify, "cherry_log");
         this.bees = bees;
     }
 
@@ -52,7 +40,7 @@ public class CherryTree extends WorldGenAbstractTree {
         this.leaves = new HashSet<>();
         int height = 7 + random.nextInt(2);
         if (y < 1 || y + height + FOLIAGE_HEIGHT >= world.getHeight()
-            || !Soils.supportsPlants(world, x, y - 1, z, world.getBlock(x, y - 1, z))
+            || !this.canGrowOn(x, y - 1, z)
             || !this.hasRoom(x, y, z, height)) return false;
         Block ground = world.getBlock(x, y - 1, z);
         ground.onPlantGrow(world, x, y - 1, z, x, y, z);
@@ -81,39 +69,12 @@ public class CherryTree extends WorldGenAbstractTree {
         return true;
     }
 
-    /** The minimum_size of the feature: a column of three blocks around everything but the foot. */
-    private boolean hasRoom(int x, int y, int z, int height) {
-        for (int i = 0; i <= height + 1; i++) {
-            int radius = i == 0 ? 0 : 2;
-            for (int dx = -radius; dx <= radius; dx++) for (int dz = -radius; dz <= radius; dz++) {
-                Block block = this.world.getBlock(x + dx, y + i, z + dz);
-                if (!this.isFree(x + dx, y + i, z + dz) && !block.isWood(this.world, x + dx, y + i, z + dz))
-                    return false;
-            }
-        }
-        return true;
-    }
-
-    private boolean isFree(int x, int y, int z) {
-        Block block = this.world.getBlock(x, y, z);
-        Material material = block.getMaterial();
-        return block.isAir(this.world, x, y, z) || block.isLeaves(this.world, x, y, z)
-            || material == Material.vine
-            || material == Material.plants
-            || material == Material.water
-            || block == Blocks.snow_layer;
-    }
-
-    private void placeLog(int x, int y, int z, int axis) {
-        if (this.isFree(x, y, z)) this.world.setBlock(x, y, z, NatureBlocks.findBlock("cherry_log"), axis, this.flags);
-    }
-
     /** @return the place above its end */
     private int[] growBranch(int x, int y, int z, int height, ForgeDirection side, int start, boolean trunkGoesOn) {
         int endHeight = height - 1 - this.random.nextInt(2);
         boolean longer = trunkGoesOn || endHeight < start;
         int length = 2 + this.random.nextInt(3) + (longer ? 1 : 0);
-        int axis = side.offsetX != 0 ? AXIS_X : AXIS_Z;
+        int axis = getAxis(side);
         int out = 0;
         int up = start;
         for (int i = longer ? 2 : 1; i > 0; i--) {

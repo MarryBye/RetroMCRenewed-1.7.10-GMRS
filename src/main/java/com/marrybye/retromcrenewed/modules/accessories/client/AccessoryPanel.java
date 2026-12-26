@@ -25,6 +25,7 @@ import com.marrybye.retromcrenewed.common.client.gui.GuiSprite;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotCell;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotOutline;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
+import com.marrybye.retromcrenewed.modules.accessories.AccessoriesConfig;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoryItems;
 import com.marrybye.retromcrenewed.modules.accessories.BodyPart;
 import com.marrybye.retromcrenewed.modules.accessories.PlayerAccessories;
@@ -33,14 +34,14 @@ import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwor
 import com.marrybye.retromcrenewed.modules.accessories.network.HidePlace;
 
 /**
- * Opens over a slot for armour: cosmetic armour on its left, accessories of that part of the body on its right. The
- * slots are those of the container all the time and only get a place here.
+ * Opens over a slot for armour: cosmetic armour next to it and the accessories of that part of the body on the sides
+ * that the player has chosen, see {@link AccessoryRows}. The slots are those of the container all the time and only get
+ * a place here.
  */
 public final class AccessoryPanel implements SlotPanels.Source {
 
     private static final int FIRST_ARMOR = 5;
     private static final int SIZE = 18;
-    private static final int COLUMNS = 5;
     private static final int EYE_WIDTH = 9;
     private static final int EYE_HEIGHT = 7;
     private static final GuiSprite SHOWN = GuiSprite.own("container/shown", EYE_WIDTH, EYE_HEIGHT, 0);
@@ -143,30 +144,39 @@ public final class AccessoryPanel implements SlotPanels.Source {
     }
 
     @Override
-    public List<SlotCell> open(GuiContainer gui, Slot armor) {
+    public List<SlotCell> open(GuiContainer gui, Slot armor, Slot below) {
         if (!isInventory(gui)) return null;
         List<Slot> shown = gui.inventorySlots.inventorySlots;
         int part = shown.indexOf(armor) - FIRST_ARMOR;
         if (part < 0 || part >= BodyPart.values().length) return null;
         List<Slot> slots = Minecraft.getMinecraft().thePlayer.inventoryContainer.inventorySlots;
         List<SlotCell> cells = new ArrayList<>();
-        int accessories = 0;
+        List<Slot> accessories = new ArrayList<>();
+        Slot cosmetic = null;
         for (int i = 0; i < slots.size() && i < shown.size(); i++) {
             if (!(slots.get(i) instanceof SlotAccessory slot) || !slot.isAvailable()
                 || slot.getPart() != BodyPart.values()[part]) continue;
             Slot place = shown.get(i);
-            if (slot.isCosmetic()) {
-                place.xDisplayPosition = armor.xDisplayPosition - SIZE;
-                place.yDisplayPosition = armor.yDisplayPosition;
-            } else {
-                place.xDisplayPosition = armor.xDisplayPosition + SIZE * (1 + accessories % COLUMNS);
-                place.yDisplayPosition = armor.yDisplayPosition + SIZE * (accessories / COLUMNS);
-                accessories++;
-            }
+            if (slot.isCosmetic()) cosmetic = place;
+            else accessories.add(place);
             cells.add(new WornCell(place, slot, slot.place, slot.canHide()));
         }
         if (cells.isEmpty()) return null;
+        int left = ((SlotPanels.Screen) gui).common$getLeft() + armor.xDisplayPosition;
+        AccessoryRows rows = new AccessoryRows(
+            AccessoriesConfig.panelSide,
+            cosmetic != null,
+            accessories.size(),
+            left / SIZE,
+            (gui.width - left) / SIZE - 1);
+        if (cosmetic != null) put(cosmetic, armor, rows.getCosmeticColumn(), 0);
+        for (int i = 0; i < accessories.size(); i++) put(accessories.get(i), armor, rows.getColumn(i), rows.getRow(i));
         cells.add(new WornCell(armor, null, part, true));
         return cells;
+    }
+
+    private static void put(Slot slot, Slot armor, int column, int row) {
+        slot.xDisplayPosition = armor.xDisplayPosition + SIZE * column;
+        slot.yDisplayPosition = armor.yDisplayPosition + SIZE * row;
     }
 }

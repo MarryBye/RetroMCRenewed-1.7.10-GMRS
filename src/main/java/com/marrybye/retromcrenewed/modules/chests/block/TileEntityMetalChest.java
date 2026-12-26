@@ -7,8 +7,8 @@ import net.minecraft.network.Packet;
 import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntityChest;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.mixins.early.common.TileEntityChestAccessor;
-import com.marrybye.retromcrenewed.modules.chests.ChestTier;
 import com.marrybye.retromcrenewed.modules.copper.block.TileEntityCopperChest;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.IPairedChest;
@@ -28,7 +28,7 @@ public class TileEntityMetalChest extends TileEntityCopperChest implements IPair
     }
 
     /** Only while it is empty. */
-    void setTier(ChestTier tier) {
+    public void setTier(ChestTier tier) {
         if (this.tier == tier) return;
         this.tier = tier;
         ((TileEntityChestAccessor) this).common$setContents(new ItemStack[tier.slots]);

@@ -25,10 +25,14 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.common.leash.FourLeashes;
 import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.common.leash.Leashes;
+import com.marrybye.retromcrenewed.common.mount.IChestMount;
+import com.marrybye.retromcrenewed.common.mount.MountChest;
+import com.marrybye.retromcrenewed.common.mount.MountGuis;
 import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingBaseAccessor;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
@@ -38,11 +42,12 @@ import com.marrybye.retromcrenewed.modules.nether.NetherModule;
  * HappyGhast of 26.4: the adult carries four players in its harness and can be stood on, the ghastling follows whoever
  * is near. As with all mounts of 1.7.10 the server moves it.
  */
-public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILeashable {
+public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILeashable, IChestMount {
 
     private static final int DATA_HARNESS = 16;
     private static final int DATA_STILL = 17;
     private static final int DATA_HOLDS_LEASH = 18;
+    private static final int DATA_CHEST = 19;
     private static final int SEATS = 4;
     private static final float BABY_SCALE = 0.2375F;
     private static final double FLYING_SPEED = 0.05D;
@@ -57,6 +62,7 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILea
     private static final int ATTEMPTS = 64;
     private static final double TEMPT_RANGE = 16;
 
+    private final MountChest mountChest = new MountChest(this, DATA_CHEST, EntityHappyGhast::getChestSlots);
     private final EntitySeat[] seats = new EntitySeat[SEATS];
     private static final FourLeashes LEASHES = new FourLeashes(-0.03125D, 0.4375D, 0.46875D, 0.03125D);
     private static final int HOLDING_TICKS = 5;
@@ -95,6 +101,7 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILea
         this.dataWatcher.addObject(DATA_HARNESS, (byte) 0);
         this.dataWatcher.addObject(DATA_STILL, (byte) 0);
         this.dataWatcher.addObject(DATA_HOLDS_LEASH, (byte) 0);
+        MountChest.init(this, DATA_CHEST);
     }
 
     @Override
@@ -158,7 +165,12 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILea
                     return true;
                 }
             }
+            if (!this.isChild() && this.mountChest.equip(player, held)) return true;
             if (held.getItem() == Items.shears && this.shear(player, held)) return true;
+        }
+        if (!this.isChild() && player.isSneaking()) {
+            MountGuis.open(player, this);
+            return true;
         }
         if (this.isChild() || this.getHarness() < 0 || player.isSneaking()) return false;
         if (!this.worldObj.isRemote) this.board(player);
@@ -761,6 +773,47 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILea
         return null;
     }
 
+    /** Only chests of wood, no larger ones. */
+    private static int getChestSlots(ItemStack stack) {
+        return stack.getItem() == Item.getItemFromBlock(Blocks.chest) ? ChestTier.WOOD_SLOTS : 0;
+    }
+
+    @Override
+    public MountChest getMountChest() {
+        return this.mountChest;
+    }
+
+    @Override
+    public ItemStack getGear() {
+        return this.getHarness() < 0 ? null : new ItemStack(NetherBlocks.harness, 1, this.getHarness());
+    }
+
+    @Override
+    public void setGear(ItemStack stack) {
+        this.setHarness(stack == null ? -1 : stack.getItemDamage() & 15);
+    }
+
+    @Override
+    public boolean isGear(ItemStack stack) {
+        return stack.getItem() == NetherBlocks.harness;
+    }
+
+    @Override
+    public boolean canTakeGear() {
+        return !this.isRidden();
+    }
+
+    @Override
+    public ItemStack getGearExample() {
+        return new ItemStack(NetherBlocks.harness);
+    }
+
+    @Override
+    public void onDeath(DamageSource source) {
+        super.onDeath(source);
+        if (!this.worldObj.isRemote) this.mountChest.drop();
+    }
+
     @Override
     protected void dropFewItems(boolean byPlayer, int looting) {
         if (this.getHarness() >= 0) this.entityDropItem(new ItemStack(NetherBlocks.harness, 1, this.getHarness()), 0);
@@ -776,6 +829,7 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILea
         super.writeEntityToNBT(tag);
         tag.setInteger("still_timeout", this.stillTicks);
         tag.setByte("Harness", (byte) this.getHarness());
+        this.mountChest.write(tag);
     }
 
     @Override
@@ -783,5 +837,6 @@ public class EntityHappyGhast extends EntityAnimal implements ISeatVehicle, ILea
         super.readEntityFromNBT(tag);
         this.stillTicks = tag.getInteger("still_timeout");
         if (tag.hasKey("Harness")) this.setHarness(tag.getByte("Harness"));
+        this.mountChest.read(tag);
     }
 }

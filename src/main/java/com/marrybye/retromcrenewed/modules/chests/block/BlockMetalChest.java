@@ -21,10 +21,10 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.block.BrokenTiles;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
 import com.marrybye.retromcrenewed.common.item.IVariantNames;
 import com.marrybye.retromcrenewed.common.shape.IPlacedSound;
-import com.marrybye.retromcrenewed.modules.chests.ChestTier;
 import com.marrybye.retromcrenewed.modules.tweaks.chest.IPairedChest;
 
 import cpw.mods.fml.relauncher.Side;

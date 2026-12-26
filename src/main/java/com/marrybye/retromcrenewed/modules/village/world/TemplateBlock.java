@@ -63,7 +63,31 @@ public final class TemplateBlock {
             "oxeye_daisy",
             "lantern",
             "bell",
-            "campfire"));
+            "campfire",
+            "sugar_cane",
+            "cocoa",
+            "blue_orchid",
+            "allium",
+            "azure_bluet",
+            "red_tulip",
+            "orange_tulip",
+            "white_tulip",
+            "pink_tulip",
+            "lilac",
+            "rose_bush",
+            "peony",
+            "sweet_berry_bush",
+            "seagrass",
+            "pink_petals",
+            "wildflowers",
+            "leaf_litter",
+            "cornflower",
+            "lily_of_the_valley",
+            "bush",
+            "firefly_bush",
+            "short_dry_grass",
+            "tall_dry_grass",
+            "cactus_flower"));
     private static final String[] ATTACHED_KINDS = { "_sapling", "_door", "_trapdoor", "_carpet", "_banner", "_button",
         "_pressure_plate", "_wall_sign", "_bed" };
     private static final int OAK = 0;
@@ -72,6 +96,11 @@ public final class TemplateBlock {
     /** Slabs in the order of their metadata. */
     private static final List<String> STONE_SLABS = Arrays
         .asList("smooth_stone", "sandstone", "", "cobblestone", "brick", "stone_brick", "nether_brick", "quartz");
+    /** In the order of their metadata after the poppy. */
+    private static final List<String> FLOWERS = Arrays
+        .asList("blue_orchid", "allium", "azure_bluet", "red_tulip", "orange_tulip", "white_tulip", "pink_tulip");
+    private static final List<String> DOUBLE_PLANTS = Arrays
+        .asList("sunflower", "lilac", "tall_grass", "large_fern", "rose_bush", "peony");
     /** Unknown blocks that were already logged. */
     private static final Set<String> REPORTED = new HashSet<String>();
     /** Metadata of stairs by direction: south, west, north, east. */
@@ -237,17 +266,17 @@ public final class TemplateBlock {
         return false;
     }
 
-    private boolean is(String property, String value) {
+    public boolean is(String property, String value) {
         return value.equals(this.properties.get(property));
     }
 
     /** The properties of a state can be left out where they have their default. */
-    private int getInt(String property) {
+    public int getInt(String property) {
         String value = this.properties.get(property);
         return value != null ? Integer.parseInt(value) : 0;
     }
 
-    private int getFacing(int mirror, int rotation) {
+    public int getFacing(int mirror, int rotation) {
         int facing = this.properties.containsKey("facing") ? Orientation.byName(this.properties.get("facing"))
             : Orientation.NORTH;
         return Orientation.transform(facing, mirror, rotation);
@@ -788,8 +817,53 @@ public final class TemplateBlock {
             case "infested_cobblestone":
                 set(world, x, y, z, Blocks.monster_egg, 1);
                 break;
+            case "podzol":
+                set(world, x, y, z, Blocks.dirt, 2);
+                break;
+            case "red_sand":
+                set(world, x, y, z, Blocks.sand, 1);
+                break;
+            case "sugar_cane":
+                set(world, x, y, z, Blocks.reeds, 0);
+                break;
+            case "blue_orchid":
+            case "allium":
+            case "azure_bluet":
+            case "red_tulip":
+            case "orange_tulip":
+            case "white_tulip":
+            case "pink_tulip":
+                set(world, x, y, z, Blocks.red_flower, FLOWERS.indexOf(this.name) + 1);
+                break;
+            case "sunflower":
+            case "lilac":
+            case "rose_bush":
+            case "peony":
+                set(
+                    world,
+                    x,
+                    y,
+                    z,
+                    Blocks.double_plant,
+                    this.is("half", "upper") ? 8 : DOUBLE_PLANTS.indexOf(this.name));
+                break;
+            case "sweet_berry_bush":
+                placeModern(world, x, y, z, this.name, this.getInt("age"));
+                break;
+            case "seagrass":
+                set(world, x, y, z, OceanBlocks.seagrass, 0);
+                break;
+            case "cocoa":
+                set(world, x, y, z, Blocks.cocoa, this.getFacing(mirror, rotation) | this.getInt("age") << 2);
+                break;
+            case "brown_mushroom_block":
+            case "red_mushroom_block":
+            case "mushroom_stem":
+                this.placeMushroom(world, x, y, z, mirror, rotation);
+                break;
             default: {
-                Block block = findModern(this.name, GameRegistry.findBlock("minecraft", this.name));
+                if (placeModern(world, x, y, z, this.name, this.getAxis(rotation))) break;
+                Block block = GameRegistry.findBlock("minecraft", this.name);
                 if (block != null) {
                     set(world, x, y, z, block, this.getAxis(rotation));
                 } else {
@@ -797,6 +871,28 @@ public final class TemplateBlock {
                 }
             }
         }
+    }
+
+    /** 1.7.10 knows the caps by their place on the whole mushroom, 26.4 by the sides that have skin. */
+    private void placeMushroom(World world, int x, int y, int z, int mirror, int rotation) {
+        boolean up = this.is("up", "true");
+        if ("mushroom_stem".equals(this.name)) {
+            set(world, x, y, z, Blocks.brown_mushroom_block, up ? 15 : 10);
+            return;
+        }
+        boolean[] skin = new boolean[DIRECTION_NAMES.length];
+        for (int direction : Orientation.HORIZONTAL)
+            skin[Orientation.transform(direction, mirror, rotation)] = this.is(DIRECTION_NAMES[direction], "true");
+        boolean north = skin[Orientation.NORTH];
+        boolean south = skin[Orientation.SOUTH];
+        boolean west = skin[Orientation.WEST];
+        boolean east = skin[Orientation.EAST];
+        int meta;
+        if (north && south || west && east) meta = 14;
+        else if (!up && !north && !south && !west && !east) meta = 0;
+        else meta = (north ? 1 : south ? 7 : 4) + (west ? 0 : east ? 2 : 1);
+        Block block = this.name.startsWith("red") ? Blocks.red_mushroom_block : Blocks.brown_mushroom_block;
+        set(world, x, y, z, block, meta);
     }
 
     private static final String[] DIRECTION_NAMES = { "south", "west", "north", "east" };

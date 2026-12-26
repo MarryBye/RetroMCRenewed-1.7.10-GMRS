@@ -5,8 +5,12 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
+import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.util.DyeColors;
+import com.marrybye.retromcrenewed.modules.animals.item.WolfArmorDyeing;
 import com.marrybye.retromcrenewed.modules.potions.Brewing;
 import com.marrybye.retromcrenewed.modules.potions.PotionType;
 
@@ -29,6 +33,15 @@ final class AnimalRecipes {
                 mushroom);
         // The recipe with a slime ball stays.
         GameRegistry.addShapedRecipe(new ItemStack(Items.lead, 2), "~~ ", "~~ ", "  ~", '~', Items.string);
+        addSaddlebags();
+        GameRegistry.addShapedRecipe(
+            new ItemStack(AnimalItems.wolfArmor),
+            "X  ",
+            "XXX",
+            "X X",
+            'X',
+            AnimalItems.armadilloScute);
+        GameRegistry.addRecipe(new WolfArmorDyeing());
         square(Items.leather, AnimalItems.rabbitHide);
         square(AnimalItems.honeyBlock, AnimalItems.honeyBottle);
         square(AnimalItems.honeycombBlock, AnimalItems.honeycomb);
@@ -52,6 +65,29 @@ final class AnimalRecipes {
         GameRegistry.addShapelessRecipe(new ItemStack(Items.sugar, 3), AnimalItems.honeyBottle);
         Brewing
             .addPotion(AnimalItems.rabbitFoot, PotionType.LEAPING, PotionType.LONG_LEAPING, PotionType.STRONG_LEAPING);
+    }
+
+    /** Two bags on a strap. Another dye colours them again. */
+    private static void addSaddlebags() {
+        for (int color = 0; color < DyeColors.COUNT; color++) {
+            ItemStack bags = new ItemStack(AnimalItems.saddlebags, 1, color);
+            GameRegistry.addShapedRecipe(
+                bags,
+                "SLS",
+                "LWL",
+                "L L",
+                'S',
+                Items.string,
+                'L',
+                Items.leather,
+                'W',
+                new ItemStack(Blocks.wool, 1, color));
+            GameRegistry.addRecipe(
+                new ShapelessOreRecipe(
+                    bags,
+                    new ItemStack(AnimalItems.saddlebags, 1, OreDictionary.WILDCARD_VALUE),
+                    DyeColors.getOre(color)));
+        }
     }
 
     private static void square(Object result, Item part) {

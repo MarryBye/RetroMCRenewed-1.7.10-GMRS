@@ -9,6 +9,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.Cauldrons;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
@@ -16,13 +17,14 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * 26.4 {@code PointedDripstoneBlock}. Under a block with water it drips, grows and fills a cauldron. 1.7.10 has no lava
- * cauldron, so lava only drips.
+ * 26.4 {@code PointedDripstoneBlock}. Under a block with water it drips, grows and fills a cauldron; under lava it only
+ * drips and fills one.
  */
 public class BlockPointedDripstone extends BlockSpeleothem {
 
     private static final int SEARCH_LENGTH = 11;
     private static final float WATER_CHANCE = 0.17578125F;
+    private static final float LAVA_CHANCE = 0.05859375F;
     private static final String[] NAMES = { "tip", "tip_merge", "frustum", "middle", "base" };
 
     private final boolean red;
@@ -69,9 +71,7 @@ public class BlockPointedDripstone extends BlockSpeleothem {
     @Override
     protected boolean canGrow(World world, int x, int y, int z) {
         if (!super.canGrow(world, x, y, z)) return false;
-        return red ? world.getBlock(x, y + 2, z)
-            .getMaterial() == Material.lava && world.getBlockMetadata(x, y + 2, z) == 0
-            : isWaterSource(world, x, y + 2, z);
+        return red ? isLavaSource(world, x, y + 2, z) : isWaterSource(world, x, y + 2, z);
     }
 
     private static boolean isWaterSource(World world, int x, int y, int z) {
@@ -88,7 +88,15 @@ public class BlockPointedDripstone extends BlockSpeleothem {
 
     @Override
     protected void randomTick(World world, int x, int y, int z, int meta, Random random) {
-        if (!red && random.nextFloat() < WATER_CHANCE && isStalactiteRoot(world, x, y, z, meta)) drip(world, x, y, z);
+        float chance = random.nextFloat();
+        if (!red && chance < WATER_CHANCE && isStalactiteRoot(world, x, y, z, meta)) {
+            if (isLavaSource(world, x, y + 2, z)) {
+                if (chance < LAVA_CHANCE)
+                    fillCauldron(world, x, findTip(world, x, y, z, SEARCH_LENGTH), z, Cauldrons.LAVA);
+            } else {
+                drip(world, x, y, z);
+            }
+        }
         super.randomTick(world, x, y, z, meta, random);
     }
 
@@ -102,21 +110,32 @@ public class BlockPointedDripstone extends BlockSpeleothem {
             world.setBlock(x, y + 2, z, Blocks.clay, 0, 3);
             return;
         }
-        for (int cauldronY = tip - 1; cauldronY > tip - SEARCH_LENGTH && cauldronY >= 0; cauldronY--) {
-            if (world.getBlock(x, cauldronY, z) instanceof BlockCauldron cauldron) {
-                int level = world.getBlockMetadata(x, cauldronY, z);
-                if (level >= 3) return;
-                cauldron.func_150024_a(world, x, cauldronY, z, level + 1);
+        fillCauldron(world, x, tip, z, Cauldrons.WATER);
+    }
+
+    private static boolean isLavaSource(World world, int x, int y, int z) {
+        return world.getBlock(x, y, z)
+            .getMaterial() == Material.lava && world.getBlockMetadata(x, y, z) == 0;
+    }
+
+    /** Lava fills only an empty cauldron, and at once. */
+    private static void fillCauldron(World world, int x, int tip, int z, int content) {
+        for (int y = tip - 1; y > tip - SEARCH_LENGTH && y >= 0; y--) {
+            if (world.getBlock(x, y, z) instanceof BlockCauldron) {
+                int meta = world.getBlockMetadata(x, y, z);
+                boolean lava = content == Cauldrons.LAVA;
+                if (!Cauldrons.canAdd(meta, content)) return;
+                Cauldrons.set(world, x, y, z, content, lava ? Cauldrons.FULL : Cauldrons.getLevel(meta) + 1);
                 world.playSoundEffect(
                     x + 0.5D,
-                    cauldronY + 0.5D,
+                    y + 0.5D,
                     z + 0.5D,
-                    "retromcrenewed:block.pointed_dripstone.drip_water_into_cauldron",
+                    "retromcrenewed:block.pointed_dripstone.drip_" + (lava ? "lava" : "water") + "_into_cauldron",
                     2.0F,
                     world.rand.nextFloat() * 0.1F + 0.9F);
                 return;
             }
-            if (!canDripThrough(world, x, cauldronY, z)) return;
+            if (!canDripThrough(world, x, y, z)) return;
         }
     }
 

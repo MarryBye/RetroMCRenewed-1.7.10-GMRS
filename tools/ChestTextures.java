@@ -6,13 +6,14 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.TreeSet;
+import java.util.function.IntPredicate;
 import java.util.zip.ZipFile;
 
 import javax.imageio.ImageIO;
 
 /**
  * Chests of gold, iron, diamond and netherite, which 26.4 does not have: the copper chest in the colours of the blocks of
- * these metals. Also the templates that upgrade chests, and the picture of a chest for the empty slot of the smithing
+ * these metals, and the edges of the shulker boxes and the chests of boats of the same size. Also the templates that upgrade chests, and the picture of a chest for the empty slot of the smithing
  * table.
  *
  * java tools/ChestTextures.java <26.4 client.jar>
@@ -44,15 +45,18 @@ public class ChestTextures {
     public static void main(String[] args) throws IOException {
         try (ZipFile modern = new ZipFile(args[0])) {
             BufferedImage template = ImageIO.read(new File(ASSETS + "items/" + TEMPLATE + ".png"));
+            BufferedImage shulker = ImageIO.read(new File(ASSETS + "entity/shulker/shulker.png"));
             List<Integer> wood = getColors(modern, "oak_planks");
             for (String metal : new String[] { "copper", "gold", "iron", "diamond", "netherite" }) {
                 List<Integer> colors = getColors(modern, metal + "_block");
-                write(paint(paint(template, wood, false), colors, true), "items/" + metal + "_chest_smithing_template");
-                if (metal.equals("copper")) continue;
-                for (String size : new String[] { "", "_double" }) {
+                write(paint(paint(template, wood, ChestTextures::isRed), colors, ChestTextures::isBlue), "items/" + metal + "_chest_smithing_template");
+                write(paintEdges(shulker, colors), "entity/shulker/" + metal + "_edges");
+                if (!metal.equals("copper")) for (String size : new String[] { "", "_double" }) {
                     BufferedImage copper = ImageIO.read(new File(ASSETS + "entity/chest/copper" + size + ".png"));
-                    write(paint(copper, colors, false), "entity/chest/" + metal + size);
+                    write(paint(copper, colors, ChestTextures::isRed), "entity/chest/" + metal + size);
                 }
+                BufferedImage chest = ImageIO.read(new File(ASSETS + "entity/chest/" + metal + ".png"));
+                write(shrink(chest), "entity/chest_boat/" + metal + "_chest");
             }
         }
         BufferedImage slot = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
@@ -84,20 +88,22 @@ public class ChestTextures {
         return (color >> 16 & 255) * 299 + (color >> 8 & 255) * 587 + (color & 255) * 114;
     }
 
-    /** Whether a pixel belongs to the part that is painted: the blue sign of the template, or all that is reddish. */
-    private static boolean isPart(int color, boolean blue) {
-        int red = color >> 16 & 255;
-        int other = color & 255;
-        return color >>> 24 != 0 && (blue ? other > red + 20 : red > other + 20);
+    /** The sign on the template. */
+    private static boolean isBlue(int color) {
+        return color >>> 24 != 0 && (color & 255) > (color >> 16 & 255) + 20;
+    }
+
+    private static boolean isRed(int color) {
+        return color >>> 24 != 0 && (color >> 16 & 255) > (color & 255) + 20;
     }
 
     /** Every colour becomes the one with the same place between the darkest and the brightest. */
-    private static BufferedImage paint(BufferedImage image, List<Integer> colors, boolean blue) {
+    private static BufferedImage paint(BufferedImage image, List<Integer> colors, IntPredicate part) {
         int darkest = Integer.MAX_VALUE;
         int brightest = 0;
         for (int y = 0; y < image.getHeight(); y++) for (int x = 0; x < image.getWidth(); x++) {
             int color = image.getRGB(x, y);
-            if (!isPart(color, blue)) continue;
+            if (!part.test(color)) continue;
             darkest = Math.min(darkest, getLight(color));
             brightest = Math.max(brightest, getLight(color));
         }
@@ -106,7 +112,7 @@ public class ChestTextures {
         BufferedImage result = new BufferedImage(image.getWidth(), image.getHeight(), BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < image.getHeight(); y++) for (int x = 0; x < image.getWidth(); x++) {
             int color = image.getRGB(x, y);
-            if (isPart(color, blue)) {
+            if (part.test(color)) {
                 double place = (double) (getLight(color) - darkest) / (brightest - darkest);
                 double wanted = from + place * (to - from);
                 color = colors.stream()
@@ -116,6 +122,47 @@ public class ChestTextures {
             result.setRGB(x, y, color);
         }
         return result;
+    }
+
+    /** The edges of a shulker box, drawn over the box of any colour. */
+    private static BufferedImage paintEdges(BufferedImage shulker, List<Integer> colors) {
+        BufferedImage edges = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        for (int y = 0; y < 52; y++) for (int x = 0; x < 64; x++)
+            if (isEdge(x, y)) edges.setRGB(x, y, shulker.getRGB(x, y));
+        return paint(edges, colors, color -> color >>> 24 != 0);
+    }
+
+    private static boolean isEdge(int x, int y) {
+        int column = Math.min(x % 16, 15 - x % 16);
+        if (y < 16) return x >= 16 && x < 32 && (column < 2 || y < 2 || y > 13);
+        if (y < 28) return column < 2 || y < 18;
+        return y >= 50;
+    }
+
+    /** The chest of a boat is 12 pixels wide instead of 14, and lower. The middle of every face is left out. */
+    private static BufferedImage shrink(BufferedImage chest) {
+        BufferedImage boat = new BufferedImage(128, 128, BufferedImage.TYPE_INT_ARGB);
+        shrinkBox(chest, 0, 5, boat, 59, 4);
+        shrinkBox(chest, 19, 10, boat, 76, 8);
+        for (int y = 0; y < 5; y++) for (int x = 0; x < 6; x++) boat.setRGB(x, 59 + y, chest.getRGB(x, y));
+        return boat;
+    }
+
+    private static void shrinkBox(BufferedImage chest, int fromY, int fromHeight, BufferedImage boat, int toY,
+        int toHeight) {
+        for (int face = 0; face < 4; face++) {
+            if (face == 1 || face == 2) shrinkFace(chest, face * 14, fromY, 14, boat, face * 12, toY, 12);
+            shrinkFace(chest, face * 14, fromY + 14, fromHeight, boat, face * 12, toY + 12, toHeight);
+        }
+    }
+
+    private static void shrinkFace(BufferedImage chest, int fromX, int fromY, int fromHeight, BufferedImage boat,
+        int toX, int toY, int toHeight) {
+        for (int y = 0; y < toHeight; y++) for (int x = 0; x < 12; x++) {
+            int column = x < 6 ? x : x + 2;
+            int row = y < toHeight / 2 ? y : y + fromHeight - toHeight;
+            boat.setRGB(toX + x, toY + y, chest.getRGB(fromX + column, fromY + row));
+        }
     }
 
     private static void write(BufferedImage image, String name) throws IOException {

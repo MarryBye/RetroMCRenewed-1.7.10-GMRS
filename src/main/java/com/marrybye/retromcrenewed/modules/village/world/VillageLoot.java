@@ -20,6 +20,7 @@ import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
+import com.marrybye.retromcrenewed.modules.potions.PotionType;
 import com.marrybye.retromcrenewed.modules.village.trade.TradeItems;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 
@@ -95,6 +96,7 @@ public final class VillageLoot {
         RENAMED.put("red_sand", new ItemStack(Blocks.sand, 1, 1));
         RENAMED.put("lily_pad", new ItemStack(Blocks.waterlily));
         RENAMED.put("sugar_cane", new ItemStack(Items.reeds));
+        RENAMED.put("cobweb", new ItemStack(Blocks.web));
     }
 
     private VillageLoot() {}
@@ -206,6 +208,11 @@ public final class VillageLoot {
             entry.modifiers.add(
                 (stack, random) -> EnchantmentHelper
                     .addRandomEnchantment(random, stack, levels[0] + random.nextInt(levels[1] - levels[0] + 1)));
+        } else if ("set_potion".equals(type)) {
+            String potion = JsonData.stripDomain(
+                modifier.get("id")
+                    .getAsString());
+            entry.modifiers.add((stack, random) -> getPotion(potion));
         } else if ("set_damage".equals(type)) {
             // The part of the durability that is left.
             JsonObject range = modifier.getAsJsonObject("damage");
@@ -219,6 +226,16 @@ public final class VillageLoot {
                 return stack;
             });
         }
+    }
+
+    private static ItemStack getPotion(String name) {
+        return switch (name) {
+            case "healing" -> new ItemStack(Items.potionitem, 1, 8261);
+            case "night_vision" -> new ItemStack(Items.potionitem, 1, 8230);
+            case "swiftness" -> new ItemStack(Items.potionitem, 1, 8194);
+            case "leaping" -> PotionType.LEAPING.create(false);
+            default -> throw new IllegalArgumentException("Unknown potion " + name);
+        };
     }
 
     /** EnchantRandomlyFunction. Soul speed belongs to the Nether and is only found where the table names it. */

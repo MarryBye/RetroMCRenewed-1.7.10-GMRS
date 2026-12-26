@@ -82,6 +82,13 @@ public class OresConfigProvider implements MbConfigScreenProvider {
             () -> OresConfig.rawOreForAll,
             value -> OresConfig.rawOreForAll = value,
             false);
+        builder.bool(
+            general,
+            "config.retromcrenewed.ores.generateRawBlocks",
+            "config.retromcrenewed.ores.generateRawBlocks.tooltip",
+            () -> OresConfig.generateRawBlocks,
+            value -> OresConfig.generateRawBlocks = value,
+            true);
         builder.enumCycle(
             general,
             "config.retromcrenewed.ores.veinType",
@@ -210,6 +217,13 @@ public class OresConfigProvider implements MbConfigScreenProvider {
             () -> ore.dropFinishedItem,
             value -> ore.dropFinishedItem = value,
             defaults == null ? ore.dropFinishedItem : defaults.dropFinishedItem);
+        builder.bool(
+            category,
+            "config.retromcrenewed.ores.ore.rawBlock",
+            "config.retromcrenewed.ores.ore.rawBlock.tooltip",
+            () -> ore.enableRawBlock,
+            value -> ore.enableRawBlock = value,
+            true);
         builder.integer(
             category,
             "config.retromcrenewed.ores.ore.texturePattern",

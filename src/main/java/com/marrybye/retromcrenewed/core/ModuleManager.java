@@ -13,6 +13,8 @@ import com.marrybye.retromcrenewed.modules.armorstand.ArmorStandModule;
 import com.marrybye.retromcrenewed.modules.banners.BannersModule;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
+import com.marrybye.retromcrenewed.modules.camps.CampsModule;
+import com.marrybye.retromcrenewed.modules.cauldron.CauldronModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.chests.ChestsModule;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
@@ -22,6 +24,7 @@ import com.marrybye.retromcrenewed.modules.depths.DepthsModule;
 import com.marrybye.retromcrenewed.modules.discs.DiscsModule;
 import com.marrybye.retromcrenewed.modules.end.EndModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
+import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
 import com.marrybye.retromcrenewed.modules.materials.MaterialsModule;
 import com.marrybye.retromcrenewed.modules.mobs.MobsModule;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
@@ -36,6 +39,8 @@ import com.marrybye.retromcrenewed.modules.signs.SignsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 import com.marrybye.retromcrenewed.modules.storage.StorageModule;
+import com.marrybye.retromcrenewed.modules.terrain.TerrainModule;
+import com.marrybye.retromcrenewed.modules.trees.TreesModule;
 import com.marrybye.retromcrenewed.modules.trims.TrimsModule;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 import com.marrybye.retromcrenewed.modules.variants.VariantsModule;
@@ -71,6 +76,7 @@ public class ModuleManager {
         add(building());
         add(animals());
         add(tweaks());
+        add(trees());
         add(redstone());
         add(copper());
         add(combat());
@@ -83,6 +89,8 @@ public class ModuleManager {
         add(end());
         add(foliage());
         add(weather());
+        add(cauldron());
+        add(inventory());
         add(skins());
         add(ores());
         add(depths());
@@ -91,6 +99,8 @@ public class ModuleManager {
         add(commands());
         add(trims());
         add(chests());
+        add(camps());
+        add(terrain());
     }
 
     protected final void add(Module module) {
@@ -155,6 +165,10 @@ public class ModuleManager {
 
     protected Module workstations() {
         return new WorkstationsModule();
+    }
+
+    protected Module trees() {
+        return new TreesModule();
     }
 
     protected Module combat() {
@@ -233,6 +247,14 @@ public class ModuleManager {
         return new RedstoneModule();
     }
 
+    protected Module cauldron() {
+        return new CauldronModule();
+    }
+
+    protected Module inventory() {
+        return new InventoryModule();
+    }
+
     protected Module chests() {
         return new ChestsModule();
     }
@@ -243,6 +265,14 @@ public class ModuleManager {
 
     protected Module accessories() {
         return new AccessoriesModule();
+    }
+
+    protected Module camps() {
+        return new CampsModule();
+    }
+
+    protected Module terrain() {
+        return new TerrainModule();
     }
 
     protected Module nature() {

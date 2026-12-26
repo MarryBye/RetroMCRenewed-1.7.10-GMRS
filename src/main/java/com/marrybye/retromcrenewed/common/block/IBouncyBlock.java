@@ -8,4 +8,14 @@ public interface IBouncyBlock {
 
     /** Part of the damage of a fall that the block takes away. */
     float getFallReduction();
+
+    /** What is heard when somebody lands on it, or null. */
+    default String getBounceSound() {
+        return null;
+    }
+
+    /** Whether walking on it is slow. */
+    default boolean isSticky() {
+        return false;
+    }
 }

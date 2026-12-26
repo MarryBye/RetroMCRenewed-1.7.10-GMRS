@@ -108,8 +108,9 @@ public final class ShapeBlocks {
             .setCreativeTab(shape.hasBlockItem() ? getTab(shape) : null)
             .setHarvestLevel(kind.tool, 0);
         // They have sounds of their own.
-        if (shape != Shape.HANGING_SIGN)
-            block.setStepSound(kind.isWooden() ? Block.soundTypeWood : Block.soundTypeStone);
+        if (shape != Shape.HANGING_SIGN) block.setStepSound(
+            kind == ShapeKind.WOOL ? Block.soundTypeCloth
+                : kind.isWooden() ? Block.soundTypeWood : Block.soundTypeStone);
         return block;
     }
 
@@ -208,12 +209,14 @@ public final class ShapeBlocks {
         return getMaterial(world, x, y, z).getResistance();
     }
 
-    /** That of planks. */
+    /** That of planks or wool. */
     public static int getFlammability(ShapeKind kind, Shape shape) {
+        if (kind == ShapeKind.WOOL) return 60;
         return kind == ShapeKind.WOOD && shape.burns() ? 20 : 0;
     }
 
     public static int getFireSpread(ShapeKind kind, Shape shape) {
+        if (kind == ShapeKind.WOOL) return 30;
         return kind == ShapeKind.WOOD && shape.burns() ? 5 : 0;
     }
 }

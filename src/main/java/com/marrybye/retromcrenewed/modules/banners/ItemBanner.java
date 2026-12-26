@@ -17,6 +17,7 @@ import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.Cauldrons;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 
 import cpw.mods.fml.relauncher.Side;
@@ -79,7 +80,7 @@ public class ItemBanner extends ItemBlock {
 
     /** A filled cauldron washes off the topmost pattern. */
     private boolean wash(ItemStack stack, EntityPlayer player, World world, int x, int y, int z) {
-        int water = world.getBlockMetadata(x, y, z);
+        int water = Cauldrons.getWater(world, x, y, z);
         List<BannerData.Layer> layers = BannerData.getLayers(stack);
         if (water <= 0 || layers.isEmpty()) {
             return false;

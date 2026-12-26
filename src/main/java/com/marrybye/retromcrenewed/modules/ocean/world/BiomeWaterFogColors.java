@@ -55,6 +55,7 @@ public abstract class BiomeWaterFogColors {
         "minecraft:cold_taiga_m,4020182,",
         "minecraft:cherry_grove,0x5DB7EF,0x5DB7EF",
         "minecraft:mangrove_swamp,0x3A7A6A,0x4D7A60",
+        "minecraft:dappled_forest,0x375154,0x375154",
         "biomesoplenty:bayou,0x62AF84,0x0C211C",
         "biomesoplenty:dead_swamp,0x354762,0x040511",
         "biomesoplenty:mangrove,0x448FBD,0x061326",

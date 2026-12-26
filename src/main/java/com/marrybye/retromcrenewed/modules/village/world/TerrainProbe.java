@@ -14,12 +14,12 @@ import net.minecraft.world.chunk.IChunkProvider;
  * Terrain heights before decoration. Structures are planned while the chunks below them may not exist yet, so the
  * chunks are generated on the side and thrown away.
  */
-final class TerrainProbe {
+public final class TerrainProbe {
 
     private final IChunkProvider generator;
     private final Map<Long, Chunk> chunks = new HashMap<Long, Chunk>();
 
-    TerrainProbe(World world) {
+    public TerrainProbe(World world) {
         this.generator = ((WorldServer) world).theChunkProviderServer.currentChunkProvider;
     }
 
@@ -34,7 +34,7 @@ final class TerrainProbe {
     }
 
     /** Height of the topmost block, water included. */
-    int getSurface(int x, int z) {
+    public int getSurface(int x, int z) {
         Chunk chunk = this.getChunk(x, z);
         int y = chunk.getTopFilledSegment() + 15;
         while (y > 0 && chunk.getBlock(x & 15, y, z & 15)

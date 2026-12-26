@@ -16,7 +16,7 @@ import com.marrybye.retromcrenewed.modules.ores.world.WorldGenOres;
 /**
  * 26.4 {@code OreVeinRule} with the density functions {@code overworld/ore_vein}: copper in granite above the
  * deepslate,
- * iron in tuff within it. The blocks of raw ore that 26.4 puts among them do not exist here.
+ * iron in tuff within it.
  */
 public final class LargeOreVeins {
 

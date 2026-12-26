@@ -19,10 +19,15 @@ public final class MbUiRegistry {
     public static MbConfigScreenBuilder build() {
         MbConfigScreenBuilder screen = new MbConfigScreenBuilder("", "config.retromcrenewed.title");
         for (MbConfigScreenProvider provider : PROVIDERS) {
-            MbConfigScreenBuilder module = new MbConfigScreenBuilder(provider.getModule(), provider.getTitleKey());
-            provider.build(module);
+            MbConfigScreenBuilder module = build(provider);
             screen.include(module, provider.getIcon());
         }
+        return screen;
+    }
+
+    public static MbConfigScreenBuilder build(MbConfigScreenProvider provider) {
+        MbConfigScreenBuilder screen = new MbConfigScreenBuilder(provider.getModule(), provider.getTitleKey());
+        provider.build(screen);
         return screen;
     }
 }

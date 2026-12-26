@@ -19,35 +19,64 @@ import com.marrybye.retromcrenewed.common.item.IVariantNames;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.common.shape.IPlacedSound;
+import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * Decorative stones that do nothing but look different. Sixteen of them share a block id; each has its own strength,
- * sound and textures.
+ * Decorative stones and planks that do nothing but look different. Sixteen of a kind share a block id; each has its own
+ * strength, sound and textures.
  */
 public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
 
     private static final int PER_BLOCK = 16;
-    /** The place in this list is the block and the metadata in saved worlds: new ones go to the end. */
-    private static final List<String> NUMBERS = Arrays.asList(
-        ("smooth_stone smooth_sandstone smooth_red_sandstone polished_blackstone polished_blackstone_bricks "
+
+    /** 1.7.10 asks the block, not the place, for its material, so every material has blocks of its own. */
+    private static final class Family {
+
+        final Material material;
+        final String tool;
+        final String id;
+        final List<String> numbers;
+        final BlockCubes[] blocks;
+
+        /** @param names the place is the block and the metadata in saved worlds: new ones go to the end */
+        Family(Material material, String tool, String id, String names) {
+            this.material = material;
+            this.tool = tool;
+            this.id = id;
+            this.numbers = Arrays.asList(names.split(" "));
+            this.blocks = new BlockCubes[(this.numbers.size() + PER_BLOCK - 1) / PER_BLOCK];
+        }
+    }
+
+    private static final Family[] FAMILIES = { new Family(
+        Material.rock,
+        "pickaxe",
+        "cubes",
+        "smooth_stone smooth_sandstone smooth_red_sandstone polished_blackstone polished_blackstone_bricks "
             + "cracked_polished_blackstone_bricks chiseled_polished_blackstone red_nether_bricks chiseled_nether_bricks "
             + "cracked_nether_bricks quartz_bricks smooth_quartz end_stone_bricks purpur_block polished_sulfur "
             + "sulfur_bricks chiseled_sulfur polished_cinnabar cinnabar_bricks chiseled_cinnabar packed_ice_bricks "
             + "chiseled_packed_ice scorched_stone_bricks chiseled_scorched_stone cobbled_deepslate polished_deepslate "
             + "deepslate_bricks cracked_deepslate_bricks deepslate_tiles cracked_deepslate_tiles chiseled_deepslate "
             + "polished_tuff tuff_bricks chiseled_tuff chiseled_tuff_bricks polished_calcite polished_calcite_bricks "
-            + "raw_iron_block raw_copper_block raw_gold_block").split(" "));
-    private static final BlockCubes[] BLOCKS = new BlockCubes[(NUMBERS.size() + PER_BLOCK - 1) / PER_BLOCK];
+            + "raw_iron_block raw_copper_block raw_gold_block"),
+        new Family(
+            Material.wood,
+            "axe",
+            "planks",
+            "mangrove_planks cherry_planks poplar_planks bamboo_planks bamboo_mosaic"),
+        new Family(ShapeKind.FIREPROOF_WOOD.material, "axe", "fireproof_planks", "crimson_planks warped_planks") };
 
     public static boolean has(String name) {
-        return NUMBERS.contains(name);
+        return Arrays.stream(FAMILIES)
+            .anyMatch(family -> family.numbers.contains(name));
     }
 
-    /** One of the stones. */
+    /** One of the variants. */
     private static final class Cube {
 
         final String name;
@@ -73,27 +102,32 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
     @SideOnly(Side.CLIENT)
     private IIcon[] ends;
 
-    private BlockCubes(int index) {
-        super(Material.rock);
-        this.setHarvestLevel("pickaxe", 0);
+    private BlockCubes(Family family, int index) {
+        super(family.material);
+        this.setHarvestLevel(family.tool, 0);
         this.setHardness(1.5F);
         this.setBlockName(RetroMCRenewed.MODID + ".cubes");
         this.setCreativeTab(CreativeTabs.tabBlock);
-        GameRegistry.registerBlock(this, ItemBlockVariants.class, index == 0 ? "cubes" : "cubes_" + (index + 1));
+        GameRegistry
+            .registerBlock(this, ItemBlockVariants.class, index == 0 ? family.id : family.id + "_" + (index + 1));
     }
 
     /**
-     * Adds a stone under its name of 26.4, which has to be in the list of numbers.
+     * Adds a stone or planks under the name of 26.4, which has to be in the list of numbers.
      *
      * @param resistance the blast resistance of 26.4
      * @param end        texture of the top and the bottom
      */
     public static ItemStack add(String name, float hardness, float resistance, SoundType sound, String texture,
         String end) {
-        int number = NUMBERS.indexOf(name);
-        if (number < 0) throw new IllegalArgumentException("No number for the block " + name);
-        BlockCubes block = BLOCKS[number / PER_BLOCK];
-        if (block == null) block = BLOCKS[number / PER_BLOCK] = new BlockCubes(number / PER_BLOCK);
+        Family family = Arrays.stream(FAMILIES)
+            .filter(other -> other.numbers.contains(name))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException("No number for the block " + name));
+        int number = family.numbers.indexOf(name);
+        int index = number / PER_BLOCK;
+        BlockCubes block = family.blocks[index];
+        if (block == null) block = family.blocks[index] = new BlockCubes(family, index);
         int meta = number % PER_BLOCK;
         block.cubes[meta] = new Cube(name, hardness, resistance, sound, texture, end);
         MergedBlocks.add(name, block, meta, 0);
@@ -108,6 +142,22 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
     /** With the texture of its name. */
     public static ItemStack add(String name, float hardness, float resistance, SoundType sound) {
         return add(name, hardness, resistance, sound, RetroMCRenewed.MODID + ":" + name);
+    }
+
+    /** The sound of a full block that may be one of these. */
+    public static SoundType getSound(Block block, int meta) {
+        return block instanceof BlockCubes cubes && cubes.cubes[meta] != null ? cubes.cubes[meta].sound
+            : block.stepSound;
+    }
+
+    /** The hardness of one of these. */
+    public float getHardness(int meta) {
+        return this.cubes[meta] == null ? this.blockHardness : this.cubes[meta].hardness;
+    }
+
+    /** The blast resistance of 26.4 of one of these. */
+    public float getResistance(int meta) {
+        return this.cubes[meta] == null ? super.getExplosionResistance(null) : this.cubes[meta].resistance;
     }
 
     @Override

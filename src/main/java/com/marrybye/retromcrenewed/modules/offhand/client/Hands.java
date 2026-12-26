@@ -51,9 +51,9 @@ public final class Hands {
     /** Whether the pose of the player is that of the second hand, which does something or holds a loaded crossbow. */
     public static boolean isOffhandPose(EntityPlayer player) {
         if (onlyArm) return false;
+        if (isBlocked(player, false)) return true;
         if (player.getItemInUseCount() > 0) return Offhand.isUsing(player);
-        if (player.swingProgress > 0.0F) return Offhand.isSwinging(player);
-        return isLoaded(Offhand.getItem(player)) && !isLoaded(Offhand.getMainItem(player));
+        return player.swingProgress > 0.0F && Offhand.isSwinging(player);
     }
 
     /** ItemInHandRenderer.evaluateWhichHandsToRender: a weapon that needs both hands is the only one to be seen. */
@@ -62,10 +62,19 @@ public final class Hands {
             ItemStack used = Offhand.getUsedItem(player);
             Item item = used == null ? null : used.getItem();
             if (item instanceof ItemBow || item instanceof ILoadedWeapon) return Offhand.isUsing(player) == offhand;
-        } else if (isLoaded(Offhand.getMainItem(player))) {
-            return !offhand;
+            return true;
         }
-        return true;
+        return !isBlocked(player, offhand);
+    }
+
+    /**
+     * Whether the other hand holds a loaded crossbow, which needs both. In 26.4 one in the second hand leaves the main
+     * hand free.
+     */
+    public static boolean isBlocked(EntityPlayer player, boolean offhand) {
+        if (player.getItemInUseCount() > 0) return false;
+        boolean isMainLoaded = isLoaded(Offhand.getMainItem(player));
+        return offhand ? isMainLoaded : !isMainLoaded && isLoaded(Offhand.getItem(player));
     }
 
     private static boolean isLoaded(ItemStack stack) {

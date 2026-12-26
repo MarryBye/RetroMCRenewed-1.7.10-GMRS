@@ -35,20 +35,26 @@ import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
 import com.marrybye.retromcrenewed.common.entity.ISprintingMount;
 import com.marrybye.retromcrenewed.common.leash.FourLeashes;
 import com.marrybye.retromcrenewed.common.leash.ILeashable;
+import com.marrybye.retromcrenewed.common.mount.IChestMount;
+import com.marrybye.retromcrenewed.common.mount.MountChest;
+import com.marrybye.retromcrenewed.common.mount.MountGuis;
 import com.marrybye.retromcrenewed.mixins.early.animals.EntityHorseAccessor;
+import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
+import com.marrybye.retromcrenewed.modules.animals.item.ItemSaddlebags;
 
 /**
  * Camel of 26.4. As there it is a horse, so its inventory, its saddle and the bar for the jump are those of the game.
  * To
  * other mods it looks like a donkey, which has no place for armour.
  */
-public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable, ISprintingMount {
+public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable, ISprintingMount, IChestMount {
 
     public static final int DASH_COOLDOWN = 55;
 
     /** World time of the last change; negative while it sits. */
     private static final int DATA_POSE_TICK = 23;
     private static final int DATA_DASH = 24;
+    private static final int DATA_CHEST = 25;
 
     private static final int DONKEY = 1;
     private static final int SIT_DOWN_TICKS = 40;
@@ -63,6 +69,7 @@ public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable
     private static final double PLAYER_OFFSET = -0.1D;
     private static final FourLeashes FOUR_LEASHES = new FourLeashes(0.02D, 0.48D, 0.25D, 0.82D);
 
+    private final MountChest mountChest = new MountChest(this, DATA_CHEST, ItemSaddlebags::getSlots);
     private EntitySeat seat;
     private int dashCooldown;
     private boolean wasDashing;
@@ -93,6 +100,7 @@ public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable
         super.entityInit();
         this.dataWatcher.addObject(DATA_POSE_TICK, 0);
         this.dataWatcher.addObject(DATA_DASH, (byte) 0);
+        MountChest.init(this, DATA_CHEST);
     }
 
     @Override
@@ -118,12 +126,14 @@ public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable
     public void writeEntityToNBT(NBTTagCompound tag) {
         super.writeEntityToNBT(tag);
         tag.setLong("LastPoseTick", this.dataWatcher.getWatchableObjectInt(DATA_POSE_TICK));
+        this.mountChest.write(tag);
     }
 
     @Override
     public void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
         this.dataWatcher.updateObject(DATA_POSE_TICK, (int) tag.getLong("LastPoseTick"));
+        this.mountChest.read(tag);
         this.updateSize();
     }
 
@@ -434,6 +444,7 @@ public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable
         }
         if (held != null) {
             if (held.interactWithEntity(player, this) || this.useSaddle(player, held)) return true;
+            if (!this.isChild() && this.mountChest.equip(player, held)) return true;
             if (this.isFood(held)) return this.feed(player, held);
         }
         if (this.isChild() || this.riddenByEntity != null && this.getSecondPassenger() != null) return false;
@@ -487,10 +498,50 @@ public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable
 
     @Override
     public void openGUI(EntityPlayer player) {
-        if (this.worldObj.isRemote) return;
-        AnimalChest chest = ((EntityHorseAccessor) this).getHorseChest();
-        chest.func_110133_a(this.getCommandSenderName());
-        player.displayGUIHorse(this, chest);
+        MountGuis.open(player, this);
+    }
+
+    @Override
+    public MountChest getMountChest() {
+        return this.mountChest;
+    }
+
+    @Override
+    public ItemStack getGear() {
+        return ((EntityHorseAccessor) this).getHorseChest()
+            .getStackInSlot(0);
+    }
+
+    @Override
+    public void setGear(ItemStack stack) {
+        ((EntityHorseAccessor) this).getHorseChest()
+            .setInventorySlotContents(0, stack);
+    }
+
+    @Override
+    public boolean isGear(ItemStack stack) {
+        return stack.getItem() == Items.saddle;
+    }
+
+    @Override
+    public boolean canTakeGear() {
+        return true;
+    }
+
+    @Override
+    public ItemStack getGearExample() {
+        return new ItemStack(Items.saddle);
+    }
+
+    @Override
+    public ItemStack getChestExample() {
+        return new ItemStack(AnimalItems.saddlebags);
+    }
+
+    @Override
+    public void onDeath(DamageSource source) {
+        super.onDeath(source);
+        if (!this.worldObj.isRemote) this.mountChest.drop();
     }
 
     @Override

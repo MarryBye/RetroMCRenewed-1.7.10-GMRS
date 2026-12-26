@@ -5,7 +5,8 @@ import java.io.IOException;
 import javax.imageio.ImageIO;
 
 /**
- * Pictures of the accessories, which 26.4 does not have: belt and quiver in the colours of its leather and bundle, and
+ * Pictures of the accessories, which 26.4 does not have: belt, quiver and satchel in the colours of its leather and
+ * bundle, the sheet of their models, and
  * the eye that hides worn things. Run it from the project folder with the arrow of 26.4:
  * {@code java tools/AccessoryTextures.java <textures/item/arrow.png>}.
  */
@@ -55,6 +56,27 @@ public class AccessoryTextures {
         "...00...........",
         "................" };
 
+    private static final String[] SATCHEL = {
+        "................",
+        "......0110......",
+        "....01....10....",
+        "...01......10...",
+        "..01........10..",
+        ".0122222222221..",
+        "012333333333210.",
+        "01s2222222222s0.",
+        "0132222222222310",
+        "01s2222222222s10",
+        "0012sscdss21s100",
+        "0100111cb0111010",
+        "01222220022221 .",
+        ".0122222222210..",
+        "..000000000000..",
+        "................" };
+
+    /** Feathers that look out of the quiver: white, grey, the shaft. */
+    private static final String[] ARROW = { "w.g", "wrg", "wrg", "wrg", ".r.", ".r." };
+
     private static final String[] EYE = {
         "..aaaaa..",
         ".accccca.",
@@ -89,8 +111,87 @@ public class AccessoryTextures {
             }
         }
         save(draw(QUIVER, arrows), "items/quiver");
+        save(draw(SATCHEL, null), "items/satchel");
+        save(drawModels(), "entity/accessories");
         save(draw(EYE, null), "gui/sprites/container/shown");
         save(draw(EYE_CLOSED, null), "gui/sprites/container/hidden");
+    }
+
+    /** The sheet of {@code WornModels}. Pouches are grey, as they get the colour of the bundle. */
+    private static BufferedImage drawModels() {
+        BufferedImage sheet = new BufferedImage(64, 64, BufferedImage.TYPE_INT_ARGB);
+        // The quiver with a seam along its edges, its rim and its bottom.
+        leather(sheet, 0, 0, 4, 10, 3, true);
+        leather(sheet, 0, 13, 4, 2, 3, false);
+        leather(sheet, 0, 18, 3, 1, 2, false);
+        for (int x = 0; x < 4; x++) for (int y = 0; y < 3; y++) sheet.setRGB(3 + x, y, 0xFF000000 | COLORS[0]);
+        for (int x = 0; x < 4; x++) for (int y = 0; y < 3; y++) sheet.setRGB(3 + x, 13 + y, 0xFF000000 | COLORS[0]);
+        for (int side = 0; side < 2; side++) for (int y = 0; y < ARROW.length; y++) for (int x = 0; x < 3; x++) {
+            int key = "wgr".indexOf(ARROW[y].charAt(x));
+            if (key >= 0) sheet.setRGB(14 + side * 3 + x, y, new int[] { 0xFFF2F2F2, 0xFFB9B9B9, 0xFF6B4A24 }[key]);
+        }
+        // Straps over a shoulder, as a second skin of the body: front, back, and the pieces over the shoulder.
+        for (int number = 0; number < 2; number++) {
+            int left = number * 24;
+            for (int y = 0; y < 12; y++) for (int width = 0; width < 2; width++) {
+                int x = Math.min(7, y * 7 / 11 + width);
+                int color = 0xFF000000 | COLORS[width == 0 ? 1 : 2];
+                // On the front the right side of the body is on the left.
+                sheet.setRGB(left + 4 + (number == 0 ? x : 7 - x), 24 + 4 + y, color);
+                sheet.setRGB(left + 16 + (number == 0 ? 7 - x : x), 24 + 4 + y, color);
+            }
+            for (int z = 0; z < 4; z++) for (int width = 0; width < 2; width++)
+                sheet.setRGB(left + 4 + (number == 0 ? width : 7 - width), 24 + z, 0xFF000000 | COLORS[width == 0 ? 1 : 2]);
+        }
+        leather(sheet, 0, 40, 8, 2, 4, false);
+        box(sheet, 24, 40, 3, 3, 1, (x, y, width, height) -> x > 0 && y > 0 && x < width - 1 && y < height - 1 ? COLORS[1]
+            : COLORS[y == 0 ? 7 : 6]);
+        // The bundle: body, neck, the cloth above it, and the string around the neck.
+        Painter cloth = (x, y, width, height) -> {
+            int shade = 235 - (y == height - 1 ? 70 : 0) - (x == width - 1 ? 35 : 0) - (x * 5 + y * 3) % 4 * 9;
+            return shade * 0x010101;
+        };
+        box(sheet, 32, 0, 4, 5, 3, cloth);
+        box(sheet, 32, 8, 3, 1, 2, (x, y, width, height) -> 0x8C8C8C);
+        box(sheet, 32, 11, 4, 1, 3, cloth);
+        box(sheet, 32, 15, 3, 1, 2, (x, y, width, height) -> x % 2 == 0 ? COLORS[4] : 0xA98F52);
+        leather(sheet, 0, 46, 7, 6, 3, true);
+        leather(sheet, 0, 55, 7, 4, 3, true);
+        box(sheet, 24, 46, 2, 2, 1, (x, y, width, height) -> COLORS[y == 0 ? 7 : 6]);
+        leather(sheet, 48, 0, 4, 2, 4, false);
+        leather(sheet, 48, 6, 3, 2, 4, false);
+        return sheet;
+    }
+
+    private interface Painter {
+
+        int getColor(int x, int y, int width, int height);
+    }
+
+    private static void leather(BufferedImage sheet, int u, int v, int width, int height, int depth, boolean hasSeam) {
+        box(sheet, u, v, width, height, depth, (x, y, w, h) -> {
+            if (h <= 2) return y == 0 ? COLORS[2] : COLORS[1];
+            boolean isEdge = x == 0 || y == 0 || x == w - 1 || y == h - 1;
+            if (hasSeam && !isEdge && (x == 1 || x == w - 2 || y == h - 2) && (x + y) % 2 == 0 && w > 3 && h > 3)
+                return COLORS[4];
+            if (y == h - 1) return COLORS[0];
+            return isEdge ? COLORS[1] : COLORS[(x * 7 + y * 5) % 6 == 0 ? 3 : 2];
+        });
+    }
+
+    /** All six faces of a box, in the places where the models of the game look for them. */
+    private static void box(BufferedImage sheet, int u, int v, int width, int height, int depth, Painter painter) {
+        face(sheet, u + depth, v, width, depth, painter);
+        face(sheet, u + depth + width, v, width, depth, painter);
+        face(sheet, u, v + depth, depth, height, painter);
+        face(sheet, u + depth, v + depth, width, height, painter);
+        face(sheet, u + depth + width, v + depth, depth, height, painter);
+        face(sheet, u + 2 * depth + width, v + depth, width, height, painter);
+    }
+
+    private static void face(BufferedImage sheet, int u, int v, int width, int height, Painter painter) {
+        for (int x = 0; x < width; x++) for (int y = 0; y < height; y++)
+            sheet.setRGB(u + x, v + y, 0xFF000000 | painter.getColor(x, y, width, height));
     }
 
     private static BufferedImage draw(String[] rows, BufferedImage below) {

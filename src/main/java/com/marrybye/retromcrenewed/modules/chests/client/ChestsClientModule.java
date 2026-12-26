@@ -20,5 +20,6 @@ public class ChestsClientModule extends ChestsModule {
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityMetalChest.class, renderer);
         MinecraftForgeClient.registerItemRenderer(Item.getItemFromBlock(chest), renderer);
         MinecraftForge.EVENT_BUS.register(new GuiWideChest.Opener());
+        MinecraftForge.EVENT_BUS.register(new ChestTooltip());
     }
 }

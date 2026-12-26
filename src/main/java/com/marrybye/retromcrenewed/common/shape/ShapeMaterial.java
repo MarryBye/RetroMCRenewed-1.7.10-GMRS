@@ -8,6 +8,8 @@ import java.util.Set;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.BlockCubes;
+
 /** A stone or wood that shapes are made of: a full block of the game, or such a block with a pattern. */
 public final class ShapeMaterial {
 
@@ -116,11 +118,12 @@ public final class ShapeMaterial {
     }
 
     public Block.SoundType getSound() {
-        return this.block.stepSound;
+        return BlockCubes.getSound(this.block, this.meta);
     }
 
     float getHardness(Shape shape) {
         if (shape.hardness > 0) return shape.hardness;
+        if (this.block instanceof BlockCubes cubes) return cubes.getHardness(this.meta);
         try {
             return this.block.getBlockHardness(null, 0, 0, 0);
         } catch (RuntimeException e) {
@@ -130,7 +133,8 @@ public final class ShapeMaterial {
     }
 
     float getResistance() {
-        return this.block.getExplosionResistance(null);
+        return this.block instanceof BlockCubes cubes ? cubes.getResistance(this.meta)
+            : this.block.getExplosionResistance(null);
     }
 
 }

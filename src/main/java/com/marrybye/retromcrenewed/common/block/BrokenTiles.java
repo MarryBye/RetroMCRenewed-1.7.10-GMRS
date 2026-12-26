@@ -12,7 +12,7 @@ import net.minecraft.world.World;
  */
 public final class BrokenTiles {
 
-    private static final int REMEMBERED = 8;
+    private static final int REMEMBERED = 64;
     private static final Deque<TileEntity> TILES = new ArrayDeque<>();
 
     private BrokenTiles() {}

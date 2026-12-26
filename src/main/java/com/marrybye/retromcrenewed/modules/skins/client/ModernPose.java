@@ -56,6 +56,16 @@ public final class ModernPose {
         model.bipedLeftLeg.rotateAngleZ = 0.0F;
     }
 
+    /**
+     * A mount gives its rider its own angle, which can be a whole turn away from the last one. The cape of the game
+     * would
+     * spin around once in every tick.
+     */
+    public static void unwindBody(EntityPlayer player) {
+        player.prevRenderYawOffset = player.renderYawOffset
+            - MathHelper.wrapAngleTo180_float(player.renderYawOffset - player.prevRenderYawOffset);
+    }
+
     /** Attaches the cape to the back. The game keeps it upright in the air behind a crouching player. */
     public static void attachCape(ModelBiped model, EntityPlayer player, float partialTicks) {
         ItemStack chest = player.getCurrentArmor(2);

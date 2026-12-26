@@ -30,7 +30,8 @@ public final class OceanWorldGenerator {
             (world, random, chunkX, chunkZ) -> OceanBiomeEvents.replaceVanillaBiomes(world, chunkX, chunkZ));
         WorldFeatures.add(WorldFeatures.Stage.OCEAN, OceanWorldGenerator::generate);
         StructurePlaces.add("monument", WorldGenMonument::isAt);
-        StructurePlaces.add("ocean_ruin", WorldGenOceanRuins::isAt);
+        StructurePlaces.add("ocean_ruin_cold", WorldGenOceanRuins::isColdAt);
+        StructurePlaces.add("ocean_ruin_warm", WorldGenOceanRuins::isWarmAt);
         StructurePlaces.add("shipwreck", WorldGenShipwreck::isAt);
         StructurePlaces.add(
             "buried_treasure",

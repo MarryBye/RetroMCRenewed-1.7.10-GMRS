@@ -36,7 +36,9 @@ public class WorkstationsModule extends Module {
         WorkstationsConfig.FILE.load(event.getModConfigurationDirectory());
         WorkstationsNetwork.register();
         WorkstationBlocks.init();
-        ModGuis.register(WorkstationGuis.GUI_GRINDSTONE, WorkstationGuis.GUI_SMITHING_TABLE, new WorkstationGuis());
+        WorkstationGuis guis = new WorkstationGuis();
+        ModGuis.register(WorkstationGuis.GUI_GRINDSTONE, WorkstationGuis.GUI_SMITHING_TABLE, guis);
+        ModGuis.register(WorkstationGuis.GUI_FLETCHING_TABLE, WorkstationGuis.GUI_ENCHANTING_TABLE, guis);
     }
 
     @Override

@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.accessories;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
@@ -11,6 +12,7 @@ import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -42,6 +44,9 @@ public class AccessoriesModule extends Module {
         HeldSlots.init();
         Baubles.init();
         Arrows.setStore(new Quiver());
+        ItemSpyglass.setWorn(
+            player -> PlayerAccessories.get(player)
+                .isScoping());
         AccessoriesEvents events = new AccessoriesEvents();
         MinecraftForge.EVENT_BUS.register(events);
         FMLCommonHandler.instance()
@@ -67,6 +72,20 @@ public class AccessoriesModule extends Module {
                 Items.arrow));
         GameRegistry
             .addShapedRecipe(new ItemStack(AccessoryItems.bundle), "-", "#", '-', Items.string, '#', Items.leather);
+        GameRegistry.addRecipe(
+            new ShapedOreRecipe(
+                AccessoryItems.satchel,
+                "SLS",
+                "LCL",
+                "LIL",
+                'S',
+                Items.string,
+                'L',
+                Items.leather,
+                'C',
+                Blocks.chest,
+                'I',
+                "ingotIron"));
         GameRegistry.addRecipe(new RecipeDyeBundle());
         RecipeSorter.register(
             "retromcrenewed:dye_bundle",
@@ -83,5 +102,10 @@ public class AccessoriesModule extends Module {
     /** The player with this entity id in the world of this client. */
     public EntityPlayer findPlayer(int id) {
         return null;
+    }
+
+    /** Whether this is the player at this computer. */
+    public boolean isUser(EntityPlayer player) {
+        return false;
     }
 }

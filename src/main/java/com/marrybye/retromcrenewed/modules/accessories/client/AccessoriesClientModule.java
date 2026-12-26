@@ -18,7 +18,8 @@ import com.marrybye.retromcrenewed.modules.accessories.AccessoriesConfig;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoriesModule;
 import com.marrybye.retromcrenewed.modules.accessories.PlayerAccessories;
 import com.marrybye.retromcrenewed.modules.accessories.WornSlot;
-import com.marrybye.retromcrenewed.modules.nature.client.Scope;
+import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
+import com.marrybye.retromcrenewed.modules.accessories.network.UseSpyglass;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
@@ -33,6 +34,8 @@ public class AccessoriesClientModule extends AccessoriesModule {
         "key.retromcrenewed.spyglass",
         Keyboard.KEY_V,
         "key.categories.gameplay");
+
+    private boolean isScoping;
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
@@ -62,9 +65,18 @@ public class AccessoriesClientModule extends AccessoriesModule {
             && SPYGLASS.getIsKeyPressed()
             && PlayerAccessories.get(mc.thePlayer)
                 .get(WornSlot.SPYGLASS) != null;
-        if (isInUse == Scope.isWornInUse) return;
-        Scope.isWornInUse = isInUse;
-        if (mc.thePlayer != null) ItemSpyglass.play(mc.thePlayer, isInUse ? "use" : "stop_using");
+        if (isInUse == this.isScoping) return;
+        this.isScoping = isInUse;
+        if (mc.thePlayer == null) return;
+        PlayerAccessories.get(mc.thePlayer)
+            .setScoping(isInUse);
+        AccessoriesNetwork.INSTANCE.sendToServer(new UseSpyglass(isInUse));
+        ItemSpyglass.play(mc.thePlayer, isInUse ? "use" : "stop_using");
+    }
+
+    @Override
+    public boolean isUser(EntityPlayer player) {
+        return player == Minecraft.getMinecraft().thePlayer;
     }
 
     @Override

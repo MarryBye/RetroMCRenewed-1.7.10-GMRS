@@ -32,7 +32,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `discs` | The music discs after 1.7.10 |
 | `potions` | Glowing, levitation and slow falling, newer potions, lingering potions, tipped and spectral arrows |
 | `armorstand` | The armour stand with arms, poses and items in both hands |
-| `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table and bell |
+| `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table, bell and a fletching table that makes more arrows |
 | `materials` | Copper and netherite with tools, armour and horse armour, nuggets and dyes of modern Minecraft |
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils; happy ghasts that carry four riders |
 | `depths` | Deepslate layer, granite, diorite, andesite and tuff in the ground, large ore veins, blocks of deepslate, tuff and calcite |
@@ -43,19 +43,24 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and bundles, quiver, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
-| `animals` | Rabbits, bees with their nests, hives and honey, camels, mutton, the leashes of 26.4 |
+| `animals` | Rabbits, bees with their nests, hives and honey, camels, armadillos, armor for wolves, saddlebags for horses and camels, mutton, the leashes of 26.4 |
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
 | `chests` | Chests that become larger at the smithing table: copper, gold, iron, diamond and netherite with 36 to 70 slots, twice as many in pairs |
+| `camps` | Abandoned camps in 16 biomes, maps to camps, End cities, bastions, fortresses and other structures |
+| `terrain` | World types "TC Realistic World" with mountain ranges, underground rivers, continents and islands |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `signs` | Signs with text on both sides that can be edited later, with styles, any colour, gradients, dyes, glow and wax; hanging signs of all woods, also of other mods |
 | `spears` | Spears of seven materials: stabs, charges with the speed of the player or the horse, the enchantment Lunge; zombies and piglins with spears |
 | `trims` | Armour trims with the templates of 26.4 and where they are found |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, wandering traders, mansions, outposts, crossbows, totems |
 | `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
+| `trees` | Trunks get thinner with every blow until the whole tree falls over with its leaves; logs that players have placed are safe |
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
+| `cauldron` | Cauldrons with lava, powder snow and potions, filled by rain and snow; tipped arrows from a cauldron |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
+| `inventory` | Moving items by dragging and with the wheel in all screens, as Mouse Tweaks does; the middle button sorts |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
-| `ores` | Ore generation, raw ores, ore blocks that look like the rock around them |
+| `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |
 | `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode with its menu and the view of mobs, and the menu of F3 + F4 |
@@ -63,6 +68,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
 | `menu` | Backgrounds of the main menu from different versions, the screens for worlds, servers, resource packs and options as in 26.4, also for the settings of Angelica, menus without the limit of 30 frames that react at once, a server list that does not wait for dead servers |
 | `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory |
+| `music` | All music of 26.4 with that of 1.7.10: for the menu, the biomes, caves, under water, the Nether and the End |
 
 Everything can be set up in the game under *Mods → RetroMC Renewed → Config*. Every module has a file of its own in
 `config/retromcrenewed/`.

@@ -15,6 +15,7 @@ import net.minecraft.world.storage.MapData;
 
 import com.marrybye.retromcrenewed.common.item.ICartographyMap;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
+import com.marrybye.retromcrenewed.modules.ocean.world.WorldGenBuriedTreasure;
 
 /**
  * Buried treasure explorer map. Uses the vanilla filled-map rendering and network sync, with its own localized name
@@ -26,6 +27,8 @@ public class ItemTreasureMap extends ItemMap implements ICartographyMap {
 
     public static final String TAG_TARGET_X = "TreasureX";
     public static final String TAG_TARGET_Z = "TreasureZ";
+    /** There was no target. */
+    private static final String TAG_EMPTY = "NoTarget";
     private static final String MARKER_KEY = "aqua_treasure";
     /** Map icons.png tile used for the buried treasure target. */
     private static final int MARKER_ICON = 4;
@@ -33,17 +36,75 @@ public class ItemTreasureMap extends ItemMap implements ICartographyMap {
 
     public ItemTreasureMap() {
         setMaxStackSize(1);
-        setTextureName("map_filled");
+        setTextureName("retromcrenewed:buried_treasure_map");
         setUnlocalizedName("retromcrenewed.treasure_map");
         setCreativeTab(CreativeTabs.tabMisc);
     }
 
     @Override
     public void onUpdate(ItemStack stack, World worldIn, Entity entityIn, int slot, boolean held) {
+        if (!worldIn.isRemote && !isDrawn(stack)) this.draw(stack, worldIn, entityIn);
         super.onUpdate(stack, worldIn, entityIn, slot, held);
         if (!worldIn.isRemote) {
             ensureMarker(stack, worldIn);
         }
+    }
+
+    /** Maps out of the creative inventory get their target when a player has them. */
+    protected static boolean isDrawn(ItemStack stack) {
+        return stack.hasTagCompound() && (stack.getTagCompound()
+            .hasKey(TAG_TARGET_X)
+            || stack.getTagCompound()
+                .getBoolean(TAG_EMPTY));
+    }
+
+    /** Looks for the target and draws the map. */
+    protected void draw(ItemStack stack, World world, Entity holder) {
+        int[] target = world.provider.dimensionId != 0 ? null
+            : WorldGenBuriedTreasure
+                .findNearest(world, MathHelper.floor_double(holder.posX), MathHelper.floor_double(holder.posZ));
+        // 26.4 ExplorationMapFunction with zoom 1
+        if (target == null) drawEmpty(stack, world, holder);
+        else draw(stack, world, target[0], target[1], 1);
+    }
+
+    /** Gives a map its own picture of the area around a target. */
+    public static void draw(ItemStack stack, World world, int targetX, int targetZ, int scale) {
+        MapData data = createData(stack, world, targetX, targetZ, scale);
+        stack.getTagCompound()
+            .setInteger(TAG_TARGET_X, targetX);
+        stack.getTagCompound()
+            .setInteger(TAG_TARGET_Z, targetZ);
+        ensureMarker(data, stack);
+    }
+
+    /** There is no target. */
+    protected static void drawEmpty(ItemStack stack, World world, Entity holder) {
+        createData(stack, world, MathHelper.floor_double(holder.posX), MathHelper.floor_double(holder.posZ), 1);
+        stack.getTagCompound()
+            .setBoolean(TAG_EMPTY, true);
+    }
+
+    private static MapData createData(ItemStack stack, World world, int x, int z, int scale) {
+        int id = world.getUniqueDataId("map");
+        String name = "map_" + id;
+        MapData data = new MapData(name);
+        data.scale = (byte) scale;
+        // The map shows the area around the target, not around the player.
+        data.xCenter = mapCenter(x, scale);
+        data.zCenter = mapCenter(z, scale);
+        data.dimension = world.provider.dimensionId;
+        drawBiomePreview(data, world);
+        data.markDirty();
+        world.setItemData(name, data);
+        stack.setItemDamage(id);
+        if (!stack.hasTagCompound()) stack.setTagCompound(new NBTTagCompound());
+        return data;
+    }
+
+    /** Number of the mark in the list of map_icons.png. */
+    protected int getMark(ItemStack stack) {
+        return MARKER_ICON;
     }
 
     /** Centre of the map grid cell that contains the coordinate, as in 26.4 {@code MapItemSavedData.createFresh}. */
@@ -121,6 +182,7 @@ public class ItemTreasureMap extends ItemMap implements ICartographyMap {
 
     @Override
     public Packet func_150911_c(ItemStack stack, World worldIn, EntityPlayer player) {
+        if (!isDrawn(stack)) return null;
         if (!worldIn.isRemote) {
             ensureMarker(stack, worldIn);
         }
@@ -135,14 +197,13 @@ public class ItemTreasureMap extends ItemMap implements ICartographyMap {
     }
 
     public static void ensureMarker(MapData data, ItemStack stack) {
-        if (data == null || stack == null) return;
-        int targetX = data.xCenter;
-        int targetZ = data.zCenter;
+        if (data == null || !(stack.getItem() instanceof ItemTreasureMap item) || !isDrawn(stack)) return;
+        if (stack.getTagCompound()
+            .getBoolean(TAG_EMPTY)) return;
+        byte mark = (byte) item.getMark(stack);
         NBTTagCompound tag = stack.getTagCompound();
-        if (tag != null && tag.hasKey(TAG_TARGET_X) && tag.hasKey(TAG_TARGET_Z)) {
-            targetX = tag.getInteger(TAG_TARGET_X);
-            targetZ = tag.getInteger(TAG_TARGET_Z);
-        }
+        int targetX = tag.getInteger(TAG_TARGET_X);
+        int targetZ = tag.getInteger(TAG_TARGET_Z);
         int blockPerPixel = 1 << data.scale;
         float relX = (float) (targetX - data.xCenter) / (float) blockPerPixel;
         float relZ = (float) (targetZ - data.zCenter) / (float) blockPerPixel;
@@ -155,11 +216,11 @@ public class ItemTreasureMap extends ItemMap implements ICartographyMap {
         byte centerX = (byte) centerXInt;
         byte centerZ = (byte) centerZInt;
         MapData.MapCoord existing = data.playersVisibleOnMap.get(MARKER_KEY);
-        if (existing == null || existing.iconSize != (byte) MARKER_ICON
+        if (existing == null || existing.iconSize != mark
             || existing.centerX != centerX
             || existing.centerZ != centerZ
             || existing.iconRotation != 0) {
-            data.playersVisibleOnMap.put(MARKER_KEY, data.new MapCoord((byte) MARKER_ICON, centerX, centerZ, (byte) 0));
+            data.playersVisibleOnMap.put(MARKER_KEY, data.new MapCoord(mark, centerX, centerZ, (byte) 0));
         }
     }
 }

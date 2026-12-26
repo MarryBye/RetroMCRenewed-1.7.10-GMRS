@@ -13,7 +13,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
-import net.minecraft.world.storage.MapData;
 
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
@@ -209,24 +208,9 @@ public final class OceanLoot {
         int targetChunkZ = target[1] >> 4;
         WorldGenBuriedTreasure.ensureGenerated(world, targetChunkX, targetChunkZ, sourceChunkX, sourceChunkZ);
 
-        int id = world.getUniqueDataId("map");
-        String name = "map_" + id;
-        MapData data = new MapData(name);
-        // 26.4 ExplorationMapFunction with zoom 1: the map shows the area around the treasure, not around the chest.
-        data.scale = 1;
-        data.xCenter = ItemTreasureMap.mapCenter(target[0], data.scale);
-        data.zCenter = ItemTreasureMap.mapCenter(target[1], data.scale);
-        data.dimension = world.provider.dimensionId;
-        ItemTreasureMap.drawBiomePreview(data, world);
-        data.markDirty();
-        world.setItemData(name, data);
-        ItemStack stack = new ItemStack(OceanItems.treasureMap, 1, id);
-        stack.setTagCompound(new net.minecraft.nbt.NBTTagCompound());
-        stack.getTagCompound()
-            .setInteger(ItemTreasureMap.TAG_TARGET_X, target[0]);
-        stack.getTagCompound()
-            .setInteger(ItemTreasureMap.TAG_TARGET_Z, target[1]);
-        ItemTreasureMap.ensureMarker(data, stack);
+        ItemStack stack = new ItemStack(OceanItems.treasureMap);
+        // 26.4 ExplorationMapFunction with zoom 1
+        ItemTreasureMap.draw(stack, world, target[0], target[1], 1);
         return stack;
     }
 

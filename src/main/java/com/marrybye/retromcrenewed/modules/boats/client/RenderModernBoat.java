@@ -8,11 +8,20 @@ import net.minecraft.util.ResourceLocation;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.client.render.LeashRenderer;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
+import com.marrybye.retromcrenewed.modules.boats.entity.EntityChestBoat;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 
 /** AbstractBoatRenderer of 26.4. */
 public class RenderModernBoat extends Render {
+
+    private static final ResourceLocation[] CHESTS = new ResourceLocation[ChestTier.values().length];
+    static {
+        for (ChestTier tier : ChestTier.values()) CHESTS[tier.ordinal()] = new ResourceLocation(
+            "retromcrenewed",
+            "textures/entity/chest_boat/" + tier.getName() + "_chest.png");
+    }
 
     private final boolean chest;
     private final ModelModernBoat boat;
@@ -43,6 +52,12 @@ public class RenderModernBoat extends Render {
         GL11.glRotatef(90, 0, 1, 0);
         this.bindEntityTexture(entity);
         model.render(boat, partialTicks);
+        if (boat instanceof EntityChestBoat chestBoat) {
+            ChestTier tier = chestBoat.getChestTier();
+            if (tier != null) this.bindTexture(CHESTS[tier.ordinal()]);
+            model.renderChest();
+            if (tier != null) this.bindEntityTexture(entity);
+        }
         if (!boat.isUnderWater()) {
             // Only the depth, so that the water behind it is not drawn.
             GL11.glColorMask(false, false, false, false);

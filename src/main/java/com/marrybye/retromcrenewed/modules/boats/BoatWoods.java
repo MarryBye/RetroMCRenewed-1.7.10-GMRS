@@ -3,10 +3,8 @@ package com.marrybye.retromcrenewed.modules.boats;
 import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.block.BlockDispenser;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -19,25 +17,21 @@ public final class BoatWoods {
         public final String name;
         /** A flat one, as of bamboo. */
         public final boolean raft;
-        public final Item boat;
-        public final Item chestBoat;
+        final ItemStack boat;
+        final ItemStack chestBoat;
         private final ItemStack planks;
 
         private Wood(String name, boolean raft, ItemStack planks) {
-            String suffix = raft ? "_raft" : "_boat";
             this.name = name;
             this.raft = raft;
             this.planks = planks;
             // The oak boat is the boat of 1.7.10.
-            this.boat = name.equals("oak") ? Items.boat : register(name + suffix, false);
-            this.chestBoat = register(name + "_chest" + suffix, true);
+            this.boat = name.equals("oak") ? new ItemStack(Items.boat) : BoatsModule.boats.add(this, false);
+            this.chestBoat = BoatsModule.boats.add(this, true);
         }
 
-        private Item register(String item, boolean chest) {
-            ItemModernBoat boat = new ItemModernBoat(item, this, chest);
-            GameRegistry.registerItem(boat, item);
-            BlockDispenser.dispenseBehaviorRegistry.putObject(boat, new DispenseBoat(this, chest));
-            return boat;
+        public ItemStack getItem(boolean chest) {
+            return (chest ? this.chestBoat : this.boat).copy();
         }
     }
 
@@ -71,8 +65,8 @@ public final class BoatWoods {
     /** Planks of other mods still make the oak boat, by the recipe of 1.7.10. */
     static void addRecipes() {
         for (Wood wood : WOODS) {
-            GameRegistry.addRecipe(new ItemStack(wood.boat), "# #", "###", '#', wood.planks);
-            GameRegistry.addShapelessRecipe(new ItemStack(wood.chestBoat), wood.boat, Blocks.chest);
+            GameRegistry.addRecipe(wood.getItem(false), "# #", "###", '#', wood.planks);
+            GameRegistry.addShapelessRecipe(wood.getItem(true), wood.boat, Blocks.chest);
         }
     }
 }

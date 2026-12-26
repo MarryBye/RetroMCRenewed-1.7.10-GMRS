@@ -444,6 +444,8 @@ public class ModernTextures {
             for (String mob : names.group(1)
                 .trim()
                 .split(" ")) {
+                // tools/SpawnEggs.java paints the others.
+                if (modern.getEntry(ROOT + "item/" + mob + "_spawn_egg.png") == null) continue;
                 write(assets, "items/" + mob + "_spawn_egg", read("item/" + mob + "_spawn_egg"));
             }
         }
@@ -1004,20 +1006,32 @@ public class ModernTextures {
             + "bamboo_fence bamboo_fence_particle bamboo_fence_gate bamboo_fence_gate_particle bamboo_stage0 "
             + "bamboo_stalk bamboo_small_leaves bamboo_large_leaves mangrove_sign wither_rose cornflower "
             + "lily_of_the_valley bush firefly_bush firefly_bush_emissive short_dry_grass tall_dry_grass "
-            + "cactus_flower pink_petals pink_petals_stem wildflowers wildflowers_stem leaf_litter").split(" ")) {
+            + "cactus_flower pink_petals pink_petals_stem wildflowers wildflowers_stem leaf_litter "
+            + "poplar_planks poplar_log poplar_log_top stripped_poplar_log stripped_poplar_log_top poplar_sapling "
+            + "poplar_trapdoor poplar_sign poplar_hanging_sign poplar_shelf red_shrub shelf_mushroom_particle "
+            + "shelf_mushroom_stage0 shelf_mushroom_stage1 red_poplar_leaves orange_poplar_leaves "
+            + "yellow_poplar_leaves").split(" ")) {
             copyOwn(assets, "blocks/" + block, "block/" + block);
         }
         write(assets, "blocks/cherry_leaves_opaque", opaqueLeaves("cherry"));
-        for (String wood : new String[] { "cherry", "bamboo" }) {
+        for (String color : new String[] { "red", "orange", "yellow" }) {
+            write(assets, "blocks/" + color + "_poplar_leaves_opaque", opaqueLeaves(color + "_poplar"));
+            for (int i = 1; i <= 4; i++) {
+                write(assets, "blocks/particle/" + color + "_poplar_" + i, read("particle/" + color + "_poplar_" + i));
+            }
+        }
+        write(assets, "gui/hanging_signs/poplar", read("gui/hanging_signs/poplar"));
+        for (String wood : new String[] { "cherry", "bamboo", "poplar" }) {
             write(assets, "blocks/" + wood + "_door_upper", read("block/" + wood + "_door_top"));
             write(assets, "blocks/" + wood + "_door_lower", read("block/" + wood + "_door_bottom"));
         }
         for (String plant : ("cherry_sapling wither_rose cornflower lily_of_the_valley bush firefly_bush "
-            + "short_dry_grass tall_dry_grass cactus_flower").split(" ")) {
+            + "short_dry_grass tall_dry_grass cactus_flower poplar_sapling red_shrub").split(" ")) {
             write(assets, "items/" + plant, read("block/" + plant));
         }
         for (String item : ("bamboo pink_petals wildflowers leaf_litter barrier cherry_door cherry_sign cherry_boat "
-            + "cherry_chest_boat bamboo_door bamboo_sign bamboo_raft bamboo_chest_raft mangrove_sign").split(" ")) {
+            + "cherry_chest_boat bamboo_door bamboo_sign bamboo_raft bamboo_chest_raft mangrove_sign "
+            + "poplar_door poplar_sign poplar_hanging_sign poplar_boat poplar_chest_boat").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }
         // As items and as the particles that show the blocks.
@@ -1027,10 +1041,10 @@ public class ModernTextures {
             write(assets, "items/" + light, read("item/" + light));
             write(assets, "blocks/" + light, read("item/" + light));
         }
-        for (String wood : new String[] { "cherry", "bamboo", "mangrove" }) {
+        for (String wood : new String[] { "cherry", "bamboo", "mangrove", "poplar" }) {
             write(assets, "gui/signs/" + wood, read("gui/signs/" + wood));
         }
-        for (String wood : new String[] { "cherry", "bamboo" }) {
+        for (String wood : new String[] { "cherry", "bamboo", "poplar" }) {
             write(assets, "entity/boat/" + wood, read("entity/boat/" + wood));
             write(assets, "entity/chest_boat/" + wood, read("entity/chest_boat/" + wood));
         }

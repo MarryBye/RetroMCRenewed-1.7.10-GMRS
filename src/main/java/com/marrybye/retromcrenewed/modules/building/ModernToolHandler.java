@@ -130,7 +130,8 @@ public class ModernToolHandler {
         world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, sound, 1, 1);
     }
 
-    private static ModernBlocks.Variant getStripped(Block block, int meta) {
+    /** The block without its bark, or null for one that has none. */
+    public static ModernBlocks.Variant getStripped(Block block, int meta) {
         if (STRIPPED.containsKey(block)) return new ModernBlocks.Variant(STRIPPED.get(block), meta);
         if (block instanceof BlockPillar pillar) {
             int stripped = pillar.getStripped(meta);

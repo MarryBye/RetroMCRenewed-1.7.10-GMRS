@@ -54,6 +54,8 @@ public class ItemArmorStand extends ItemSimple {
     static void place(World world, int x, int y, int z, float yaw, ItemStack stack) {
         EntityArmorStand stand = new EntityArmorStand(world);
         stand.setLocationAndAngles(x + 0.5D, y, z + 0.5D, yaw, 0);
+        // As in Bedrock Edition, so that it can hold weapons; in 26.4 only commands give it arms.
+        stand.setArms(true);
         // Like spawn eggs: the item can carry the data of the entity.
         if (stack.hasTagCompound() && stack.getTagCompound()
             .hasKey("EntityTag", 10)) {

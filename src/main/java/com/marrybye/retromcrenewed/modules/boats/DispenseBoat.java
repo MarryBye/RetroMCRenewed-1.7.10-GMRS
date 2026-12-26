@@ -8,20 +8,13 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 
 /** BoatDispenseItemBehavior of 26.4. */
 final class DispenseBoat extends BehaviorDefaultDispenseItem {
 
     private static final double DISTANCE = 0.5625D + EntityModernBoat.WIDTH / 2;
-
-    private final BoatWoods.Wood wood;
-    private final boolean chest;
-
-    DispenseBoat(BoatWoods.Wood wood, boolean chest) {
-        this.wood = wood;
-        this.chest = chest;
-    }
 
     @Override
     public ItemStack dispenseStack(IBlockSource source, ItemStack stack) {
@@ -36,7 +29,10 @@ final class DispenseBoat extends BehaviorDefaultDispenseItem {
         else if (world.isAirBlock(x, y, z) && world.getBlock(x, y - 1, z)
             .getMaterial() == Material.water) height = 0;
         else return super.dispenseStack(source, stack);
-        EntityModernBoat boat = EntityModernBoat.create(world, this.wood, this.chest);
+        EntityModernBoat boat = stack.getItem() instanceof ItemModernBoat item
+            ? EntityModernBoat.create(world, item.getWood(stack), item.hasChest(stack))
+            : EntityModernBoat.create(world, BoatWoods.oak(), false);
+        ChestTier.place(stack, boat);
         float yaw = (float) Math.toDegrees(Math.atan2(-facing.getFrontOffsetX(), facing.getFrontOffsetZ()));
         boat.setLocationAndAngles(
             source.getX() + facing.getFrontOffsetX() * DISTANCE,

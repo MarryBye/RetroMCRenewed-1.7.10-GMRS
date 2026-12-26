@@ -94,6 +94,7 @@ public abstract class MixinRenderPlayer {
             value = "INVOKE",
             target = "Lnet/minecraft/client/entity/AbstractClientPlayer;getLocationCape()Lnet/minecraft/util/ResourceLocation;"))
     private void skins$attachCape(AbstractClientPlayer player, float partialTicks, CallbackInfo ci) {
+        ModernPose.unwindBody(player);
         GL11.glPushMatrix();
         if (ModernPose.isActive()) {
             ModernPose.attachCape(this.modelBipedMain, player, partialTicks);

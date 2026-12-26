@@ -9,6 +9,8 @@ import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityBarrel;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerBarrel;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerCartographyTable;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerEnchantingTable;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerFletchingTable;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerLoom;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerMachineFurnace;
@@ -27,6 +29,9 @@ public class WorkstationGuis implements IGuiHandler {
     public static final int GUI_CARTOGRAPHY_TABLE = 6;
     public static final int GUI_LOOM = 7;
     public static final int GUI_SMITHING_TABLE = 8;
+    /** The numbers between belong to other modules, see {@code ModGuis}. */
+    public static final int GUI_FLETCHING_TABLE = 12;
+    public static final int GUI_ENCHANTING_TABLE = 13;
 
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
@@ -78,6 +83,12 @@ public class WorkstationGuis implements IGuiHandler {
                 return null;
             }
             return new ContainerSmithingTable(player.inventory, world, x, y, z);
+        }
+        if (id == GUI_ENCHANTING_TABLE) return new ContainerEnchantingTable(player.inventory, world, x, y, z);
+        if (id == GUI_FLETCHING_TABLE) {
+            return world.getBlock(x, y, z) == WorkstationBlocks.fletchingTable
+                ? new ContainerFletchingTable(player.inventory, world, x, y, z)
+                : null;
         }
         return null;
     }

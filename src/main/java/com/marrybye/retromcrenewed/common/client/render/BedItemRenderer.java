@@ -18,6 +18,11 @@ public abstract class BedItemRenderer implements IItemRenderer {
 
     protected abstract String getModel(ItemStack item, boolean head);
 
+    /** In quarter turns, for models that do not lie to the north. */
+    protected int getRotation() {
+        return 0;
+    }
+
     @Override
     public boolean handleRenderType(ItemStack item, ItemRenderType type) {
         return type != ItemRenderType.FIRST_PERSON_MAP;
@@ -43,10 +48,10 @@ public abstract class BedItemRenderer implements IItemRenderer {
         // The bed lies along the z axis, with the foot at the front.
         GL11.glTranslatef(-0.5F, -0.3F, 0.0F);
         BlockModels.get(getModel(item, false))
-            .render(0);
+            .render(this.getRotation());
         GL11.glTranslatef(0.0F, 0.0F, -1.0F);
         BlockModels.get(getModel(item, true))
-            .render(0);
+            .render(this.getRotation());
         GL11.glPopMatrix();
     }
 }

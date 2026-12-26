@@ -20,6 +20,11 @@ public interface IItemWithSlots {
     /** How many more of these the slot can take, which is empty or has the same. */
     int getRoom(ItemStack holder, int slot, ItemStack stack);
 
+    /** How many slots are beside each other. */
+    default int getColumns() {
+        return 4;
+    }
+
     /** What an empty slot shows, or null. */
     ItemStack getExample();
 }

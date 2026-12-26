@@ -27,6 +27,7 @@ import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
 import com.marrybye.retromcrenewed.modules.nature.NatureItems;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockCandle;
+import com.marrybye.retromcrenewed.modules.nature.block.BlockPoplarLeaves;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -63,6 +64,10 @@ public class NatureClientModule extends NatureModule {
             "bamboo_fence_gate_wall",
             "bamboo_fence_gate_wall_open",
             "cherry_sapling",
+            "poplar_sapling",
+            "red_shrub",
+            "shelf_mushroom_stage0",
+            "shelf_mushroom_stage1",
             "wither_rose",
             "cornflower",
             "lily_of_the_valley",
@@ -166,6 +171,9 @@ public class NatureClientModule extends NatureModule {
         double leafZ = z + world.rand.nextDouble();
         int color = leaves.colorMultiplier(world, x, y, z);
         if (cherry) show(NatureParticles.Leaf.cherry(world, leafX, y - 0.05D, leafZ));
+        else if (leaves == NatureBlocks.poplarLeaves) show(
+            NatureParticles.Leaf
+                .poplar(world, leafX, y - 0.05D, leafZ, BlockPoplarLeaves.getColor(world.getBlockMetadata(x, y, z))));
         else if (color != NO_TINT) show(NatureParticles.Leaf.tinted(world, leafX, y - 0.05D, leafZ, color));
     }
 }

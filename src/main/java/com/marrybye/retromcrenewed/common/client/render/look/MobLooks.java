@@ -10,6 +10,7 @@ import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.ModelBase;
 import net.minecraft.client.renderer.entity.Render;
 import net.minecraft.client.renderer.entity.RendererLivingEntity;
 import net.minecraft.client.resources.IReloadableResourceManager;
@@ -18,6 +19,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.util.ResourceLocation;
 
 import org.apache.commons.io.IOUtils;
+
+import com.marrybye.retromcrenewed.common.client.render.layer.TextureLayers;
 
 /**
  * Finds the {@link MobLook} of a mob. Only the renderers of the game itself are listed, by their exact classes, so
@@ -35,6 +38,7 @@ public final class MobLooks {
 
     private static final Map<Class<?>, Function<EntityLivingBase, MobLook<?>>> BY_RENDERER = new HashMap<>();
     private static final Map<ResourceLocation, Boolean> ORIGINAL = new HashMap<>();
+    private static final Map<Class<?>, TextureLayers<?>> LAYERS = new HashMap<>();
     private static BooleanSupplier enabled = () -> true;
 
     private MobLooks() {}
@@ -48,6 +52,18 @@ public final class MobLooks {
     /** @param look gives null for a mob that is drawn as before */
     public static void add(Class<? extends Render> renderer, Function<EntityLivingBase, MobLook<?>> look) {
         BY_RENDERER.put(renderer, look);
+    }
+
+    /** Something over the mobs of a renderer, whatever model they have. */
+    public static void addLayers(Class<? extends Render> renderer, TextureLayers<?> layers) {
+        LAYERS.put(renderer, layers);
+    }
+
+    @SuppressWarnings("unchecked")
+    public static void renderLayers(RendererLivingEntity renderer, ModelBase model, EntityLivingBase entity,
+        float swing, float amount, float age, float yaw, float pitch, float scale) {
+        TextureLayers<EntityLivingBase> layers = (TextureLayers<EntityLivingBase>) LAYERS.get(renderer.getClass());
+        if (layers != null) layers.render(model, entity, swing, amount, age, yaw, pitch, scale);
     }
 
     public static MobLook<?> find(RendererLivingEntity renderer, EntityLivingBase entity) {

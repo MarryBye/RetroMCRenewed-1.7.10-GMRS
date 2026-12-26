@@ -13,6 +13,9 @@ public final class AnimalsConfig {
     @Option(comment = "Camels appear in deserts.")
     public static boolean spawnCamels = true;
 
+    @Option(comment = "Armadillos appear in savannas and badlands.")
+    public static boolean spawnArmadillos = true;
+
     @Option(comment = "Bee nests on the trees of new chunks, and on trees that grow near flowers.")
     public static boolean generateBeeNests = true;
 

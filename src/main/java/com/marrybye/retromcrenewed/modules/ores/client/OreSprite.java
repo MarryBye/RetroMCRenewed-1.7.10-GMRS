@@ -30,11 +30,15 @@ import cpw.mods.fml.relauncher.SideOnly;
 @SideOnly(Side.CLIENT)
 public class OreSprite extends TextureAtlasSprite {
 
+    private static final int FIRST_CRYSTAL = 9;
+    private static final int LAST_CRYSTAL = 22;
     private static final int TICKS_PER_FRAME = 3;
     private static final ResourceLocation STONE = new ResourceLocation("textures/blocks/stone.png");
 
-    /** Null for the raw ore item. */
+    /** Null for raw ore. */
     private final ResourceLocation rock;
+    private final String pattern;
+    private final boolean isBlock;
     private final Ore ore;
 
     /** Sprite of an ore block; {@code rockIcon} is the icon name of the rock behind the pattern. */
@@ -43,16 +47,27 @@ public class OreSprite extends TextureAtlasSprite {
         return new OreSprite(
             name,
             new ResourceLocation(icon.getResourceDomain(), "textures/blocks/" + icon.getResourcePath() + ".png"),
+            "textures/blocks/pattern_" + ore.texturePattern,
+            true,
             ore);
     }
 
     /** Sprite of a raw ore item. */
     static OreSprite raw(String name, Ore ore) {
-        return new OreSprite(name, null, ore);
+        return new OreSprite(name, null, "textures/items/raw_" + ore.rawTexturePattern, false, ore);
     }
 
-    private OreSprite(String name, ResourceLocation rock, Ore ore) {
+    /** Sprite of a block of raw ore: one pattern for crystals, three for everything else. */
+    static OreSprite rawBlock(String name, Ore ore) {
+        boolean isCrystal = ore.rawTexturePattern >= FIRST_CRYSTAL && ore.rawTexturePattern <= LAST_CRYSTAL;
+        int pattern = isCrystal ? 4 : 1 + ore.rawTexturePattern % 3;
+        return new OreSprite(name, null, "textures/blocks/raw_block_" + pattern, true, ore);
+    }
+
+    private OreSprite(String name, ResourceLocation rock, String pattern, boolean isBlock, Ore ore) {
         super(name);
+        this.pattern = pattern;
+        this.isBlock = isBlock;
         this.rock = rock;
         this.ore = ore;
     }
@@ -67,9 +82,7 @@ public class OreSprite extends TextureAtlasSprite {
     public boolean load(IResourceManager manager, ResourceLocation location) {
         BufferedImage image;
         try {
-            String file = rock == null ? "textures/items/raw_" + ore.rawTexturePattern
-                : "textures/blocks/pattern_" + ore.texturePattern;
-            BufferedImage pattern = read(manager, new ResourceLocation(RetroMCRenewed.MODID, file + ".png"));
+            BufferedImage pattern = read(manager, new ResourceLocation(RetroMCRenewed.MODID, this.pattern + ".png"));
             image = OreTextureComposer
                 .compose(rock == null ? null : readRock(manager), pattern, ore.textureColor, ore.textureAnimation);
         } catch (IOException e) {
@@ -81,9 +94,9 @@ public class OreSprite extends TextureAtlasSprite {
             : new AnimationMetadataSection(new ArrayList<AnimationFrame>(), 0, 0, TICKS_PER_FRAME);
         // Only the block atlas has mipmaps and anisotropic filtering.
         GameSettings settings = Minecraft.getMinecraft().gameSettings;
-        BufferedImage[] levels = new BufferedImage[rock == null ? 1 : 1 + settings.mipmapLevels];
+        BufferedImage[] levels = new BufferedImage[!isBlock ? 1 : 1 + settings.mipmapLevels];
         levels[0] = image;
-        loadSprite(levels, animation, rock != null && settings.anisotropicFiltering > 1);
+        loadSprite(levels, animation, isBlock && settings.anisotropicFiltering > 1);
         return false;
     }
 

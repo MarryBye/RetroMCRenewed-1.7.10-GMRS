@@ -23,6 +23,7 @@ import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
+import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
@@ -43,12 +44,16 @@ import com.marrybye.retromcrenewed.modules.building.block.BlockModernStone;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernWall;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.building.block.BlockRedSandstone;
+import com.marrybye.retromcrenewed.modules.building.block.BlockStrawBed;
 import com.marrybye.retromcrenewed.modules.building.block.BlockSweetBerryBush;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
 import com.marrybye.retromcrenewed.modules.building.block.TileEntityBed;
 import com.marrybye.retromcrenewed.modules.building.block.TileEntityCampfire;
+import com.marrybye.retromcrenewed.modules.building.entity.EntityCushion;
+import com.marrybye.retromcrenewed.modules.building.item.ItemCushion;
 import com.marrybye.retromcrenewed.modules.building.item.ItemModernBed;
 import com.marrybye.retromcrenewed.modules.building.item.ItemModernSlab;
+import com.marrybye.retromcrenewed.modules.building.item.ItemStrawBed;
 import com.marrybye.retromcrenewed.modules.building.item.ItemSweetBerries;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
@@ -175,6 +180,7 @@ public final class ModernBlocks {
         registerWoods();
         registerStones();
         registerBeds();
+        registerCampingGear();
         for (int first = 0; first < COLORS.length; first += GLAZED_COLORS) {
             BlockGlazedTerracotta block = new BlockGlazedTerracotta(first);
             GameRegistry.registerBlock(block, ItemBlockVariants.class, block.getVariantName(0));
@@ -230,6 +236,27 @@ public final class ModernBlocks {
             ITEMS.put(name, new ItemStack(item, 1, color));
             MergedBlocks.addColored(name, "item_" + name, block, item, tile, color);
         }
+    }
+
+    /** Stairs and slabs of wool, cushions and beds of straw. */
+    private static void registerCampingGear() {
+        ItemCushion cushion = new ItemCushion();
+        GameRegistry.registerItem(cushion, "cushion");
+        for (int color = 0; color < COLORS.length; color++) {
+            String wool = COLORS[color] + "_wool";
+            BuildingParts.addStairs(wool, new Variant(Blocks.wool, color));
+            BuildingParts.addSlab(wool, new Variant(Blocks.wool, color));
+            ITEMS.put(COLORS[color] + "_cushion", new ItemStack(cushion, 1, color));
+        }
+        ModEntityRegistry.register(EntityCushion.class, "cushion", 160, Integer.MAX_VALUE, false);
+        BlockStrawBed bed = new BlockStrawBed();
+        GameRegistry.registerBlock(bed, null, "straw_bed");
+        OWN.put("straw_bed", new Variant(bed, 0));
+        Item bedItem = new ItemStrawBed(bed);
+        GameRegistry.registerItem(bedItem, "item_straw_bed");
+        ITEMS.put("straw_bed", new ItemStack(bedItem));
+        Blocks.fire.setFireInfo(bed, 30, 60);
+        BlockComposter.addCompost(bedItem, 0.85F);
     }
 
     private static void setFireInfo() {
@@ -389,11 +416,10 @@ public final class ModernBlocks {
     }
 
     /** Registers a block that is placed by a separate item. */
-    public static void registerWithItem(String name, Block block, Item item) {
+    public static void registerWithItem(String name, Block block, ItemStack item) {
         GameRegistry.registerBlock(block, null, name);
         OWN.put(name, new Variant(block, 0));
-        GameRegistry.registerItem(item, "item_" + name);
-        ITEMS.put(name, new ItemStack(item));
+        ITEMS.put(name, item);
     }
 
     private static void registerVariants(String id, Block block, Class<? extends ItemBlock> item, String[] names) {
@@ -410,7 +436,7 @@ public final class ModernBlocks {
         MergedBlocks.add(material, shape);
     }
 
-    static void addVariant(String name, Block block, int meta) {
+    public static void addVariant(String name, Block block, int meta) {
         OWN.put(name, new Variant(block, meta));
     }
 

@@ -16,7 +16,7 @@ import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** The screen of a {@link ContainerWideChest}, put together from parts of the one of 1.7.10. */
-public final class GuiWideChest extends GuiContainer {
+public class GuiWideChest extends GuiContainer {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation("textures/gui/container/generic_54.png");
     private static final int TEXT_COLOR = 4210752;
@@ -36,11 +36,15 @@ public final class GuiWideChest extends GuiContainer {
     private final int rows;
 
     public GuiWideChest(IInventory player, IInventory chest) {
-        super(new ContainerWideChest(player, chest));
+        this(new ContainerWideChest(player, chest), player, chest);
+    }
+
+    protected GuiWideChest(ContainerWideChest container, IInventory player, IInventory chest) {
+        super(container);
         this.player = player;
         this.chest = chest;
-        this.columns = ((ContainerWideChest) this.inventorySlots).columns;
-        this.rows = ((ContainerWideChest) this.inventorySlots).rows;
+        this.columns = container.columns;
+        this.rows = container.rows;
         this.xSize = 2 * BORDER + this.columns * SLOT;
         this.ySize = 114 + this.rows * SLOT;
     }

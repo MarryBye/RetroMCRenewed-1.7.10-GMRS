@@ -1,8 +1,9 @@
 package com.marrybye.retromcrenewed.modules.boats.entity;
 
+import java.util.Arrays;
+
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.IInventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
@@ -10,10 +11,16 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.Constants;
 
-/** AbstractChestBoat of 26.4. */
-public class EntityChestBoat extends EntityModernBoat implements IInventory {
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
+import com.marrybye.retromcrenewed.common.inventory.ITieredChest;
 
-    private ItemStack[] items = new ItemStack[27];
+/** AbstractChestBoat of 26.4. */
+public class EntityChestBoat extends EntityModernBoat implements IInventory, ITieredChest {
+
+    private static final int DATA_TIER = 23;
+
+    private ItemStack[] items = new ItemStack[ChestTier.WOOD_SLOTS];
     private boolean travels;
 
     public EntityChestBoat(World world) {
@@ -21,8 +28,28 @@ public class EntityChestBoat extends EntityModernBoat implements IInventory {
     }
 
     @Override
-    protected Item getItem() {
-        return this.getWood().chestBoat;
+    protected void entityInit() {
+        super.entityInit();
+        this.dataWatcher.addObject(DATA_TIER, (byte) 0);
+    }
+
+    @Override
+    public ChestTier getChestTier() {
+        return ChestTier.fromNumber(this.dataWatcher.getWatchableObjectByte(DATA_TIER));
+    }
+
+    @Override
+    public void setChestTier(ChestTier tier) {
+        this.dataWatcher.updateObject(DATA_TIER, ChestTier.toNumber(tier));
+        this.items = Arrays.copyOf(this.items, tier.slots);
+    }
+
+    @Override
+    protected ItemStack createItem() {
+        return ChestTier.write(
+            this.getWood()
+                .getItem(true),
+            this.getChestTier());
     }
 
     @Override
@@ -38,7 +65,7 @@ public class EntityChestBoat extends EntityModernBoat implements IInventory {
     @Override
     public boolean interactFirst(EntityPlayer player) {
         if (!player.isSneaking() && this.canBoard()) return super.interactFirst(player);
-        if (!this.worldObj.isRemote) player.displayGUIChest(this);
+        if (!this.worldObj.isRemote) ContainerWideChest.open(player, this);
         return true;
     }
 
@@ -73,12 +100,14 @@ public class EntityChestBoat extends EntityModernBoat implements IInventory {
             list.appendTag(item);
         }
         tag.setTag("Items", list);
+        ChestTier.write(tag, this.getChestTier());
     }
 
     @Override
     protected void readEntityFromNBT(NBTTagCompound tag) {
         super.readEntityFromNBT(tag);
-        this.items = new ItemStack[27];
+        this.dataWatcher.updateObject(DATA_TIER, ChestTier.toNumber(ChestTier.read(tag)));
+        this.items = new ItemStack[ChestTier.getSlots(this.getChestTier())];
         NBTTagList list = tag.getTagList("Items", Constants.NBT.TAG_COMPOUND);
         for (int i = 0; i < list.tagCount(); ++i) {
             NBTTagCompound item = list.getCompoundTagAt(i);
@@ -123,7 +152,8 @@ public class EntityChestBoat extends EntityModernBoat implements IInventory {
     /** The key; every player sees it in their own language. */
     @Override
     public String getInventoryName() {
-        return this.getItem()
+        return this.getWood()
+            .getItem(true)
             .getUnlocalizedName() + ".name";
     }
 

@@ -9,11 +9,13 @@ import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.inventory.IFixedOrder;
+
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** CrafterMenu of 26.4. A click on an empty place closes or opens it, on both sides alike. */
-public class ContainerCrafter extends Container {
+public class ContainerCrafter extends Container implements IFixedOrder {
 
     private static final int SIZE = TileEntityCrafter.SIZE;
     private static final int INVENTORY_END = SIZE + 36;

@@ -36,6 +36,9 @@ public class Ore {
     public boolean enableRawOre = false;
     /** Without raw ore, drop the gem, crystal or dust inside instead of the ore block (diamond, coal, amber, ...). */
     public boolean dropFinishedItem = false;
+    /** Whether nine of it are a block, which is also found in veins. */
+    public boolean enableRawBlock = true;
+    private ItemStack rawBlock;
     /**
      * The item {@link #dropFinishedItem} stands for in this pack, or {@code null} when the switch is off or the pack
      * has none; refreshed by {@code OresModule#resolveFinishedDrops}.
@@ -151,6 +154,15 @@ public class Ore {
     /** Hands over the blocks registered for this ore; called once per CUSTOM ore in pre-init. */
     public void setBlocks(Block[] blocks) {
         this.blocks = blocks;
+    }
+
+    public void setRawBlock(ItemStack rawBlock) {
+        this.rawBlock = rawBlock;
+    }
+
+    /** A copy of the block of raw ore, or null without one. */
+    public ItemStack rawBlock() {
+        return rawBlock == null ? null : rawBlock.copy();
     }
 
     /** The registered blocks, empty when the ore has none. */

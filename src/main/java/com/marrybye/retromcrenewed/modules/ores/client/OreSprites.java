@@ -77,6 +77,14 @@ public class OreSprites {
         return map.getTextureExtry(name);
     }
 
+    /** Adds the sprite of the block of this raw ore to the block atlas. */
+    public static IIcon registerRawBlock(IIconRegister register, Ore ore) {
+        TextureMap map = (TextureMap) register;
+        String name = RetroMCRenewed.MODID + ":raw_block/" + ore.name.toLowerCase(Locale.ROOT);
+        map.setTextureEntry(name, OreSprite.rawBlock(name, ore));
+        return map.getTextureExtry(name);
+    }
+
     /** Rebuilds the atlases if the config screen changed anything the finished textures depend on. */
     static void reloadIfChanged() {
         if (lookHash() != stitchedLook) Minecraft.getMinecraft()

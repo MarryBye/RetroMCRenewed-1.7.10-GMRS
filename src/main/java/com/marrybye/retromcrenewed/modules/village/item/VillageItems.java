@@ -1,8 +1,5 @@
 package com.marrybye.retromcrenewed.modules.village.item;
 
-import java.util.EnumMap;
-import java.util.Map;
-
 import net.minecraft.block.BlockDispenser;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -11,6 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.banners.BannerPattern;
 import com.marrybye.retromcrenewed.modules.banners.ItemLoomPattern;
 
@@ -22,8 +20,6 @@ public final class VillageItems {
     private static Item crossbow;
     private static Item totem;
     public static ItemIllagerEgg spawnEgg;
-    private static final Map<BannerPattern, ItemLoomPattern> LOOM_PATTERNS = new EnumMap<BannerPattern, ItemLoomPattern>(
-        BannerPattern.class);
 
     private VillageItems() {}
 
@@ -50,16 +46,12 @@ public final class VillageItems {
         GameRegistry.registerItem(spawnEgg, "illager_spawn_egg");
         BlockDispenser.dispenseBehaviorRegistry.putObject(spawnEgg, new ItemIllagerEgg.DispenserBehavior());
 
+        new ItemLoomPattern();
         for (BannerPattern pattern : BannerPattern.values()) {
-            if (!pattern.needsItem()) {
-                continue;
-            }
-            ItemLoomPattern item = new ItemLoomPattern(pattern);
-            GameRegistry.registerItem(item, pattern.getItemName());
-            LOOM_PATTERNS.put(pattern, item);
+            if (!pattern.needsItem()) continue;
             ItemStack ingredient = pattern.getIngredient();
             if (ingredient != null) {
-                GameRegistry.addRecipe(new ShapelessOreRecipe(new ItemStack(item), Items.paper, ingredient));
+                GameRegistry.addRecipe(new ShapelessOreRecipe(createLoomPattern(pattern), Items.paper, ingredient));
             }
         }
     }
@@ -85,6 +77,6 @@ public final class VillageItems {
     }
 
     public static ItemStack createLoomPattern(BannerPattern pattern) {
-        return new ItemStack(LOOM_PATTERNS.get(pattern));
+        return ModernItems.find(pattern.getItemName(), 1);
     }
 }

@@ -318,6 +318,19 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 9
+        },
+        {
+          "type": "minecraft:item",
+          "name": "retromcrenewed:end_city_map"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "minecraft:chests/end_city_treasure"

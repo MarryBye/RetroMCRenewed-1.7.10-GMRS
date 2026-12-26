@@ -12,6 +12,10 @@ RetroMC Renewed is under the [MIT licence](LICENSE). It contains code of these p
   package `common.brigadier` and slightly changed. The `commands` module parses with it. Copyright (c) Microsoft
   Corporation. The conditions and the disclaimer in [LICENSE](LICENSE) are those of its licence as well.
 
+- **[Tectonic](https://github.com/Apollounknowndev/tectonic)** by Apollo, under the MIT licence. The `terrain` module, the former
+  mod Tectonic Continents, uses its data unchanged; the licence is in
+  `assets/retromcrenewed/worldgen/terrain/LICENSE-Tectonic.txt`.
+
 It contains **GNU Unifont** in the version that comes with Minecraft 26.4
 (`assets/retromcrenewed/font/unifont.zip`). Its licence is in the archive.
 

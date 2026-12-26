@@ -56,6 +56,7 @@ public final class NaturePlants {
         NaturePlants plants = new NaturePlants(world, random, chunkX, chunkZ);
         BiomeGenBase biome = world.getBiomeGenForCoords(plants.fromX + 8, plants.fromZ + 8);
         if (biome == NatureBiomes.cherryGrove) plants.growPetals();
+        if (biome == NatureBiomes.dappledForest) plants.growShrubs();
         if (NatureConfig.generatePlants) plants.growPlants(biome);
     }
 
@@ -121,6 +122,12 @@ public final class NaturePlants {
             .set(block, BlockSegments.getMeta(this.random.nextInt(4), 1 + this.random.nextInt(maxAmount)), x, y, z);
     }
 
+    private static void placeLitter(World world, Random random, int x, int y, int z, int maxAmount) {
+        int meta = BlockSegments.getMeta(random.nextInt(4), 1 + random.nextInt(maxAmount));
+        if (NatureBlocks.leafLitter.canBlockStay(world, x, y, z))
+            world.setBlock(x, y, z, NatureBlocks.leafLitter, meta, 2);
+    }
+
     private void set(Block block, int meta, int x, int y, int z) {
         if (block.canBlockStay(this.world, x, y, z)) this.world.setBlock(x, y, z, block, meta, 2);
     }
@@ -139,19 +146,28 @@ public final class NaturePlants {
         int x = this.nextX();
         int z = this.nextZ();
         int y = this.world.getHeightValue(x, z);
-        if (!this.world.isAirBlock(x, y, z) || !NatureBlocks.bamboo.canBlockStay(this.world, x, y, z)) return;
-        int height = 5 + this.random.nextInt(12);
+        if (!canGrowBamboo(this.world, x, y, z)) return;
         if (this.random.nextFloat() < podzolChance) this.spreadPodzol(x, z, 1 + this.random.nextInt(4));
-        int top = y;
-        while (top < y + height && this.world.isAirBlock(x, top, z)) this.setBamboo(x, top++, z, 0);
-        if (top - y < 3) return;
-        if (this.world.isAirBlock(x, top, z)) this.setBamboo(x, top, z, BlockBamboo.LARGE_LEAVES | BlockBamboo.GROWN);
-        this.setBamboo(x, top - 1, z, BlockBamboo.LARGE_LEAVES);
-        this.setBamboo(x, top - 2, z, BlockBamboo.SMALL_LEAVES);
+        growBamboo(this.world, this.random, x, y, z);
     }
 
-    private void setBamboo(int x, int y, int z, int meta) {
-        this.world.setBlock(x, y, z, NatureBlocks.bamboo, meta | BlockBamboo.THICK, 2);
+    private static boolean canGrowBamboo(World world, int x, int y, int z) {
+        return world.isAirBlock(x, y, z) && NatureBlocks.bamboo.canBlockStay(world, x, y, z);
+    }
+
+    public static void growBamboo(World world, Random random, int x, int y, int z) {
+        if (!canGrowBamboo(world, x, y, z)) return;
+        int height = 5 + random.nextInt(12);
+        int top = y;
+        while (top < y + height && world.isAirBlock(x, top, z)) setBamboo(world, x, top++, z, 0);
+        if (top - y < 3) return;
+        if (world.isAirBlock(x, top, z)) setBamboo(world, x, top, z, BlockBamboo.LARGE_LEAVES | BlockBamboo.GROWN);
+        setBamboo(world, x, top - 1, z, BlockBamboo.LARGE_LEAVES);
+        setBamboo(world, x, top - 2, z, BlockBamboo.SMALL_LEAVES);
+    }
+
+    private static void setBamboo(World world, int x, int y, int z, int meta) {
+        world.setBlock(x, y, z, NatureBlocks.bamboo, meta | BlockBamboo.THICK, 2);
     }
 
     private void spreadPodzol(int x, int z, int radius) {
@@ -162,6 +178,12 @@ public final class NaturePlants {
             if (ground == Blocks.grass || ground == Blocks.dirt)
                 this.world.setBlock(x + dx, y, z + dz, Blocks.dirt, PODZOL, 2);
         }
+    }
+
+    /** brown_mushroom_dappled_forest and patch_red_shrub. */
+    private void growShrubs() {
+        if (this.random.nextInt(2) == 0) this.patch(96, 7, 3, this.plant(Blocks.brown_mushroom));
+        this.patchGround(8, 7, 3, this.plant(NatureBlocks.redShrub));
     }
 
     private void growPetals() {
@@ -227,28 +249,27 @@ public final class NaturePlants {
         for (int x = this.fromX; x < this.fromX + 16; x++) for (int z = this.fromZ; z < this.fromZ + 16; z++) {
             int y = BeeNests.findTrunk(this.world, x, z);
             if (y < 0) continue;
-            this.coverGround(x, y, z, 96, 4, 3);
-            this.coverGround(x, y, z, 150, 2, 4);
+            coverGround(this.world, this.random, x, y, z, 96, 4, 3);
+            coverGround(this.world, this.random, x, y, z, 150, 2, 4);
         }
     }
 
-    private void coverGround(int x, int y, int z, int tries, int radius, int maxAmount) {
+    static void coverGround(World world, Random random, int x, int y, int z, int tries, int radius, int maxAmount) {
         for (int i = 0; i < tries; i++) {
-            int groundX = x - radius + this.random.nextInt(2 * radius + 1);
-            int groundY = y - 2 + this.random.nextInt(5);
-            int groundZ = z - radius + this.random.nextInt(2 * radius + 1);
-            if (this.world.isAirBlock(groundX, groundY + 1, groundZ) && this.world.getBlock(groundX, groundY, groundZ)
-                .isOpaqueCube() && this.isBelowLeavesOnly(groundX, groundY + 1, groundZ))
-                this.segments(NatureBlocks.leafLitter, maxAmount)
-                    .place(groundX, groundY + 1, groundZ);
+            int groundX = x - radius + random.nextInt(2 * radius + 1);
+            int groundY = y - 2 + random.nextInt(5);
+            int groundZ = z - radius + random.nextInt(2 * radius + 1);
+            if (world.isAirBlock(groundX, groundY + 1, groundZ) && world.getBlock(groundX, groundY, groundZ)
+                .isOpaqueCube() && isBelowLeavesOnly(world, groundX, groundY + 1, groundZ))
+                placeLitter(world, random, groundX, groundY + 1, groundZ, maxAmount);
         }
     }
 
-    private boolean isBelowLeavesOnly(int x, int y, int z) {
-        for (int top = this.world.getHeightValue(x, z); y < top; y++) {
-            Block block = this.world.getBlock(x, y, z);
+    private static boolean isBelowLeavesOnly(World world, int x, int y, int z) {
+        for (int top = world.getHeightValue(x, z); y < top; y++) {
+            Block block = world.getBlock(x, y, z);
             if (block.getMaterial()
-                .blocksMovement() && !block.isLeaves(this.world, x, y, z)) return false;
+                .blocksMovement() && !block.isLeaves(world, x, y, z)) return false;
         }
         return true;
     }

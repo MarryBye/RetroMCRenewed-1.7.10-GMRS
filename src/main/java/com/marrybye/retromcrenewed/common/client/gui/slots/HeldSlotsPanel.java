@@ -17,10 +17,12 @@ import net.minecraft.util.IIcon;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
 
-/** The slots of a bundle or a quiver, to its right. */
+/**
+ * The slots of a bundle, a quiver or a satchel. They open to the right; in another panel towards its middle, so that
+ * the mouse
+ * reaches the slots further out without crossing them.
+ */
 public final class HeldSlotsPanel implements SlotPanels.Source {
-
-    private static final int COLUMNS = 4;
 
     /** Shows an item that is in another one. Clicks do not go through this slot. */
     private static final class ContentSlot extends Slot {
@@ -95,7 +97,7 @@ public final class HeldSlotsPanel implements SlotPanels.Source {
     }
 
     @Override
-    public List<SlotCell> open(GuiContainer gui, Slot slot) {
+    public List<SlotCell> open(GuiContainer gui, Slot slot, Slot below) {
         ItemStack stack = slot.getStack();
         if (stack == null || !(stack.getItem() instanceof IItemWithSlots item)) return null;
         Slot real = getReal(gui, slot);
@@ -103,15 +105,19 @@ public final class HeldSlotsPanel implements SlotPanels.Source {
         List<ItemStack> contents = item.getContents(real.getStack());
         List<SlotCell> cells = new ArrayList<>();
         cells.add(new SlotCell(slot));
-        int columns = Math.min(COLUMNS, contents.size());
-        int right = ((SlotPanels.Screen) gui).common$getLeft() + slot.xDisplayPosition + SlotCell.SIZE * (columns + 1);
-        int direction = right > gui.width ? -SlotCell.SIZE : SlotCell.SIZE;
+        int most = item.getColumns();
+        int columns = Math.min(most, contents.size());
+        int left = ((SlotPanels.Screen) gui).common$getLeft() + slot.xDisplayPosition;
+        int width = SlotCell.SIZE * columns;
+        boolean opensLeft = below != null && slot.xDisplayPosition > below.xDisplayPosition;
+        if (opensLeft ? left < width : left + SlotCell.SIZE + width > gui.width) opensLeft = !opensLeft;
+        int direction = opensLeft ? -SlotCell.SIZE : SlotCell.SIZE;
         for (int place = 0; place < contents.size(); place++) {
             Slot shown = new ContentSlot(
                 place,
                 contents.get(place),
-                slot.xDisplayPosition + direction * (1 + place % COLUMNS),
-                slot.yDisplayPosition + SlotCell.SIZE * (place / COLUMNS));
+                slot.xDisplayPosition + direction * (1 + place % most),
+                slot.yDisplayPosition + SlotCell.SIZE * (place / most));
             cells.add(new ContentCell(shown, real, real.slotNumber, item.getExample()));
         }
         return cells;

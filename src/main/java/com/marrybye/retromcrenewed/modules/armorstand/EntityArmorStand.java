@@ -43,8 +43,6 @@ public class EntityArmorStand extends EntityLivingBase {
     public static final int LEFT_LEG = 4;
     public static final int RIGHT_LEG = 5;
     private static final String[] PARTS = { "Head", "Body", "LeftArm", "RightArm", "LeftLeg", "RightLeg" };
-    private static final float[][] DEFAULT_POSE = { { 0, 0, 0 }, { 0, 0, 0 }, { -10, 0, -10 }, { -15, 0, 10 },
-        { -1, 0, -1 }, { 1, 0, 1 } };
 
     private static final int HAND = 0;
     private static final int FEET = 1;
@@ -89,7 +87,7 @@ public class EntityArmorStand extends EntityLivingBase {
         this.dataWatcher.addObject(DATA_OPTIONS, (byte) 0);
         for (int part = 0; part < PARTS.length; ++part) {
             for (int axis = 0; axis < 3; ++axis) {
-                this.dataWatcher.addObject(DATA_POSE + part * 3 + axis, DEFAULT_POSE[part][axis]);
+                this.dataWatcher.addObject(DATA_POSE + part * 3 + axis, StandPose.DEFAULT.angles[part][axis]);
             }
         }
         this.dataWatcher.addObjectByDataType(DATA_OFFHAND, 5);
@@ -299,6 +297,10 @@ public class EntityArmorStand extends EntityLivingBase {
         if (this.isMarker()) return false;
         if (held != null && held.getItem() == Items.name_tag) return this.rename(player, held);
         if (GameModes.isSpectator(player) || this.worldObj.isRemote) return true;
+        if (player.isSneaking()) {
+            this.changePose();
+            return true;
+        }
         if (held == null) {
             int clicked = this.getClickedSlot(player);
             // As in 26.4, a slot that is switched off gives the item in the hand instead.
@@ -306,8 +308,20 @@ public class EntityArmorStand extends EntityLivingBase {
             return this.getItem(slot) != null && this.swap(player, slot, null);
         }
         int slot = getSlotFor(held);
+        // The second weapon goes into the other hand; 26.4 would exchange the first one.
+        if (slot == HAND && this.equipment[HAND] != null && this.getOffhandItem() == null) slot = OFFHAND;
         if (this.isDisabled(slot)) return false;
         return this.swap(player, slot, held);
+    }
+
+    /** As in Bedrock Edition, where every stand has arms. */
+    private void changePose() {
+        float[][] angles = new float[PARTS.length][];
+        for (int part = 0; part < PARTS.length; ++part) angles[part] = this.getPose(part);
+        angles = StandPose.after(angles).angles;
+        for (int part = 0; part < PARTS.length; ++part)
+            this.setPose(part, angles[part][0], angles[part][1], angles[part][2]);
+        this.setArms(true);
     }
 
     private boolean rename(EntityPlayer player, ItemStack tag) {

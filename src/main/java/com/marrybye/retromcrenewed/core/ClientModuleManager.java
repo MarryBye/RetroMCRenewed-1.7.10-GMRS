@@ -11,6 +11,7 @@ import com.marrybye.retromcrenewed.modules.armorstand.client.ArmorStandClientMod
 import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.boats.client.BoatsClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
+import com.marrybye.retromcrenewed.modules.camps.client.CampsClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.chests.client.ChestsClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
@@ -21,10 +22,12 @@ import com.marrybye.retromcrenewed.modules.depths.client.DepthsClientModule;
 import com.marrybye.retromcrenewed.modules.end.client.EndClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
 import com.marrybye.retromcrenewed.modules.hud.client.HudClientModule;
+import com.marrybye.retromcrenewed.modules.inventory.client.InventoryClientModule;
 import com.marrybye.retromcrenewed.modules.materials.client.MaterialsClientModule;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuClientModule;
 import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
+import com.marrybye.retromcrenewed.modules.music.client.MusicClientModule;
 import com.marrybye.retromcrenewed.modules.nature.client.NatureClientModule;
 import com.marrybye.retromcrenewed.modules.nether.client.NetherClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
@@ -36,8 +39,10 @@ import com.marrybye.retromcrenewed.modules.signs.client.SignsClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.spears.client.SpearsClientModule;
 import com.marrybye.retromcrenewed.modules.storage.client.StorageClientModule;
+import com.marrybye.retromcrenewed.modules.terrain.client.TerrainClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
+import com.marrybye.retromcrenewed.modules.trees.client.TreesClientModule;
 import com.marrybye.retromcrenewed.modules.trims.client.TrimsClientModule;
 import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
 import com.marrybye.retromcrenewed.modules.variants.client.VariantsClientModule;
@@ -61,6 +66,7 @@ public class ClientModuleManager extends ModuleManager {
         add(new CursorClientModule());
         add(new MenuClientModule());
         add(new HudClientModule());
+        add(new MusicClientModule());
         add(new TexturesClientModule());
     }
 
@@ -127,6 +133,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module workstations() {
         return new WorkstationsClientModule();
+    }
+
+    @Override
+    protected Module trees() {
+        return new TreesClientModule();
     }
 
     @Override
@@ -210,6 +221,11 @@ public class ClientModuleManager extends ModuleManager {
     }
 
     @Override
+    protected Module inventory() {
+        return new InventoryClientModule();
+    }
+
+    @Override
     protected Module chests() {
         return new ChestsClientModule();
     }
@@ -237,6 +253,16 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module depths() {
         return new DepthsClientModule();
+    }
+
+    @Override
+    protected Module camps() {
+        return new CampsClientModule();
+    }
+
+    @Override
+    protected Module terrain() {
+        return new TerrainClientModule();
     }
 
     @Override

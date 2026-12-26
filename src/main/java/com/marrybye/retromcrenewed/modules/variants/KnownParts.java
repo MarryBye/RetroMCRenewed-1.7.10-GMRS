@@ -12,9 +12,7 @@ import net.minecraft.item.ItemStack;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandItems;
 
 /** Which stairs, slabs, doors and so on exist, also those that are blocks of their own, by the names of 26.4. */
 final class KnownParts {
@@ -40,12 +38,6 @@ final class KnownParts {
         add("oak_pressure_plate", Blocks.wooden_pressure_plate, 0);
         add("oak_sign", Items.sign);
         add("mangrove_log", WetlandBlocks.mangroveLog, 0);
-        add("mangrove_stairs", WetlandBlocks.mangroveStairs, 0);
-        add("mangrove_slab", WetlandBlocks.mangroveSlab, 0);
-        add("mangrove_fence", WetlandBlocks.mangroveFence, 0);
-        add("mangrove_fence_gate", WetlandBlocks.mangroveFenceGate, 0);
-        add("mangrove_door", WetlandItems.mangroveDoor);
-        add("mangrove_trapdoor", WetlandBlocks.mangroveTrapdoor, 0);
 
         add("stone_button", Blocks.stone_button, 0);
         add("stone_pressure_plate", Blocks.stone_pressure_plate, 0);
@@ -61,15 +53,6 @@ final class KnownParts {
         add("quartz_stairs", Blocks.quartz_stairs, 0);
         add("cobblestone_wall", Blocks.cobblestone_wall, 0);
         add("mossy_cobblestone_wall", Blocks.cobblestone_wall, 1);
-        add("prismarine_stairs", OceanBlocks.prismarineStairs, 0);
-        add("prismarine_brick_stairs", OceanBlocks.prismarineBrickStairs, 0);
-        add("dark_prismarine_stairs", OceanBlocks.darkPrismarineStairs, 0);
-        add("prismarine_slab", OceanBlocks.prismarineSlab, 0);
-        add("prismarine_brick_slab", OceanBlocks.prismarineSlab, 1);
-        add("dark_prismarine_slab", OceanBlocks.prismarineSlab, 2);
-        add("mud_brick_stairs", WetlandBlocks.mudBrickStairs, 0);
-        add("mud_brick_slab", WetlandBlocks.mudBrickSlab, 0);
-        add("mud_brick_wall", WetlandBlocks.mudBrickWall, 0);
     }
 
     private static void add(String name, Block block, int meta) {

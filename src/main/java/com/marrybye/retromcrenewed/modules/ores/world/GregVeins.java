@@ -78,7 +78,7 @@ final class GregVeins {
                 for (int z = fromZ; z < toZ; z++) {
                     int oddsZ = Math.max(1, Math.max(z - north, south - z) / density);
                     if (scatter.nextInt(oddsZ) != 0 && scatter.nextInt(oddsX) != 0) continue;
-                    if (WorldGenOres.place(world, x, y, z, ore)) placed++;
+                    if (WorldGenOres.place(world, x, y, z, ore, WorldGenOres.RAW_CHANCE)) placed++;
                 }
             }
         }

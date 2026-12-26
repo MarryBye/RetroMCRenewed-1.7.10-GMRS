@@ -16,7 +16,7 @@ import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 
 /** The model item/spyglass_in_hand; screens and the ground show the flat picture. */
-final class SpyglassRenderer implements IItemRenderer {
+public final class SpyglassRenderer implements IItemRenderer {
 
     private static final ResourceLocation TEXTURE = new ResourceLocation(
         "retromcrenewed:textures/items/spyglass_model.png");
@@ -50,7 +50,7 @@ final class SpyglassRenderer implements IItemRenderer {
         GL11.glPopMatrix();
     }
 
-    static void drawModel() {
+    public static void drawModel() {
         Minecraft.getMinecraft()
             .getTextureManager()
             .bindTexture(TEXTURE);

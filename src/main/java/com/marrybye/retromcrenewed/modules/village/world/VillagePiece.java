@@ -81,6 +81,25 @@ public class VillagePiece extends StructureComponent {
         return this.y;
     }
 
+    /** @param table name of the loot table without its folder */
+    protected void fillChest(IInventory chest, Random random, String table) {
+        VillageLoot.fillFrom(chest, random, this.getLootFolder() + table);
+    }
+
+    /** Blocks that only a structure further up knows. Returns whether it has placed one. */
+    protected boolean placeOwn(World world, int x, int y, int z, TemplateBlock block, int rotation) {
+        return false;
+    }
+
+    /** The same for the features of its pools, at their height in the plan. */
+    protected boolean placeFeature(World world, Random random, String name, int x, int y, int z) {
+        return false;
+    }
+
+    protected int getRotation() {
+        return this.rotation;
+    }
+
     protected void spawnResident(World world, double x, double y, double z, NBTTagCompound tag) {
         VillageResidents.spawn(world, x, y, z, tag);
     }
@@ -99,7 +118,8 @@ public class VillagePiece extends StructureComponent {
     void place(World world, Random random, StructureBoundingBox area, VillageGround ground) {
         if (this.feature) {
             if (area.isVecInside(this.x, this.y, this.z)) {
-                VillageFeatures.place(this.name, world, random, this.x, ground.getHeight(this.x, this.z) + 1, this.z);
+                if (!this.placeFeature(world, random, this.name, this.x, this.y, this.z)) VillageFeatures
+                    .place(this.name, world, random, this.x, ground.getHeight(this.x, this.z) + 1, this.z);
             }
             return;
         }
@@ -145,6 +165,7 @@ public class VillagePiece extends StructureComponent {
             }
             return;
         }
+        if (this.placeOwn(world, blockX, blockY, blockZ, changed, this.rotation)) return;
         world.restoringBlockSnapshots = true;
         try {
             // Without drops of blocks that have no support yet.
@@ -163,10 +184,7 @@ public class VillagePiece extends StructureComponent {
             TileEntity tile = world.getTileEntity(blockX, blockY, blockZ);
             String table = entry.tile.getString("LootTable");
             if (tile instanceof IInventory && !table.isEmpty()) {
-                VillageLoot.fillFrom(
-                    (IInventory) tile,
-                    random,
-                    this.getLootFolder() + table.substring(table.lastIndexOf('/') + 1));
+                this.fillChest((IInventory) tile, random, table.substring(table.lastIndexOf('/') + 1));
             }
         }
     }

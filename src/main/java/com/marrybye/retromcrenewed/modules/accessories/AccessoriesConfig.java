@@ -15,11 +15,21 @@ public final class AccessoriesConfig {
         BOTTOM_RIGHT
     }
 
+    /** Where the accessories open next to a slot for armour. */
+    public enum Side {
+        LEFT,
+        RIGHT,
+        BOTH
+    }
+
     @Option(comment = "Slots for armour that is only seen, next to those of the armour.")
     public static boolean cosmeticArmor = true;
 
     @Option(comment = "Slots for spyglass, quiver, clock and belt and for the items of mods that use Baubles.")
     public static boolean accessories = true;
+
+    @Option(comment = "On which side of a slot for armour its accessories open.")
+    public static Side panelSide = Side.BOTH;
 
     @Option(comment = "Where a worn clock shows the time.")
     public static Corner clockCorner = Corner.TOP_RIGHT;

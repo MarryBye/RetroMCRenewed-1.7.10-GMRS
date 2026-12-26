@@ -4,10 +4,12 @@ import net.minecraft.client.renderer.entity.RenderLiving;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.mount.ChestOnMount;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.nether.client.model.ModelHappyGhast;
 import com.marrybye.retromcrenewed.modules.nether.client.model.ModelHarness;
@@ -18,6 +20,7 @@ public class RenderHappyGhast extends RenderLiving {
     private static final ResourceLocation ADULT = texture("happy_ghast");
     private static final ResourceLocation BABY = texture("happy_ghast_baby");
     private static final float SCALE = 4;
+    private static final float CHEST_SCALE = 1.5F / SCALE;
     private static final float BABY_SCALE = 0.2375F;
 
     private static final ResourceLocation ROPES = texture("happy_ghast_ropes");
@@ -63,6 +66,21 @@ public class RenderHappyGhast extends RenderLiving {
         this.setRenderPassModel(pass == 0 ? this.harness : this.ropes);
         this.bindTexture(pass == 0 ? this.harnesses[color & 15] : ROPES);
         return 1;
+    }
+
+    /** In the middle between the riders. */
+    @Override
+    protected void renderEquippedItems(EntityLivingBase entity, float partialTicks) {
+        super.renderEquippedItems(entity, partialTicks);
+        ItemStack chest = ((EntityHappyGhast) entity).getMountChest()
+            .getChest();
+        if (chest == null || entity.isChild()) return;
+        GL11.glPushMatrix();
+        // On the back, one and a half blocks large.
+        GL11.glTranslatef(0, 0.5F - CHEST_SCALE / 2, 0);
+        GL11.glScalef(CHEST_SCALE, CHEST_SCALE, CHEST_SCALE);
+        ChestOnMount.draw(chest);
+        GL11.glPopMatrix();
     }
 
     @Override

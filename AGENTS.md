@@ -80,20 +80,22 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 | Module | May use |
 | --- | --- |
-| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud`, `armorstand`, `potions`, `discs` | - |
+| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud`, `armorstand`, `potions`, `discs`, `inventory` | - |
 | `movement` | `waterlogging` |
 | `ocean` | `waterlogging`, `movement`, `potions` |
 | `wetlands` | `waterlogging`, `ocean`, `boats` |
 | `caves` | `waterlogging`, `ocean`, `wetlands` |
 | `mobs` | `ocean`, `wetlands`, `caves` |
-| `workstations` | `banners`, `armorstand` |
+| `workstations` | `banners`, `armorstand`, `potions` |
 | `materials` | `workstations` |
 | `nature` | `waterlogging`, `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
 | `depths` | `building`, `caves`, `ores`, `workstations` |
 | `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
 | `accessories` | `building`, `nature`, `potions` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
-| `chests` | `copper`, `materials`, `tweaks`, `workstations` |
+| `chests` | `boats`, `copper`, `end`, `materials`, `tweaks`, `workstations` |
+| `camps` | `animals`, `building`, `commands`, `copper`, `nature`, `ocean`, `village`, `weather` |
+| `terrain` | `nature`, `wetlands` |
 | `redstone` | `animals`, `building`, `waterlogging`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
 | `storage` | `building`, `waterlogging`, `wetlands` |
@@ -103,10 +105,13 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `combat` | `banners` |
 | `signs` | `animals`, `building`, `copper` |
 | `spears` | `combat`, `materials`, `movement`, `workstations` |
+| `trees` | `building` |
 | `trims` | `building`, `materials`, `ocean`, `workstations` |
 | `village` | `ocean`, `banners`, `workstations`, `building`, `animals`, `combat`, `potions` |
 | `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village`, `spears` |
 | `weather` | `waterlogging` |
+| `cauldron` | `potions`, `weather` |
+| `music` | `caves` |
 | `textures` | `menu` |
 | `commands` | `text` (only on the client) |
 
@@ -115,7 +120,7 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu`, `hud` and `textures` exist only on the client. They have no common class (the limit of book
+`text`, `cursor`, `menu`, `hud`, `music` and `textures` exist only on the client. They have no common class (the limit of book
 pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
@@ -134,11 +139,14 @@ Look here before writing something new. If two modules need the same thing, it m
 | Tile entity of a block that is already gone, for its drops | `block.BrokenTiles` |
 | Items in a block that clients see | `block.TileEntityItems` |
 | Front of a block in two bits of the metadata, the place on it that was clicked | `block.HorizontalFacing` |
+| What a cauldron holds, and filling it | `block.Cauldrons` |
+| A container that must not be sorted | `inventory.IFixedOrder` |
 | A block that notices arrows and other projectiles | `block.IProjectileTarget` |
 | A block that throws back what falls on it | `block.IBouncyBlock` |
 | Pose of a player or another biped | `client.animation.BipedAnimation`, registered in `BipedAnimations` with an `Order` |
 | Another texture over a mob: clothes, patterns, glowing eyes | `client.render.layer.TextureLayer` and `TextureLayers` |
 | Another model of 26.4 for a mob of 1.7.10 | `client.render.look.MobLook`, registered in `MobLooks` for the class of the renderer; our own renderers are a `MobLooks.Source`. The renderer, its events and the layers of other mods stay |
+| Something over a mob whatever model it has: gear of horses and wolves | `MobLooks.addLayers` |
 | Model of a mob from the files of 26.4 | `client.model.PartModel` reads `models/entity/*.json`, written by `tools/EntityModels.java` |
 | Children of zombies: pose, armour, held item | `client.model.BabyHumanoidModel`, `client.render.look.BabyEquipment` |
 | Second skin layer of one body part | `client.render.layer.OverlayPart` |
@@ -153,6 +161,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
 | Lines above and below the list of a screen | `client.gui.MenuTextures` |
+| A window of any size with slots | `client.gui.slots.WindowPanel` |
 | Sprite of 26.4 that is stretched, also from our own assets | `client.gui.GuiSprite` |
 | Colours of dyes, the colour of a dye item | `util.DyeColors` |
 | Something of 26.4 in the chests of 1.7.10, also of fortresses | `world.ChestLoot` |
@@ -187,7 +196,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Grey outline of the item that belongs into an empty slot | `client.gui.slots.SlotOutline` |
 | Leashes: what can be leashed, ends that hold others, the rope | `leash.ILeashable`, `leash.Leashes`, `client.render.LeashRenderer` |
 | Mount whose rider can sprint | `entity.ISprintingMount` |
-| Chest of any size and its screen | `inventory.ContainerWideChest.open` |
+| Mount with a chest beside its inventory | `mount.IChestMount`, `mount.MountChest`, `mount.MountGuis`; drawn by `client.mount.ChestOnMount` |
+| Chest of any size and its screen, the tiers of larger chests | `inventory.ContainerWideChest.open`, `inventory.ChestTier` |
 | Chest with another texture, as block and item | `client.render.ChestSkinRenderer` |
 | Messages | `network.ModuleChannel` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
@@ -287,6 +297,11 @@ from the copper chest.
 copper and netherite.
 
 `tools/AccessoryTextures.java <arrow.png>` draws what 26.4 has no texture for: belt, quiver and the eye next to a slot.
+
+`tools/SaddlebagTextures.java` draws saddlebags: the icon and the sheet for horses and camels, each with the cloth that is dyed.
+
+`tools/RawBlockPatterns.java <26.4 client.jar>` paints the patterns of raw ore blocks, `tools/SpawnEggs.java` the spawn eggs that 26.4
+does not have, `tools/CampTextures.java <26.4 client.jar>` cushions, the straw bed, the explorer maps and their marks.
 
 `tools/ModernTextures.java` copies the textures of 26.4 for the content of 1.7.10 into `resources/modern_textures`, a
 resource pack that the `textures` module turns on, and the font and the spawn eggs into the assets of the mod. For

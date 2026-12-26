@@ -4,9 +4,11 @@ import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.core.Module;
@@ -14,6 +16,7 @@ import com.marrybye.retromcrenewed.modules.chests.block.BlockMetalChest;
 import com.marrybye.retromcrenewed.modules.chests.block.TileEntityMetalChest;
 import com.marrybye.retromcrenewed.modules.chests.item.ItemChestTemplate;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
+import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
@@ -31,10 +34,6 @@ public class ChestsModule extends Module {
         super("chests");
     }
 
-    public static ItemStack getChest(ChestTier tier) {
-        return tier == ChestTier.COPPER ? CopperBlocks.chest.getStack(0, 1) : new ItemStack(chest, 1, tier.ordinal());
-    }
-
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         chest = GameRegistry.registerBlock(new BlockMetalChest(), ItemBlockVariants.class, "metal_chest");
@@ -43,9 +42,14 @@ public class ChestsModule extends Module {
             .setCreativeTab(CreativeTabs.tabMaterials);
         GameRegistry.registerItem(template, "chest_smithing_template");
         FireproofItems.add(
-            stack -> stack.getItem() == Item.getItemFromBlock(chest)
-                && stack.getItemDamage() == ChestTier.NETHERITE.ordinal());
+            stack -> BlockShulkerBox.isBox(stack) ? BlockShulkerBox.getTier(stack) == ChestTier.NETHERITE
+                : stack.getItem() == Item.getItemFromBlock(chest)
+                    && stack.getItemDamage() == ChestTier.NETHERITE.ordinal());
+        for (ChestTier tier : ChestTier.values()) tier.setChest(
+            tier == ChestTier.COPPER ? CopperBlocks.chest.getStack(0, 1) : new ItemStack(chest, 1, tier.ordinal()));
+        ChestTier.setChests(ChestUpgrade::getSlots);
         SmithingRecipes.add(new ChestUpgrade());
+        MinecraftForge.EVENT_BUS.register(new VehicleUpgrade());
     }
 
     @Override

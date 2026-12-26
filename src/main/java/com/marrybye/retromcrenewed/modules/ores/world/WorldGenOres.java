@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
+import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -24,6 +26,12 @@ import cpw.mods.fml.common.IWorldGenerator;
  * chunks that are loaded around the populating chunk, which prevents cascading world generation.
  */
 public class WorldGenOres implements IWorldGenerator {
+
+    /** 26.4 {@code OreVeinRule}: so much of the ore in a large vein is raw. */
+    static final float RAW_CHANCE = 0.02F;
+
+    /** Structures give the one of the world the same seed in many chunks. */
+    private static final Random RANDOM = new Random();
 
     private static volatile List<Ore> vanillaVeinOres;
     private static volatile List<Ore> gregVeinOres;
@@ -97,18 +105,31 @@ public class WorldGenOres implements IWorldGenerator {
         return ore.biomes.matches(biome);
     }
 
-    /** For other features: places the ore with this name if the ores of this mod generate it. */
+    /** For the large veins of 26.4: places the ore with this name if the ores of this mod generate it. */
     public static boolean place(World world, int x, int y, int z, String name) {
         Ore ore = Ores.getOre(name);
-        return ore != null && ore.generates() && place(world, x, y, z, ore);
+        return ore != null && ore.generates() && place(world, x, y, z, ore, RAW_CHANCE);
+    }
+
+    /**
+     * In small veins 26.4 has no raw ore, but only copper and iron have large ones. So every fiftieth vein has some.
+     */
+    static boolean place(World world, int x, int y, int z, Ore ore) {
+        return place(world, x, y, z, ore, RAW_CHANCE / Math.max(1, ore.veinSize));
     }
 
     /** Replaces the rock at this position with the ore; false when there is no rock to replace. */
-    static boolean place(World world, int x, int y, int z, Ore ore) {
+    static boolean place(World world, int x, int y, int z, Ore ore, float rawChance) {
         if (y < 0 || y >= world.getActualHeight() || !world.blockExists(x, y, z)) return false;
 
         int rock = HostRock.at(world, x, y, z);
         if (rock < 0) return false;
+        if (OresConfig.generateRawBlocks && ore.enableRawBlock
+            && ore.rawBlock() != null
+            && RANDOM.nextFloat() < rawChance) {
+            ItemStack raw = ore.rawBlock();
+            return world.setBlock(x, y, z, Block.getBlockFromItem(raw.getItem()), raw.getItemDamage(), 2);
+        }
         if (!world.setBlock(x, y, z, ore.blockFor(rock), rock % HostRock.PAGE_SIZE, 2)) return false;
         RockMatcher.remember(world, x, y, z);
         return true;

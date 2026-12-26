@@ -5,17 +5,22 @@ import java.util.List;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
+import com.marrybye.retromcrenewed.common.client.mount.GuiMount;
+import com.marrybye.retromcrenewed.common.client.mount.MountKey;
 import com.marrybye.retromcrenewed.common.client.particle.DripParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
+import com.marrybye.retromcrenewed.common.mount.ContainerMount;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsConfig;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
+import com.marrybye.retromcrenewed.modules.animals.entity.EntityArmadillo;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityBee;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityCamel;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
@@ -34,10 +39,13 @@ public class AnimalsClientModule extends AnimalsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        MinecraftForge.EVENT_BUS.register(new MountKey());
         MbUiRegistry.register(new OptionScreen(AnimalsConfig.FILE, UiIcons.RESTAURANT));
         RenderingRegistry.registerEntityRenderingHandler(EntityRabbit.class, new RenderRabbit());
         RenderingRegistry.registerEntityRenderingHandler(EntityBee.class, new RenderBee());
         RenderingRegistry.registerEntityRenderingHandler(EntityCamel.class, new RenderCamel());
+        RenderingRegistry.registerEntityRenderingHandler(EntityArmadillo.class, new RenderArmadillo());
+        AnimalGear.register();
         CamelRiding riding = new CamelRiding();
         MinecraftForge.EVENT_BUS.register(riding);
         FMLCommonHandler.instance()
@@ -82,5 +90,10 @@ public class AnimalsClientModule extends AnimalsModule {
 
     private static void show(World world, double x, double y, double z, DripParticle.Kind kind) {
         if (!ParticleSpriteBatch.isHidden(world)) ParticleSpriteBatch.add(new DripParticle(world, x, y, z, kind));
+    }
+
+    @Override
+    protected Object createMountScreen(EntityPlayer player, ContainerMount container) {
+        return new GuiMount(player, container);
     }
 }

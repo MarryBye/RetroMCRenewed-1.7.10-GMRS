@@ -100,6 +100,16 @@ public class RenderPlayerMixin {
         this.offhand$showItem = event.renderItem;
     }
 
+    /** The other hand holds a loaded crossbow. */
+    @ModifyExpressionValue(
+        method = offhand$ITEMS,
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/entity/player/InventoryPlayer;getCurrentItem()Lnet/minecraft/item/ItemStack;"))
+    private ItemStack offhand$hideBlocked(ItemStack held, @Local(argsOnly = true) AbstractClientPlayer player) {
+        return Hands.isBlocked(player, false) ? null : held;
+    }
+
     /** A fishing player holds a stick in 1.7.10, but only in the hand with the rod. */
     @ModifyExpressionValue(
         method = offhand$ITEMS,

@@ -131,6 +131,11 @@ public final class MergedBlocks {
                 materials));
     }
 
+    /** An item without a block that shares its id now. */
+    public static void addItem(String name, Item item, int damage) {
+        ITEMS.put(name, new Target(null, item, IntUnaryOperator.identity(), old -> damage));
+    }
+
     private static void put(String name, String item, Target target) {
         BLOCKS.put(name, target);
         if (target.item == null) return;

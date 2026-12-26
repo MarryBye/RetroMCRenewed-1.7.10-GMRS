@@ -39,6 +39,11 @@ public class BlockSlime extends Block implements IModelBlock, IBouncyBlock {
     }
 
     @Override
+    public boolean isSticky() {
+        return true;
+    }
+
+    @Override
     public float getFallReduction() {
         return 1.0F;
     }

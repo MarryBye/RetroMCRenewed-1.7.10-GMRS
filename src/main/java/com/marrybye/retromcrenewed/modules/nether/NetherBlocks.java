@@ -13,9 +13,11 @@ import net.minecraftforge.oredict.OreDictionary;
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
+import com.marrybye.retromcrenewed.common.shape.Shape;
+import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
+import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.WoodenBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
 import com.marrybye.retromcrenewed.modules.building.block.BlockChain;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
@@ -29,8 +31,6 @@ import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherGoldOre;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherPlant;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherVines;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNylium;
-import com.marrybye.retromcrenewed.modules.nether.block.BlockPolishedButton;
-import com.marrybye.retromcrenewed.modules.nether.block.BlockPolishedPlate;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockRespawnAnchor;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulFire;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockSoulTorch;
@@ -63,8 +63,6 @@ public final class NetherBlocks {
     public static Block shroomlight;
     public static Block crimsonNylium;
     public static Block warpedNylium;
-    public static Block crimsonPlanks;
-    public static Block warpedPlanks;
     public static Block crimsonFungus;
     public static Block warpedFungus;
     public static Block crimsonRoots;
@@ -129,8 +127,9 @@ public final class NetherBlocks {
             .addStone("polished_blackstone_brick", cube("polished_blackstone_bricks", 1.5F, 6, Block.soundTypeStone));
         cube("cracked_polished_blackstone_bricks", 1.5F, 6, Block.soundTypeStone);
         cube("chiseled_polished_blackstone", 1.5F, 6, Block.soundTypeStone);
-        register("polished_blackstone_button", new BlockPolishedButton());
-        register("polished_blackstone_pressure_plate", new BlockPolishedPlate());
+        ShapeMaterial polished = ShapeMaterials.byId("polished_blackstone");
+        ModernBlocks.addShape(polished, Shape.BUTTON);
+        ModernBlocks.addShape(polished, Shape.PRESSURE_PLATE);
 
         basalt = ModernBlocks.registerPillar(
             new BlockPillar(
@@ -164,8 +163,8 @@ public final class NetherBlocks {
                 .light(15));
         crimsonNylium = add(new BlockNylium("crimson_nylium"));
         warpedNylium = add(new BlockNylium("warped_nylium"));
-        crimsonPlanks = addWood("crimson");
-        warpedPlanks = addWood("warped");
+        addWood("crimson");
+        addWood("warped");
         crimsonFungus = register("crimson_fungus", new BlockNetherPlant.Fungus("crimson_fungus", true));
         warpedFungus = register("warped_fungus", new BlockNetherPlant.Fungus("warped_fungus", false));
         crimsonRoots = register("crimson_roots", new BlockNetherPlant("crimson_roots", "roots", 12, 13, 0.25D));
@@ -191,12 +190,10 @@ public final class NetherBlocks {
         register("soul_campfire", new BlockCampfire("soul_campfire", 10, 2, new ItemStack(soulSoil)));
     }
 
-    private static Block addWood(String wood) {
-        BlockNether planks = new BlockNether(wood + "_planks", WoodenBlocks.NETHER_WOOD, 2, 3).tool("axe", 0)
-            .sound("nether_wood");
-        add(planks);
+    private static void addWood(String wood) {
+        ModernBlocks.Variant planks = ModernBlocks
+            .addCube(BlockCubes.add(wood + "_planks", 2, 3, new ModernSound("nether_wood")));
         BuildingParts.addWood(wood, planks, "stem", "hyphae", new ModernSound("stem"));
-        return planks;
     }
 
     private static BlockNetherVines[] addVines(String name, int growth) {

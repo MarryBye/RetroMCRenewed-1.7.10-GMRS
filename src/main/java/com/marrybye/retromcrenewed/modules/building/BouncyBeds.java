@@ -8,6 +8,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.living.LivingFallEvent;
 
 import com.marrybye.retromcrenewed.common.block.IBouncyBlock;
+import com.marrybye.retromcrenewed.modules.building.block.BlockStrawBed;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -31,14 +32,18 @@ public final class BouncyBeds {
             MathHelper.floor_double(entity.posZ));
     }
 
+    private static boolean isBouncyBed(Block block) {
+        return block instanceof BlockBed && !(block instanceof BlockStrawBed);
+    }
+
     private static double getRestitution(Block ground) {
         if (ground instanceof IBouncyBlock bouncy) return bouncy.getRestitution();
-        return BuildingConfig.bouncyBeds && ground instanceof BlockBed ? RESTITUTION : 0;
+        return BuildingConfig.bouncyBeds && isBouncyBed(ground) ? RESTITUTION : 0;
     }
 
     /** {@code SlimeBlock.stepOn}. */
     private static void slowDown(Entity entity) {
-        if (entity.isSneaking() || !(getGround(entity) instanceof IBouncyBlock)) return;
+        if (entity.isSneaking() || !(getGround(entity) instanceof IBouncyBlock bouncy) || !bouncy.isSticky()) return;
         entity.motionX *= WALK_FACTOR;
         entity.motionZ *= WALK_FACTOR;
     }
@@ -69,7 +74,9 @@ public final class BouncyBeds {
     public void onFall(LivingFallEvent event) {
         Block ground = getGround(event.entity);
         if (ground instanceof IBouncyBlock bouncy) {
-            if (!event.entity.isSneaking()) event.distance *= 1 - bouncy.getFallReduction();
-        } else if (BuildingConfig.bouncyBeds && ground instanceof BlockBed) event.distance *= 1 - FALL_REDUCTION;
+            if (event.entity.isSneaking()) return;
+            event.distance *= 1 - bouncy.getFallReduction();
+            if (bouncy.getBounceSound() != null) event.entity.playSound(bouncy.getBounceSound(), 1, 1);
+        } else if (BuildingConfig.bouncyBeds && isBouncyBed(ground)) event.distance *= 1 - FALL_REDUCTION;
     }
 }

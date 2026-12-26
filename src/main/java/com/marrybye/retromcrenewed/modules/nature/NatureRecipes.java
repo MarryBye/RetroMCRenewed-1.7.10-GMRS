@@ -9,7 +9,7 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
-import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
@@ -45,26 +45,37 @@ final class NatureRecipes {
             Block log = prefix.isEmpty() ? WetlandBlocks.mangroveLog : WetlandBlocks.strippedMangroveLog;
             ItemStack wood = get(prefix + "mangrove_wood", 1);
             GameRegistry.addRecipe(get(prefix + "mangrove_wood", 3), "##", "##", '#', log);
-            GameRegistry.addShapelessRecipe(new ItemStack(WetlandBlocks.mangrovePlanks, 4), wood);
+            GameRegistry.addShapelessRecipe(ModernBlocks.getStack("mangrove_planks", 4), wood);
             OreDictionary.registerOre("logWood", wood);
-            for (String burnt : new String[] { "mangrove_wood", "cherry_log", "cherry_wood" })
+            for (String burnt : new String[] { "mangrove_wood", "cherry_log", "cherry_wood", "poplar_log",
+                "poplar_wood" })
                 GameRegistry.addSmelting(get(prefix + burnt, 1), new ItemStack(Items.coal, 1, CHARCOAL), 0.15F);
         }
         ModernToolHandler.addEarth(CaveBlocks.rootedDirt);
 
         for (Block leaves : new Block[] { Blocks.leaves, Blocks.leaves2, NatureBlocks.cherryLeaves,
-            WetlandBlocks.mangroveLeaves })
+            NatureBlocks.poplarLeaves, WetlandBlocks.mangroveLeaves })
             GameRegistry.addSmelting(leaves, new ItemStack(NatureBlocks.leafLitter), 0.1F);
 
-        dye(NatureBlocks.cornflower, new ItemStack(findDye("blue_dye")));
-        dye(NatureBlocks.lilyOfTheValley, new ItemStack(findDye("white_dye")));
-        dye(NatureBlocks.witherRose, new ItemStack(findDye("black_dye")));
+        dye(NatureBlocks.cornflower, ModernItems.find("blue_dye", 1));
+        dye(NatureBlocks.lilyOfTheValley, ModernItems.find("white_dye", 1));
+        dye(NatureBlocks.witherRose, ModernItems.find("black_dye", 1));
         dye(NatureBlocks.pinkPetals, new ItemStack(Items.dye, 1, PINK));
         dye(NatureBlocks.cactusFlower, new ItemStack(Items.dye, 1, PINK));
         dye(NatureBlocks.wildflowers, new ItemStack(Items.dye, 1, YELLOW));
 
         OreDictionary.registerOre("treeSapling", NatureBlocks.cherrySapling);
         OreDictionary.registerOre("treeLeaves", NatureBlocks.cherryLeaves);
+        OreDictionary.registerOre("treeSapling", NatureBlocks.poplarSapling);
+        OreDictionary
+            .registerOre("treeLeaves", new ItemStack(NatureBlocks.poplarLeaves, 1, OreDictionary.WILDCARD_VALUE));
+        GameRegistry.addShapelessRecipe(
+            new ItemStack(AnimalItems.rabbitStew),
+            Items.baked_potato,
+            AnimalItems.cookedRabbit,
+            Items.bowl,
+            Items.carrot,
+            NatureBlocks.shelfMushroom);
         addAmethyst();
         addCandles();
         addCompost();
@@ -98,10 +109,6 @@ final class NatureRecipes {
             .addRecipe(new ShapedOreRecipe(NatureItems.spyglass, "#", "X", "X", '#', shard, 'X', "ingotCopper"));
     }
 
-    private static Item findDye(String name) {
-        return GameRegistry.findItem(RetroMCRenewed.MODID, name);
-    }
-
     private static ItemStack get(String name, int count) {
         return ModernBlocks.getStack(name, count);
     }
@@ -115,6 +122,9 @@ final class NatureRecipes {
             0.3F,
             NatureBlocks.cherryLeaves,
             NatureBlocks.cherrySapling,
+            NatureBlocks.poplarLeaves,
+            NatureBlocks.poplarSapling,
+            NatureBlocks.redShrub,
             NatureBlocks.pinkPetals,
             NatureBlocks.wildflowers,
             NatureBlocks.leafLitter,
@@ -123,7 +133,12 @@ final class NatureRecipes {
             NatureBlocks.shortDryGrass,
             NatureBlocks.tallDryGrass,
             NatureBlocks.cactusFlower);
-        compost(0.65F, NatureBlocks.cornflower, NatureBlocks.lilyOfTheValley, NatureBlocks.witherRose);
+        compost(
+            0.65F,
+            NatureBlocks.cornflower,
+            NatureBlocks.lilyOfTheValley,
+            NatureBlocks.witherRose,
+            NatureBlocks.shelfMushroom);
     }
 
     private static void compost(float chance, Block... plants) {
@@ -138,6 +153,7 @@ final class NatureRecipes {
             || item == Item.getItemFromBlock(NatureBlocks.shortDryGrass)
             || item == Item.getItemFromBlock(NatureBlocks.tallDryGrass)
             || item == Item.getItemFromBlock(NatureBlocks.bush)) return 100;
-        return item == Item.getItemFromBlock(NatureBlocks.cherrySapling) ? 100 : 0;
+        return item == Item.getItemFromBlock(NatureBlocks.cherrySapling)
+            || item == Item.getItemFromBlock(NatureBlocks.poplarSapling) ? 100 : 0;
     }
 }

@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.nature.item;
 
+import java.util.function.Predicate;
+
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
@@ -14,17 +16,31 @@ import com.marrybye.retromcrenewed.common.entity.Offhand;
 public class ItemSpyglass extends Item {
 
     private static final int USE_DURATION = 1200;
+    private static Predicate<EntityPlayer> worn = player -> false;
 
     public ItemSpyglass() {
         this.setMaxStackSize(1);
         this.setCreativeTab(CreativeTabs.tabTools);
     }
 
+    /** Tells who looks through a spyglass that is worn. */
+    public static void setWorn(Predicate<EntityPlayer> predicate) {
+        worn = predicate;
+    }
+
     /** Player.isScoping. */
     public static boolean isScoping(Entity entity) {
-        if (!(entity instanceof EntityPlayer player) || !player.isUsingItem()) return false;
+        if (!(entity instanceof EntityPlayer player)) return false;
+        if (worn.test(player)) return true;
+        if (!player.isUsingItem()) return false;
         ItemStack stack = Offhand.getUsedItem(player);
         return stack != null && stack.getItem() instanceof ItemSpyglass;
+    }
+
+    /** Which arm holds it. A worn one is taken with a free hand. */
+    public static boolean isInLeftHand(EntityPlayer player) {
+        if (!worn.test(player)) return Offhand.isUsing(player);
+        return Offhand.getMainItem(player) != null && Offhand.getItem(player) == null;
     }
 
     @Override

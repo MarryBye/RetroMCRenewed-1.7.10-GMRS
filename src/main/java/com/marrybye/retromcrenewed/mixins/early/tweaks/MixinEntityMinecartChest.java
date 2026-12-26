@@ -8,6 +8,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Redirect;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.inventory.ITieredChest;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 /** Removes the extra chest that a broken chest minecart used to drop next to the standalone minecart item. */
@@ -23,6 +25,8 @@ public class MixinEntityMinecartChest {
         if (TweaksConfig.isEnabled() && TweaksConfig.isMinecartChestNoExtraChest()) {
             return null;
         }
+        ChestTier tier = ((ITieredChest) minecart).getChestTier();
+        if (tier != null) return minecart.entityDropItem(tier.getChest(), offset);
         return minecart.func_145778_a(item, size, offset);
     }
 }

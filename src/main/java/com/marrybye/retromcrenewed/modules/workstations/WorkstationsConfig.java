@@ -48,5 +48,20 @@ public final class WorkstationsConfig {
     @Option(category = "blocks", comment = "Register the Bell workstation block.")
     public static boolean enableBell = true;
 
+    @Option(
+        category = "enchanting",
+        comment = "The enchanting table of 26.4: three offers with a hint, paid with lapis lazuli and up to three levels.")
+    public static boolean modernEnchanting = true;
+
+    @Option(
+        category = "enchanting",
+        comment = "Levels that other offers cost. -1 removes the button.",
+        min = -1,
+        max = 100)
+    public static int refreshLevels = 1;
+
+    @Option(category = "enchanting", comment = "Lapis lazuli that other offers cost.", min = 0, max = 64)
+    public static int refreshLapis = 1;
+
     private WorkstationsConfig() {}
 }

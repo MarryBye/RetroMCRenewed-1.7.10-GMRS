@@ -64,7 +64,8 @@ public final class Jigsaw {
         this.z = 0;
         this.front = DOWN;
         this.top = Orientation.SOUTH;
-        this.name = "minecraft:bottom";
+        // Fits to every other one.
+        this.name = null;
         this.target = EMPTY;
         this.pool = EMPTY;
         this.rollable = true;
@@ -113,6 +114,7 @@ public final class Jigsaw {
     public boolean canAttach(Jigsaw other) {
         boolean opposite = this.front >= UP ? other.front == UP + DOWN - this.front
             : other.front == Orientation.opposite(this.front);
-        return opposite && (this.rollable || this.top == other.top) && this.target.equals(other.name);
+        return opposite && (this.rollable || this.top == other.top)
+            && (other.name == null || this.target.equals(other.name));
     }
 }

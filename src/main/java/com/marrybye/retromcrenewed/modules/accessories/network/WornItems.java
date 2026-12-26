@@ -20,13 +20,16 @@ public class WornItems implements IMessage {
 
     private int player;
     private long hidden;
+    private boolean isScoping;
     private final Map<Integer, ItemStack> items = new TreeMap<>();
 
     public WornItems() {}
 
-    public WornItems(EntityPlayer player, long hidden) {
+    public WornItems(EntityPlayer player) {
         this.player = player.getEntityId();
-        this.hidden = hidden;
+        PlayerAccessories accessories = PlayerAccessories.get(player);
+        this.hidden = accessories.getHidden();
+        this.isScoping = accessories.isScoping();
     }
 
     public void add(int place, ItemStack stack) {
@@ -37,6 +40,7 @@ public class WornItems implements IMessage {
     public void fromBytes(ByteBuf buffer) {
         this.player = buffer.readInt();
         this.hidden = buffer.readLong();
+        this.isScoping = buffer.readBoolean();
         int count = buffer.readUnsignedByte();
         for (int i = 0; i < count; i++) {
             int place = buffer.readUnsignedByte();
@@ -48,6 +52,7 @@ public class WornItems implements IMessage {
     public void toBytes(ByteBuf buffer) {
         buffer.writeInt(this.player);
         buffer.writeLong(this.hidden);
+        buffer.writeBoolean(this.isScoping);
         buffer.writeByte(this.items.size());
         this.items.forEach((place, stack) -> {
             buffer.writeByte(place);
@@ -64,6 +69,9 @@ public class WornItems implements IMessage {
             if (player == null) return null;
             PlayerAccessories accessories = PlayerAccessories.get(player);
             accessories.setHidden(message.hidden);
+            // The own client is ahead of the server.
+            if (!AccessoriesModule.get()
+                .isUser(player)) accessories.setScoping(message.isScoping);
             message.items.forEach(accessories::setOwn);
             return null;
         }

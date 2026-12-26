@@ -39,6 +39,8 @@ public class OresConfig {
     public static final String KEY_REQUIRE_REGISTERED_MATERIAL = "RequireRegisteredMaterial";
     public static final String KEY_STRICT_ORE_GEN_SUPPRESSION = "StrictOreGenSuppression";
     public static final String KEY_RAW_ORE_FOR_ALL = "RawOreForAll";
+    public static final String KEY_GENERATE_RAW_BLOCKS = "GenerateRawBlocks";
+    public static final String KEY_RAW_BLOCK = "RawBlock";
     public static final String KEY_VEIN_TYPE = "VeinType";
     public static final String KEY_GREG_VEIN_SPACING = "GregVeinSpacing";
     public static final String KEY_GREG_VEIN_CHANCE = "GregVeinChance";
@@ -108,6 +110,7 @@ public class OresConfig {
     /** Mode of the ores set to DEFAULT; never DEFAULT itself. */
     public static OreGenMode genMode = OreGenMode.REPLACE;
     public static boolean rawOreForAll;
+    public static boolean generateRawBlocks = true;
     public static VeinType veinType = VeinType.VANILLA;
     public static int gregVeinSpacing = 3;
     public static int gregVeinChance = 100;
@@ -173,6 +176,13 @@ public class OresConfig {
                 false,
                 "Turn raw ore on for every ore at once. Off, each ore follows its own EnableRawOre.")
             .getBoolean(false);
+        OresConfig.generateRawBlocks = config
+            .get(
+                CATEGORY_GENERAL,
+                KEY_GENERATE_RAW_BLOCKS,
+                true,
+                "Some of the ore in veins is a block of raw ore, as in the large veins of 26.4.")
+            .getBoolean(true);
         OresConfig.veinType = parseEnum(
             config.get(
                 CATEGORY_GENERAL,
@@ -316,6 +326,13 @@ public class OresConfig {
                     + "GenMode VANILLA or DISABLED the ore leaves the game entirely: its chunk gets no ore dictionary "
                     + "entry, no smelting recipe, no machine recipe, no icon and no place in the creative tab.")
                 .getBoolean(ore.enableRawOre);
+            ore.enableRawBlock = config
+                .get(
+                    cat,
+                    KEY_RAW_BLOCK,
+                    ore.enableRawBlock,
+                    "A block of nine raw " + ore.name + ", which is also found in veins. Needs a restart.")
+                .getBoolean(ore.enableRawBlock);
             ore.dropFinishedItem = config.get(
                 cat,
                 KEY_DROP_FINISHED_ITEM,
@@ -806,6 +823,7 @@ public class OresConfig {
         set(CATEGORY_GENERAL, KEY_STRICT_ORE_GEN_SUPPRESSION, OresConfig.strictOreGenSuppression);
         set(CATEGORY_GENERAL, KEY_GEN_MODE, OresConfig.genMode.name());
         set(CATEGORY_GENERAL, KEY_RAW_ORE_FOR_ALL, OresConfig.rawOreForAll);
+        set(CATEGORY_GENERAL, KEY_GENERATE_RAW_BLOCKS, OresConfig.generateRawBlocks);
         set(CATEGORY_GENERAL, KEY_VEIN_TYPE, OresConfig.veinType.name());
         set(CATEGORY_GENERAL, KEY_GREG_VEIN_SPACING, OresConfig.gregVeinSpacing);
         set(CATEGORY_GENERAL, KEY_GREG_VEIN_CHANCE, OresConfig.gregVeinChance);
@@ -828,6 +846,7 @@ public class OresConfig {
 
             set(cat, KEY_ENABLE_RAW_ORE, ore.enableRawOre);
             set(cat, KEY_DROP_FINISHED_ITEM, ore.dropFinishedItem);
+            set(cat, KEY_RAW_BLOCK, ore.enableRawBlock);
             set(cat, KEY_GEN_MODE, ore.genMode.name());
             set(cat, KEY_ENABLE_FORTUNE, ore.enableFortune);
             set(cat, KEY_MAX_DROP_WITH_FORTUNE, ore.maxDropWithFortune);

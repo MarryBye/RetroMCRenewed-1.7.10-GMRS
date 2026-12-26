@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.modules.boats.network;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 
+import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityChestBoat;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
@@ -23,7 +24,7 @@ public class OpenChest implements IMessage {
         @Override
         public IMessage onMessage(OpenChest message, MessageContext context) {
             EntityPlayerMP player = context.getServerHandler().playerEntity;
-            if (player.ridingEntity instanceof EntityChestBoat boat) player.displayGUIChest(boat);
+            if (player.ridingEntity instanceof EntityChestBoat boat) ContainerWideChest.open(player, boat);
             return null;
         }
     }

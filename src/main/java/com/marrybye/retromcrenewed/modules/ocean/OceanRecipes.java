@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.modules.ocean;
 
-import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
@@ -52,14 +51,6 @@ final class OceanRecipes {
             OceanItems.prismarineShard,
             'C',
             OceanItems.prismarineCrystals);
-        for (int variant = 0; variant < 3; variant++) {
-            ItemStack prismarineBlock = new ItemStack(OceanBlocks.prismarine, 1, variant);
-            Block prismarineStairs = variant == BlockPrismarine.NORMAL ? OceanBlocks.prismarineStairs
-                : variant == BlockPrismarine.BRICKS ? OceanBlocks.prismarineBrickStairs
-                    : OceanBlocks.darkPrismarineStairs;
-            GameRegistry.addRecipe(new ItemStack(prismarineStairs, 4), "P  ", "PP ", "PPP", 'P', prismarineBlock);
-            GameRegistry.addRecipe(new ItemStack(OceanBlocks.prismarineSlab, 6, variant), "PPP", 'P', prismarineBlock);
-        }
 
         GameRegistry.addRecipe(new ItemStack(OceanBlocks.blueIce), "###", "###", "###", '#', Blocks.packed_ice);
         // 1.7.10 has no way to craft packed ice, which would leave blue ice without a source.

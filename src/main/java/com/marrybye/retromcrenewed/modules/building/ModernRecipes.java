@@ -79,7 +79,23 @@ final class ModernRecipes {
                     Blocks.gravel));
         }
         GameRegistry.addRecipe(new RecipeDyeBed());
+        addCampingGear();
         addOthers();
+    }
+
+    private static void addCampingGear() {
+        for (int color = 0; color < ModernBlocks.COLORS.length; color++) {
+            String name = ModernBlocks.COLORS[color];
+            ItemStack wool = new ItemStack(Blocks.wool, 1, color);
+            add(ModernBlocks.getStack(name + "_wool_stairs", 4), "#  ", "## ", "###", '#', wool);
+            add(ModernBlocks.getStack(name + "_wool_slab", 6), "###", '#', wool);
+            ItemStack cushion = ModernBlocks.getStack(name + "_cushion", 1);
+            add(cushion, "###", '#', ModernBlocks.getStack(name + "_wool_slab", 1));
+            ItemStack any = cushion.copy();
+            any.setItemDamage(ANY);
+            GameRegistry.addRecipe(new ShapelessOreRecipe(cushion, DyeColors.getOre(color), any));
+        }
+        add(ModernBlocks.getStack("straw_bed", 4), "###", '#', new ItemStack(Blocks.hay_block));
     }
 
     private static void addWoods() {

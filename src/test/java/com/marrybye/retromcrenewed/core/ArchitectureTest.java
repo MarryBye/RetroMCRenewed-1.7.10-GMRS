@@ -65,7 +65,7 @@ public class ArchitectureTest {
         allow("banners");
         allow("discs");
         allow("armorstand");
-        allow("workstations", "banners", "armorstand");
+        allow("workstations", "banners", "armorstand", "potions");
         allow("materials", "workstations");
         allow("building", "ocean", "workstations");
         allow("animals", "potions", "building", "caves", "wetlands");
@@ -75,7 +75,7 @@ public class ArchitectureTest {
         allow("copper", "animals", "building", "materials", "tweaks", "workstations");
         allow("combat", "banners");
         allow("spears", "combat", "materials", "movement", "workstations");
-        allow("chests", "copper", "materials", "tweaks", "workstations");
+        allow("trees", "building");
         allow("trims", "building", "materials", "ocean", "workstations");
         allow("village", "ocean", "banners", "workstations", "building", "animals", "combat", "potions");
         allow(
@@ -101,9 +101,12 @@ public class ArchitectureTest {
             "animals",
             "village",
             "nether");
+        allow("chests", "boats", "copper", "end", "materials", "tweaks", "workstations");
         allow("foliage");
         allow("weather", "waterlogging");
+        allow("cauldron", "potions", "weather");
         allow("offhand");
+        allow("inventory");
         allow("skins");
         allow("ores");
         allow("depths", "building", "caves", "ores", "workstations");
@@ -114,7 +117,10 @@ public class ArchitectureTest {
         allow("cursor");
         allow("menu");
         allow("hud");
+        allow("music", "caves");
         allow("textures", "menu");
+        allow("camps", "animals", "building", "commands", "copper", "nature", "ocean", "village", "weather");
+        allow("terrain", "nature", "wetlands");
     }
 
     private static void allow(String module, String... used) {

@@ -22,7 +22,7 @@ public final class EarlyMixins {
                 + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
-            "EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
+            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
                 + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
@@ -54,7 +54,7 @@ public final class EarlyMixins {
         new MixinSet(
             "ocean",
             "BiomeMixin BlockLiquidMixin BlockSpongeMixin ChunkMixin EntityBoatMixin EntityFishHookMixin "
-                + "EntitySquidMixin EntityZombieMixin MapDataMixin SpawnerAnimalsMixin "
+                + "EntityItemFrameMixin EntitySquidMixin EntityTrackerEntryMixin EntityZombieMixin MapDataMixin SpawnerAnimalsMixin "
                 + "WorldChunkManagerMixin WorldGenLiquidsMixin"),
         new MixinSet("ocean", "BlockGrassMixin BlockMyceliumMixin").without(HODGEPODGE),
         new MixinSet("ocean", "EntityItemMixin").without(ITEM_PHYSIC),
@@ -63,12 +63,15 @@ public final class EarlyMixins {
         new MixinSet(
             "ocean.client",
             "BlockLiquidClientMixin ChunkClientMixin FluidMixin ItemRendererMixin RenderBlockFluidMixin RenderBlocksMixin "
-                + "RenderBoatMixin").clientOnly(),
+                + "RenderBoatMixin RenderItemFrameMixin").clientOnly(),
         new MixinSet(
             "animals",
-            "BlockSaplingMixin EntityAITemptMixin EntityCreatureMixin EntityHorseAccessor EntityLeashKnotMixin EntityLivingMixin EntityPigMixin "
-                + "ItemLeadMixin"),
-        new MixinSet("animals.client", "EntityPlayerSPMixin NetHandlerPlayClientMixin RenderLivingMixin").clientOnly(),
+            "BlockSaplingMixin ContainerHorseInventoryMixin EntityAITemptMixin EntityCreatureMixin EntityHorseAccessor "
+                + "EntityHorseMixin EntityLeashKnotMixin EntityLivingMixin EntityPigMixin EntityWolfMixin ItemLeadMixin"),
+        new MixinSet(
+            "animals.client",
+            "EntityPlayerSPMixin GuiScreenHorseInventoryMixin NetHandlerPlayClientMixin RenderLivingMixin")
+                .clientOnly(),
         new MixinSet("accessories", "ContainerPlayerMixin InventoryPlayerMixin NetHandlerPlayServerMixin"),
         new MixinSet("accessories.client", "GuiContainerCreativeMixin RenderPlayerMixin").clientOnly(),
         new MixinSet("redstone", "BlockPistonBaseAccessor BlockPistonBaseMixin TileEntityPistonMixin WorldMixin"),
@@ -80,6 +83,8 @@ public final class EarlyMixins {
             "nature",
             "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin ItemInWorldManagerMixin"),
         new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin PlayerControllerMPMixin").clientOnly(),
+        new MixinSet("terrain", "BiomeMixin"),
+        new MixinSet("camps.client", "MapInstanceMixin").clientOnly(),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),
         new MixinSet("wetlands.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet(
@@ -95,10 +100,10 @@ public final class EarlyMixins {
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),
         new MixinSet(
             "building",
-            "EntityFallingBlockMixin EntityMixin ItemHoeMixin MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
+            "EntityFallingBlockMixin EntityMixin EntityPlayerMixin ItemHoeMixin MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
                 + "MixinPathFinder MixinVillage MixinVillageCollection WorldMixin"),
         new MixinSet("building.client", "RenderGlobalMixin").clientOnly(),
-        new MixinSet("workstations", "MixinItemMap"),
+        new MixinSet("workstations", "BlockEnchantmentTableMixin MixinItemMap"),
         new MixinSet(
             "combat",
             "MixinBlock MixinEnchantmentDamage MixinEnchantmentHelper MixinEnchantmentProtection "
@@ -129,13 +134,17 @@ public final class EarlyMixins {
                 + "MixinGuiContainer MixinGuiIngameForge MixinGuiScreen MixinGuiTextField "
                 + "MixinItemBlockPlacement MixinPlayerControllerMP MixinRenderBlocks "
                 + "MixinRenderBlocksSnow MixinWorldChunkManager").clientOnly(),
+        new MixinSet("cauldron", "BlockCauldronMixin WorldServerMixin"),
+        new MixinSet("cauldron.client", "BlockCauldronMixin RenderBlocksMixin").clientOnly(),
+        new MixinSet("inventory.client", "GuiContainerInvoker GuiScreenMixin").clientOnly(),
+        new MixinSet("music.client", "MusicTickerMixin").clientOnly(),
         new MixinSet("skins", "MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
         new MixinSet("skins.client", "MixinRenderPlayer MixinSkinManager").clientOnly(),
         new MixinSet("ores", "MixinBlock MixinChunkProviderServer MixinWorld"),
         new MixinSet(
             "tweaks",
             "BlockBoundsAccessor MixinBlock MixinBlockCactus MixinBlockChest MixinBlockReed "
-                + "MixinBlockTrapDoor MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest "
+                + "MixinBlockTrapDoor MixinEnchantment MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest "
                 + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
                 + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
         new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly(),
@@ -188,6 +197,10 @@ public final class EarlyMixins {
             "EntityFireworkRocketMixin EntityRendererMixin ItemFireworkMixin ModelDragonMixin RenderEnderCrystalMixin "
                 + "RenderGlobalMixin WorldProviderEndMixin").clientOnly(),
         new MixinSet("discs", "BlockJukeboxMixin"),
+        new MixinSet(
+            "chests",
+            "DispenseMinecartMixin EntityMinecartChestMixin ItemMinecartMixin MinecartContainerAccessor"),
+        new MixinSet("chests.client", "ChestHelperMixin").clientOnly(),
         new MixinSet("armorstand", "ArmoredMobMixin"),
         new MixinSet(
             "materials",

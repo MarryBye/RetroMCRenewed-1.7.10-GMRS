@@ -14,6 +14,7 @@ import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernBed;
 import com.marrybye.retromcrenewed.modules.building.block.TileEntityCampfire;
+import com.marrybye.retromcrenewed.modules.building.entity.EntityCushion;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
@@ -43,5 +44,19 @@ public class BuildingClientModule extends BuildingModule {
         };
         Item bed = ModernBlocks.getItem("white_bed");
         if (bed != null) MinecraftForgeClient.registerItemRenderer(bed, bedRenderer);
+        Item straw = ModernBlocks.getItem("straw_bed");
+        if (straw != null) MinecraftForgeClient.registerItemRenderer(straw, new BedItemRenderer() {
+
+            @Override
+            protected String getModel(ItemStack item, boolean head) {
+                return head ? "straw_bed_head" : "straw_bed_foot";
+            }
+
+            @Override
+            protected int getRotation() {
+                return 2;
+            }
+        });
+        RenderingRegistry.registerEntityRenderingHandler(EntityCushion.class, new RenderCushion());
     }
 }

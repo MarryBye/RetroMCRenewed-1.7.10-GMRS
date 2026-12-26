@@ -9,6 +9,8 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.inventory.ITieredChest;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 /**
@@ -23,7 +25,8 @@ public class MixinEntityMinecart {
     private ItemStack tweaks$dropChestMinecart(ItemStack original) {
         if (TweaksConfig.isEnabled() && TweaksConfig.isMinecartChestNoExtraChest()
             && (Object) this instanceof EntityMinecartChest) {
-            return new ItemStack(Items.chest_minecart, original.stackSize);
+            return ChestTier
+                .write(new ItemStack(Items.chest_minecart, original.stackSize), ((ITieredChest) this).getChestTier());
         }
         return original;
     }

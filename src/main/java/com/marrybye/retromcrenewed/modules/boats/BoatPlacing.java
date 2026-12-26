@@ -7,6 +7,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 
 /** BoatItem of 26.4. */
@@ -36,6 +37,7 @@ public final class BoatPlacing {
                 .isVecInside(from)) return stack;
         }
         EntityModernBoat boat = EntityModernBoat.create(world, wood, chest);
+        ChestTier.place(stack, boat);
         boat.setLocationAndAngles(hit.hitVec.xCoord, hit.hitVec.yCoord, hit.hitVec.zCoord, player.rotationYaw, 0);
         if (!world.getCollidingBoundingBoxes(boat, boat.boundingBox)
             .isEmpty()) return stack;

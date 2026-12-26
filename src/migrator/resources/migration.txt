@@ -22,9 +22,11 @@ block	bamboo_button	retromcrenewed:wooden_shape_button	true	0,1,2,3,4,5,6,7,8,9,
 block	bamboo_door	retromcrenewed:wooden_shape_door	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo
 block	bamboo_double_slab	retromcrenewed:wooden_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo
 block	bamboo_hanging_sign	retromcrenewed:wooden_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo
+block	bamboo_mosaic	retromcrenewed:planks	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 block	bamboo_mosaic_double_slab	retromcrenewed:wooden_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic
 block	bamboo_mosaic_slab	retromcrenewed:wooden_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic
 block	bamboo_mosaic_stairs	retromcrenewed:wooden_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic,bamboo_mosaic
+block	bamboo_planks	retromcrenewed:planks	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 block	bamboo_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo
 block	bamboo_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 block	bamboo_sign	retromcrenewed:wooden_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo,bamboo
@@ -49,6 +51,9 @@ block	black_concrete	retromcrenewed:concrete	true	15,15,15,15,15,15,15,15,15,15,
 block	black_concrete_powder	retromcrenewed:concrete_powder	true	15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
 block	black_glazed_terracotta	retromcrenewed:brown_glazed_terracotta	true	12,13,14,15,12,13,14,15,12,13,14,15,12,13,14,15
 block	black_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+block	black_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool
+block	black_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool
+block	black_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool,black_wool
 block	blackstone_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone
 block	blackstone_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone
 block	blackstone_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone,blackstone
@@ -60,6 +65,9 @@ block	blue_concrete	retromcrenewed:concrete	true	11,11,11,11,11,11,11,11,11,11,1
 block	blue_concrete_powder	retromcrenewed:concrete_powder	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 block	blue_glazed_terracotta	retromcrenewed:light_gray_glazed_terracotta	true	12,13,14,15,12,13,14,15,12,13,14,15,12,13,14,15
 block	blue_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+block	blue_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool
+block	blue_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool
+block	blue_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool,blue_wool
 block	brick_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	brick,brick,brick,brick,brick,brick,brick,brick,brick,brick,brick,brick,brick,brick,brick,brick
 block	brown_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 block	brown_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
@@ -67,6 +75,9 @@ block	brown_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,
 block	brown_concrete	retromcrenewed:concrete	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 block	brown_concrete_powder	retromcrenewed:concrete_powder	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 block	brown_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+block	brown_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool
+block	brown_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool
+block	brown_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool,brown_wool
 block	calcite_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite
 block	calcite_pillar	retromcrenewed:deepslate	true	2,2,2,2,6,6,6,6,10,10,10,10,14,14,14,14
 block	calcite_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite,calcite
@@ -78,6 +89,7 @@ block	cherry_double_slab	retromcrenewed:wooden_shape_double_slab	false	0,1,2,3,4
 block	cherry_fence	retromcrenewed:wooden_shape_fence	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry
 block	cherry_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry
 block	cherry_hanging_sign	retromcrenewed:wooden_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry
+block	cherry_planks	retromcrenewed:planks	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	cherry_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry
 block	cherry_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 block	cherry_sign	retromcrenewed:wooden_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry,cherry
@@ -120,6 +132,7 @@ block	crimson_fence	retromcrenewed:fireproof_shape_fence	true	0,1,2,3,4,5,6,7,8,
 block	crimson_fence_gate	retromcrenewed:fireproof_shape_fence_gate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson
 block	crimson_hanging_sign	retromcrenewed:fireproof_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson
 block	crimson_hyphae	retromcrenewed:crimson_stem	true	2,2,2,2,6,6,6,6,10,10,10,10,14,14,14,14
+block	crimson_planks	retromcrenewed:fireproof_planks	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 block	crimson_pressure_plate	retromcrenewed:fireproof_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson
 block	crimson_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 block	crimson_sign	retromcrenewed:fireproof_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson,crimson
@@ -138,6 +151,9 @@ block	cyan_concrete	retromcrenewed:concrete	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 block	cyan_concrete_powder	retromcrenewed:concrete_powder	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 block	cyan_glazed_terracotta	retromcrenewed:light_gray_glazed_terracotta	true	4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7
 block	cyan_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+block	cyan_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool
+block	cyan_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool
+block	cyan_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool,cyan_wool
 block	dark_oak_button	retromcrenewed:wooden_shape_button	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak
 block	dark_oak_door	retromcrenewed:wooden_shape_door	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak
 block	dark_oak_fence	retromcrenewed:wooden_shape_fence	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak
@@ -148,6 +164,7 @@ block	dark_oak_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,1
 block	dark_oak_sign	retromcrenewed:wooden_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak
 block	dark_oak_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak
 block	dark_oak_wall_sign	retromcrenewed:wooden_shape_wall_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak,dark_oak
+block	dark_prismarine_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine,dark_prismarine
 block	deepslate_brick_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick
 block	deepslate_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick
 block	deepslate_brick_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick,deepslate_brick
@@ -164,6 +181,7 @@ block	end_stone_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,
 block	end_stone_brick_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick
 block	end_stone_brick_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick,end_stone_brick
 block	end_stone_bricks	retromcrenewed:cubes	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+block	exposed_copper_bars	retromcrenewed:copper_bars	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	granite_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	granite,granite,granite,granite,granite,granite,granite,granite,granite,granite,granite,granite,granite,granite,granite,granite
 block	gray_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 block	gray_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
@@ -172,6 +190,9 @@ block	gray_concrete	retromcrenewed:concrete	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 block	gray_concrete_powder	retromcrenewed:concrete_powder	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 block	gray_glazed_terracotta	retromcrenewed:yellow_glazed_terracotta	true	12,13,14,15,12,13,14,15,12,13,14,15,12,13,14,15
 block	gray_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+block	gray_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool
+block	gray_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool
+block	gray_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool,gray_wool
 block	green_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 block	green_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
 block	green_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
@@ -179,6 +200,9 @@ block	green_concrete	retromcrenewed:concrete	true	13,13,13,13,13,13,13,13,13,13,
 block	green_concrete_powder	retromcrenewed:concrete_powder	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 block	green_glazed_terracotta	retromcrenewed:brown_glazed_terracotta	true	4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7
 block	green_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
+block	green_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool
+block	green_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool
+block	green_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool,green_wool
 block	infested_deepslate	retromcrenewed:deepslate	true	1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13
 block	jungle_button	retromcrenewed:wooden_shape_button	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle
 block	jungle_door	retromcrenewed:wooden_shape_door	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle,jungle
@@ -197,12 +221,18 @@ block	light_blue_concrete	retromcrenewed:concrete	true	3,3,3,3,3,3,3,3,3,3,3,3,3
 block	light_blue_concrete_powder	retromcrenewed:concrete_powder	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 block	light_blue_glazed_terracotta	retromcrenewed:white_glazed_terracotta	true	12,13,14,15,12,13,14,15,12,13,14,15,12,13,14,15
 block	light_blue_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+block	light_blue_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool
+block	light_blue_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool
+block	light_blue_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool,light_blue_wool
 block	light_gray_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 block	light_gray_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 block	light_gray_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 block	light_gray_concrete	retromcrenewed:concrete	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 block	light_gray_concrete_powder	retromcrenewed:concrete_powder	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 block	light_gray_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
+block	light_gray_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool
+block	light_gray_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool
+block	light_gray_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool,light_gray_wool
 block	lime_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 block	lime_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 block	lime_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
@@ -210,6 +240,9 @@ block	lime_concrete	retromcrenewed:concrete	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 block	lime_concrete_powder	retromcrenewed:concrete_powder	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 block	lime_glazed_terracotta	retromcrenewed:yellow_glazed_terracotta	true	4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7
 block	lime_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+block	lime_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool
+block	lime_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool
+block	lime_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool,lime_wool
 block	magenta_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 block	magenta_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 block	magenta_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
@@ -217,17 +250,32 @@ block	magenta_concrete	retromcrenewed:concrete	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,
 block	magenta_concrete_powder	retromcrenewed:concrete_powder	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 block	magenta_glazed_terracotta	retromcrenewed:white_glazed_terracotta	true	8,9,10,11,8,9,10,11,8,9,10,11,8,9,10,11
 block	magenta_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+block	magenta_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool
+block	magenta_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool
+block	magenta_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool,magenta_wool
 block	mangrove_button	retromcrenewed:wooden_shape_button	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_door	retromcrenewed:wooden_shape_door	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_double_slab	retromcrenewed:wooden_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_fence	retromcrenewed:wooden_shape_fence	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
 block	mangrove_hanging_sign	retromcrenewed:wooden_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_planks	retromcrenewed:planks	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 block	mangrove_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
 block	mangrove_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 block	mangrove_sign	retromcrenewed:wooden_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_slab	retromcrenewed:wooden_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_stairs	retromcrenewed:wooden_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
+block	mangrove_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
 block	mangrove_wall_sign	retromcrenewed:wooden_shape_wall_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove,mangrove
 block	mossy_cobblestone_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone,mossy_cobblestone
 block	mossy_stone_brick_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick
 block	mossy_stone_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick
 block	mossy_stone_brick_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick
 block	mossy_stone_brick_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick,mossy_stone_brick
+block	mud_brick_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick
+block	mud_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick
+block	mud_brick_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick
+block	mud_brick_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick,mud_brick
 block	nether_brick_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick,nether_brick
 block	oak_hanging_sign	retromcrenewed:wooden_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	oak,oak,oak,oak,oak,oak,oak,oak,oak,oak,oak,oak,oak,oak,oak,oak
 block	oak_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -238,6 +286,10 @@ block	orange_concrete	retromcrenewed:concrete	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	orange_concrete_powder	retromcrenewed:concrete_powder	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	orange_glazed_terracotta	retromcrenewed:white_glazed_terracotta	true	4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7
 block	orange_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+block	orange_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool
+block	orange_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool
+block	orange_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool,orange_wool
+block	oxidized_copper_bars	retromcrenewed:copper_bars	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 block	packed_ice_brick_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick
 block	packed_ice_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick
 block	packed_ice_brick_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick,packed_ice_brick
@@ -250,6 +302,9 @@ block	pink_concrete	retromcrenewed:concrete	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 block	pink_concrete_powder	retromcrenewed:concrete_powder	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 block	pink_glazed_terracotta	retromcrenewed:yellow_glazed_terracotta	true	8,9,10,11,8,9,10,11,8,9,10,11,8,9,10,11
 block	pink_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+block	pink_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool
+block	pink_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool
+block	pink_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool,pink_wool
 block	polished_andesite_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite,polished_andesite
 block	polished_basalt	retromcrenewed:basalt	true	1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13
 block	polished_blackstone	retromcrenewed:cubes	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
@@ -258,7 +313,9 @@ block	polished_blackstone_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,
 block	polished_blackstone_brick_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick
 block	polished_blackstone_brick_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick,polished_blackstone_brick
 block	polished_blackstone_bricks	retromcrenewed:cubes	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+block	polished_blackstone_button	retromcrenewed:stone_shape_button	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone
 block	polished_blackstone_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone
+block	polished_blackstone_pressure_plate	retromcrenewed:stone_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone
 block	polished_blackstone_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone
 block	polished_blackstone_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone
 block	polished_blackstone_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone,polished_blackstone
@@ -294,6 +351,25 @@ block	polished_tuff_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1
 block	polished_tuff_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff
 block	polished_tuff_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff
 block	polished_tuff_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff,polished_tuff
+block	poplar_button	retromcrenewed:wooden_shape_button	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_door	retromcrenewed:wooden_shape_door	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_double_slab	retromcrenewed:wooden_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_fence	retromcrenewed:wooden_shape_fence	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_hanging_sign	retromcrenewed:wooden_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_planks	retromcrenewed:planks	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+block	poplar_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+block	poplar_sign	retromcrenewed:wooden_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_slab	retromcrenewed:wooden_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_stairs	retromcrenewed:wooden_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_wall_sign	retromcrenewed:wooden_shape_wall_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar,poplar
+block	poplar_wood	retromcrenewed:poplar_log	true	2,2,2,2,6,6,6,6,10,10,10,10,14,14,14,14
+block	prismarine_bricks_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick,prismarine_brick
+block	prismarine_double_slab	retromcrenewed:stone_shape_double_slab	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0	retromcrenewed:shape_material	Material	prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick,prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick
+block	prismarine_slab	retromcrenewed:stone_shape_slab	true	0,0,0,0,0,0,0,0,8,8,8,8,8,8,8,8	retromcrenewed:shape_material	Material	prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick,prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick,dark_prismarine,prismarine,prismarine_brick
+block	prismarine_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine
 block	prismarine_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine,prismarine
 block	purple_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 block	purple_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
@@ -302,6 +378,9 @@ block	purple_concrete	retromcrenewed:concrete	true	10,10,10,10,10,10,10,10,10,10
 block	purple_concrete_powder	retromcrenewed:concrete_powder	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 block	purple_glazed_terracotta	retromcrenewed:light_gray_glazed_terracotta	true	8,9,10,11,8,9,10,11,8,9,10,11,8,9,10,11
 block	purple_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+block	purple_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool
+block	purple_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool
+block	purple_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool,purple_wool
 block	purpur_block	retromcrenewed:cubes	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 block	purpur_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur
 block	purpur_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur,purpur
@@ -325,6 +404,9 @@ block	red_sandstone_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,
 block	red_sandstone_stairs	retromcrenewed:stone_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone
 block	red_sandstone_wall	retromcrenewed:stone_shape_wall	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone,red_sandstone
 block	red_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
+block	red_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool
+block	red_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool
+block	red_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool,red_wool
 block	sawmill	retromcrenewed:stonecutter	true	4,5,6,7,4,5,6,7,4,5,6,7,4,5,6,7
 block	scorched_stone_brick_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick
 block	scorched_stone_brick_slab	retromcrenewed:stone_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick,scorched_stone_brick
@@ -367,6 +449,8 @@ block	stripped_cherry_wood	retromcrenewed:cherry_log	true	3,3,3,3,7,7,7,7,11,11,
 block	stripped_crimson_hyphae	retromcrenewed:crimson_stem	true	3,3,3,3,7,7,7,7,11,11,11,11,15,15,15,15
 block	stripped_crimson_stem	retromcrenewed:crimson_stem	true	1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13
 block	stripped_mangrove_wood	retromcrenewed:mangrove_wood	true	1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13
+block	stripped_poplar_log	retromcrenewed:poplar_log	true	1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13
+block	stripped_poplar_wood	retromcrenewed:poplar_log	true	3,3,3,3,7,7,7,7,11,11,11,11,15,15,15,15
 block	stripped_warped_hyphae	retromcrenewed:warped_stem	true	3,3,3,3,7,7,7,7,11,11,11,11,15,15,15,15
 block	stripped_warped_stem	retromcrenewed:warped_stem	true	1,1,1,1,5,5,5,5,9,9,9,9,13,13,13,13
 block	sulfur_brick_double_slab	retromcrenewed:stone_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick,sulfur_brick
@@ -394,6 +478,7 @@ block	warped_fence	retromcrenewed:fireproof_shape_fence	true	0,1,2,3,4,5,6,7,8,9
 block	warped_fence_gate	retromcrenewed:fireproof_shape_fence_gate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
 block	warped_hanging_sign	retromcrenewed:fireproof_shape_hanging_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
 block	warped_hyphae	retromcrenewed:warped_stem	true	2,2,2,2,6,6,6,6,10,10,10,10,14,14,14,14
+block	warped_planks	retromcrenewed:fireproof_planks	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	warped_pressure_plate	retromcrenewed:fireproof_shape_pressure_plate	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
 block	warped_shelf	retromcrenewed:shelf	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shelf	Color	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 block	warped_sign	retromcrenewed:fireproof_shape_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
@@ -401,21 +486,33 @@ block	warped_slab	retromcrenewed:fireproof_shape_slab	true	0,1,2,3,4,5,6,7,8,9,1
 block	warped_stairs	retromcrenewed:fireproof_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
 block	warped_trapdoor	retromcrenewed:fireproof_shape_trapdoor	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
 block	warped_wall_sign	retromcrenewed:fireproof_shape_wall_sign	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped,warped
+block	waxed_copper_bars	retromcrenewed:copper_bars	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+block	waxed_exposed_copper_bars	retromcrenewed:copper_bars	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+block	waxed_oxidized_copper_bars	retromcrenewed:copper_bars	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+block	waxed_weathered_copper_bars	retromcrenewed:copper_bars	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+block	weathered_copper_bars	retromcrenewed:copper_bars	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 block	white_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 block	white_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	white_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 block	white_concrete	retromcrenewed:concrete	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 block	white_concrete_powder	retromcrenewed:concrete_powder	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 block	white_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+block	white_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool
+block	white_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool
+block	white_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool,white_wool
 block	yellow_bed	retromcrenewed:bed	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:bed	Color	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 block	yellow_candle	retromcrenewed:candle	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 block	yellow_candle_cake	retromcrenewed:candle_cake	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:candle	Color	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 block	yellow_concrete	retromcrenewed:concrete	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 block	yellow_concrete_powder	retromcrenewed:concrete_powder	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 block	yellow_shulker_box	retromcrenewed:shulker_box	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	RMC_ShulkerBox	Color	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+block	yellow_wool_double_slab	retromcrenewed:woolen_shape_double_slab	false	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool
+block	yellow_wool_slab	retromcrenewed:woolen_shape_slab	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool
+block	yellow_wool_stairs	retromcrenewed:woolen_shape_stairs	true	0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15	retromcrenewed:shape_material	Material	yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool,yellow_wool
 entity	acid_spider
 entity	aqua_fish
 entity	area_effect_cloud
+entity	armadillo
 entity	armor_stand
 entity	axolotl
 entity	bee
@@ -437,6 +534,7 @@ entity	chest_boat
 entity	clay_slime
 entity	claybound
 entity	corroded
+entity	cushion
 entity	desert_evoker
 entity	desert_pillager
 entity	desert_ravager
@@ -456,6 +554,7 @@ entity	entangled
 entity	evoker
 entity	evoker_fangs
 entity	falling_stalactite
+entity	falling_tree
 entity	frog
 entity	frost_spider
 entity	frostbite
@@ -527,7 +626,9 @@ entity	vine_spider
 entity	vinebound
 entity	wandering_trader
 entity	zoglin
+item	acacia_boat	retromcrenewed:boats	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	acacia_button	retromcrenewed:wooden_shape_button	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+item	acacia_chest_boat	retromcrenewed:boats	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	acacia_door	retromcrenewed:shape_door	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	acacia_fence	retromcrenewed:wooden_shape_fence	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	acacia_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
@@ -539,20 +640,26 @@ item	acacia_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	6,6,6,6,6,6,6,6,6
 item	acacia_wall_sign	retromcrenewed:shape_sign	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	andesite_stairs	retromcrenewed:stone_shape_stairs	true	18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18
 item	bamboo_button	retromcrenewed:wooden_shape_button	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	bamboo_chest_raft	retromcrenewed:boats	false	18,18,18,18,18,18,18,18,18,18,18,18,18,18,18,18
 item	bamboo_door	retromcrenewed:shape_door	false	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	bamboo_double_slab	retromcrenewed:wooden_shape_slab	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	bamboo_hanging_sign	retromcrenewed:shape_hanging_sign	false	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	bamboo_mosaic	retromcrenewed:planks	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	bamboo_mosaic_double_slab	retromcrenewed:wooden_shape_slab	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	bamboo_mosaic_slab	retromcrenewed:wooden_shape_slab	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	bamboo_mosaic_stairs	retromcrenewed:wooden_shape_stairs	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+item	bamboo_planks	retromcrenewed:planks	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	bamboo_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	bamboo_raft	retromcrenewed:boats	false	17,17,17,17,17,17,17,17,17,17,17,17,17,17,17,17
 item	bamboo_shelf	retromcrenewed:shelf	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	bamboo_sign	retromcrenewed:shape_sign	false	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	bamboo_slab	retromcrenewed:wooden_shape_slab	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	bamboo_stairs	retromcrenewed:wooden_shape_stairs	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	bamboo_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	bamboo_wall_sign	retromcrenewed:shape_sign	false	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	birch_boat	retromcrenewed:boats	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	birch_button	retromcrenewed:wooden_shape_button	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	birch_chest_boat	retromcrenewed:boats	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	birch_door	retromcrenewed:shape_door	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	birch_fence	retromcrenewed:wooden_shape_fence	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	birch_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
@@ -566,8 +673,12 @@ item	black_bed	retromcrenewed:item_bed	false	15,15,15,15,15,15,15,15,15,15,15,15
 item	black_candle	retromcrenewed:candle	true	16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
 item	black_concrete	retromcrenewed:concrete	true	15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
 item	black_concrete_powder	retromcrenewed:concrete_powder	true	15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
+item	black_dye	retromcrenewed:modern_dye	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	black_glazed_terracotta	retromcrenewed:brown_glazed_terracotta	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	black_shulker_box	retromcrenewed:shulker_box	true	16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+item	black_wool_double_slab	retromcrenewed:woolen_shape_slab	true	106,106,106,106,106,106,106,106,106,106,106,106,106,106,106,106
+item	black_wool_slab	retromcrenewed:woolen_shape_slab	true	106,106,106,106,106,106,106,106,106,106,106,106,106,106,106,106
+item	black_wool_stairs	retromcrenewed:woolen_shape_stairs	true	106,106,106,106,106,106,106,106,106,106,106,106,106,106,106,106
 item	blackstone_double_slab	retromcrenewed:stone_shape_slab	true	31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31
 item	blackstone_slab	retromcrenewed:stone_shape_slab	true	31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31
 item	blackstone_stairs	retromcrenewed:stone_shape_stairs	true	31,31,31,31,31,31,31,31,31,31,31,31,31,31,31,31
@@ -576,25 +687,37 @@ item	blue_bed	retromcrenewed:item_bed	false	11,11,11,11,11,11,11,11,11,11,11,11,
 item	blue_candle	retromcrenewed:candle	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	blue_concrete	retromcrenewed:concrete	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	blue_concrete_powder	retromcrenewed:concrete_powder	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	blue_dye	retromcrenewed:modern_dye	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	blue_glazed_terracotta	retromcrenewed:light_gray_glazed_terracotta	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	blue_shulker_box	retromcrenewed:shulker_box	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+item	blue_wool_double_slab	retromcrenewed:woolen_shape_slab	true	102,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102
+item	blue_wool_slab	retromcrenewed:woolen_shape_slab	true	102,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102
+item	blue_wool_stairs	retromcrenewed:woolen_shape_stairs	true	102,102,102,102,102,102,102,102,102,102,102,102,102,102,102,102
+item	bordure_indented_banner_pattern	retromcrenewed:loom_pattern	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	brick_wall	retromcrenewed:stone_shape_wall	true	24,24,24,24,24,24,24,24,24,24,24,24,24,24,24,24
 item	brown_bed	retromcrenewed:item_bed	false	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	brown_candle	retromcrenewed:candle	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	brown_concrete	retromcrenewed:concrete	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	brown_concrete_powder	retromcrenewed:concrete_powder	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+item	brown_dye	retromcrenewed:modern_dye	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	brown_shulker_box	retromcrenewed:shulker_box	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	brown_wool_double_slab	retromcrenewed:woolen_shape_slab	true	103,103,103,103,103,103,103,103,103,103,103,103,103,103,103,103
+item	brown_wool_slab	retromcrenewed:woolen_shape_slab	true	103,103,103,103,103,103,103,103,103,103,103,103,103,103,103,103
+item	brown_wool_stairs	retromcrenewed:woolen_shape_stairs	true	103,103,103,103,103,103,103,103,103,103,103,103,103,103,103,103
 item	calcite_double_slab	retromcrenewed:stone_shape_slab	true	57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57
 item	calcite_pillar	retromcrenewed:deepslate	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	calcite_slab	retromcrenewed:stone_shape_slab	true	57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57
 item	calcite_stairs	retromcrenewed:stone_shape_stairs	true	57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57
 item	calcite_wall	retromcrenewed:stone_shape_wall	true	57,57,57,57,57,57,57,57,57,57,57,57,57,57,57,57
+item	cherry_boat	retromcrenewed:boats	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	cherry_button	retromcrenewed:wooden_shape_button	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+item	cherry_chest_boat	retromcrenewed:boats	false	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
 item	cherry_door	retromcrenewed:shape_door	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	cherry_double_slab	retromcrenewed:wooden_shape_slab	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	cherry_fence	retromcrenewed:wooden_shape_fence	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	cherry_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	cherry_hanging_sign	retromcrenewed:shape_hanging_sign	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+item	cherry_planks	retromcrenewed:planks	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	cherry_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	cherry_shelf	retromcrenewed:shelf	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	cherry_sign	retromcrenewed:shape_sign	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
@@ -626,10 +749,12 @@ item	cobbled_deepslate_double_slab	retromcrenewed:stone_shape_slab	true	50,50,50
 item	cobbled_deepslate_slab	retromcrenewed:stone_shape_slab	true	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50
 item	cobbled_deepslate_stairs	retromcrenewed:stone_shape_stairs	true	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50
 item	cobbled_deepslate_wall	retromcrenewed:stone_shape_wall	true	50,50,50,50,50,50,50,50,50,50,50,50,50,50,50,50
+item	copper_door	retromcrenewed:item_copper_doors	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	cracked_deepslate_bricks	retromcrenewed:cubes_2	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	cracked_deepslate_tiles	retromcrenewed:cubes_2	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	cracked_nether_bricks	retromcrenewed:cubes	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	cracked_polished_blackstone_bricks	retromcrenewed:cubes	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	creeper_banner_pattern	retromcrenewed:loom_pattern	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	crimson_button	retromcrenewed:fireproof_shape_button	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	crimson_door	retromcrenewed:shape_door	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	crimson_double_slab	retromcrenewed:fireproof_shape_slab	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
@@ -637,6 +762,7 @@ item	crimson_fence	retromcrenewed:fireproof_shape_fence	true	8,8,8,8,8,8,8,8,8,8
 item	crimson_fence_gate	retromcrenewed:fireproof_shape_fence_gate	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	crimson_hanging_sign	retromcrenewed:shape_hanging_sign	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	crimson_hyphae	retromcrenewed:crimson_stem	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	crimson_planks	retromcrenewed:fireproof_planks	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	crimson_pressure_plate	retromcrenewed:fireproof_shape_pressure_plate	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	crimson_shelf	retromcrenewed:shelf	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	crimson_sign	retromcrenewed:shape_sign	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
@@ -654,7 +780,12 @@ item	cyan_concrete	retromcrenewed:concrete	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	cyan_concrete_powder	retromcrenewed:concrete_powder	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	cyan_glazed_terracotta	retromcrenewed:light_gray_glazed_terracotta	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	cyan_shulker_box	retromcrenewed:shulker_box	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+item	cyan_wool_double_slab	retromcrenewed:woolen_shape_slab	true	100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100
+item	cyan_wool_slab	retromcrenewed:woolen_shape_slab	true	100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100
+item	cyan_wool_stairs	retromcrenewed:woolen_shape_stairs	true	100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100
+item	dark_oak_boat	retromcrenewed:boats	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	dark_oak_button	retromcrenewed:wooden_shape_button	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	dark_oak_chest_boat	retromcrenewed:boats	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	dark_oak_door	retromcrenewed:shape_door	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	dark_oak_fence	retromcrenewed:wooden_shape_fence	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	dark_oak_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
@@ -664,6 +795,7 @@ item	dark_oak_shelf	retromcrenewed:shelf	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	dark_oak_sign	retromcrenewed:shape_sign	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	dark_oak_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	dark_oak_wall_sign	retromcrenewed:shape_sign	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	dark_prismarine_stairs	retromcrenewed:stone_shape_stairs	true	68,68,68,68,68,68,68,68,68,68,68,68,68,68,68,68
 item	deepslate_brick_double_slab	retromcrenewed:stone_shape_slab	true	52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52
 item	deepslate_brick_slab	retromcrenewed:stone_shape_slab	true	52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52
 item	deepslate_brick_stairs	retromcrenewed:stone_shape_stairs	true	52,52,52,52,52,52,52,52,52,52,52,52,52,52,52,52
@@ -680,6 +812,11 @@ item	end_stone_brick_slab	retromcrenewed:stone_shape_slab	true	37,37,37,37,37,37
 item	end_stone_brick_stairs	retromcrenewed:stone_shape_stairs	true	37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37
 item	end_stone_brick_wall	retromcrenewed:stone_shape_wall	true	37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37
 item	end_stone_bricks	retromcrenewed:cubes	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+item	exposed_copper_bars	retromcrenewed:copper_bars	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	exposed_copper_door	retromcrenewed:item_copper_doors	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	field_masoned_banner_pattern	retromcrenewed:loom_pattern	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	flower_banner_pattern	retromcrenewed:loom_pattern	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+item	globe_banner_pattern	retromcrenewed:loom_pattern	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	granite_stairs	retromcrenewed:stone_shape_stairs	true	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
 item	gray_bed	retromcrenewed:item_bed	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	gray_candle	retromcrenewed:candle	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
@@ -687,12 +824,18 @@ item	gray_concrete	retromcrenewed:concrete	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	gray_concrete_powder	retromcrenewed:concrete_powder	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	gray_glazed_terracotta	retromcrenewed:yellow_glazed_terracotta	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	gray_shulker_box	retromcrenewed:shulker_box	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
+item	gray_wool_double_slab	retromcrenewed:woolen_shape_slab	true	98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98
+item	gray_wool_slab	retromcrenewed:woolen_shape_slab	true	98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98
+item	gray_wool_stairs	retromcrenewed:woolen_shape_stairs	true	98,98,98,98,98,98,98,98,98,98,98,98,98,98,98,98
 item	green_bed	retromcrenewed:item_bed	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	green_candle	retromcrenewed:candle	true	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
 item	green_concrete	retromcrenewed:concrete	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	green_concrete_powder	retromcrenewed:concrete_powder	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	green_glazed_terracotta	retromcrenewed:brown_glazed_terracotta	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	green_shulker_box	retromcrenewed:shulker_box	true	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
+item	green_wool_double_slab	retromcrenewed:woolen_shape_slab	true	104,104,104,104,104,104,104,104,104,104,104,104,104,104,104,104
+item	green_wool_slab	retromcrenewed:woolen_shape_slab	true	104,104,104,104,104,104,104,104,104,104,104,104,104,104,104,104
+item	green_wool_stairs	retromcrenewed:woolen_shape_stairs	true	104,104,104,104,104,104,104,104,104,104,104,104,104,104,104,104
 item	infested_deepslate	retromcrenewed:deepslate	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	item_acacia_door	retromcrenewed:shape_door	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	item_acacia_sign	retromcrenewed:shape_sign	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
@@ -705,11 +848,13 @@ item	item_blue_bed	retromcrenewed:item_bed	false	11,11,11,11,11,11,11,11,11,11,1
 item	item_brown_bed	retromcrenewed:item_bed	false	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	item_cherry_door	retromcrenewed:shape_door	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	item_cherry_sign	retromcrenewed:shape_sign	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
+item	item_copper_door	retromcrenewed:item_copper_doors	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	item_crimson_door	retromcrenewed:shape_door	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	item_crimson_sign	retromcrenewed:shape_sign	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	item_cyan_bed	retromcrenewed:item_bed	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	item_dark_oak_door	retromcrenewed:shape_door	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	item_dark_oak_sign	retromcrenewed:shape_sign	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	item_exposed_copper_door	retromcrenewed:item_copper_doors	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	item_gray_bed	retromcrenewed:item_bed	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	item_green_bed	retromcrenewed:item_bed	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	item_jungle_door	retromcrenewed:shape_door	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
@@ -718,17 +863,28 @@ item	item_light_blue_bed	retromcrenewed:item_bed	false	3,3,3,3,3,3,3,3,3,3,3,3,3
 item	item_light_gray_bed	retromcrenewed:item_bed	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	item_lime_bed	retromcrenewed:item_bed	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	item_magenta_bed	retromcrenewed:item_bed	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	item_mangrove_door	retromcrenewed:shape_door	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	item_mangrove_sign	retromcrenewed:shape_sign	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	item_orange_bed	retromcrenewed:item_bed	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	item_oxidized_copper_door	retromcrenewed:item_copper_doors	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	item_pink_bed	retromcrenewed:item_bed	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+item	item_poplar_door	retromcrenewed:shape_door	false	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	item_poplar_sign	retromcrenewed:shape_sign	false	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
 item	item_purple_bed	retromcrenewed:item_bed	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	item_spruce_door	retromcrenewed:shape_door	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	item_spruce_sign	retromcrenewed:shape_sign	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	item_warped_door	retromcrenewed:shape_door	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	item_warped_sign	retromcrenewed:shape_sign	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
+item	item_waxed_copper_door	retromcrenewed:item_copper_doors	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	item_waxed_exposed_copper_door	retromcrenewed:item_copper_doors	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	item_waxed_oxidized_copper_door	retromcrenewed:item_copper_doors	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	item_waxed_weathered_copper_door	retromcrenewed:item_copper_doors	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+item	item_weathered_copper_door	retromcrenewed:item_copper_doors	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	item_white_bed	retromcrenewed:item_bed	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	item_yellow_bed	retromcrenewed:item_bed	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	jungle_boat	retromcrenewed:boats	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	jungle_button	retromcrenewed:wooden_shape_button	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	jungle_chest_boat	retromcrenewed:boats	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	jungle_door	retromcrenewed:shape_door	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	jungle_fence	retromcrenewed:wooden_shape_fence	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	jungle_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
@@ -744,35 +900,63 @@ item	light_blue_concrete	retromcrenewed:concrete	true	3,3,3,3,3,3,3,3,3,3,3,3,3,
 item	light_blue_concrete_powder	retromcrenewed:concrete_powder	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	light_blue_glazed_terracotta	retromcrenewed:white_glazed_terracotta	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
 item	light_blue_shulker_box	retromcrenewed:shulker_box	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	light_blue_wool_double_slab	retromcrenewed:woolen_shape_slab	true	94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94
+item	light_blue_wool_slab	retromcrenewed:woolen_shape_slab	true	94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94
+item	light_blue_wool_stairs	retromcrenewed:woolen_shape_stairs	true	94,94,94,94,94,94,94,94,94,94,94,94,94,94,94,94
 item	light_gray_bed	retromcrenewed:item_bed	false	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	light_gray_candle	retromcrenewed:candle	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	light_gray_concrete	retromcrenewed:concrete	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	light_gray_concrete_powder	retromcrenewed:concrete_powder	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	light_gray_shulker_box	retromcrenewed:shulker_box	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
+item	light_gray_wool_double_slab	retromcrenewed:woolen_shape_slab	true	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99
+item	light_gray_wool_slab	retromcrenewed:woolen_shape_slab	true	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99
+item	light_gray_wool_stairs	retromcrenewed:woolen_shape_stairs	true	99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99
 item	lime_bed	retromcrenewed:item_bed	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	lime_candle	retromcrenewed:candle	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	lime_concrete	retromcrenewed:concrete	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	lime_concrete_powder	retromcrenewed:concrete_powder	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	lime_glazed_terracotta	retromcrenewed:yellow_glazed_terracotta	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	lime_shulker_box	retromcrenewed:shulker_box	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+item	lime_wool_double_slab	retromcrenewed:woolen_shape_slab	true	96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+item	lime_wool_slab	retromcrenewed:woolen_shape_slab	true	96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
+item	lime_wool_stairs	retromcrenewed:woolen_shape_stairs	true	96,96,96,96,96,96,96,96,96,96,96,96,96,96,96,96
 item	magenta_bed	retromcrenewed:item_bed	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	magenta_candle	retromcrenewed:candle	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	magenta_concrete	retromcrenewed:concrete	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	magenta_concrete_powder	retromcrenewed:concrete_powder	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	magenta_glazed_terracotta	retromcrenewed:white_glazed_terracotta	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	magenta_shulker_box	retromcrenewed:shulker_box	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+item	magenta_wool_double_slab	retromcrenewed:woolen_shape_slab	true	93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,93
+item	magenta_wool_slab	retromcrenewed:woolen_shape_slab	true	93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,93
+item	magenta_wool_stairs	retromcrenewed:woolen_shape_stairs	true	93,93,93,93,93,93,93,93,93,93,93,93,93,93,93,93
+item	mangrove_boat	retromcrenewed:boats	false	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	mangrove_button	retromcrenewed:wooden_shape_button	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_chest_boat	retromcrenewed:boats	false	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+item	mangrove_door	retromcrenewed:shape_door	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_double_slab	retromcrenewed:wooden_shape_slab	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_fence	retromcrenewed:wooden_shape_fence	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	mangrove_hanging_sign	retromcrenewed:shape_hanging_sign	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_planks	retromcrenewed:planks	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	mangrove_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	mangrove_shelf	retromcrenewed:shelf	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	mangrove_sign	retromcrenewed:shape_sign	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_slab	retromcrenewed:wooden_shape_slab	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_stairs	retromcrenewed:wooden_shape_stairs	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mangrove_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	mangrove_wall_sign	retromcrenewed:shape_sign	false	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
+item	mojang_banner_pattern	retromcrenewed:loom_pattern	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	mossy_cobblestone_stairs	retromcrenewed:stone_shape_stairs	true	21,21,21,21,21,21,21,21,21,21,21,21,21,21,21,21
 item	mossy_stone_brick_double_slab	retromcrenewed:stone_shape_slab	true	22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22
 item	mossy_stone_brick_slab	retromcrenewed:stone_shape_slab	true	22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22
 item	mossy_stone_brick_stairs	retromcrenewed:stone_shape_stairs	true	22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22
 item	mossy_stone_brick_wall	retromcrenewed:stone_shape_wall	true	22,22,22,22,22,22,22,22,22,22,22,22,22,22,22,22
+item	mud_brick_double_slab	retromcrenewed:stone_shape_slab	true	69,69,69,69,69,69,69,69,69,69,69,69,69,69,69,69
+item	mud_brick_slab	retromcrenewed:stone_shape_slab	true	69,69,69,69,69,69,69,69,69,69,69,69,69,69,69,69
+item	mud_brick_stairs	retromcrenewed:stone_shape_stairs	true	69,69,69,69,69,69,69,69,69,69,69,69,69,69,69,69
+item	mud_brick_wall	retromcrenewed:stone_shape_wall	true	69,69,69,69,69,69,69,69,69,69,69,69,69,69,69,69
 item	nether_brick_wall	retromcrenewed:stone_shape_wall	true	35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35
+item	oak_chest_boat	retromcrenewed:boats	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	oak_hanging_sign	retromcrenewed:shape_hanging_sign	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	oak_shelf	retromcrenewed:shelf	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	orange_bed	retromcrenewed:item_bed	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
@@ -781,6 +965,11 @@ item	orange_concrete	retromcrenewed:concrete	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
 item	orange_concrete_powder	retromcrenewed:concrete_powder	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	orange_glazed_terracotta	retromcrenewed:white_glazed_terracotta	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	orange_shulker_box	retromcrenewed:shulker_box	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	orange_wool_double_slab	retromcrenewed:woolen_shape_slab	true	92,92,92,92,92,92,92,92,92,92,92,92,92,92,92,92
+item	orange_wool_slab	retromcrenewed:woolen_shape_slab	true	92,92,92,92,92,92,92,92,92,92,92,92,92,92,92,92
+item	orange_wool_stairs	retromcrenewed:woolen_shape_stairs	true	92,92,92,92,92,92,92,92,92,92,92,92,92,92,92,92
+item	oxidized_copper_bars	retromcrenewed:copper_bars	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+item	oxidized_copper_door	retromcrenewed:item_copper_doors	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	packed_ice_brick_double_slab	retromcrenewed:stone_shape_slab	true	45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45
 item	packed_ice_brick_slab	retromcrenewed:stone_shape_slab	true	45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45
 item	packed_ice_brick_stairs	retromcrenewed:stone_shape_stairs	true	45,45,45,45,45,45,45,45,45,45,45,45,45,45,45,45
@@ -792,6 +981,9 @@ item	pink_concrete	retromcrenewed:concrete	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	pink_concrete_powder	retromcrenewed:concrete_powder	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	pink_glazed_terracotta	retromcrenewed:yellow_glazed_terracotta	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	pink_shulker_box	retromcrenewed:shulker_box	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	pink_wool_double_slab	retromcrenewed:woolen_shape_slab	true	97,97,97,97,97,97,97,97,97,97,97,97,97,97,97,97
+item	pink_wool_slab	retromcrenewed:woolen_shape_slab	true	97,97,97,97,97,97,97,97,97,97,97,97,97,97,97,97
+item	pink_wool_stairs	retromcrenewed:woolen_shape_stairs	true	97,97,97,97,97,97,97,97,97,97,97,97,97,97,97,97
 item	polished_andesite_stairs	retromcrenewed:stone_shape_stairs	true	19,19,19,19,19,19,19,19,19,19,19,19,19,19,19,19
 item	polished_basalt	retromcrenewed:basalt	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	polished_blackstone	retromcrenewed:cubes	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
@@ -800,7 +992,9 @@ item	polished_blackstone_brick_slab	retromcrenewed:stone_shape_slab	true	33,33,3
 item	polished_blackstone_brick_stairs	retromcrenewed:stone_shape_stairs	true	33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33
 item	polished_blackstone_brick_wall	retromcrenewed:stone_shape_wall	true	33,33,33,33,33,33,33,33,33,33,33,33,33,33,33,33
 item	polished_blackstone_bricks	retromcrenewed:cubes	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	polished_blackstone_button	retromcrenewed:stone_shape_button	true	32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
 item	polished_blackstone_double_slab	retromcrenewed:stone_shape_slab	true	32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
+item	polished_blackstone_pressure_plate	retromcrenewed:stone_shape_pressure_plate	true	32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
 item	polished_blackstone_slab	retromcrenewed:stone_shape_slab	true	32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
 item	polished_blackstone_stairs	retromcrenewed:stone_shape_stairs	true	32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
 item	polished_blackstone_wall	retromcrenewed:stone_shape_wall	true	32,32,32,32,32,32,32,32,32,32,32,32,32,32,32,32
@@ -836,6 +1030,27 @@ item	polished_tuff_double_slab	retromcrenewed:stone_shape_slab	true	55,55,55,55,
 item	polished_tuff_slab	retromcrenewed:stone_shape_slab	true	55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55
 item	polished_tuff_stairs	retromcrenewed:stone_shape_stairs	true	55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55
 item	polished_tuff_wall	retromcrenewed:stone_shape_wall	true	55,55,55,55,55,55,55,55,55,55,55,55,55,55,55,55
+item	poplar_boat	retromcrenewed:boats	false	15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
+item	poplar_button	retromcrenewed:wooden_shape_button	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_chest_boat	retromcrenewed:boats	false	16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
+item	poplar_door	retromcrenewed:shape_door	false	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_double_slab	retromcrenewed:wooden_shape_slab	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_fence	retromcrenewed:wooden_shape_fence	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_hanging_sign	retromcrenewed:shape_hanging_sign	false	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_planks	retromcrenewed:planks	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	poplar_pressure_plate	retromcrenewed:wooden_shape_pressure_plate	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_shelf	retromcrenewed:shelf	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	poplar_sign	retromcrenewed:shape_sign	false	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_slab	retromcrenewed:wooden_shape_slab	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_stairs	retromcrenewed:wooden_shape_stairs	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_wall_sign	retromcrenewed:shape_sign	false	90,90,90,90,90,90,90,90,90,90,90,90,90,90,90,90
+item	poplar_wood	retromcrenewed:poplar_log	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	prismarine_bricks_stairs	retromcrenewed:stone_shape_stairs	true	67,67,67,67,67,67,67,67,67,67,67,67,67,67,67,67
+item	prismarine_double_slab	retromcrenewed:stone_shape_slab	true	30,67,68,30,67,68,30,67,30,67,68,30,67,68,30,67
+item	prismarine_slab	retromcrenewed:stone_shape_slab	true	30,67,68,30,67,68,30,67,30,67,68,30,67,68,30,67
+item	prismarine_stairs	retromcrenewed:stone_shape_stairs	true	30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30
 item	prismarine_wall	retromcrenewed:stone_shape_wall	true	30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30
 item	purple_bed	retromcrenewed:item_bed	false	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	purple_candle	retromcrenewed:candle	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
@@ -843,6 +1058,9 @@ item	purple_concrete	retromcrenewed:concrete	true	10,10,10,10,10,10,10,10,10,10,
 item	purple_concrete_powder	retromcrenewed:concrete_powder	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	purple_glazed_terracotta	retromcrenewed:light_gray_glazed_terracotta	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
 item	purple_shulker_box	retromcrenewed:shulker_box	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
+item	purple_wool_double_slab	retromcrenewed:woolen_shape_slab	true	101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101
+item	purple_wool_slab	retromcrenewed:woolen_shape_slab	true	101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101
+item	purple_wool_stairs	retromcrenewed:woolen_shape_stairs	true	101,101,101,101,101,101,101,101,101,101,101,101,101,101,101,101
 item	purpur_block	retromcrenewed:cubes	true	13,13,13,13,13,13,13,13,13,13,13,13,13,13,13,13
 item	purpur_double_slab	retromcrenewed:stone_shape_slab	true	38,38,38,38,38,38,38,38,38,38,38,38,38,38,38,38
 item	purpur_slab	retromcrenewed:stone_shape_slab	true	38,38,38,38,38,38,38,38,38,38,38,38,38,38,38,38
@@ -865,6 +1083,9 @@ item	red_sandstone_slab	retromcrenewed:stone_shape_slab	true	26,26,26,26,26,26,2
 item	red_sandstone_stairs	retromcrenewed:stone_shape_stairs	true	26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26
 item	red_sandstone_wall	retromcrenewed:stone_shape_wall	true	26,26,26,26,26,26,26,26,26,26,26,26,26,26,26,26
 item	red_shulker_box	retromcrenewed:shulker_box	true	15,15,15,15,15,15,15,15,15,15,15,15,15,15,15,15
+item	red_wool_double_slab	retromcrenewed:woolen_shape_slab	true	105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105
+item	red_wool_slab	retromcrenewed:woolen_shape_slab	true	105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105
+item	red_wool_stairs	retromcrenewed:woolen_shape_stairs	true	105,105,105,105,105,105,105,105,105,105,105,105,105,105,105,105
 item	sawmill	retromcrenewed:stonecutter	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	scorched_stone_brick_double_slab	retromcrenewed:stone_shape_slab	true	48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48
 item	scorched_stone_brick_slab	retromcrenewed:stone_shape_slab	true	48,48,48,48,48,48,48,48,48,48,48,48,48,48,48,48
@@ -875,6 +1096,7 @@ item	scorched_stone_double_slab	retromcrenewed:stone_shape_slab	true	47,48,47,48
 item	scorched_stone_slab	retromcrenewed:stone_shape_slab	true	47,48,47,48,47,48,47,48,47,48,47,48,47,48,47,48
 item	scorched_stone_stairs	retromcrenewed:stone_shape_stairs	true	47,47,47,47,47,47,47,47,47,47,47,47,47,47,47,47
 item	scorched_stone_wall	retromcrenewed:stone_shape_wall	true	47,48,47,48,47,48,47,48,47,48,47,48,47,48,47,48
+item	skull_banner_pattern	retromcrenewed:loom_pattern	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	smooth_quartz	retromcrenewed:cubes	true	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
 item	smooth_quartz_double_slab	retromcrenewed:stone_shape_slab	true	36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36
 item	smooth_quartz_slab	retromcrenewed:stone_shape_slab	true	36,36,36,36,36,36,36,36,36,36,36,36,36,36,36,36
@@ -890,7 +1112,9 @@ item	snow_brick_double_slab	retromcrenewed:stone_shape_slab	true	46,46,46,46,46,
 item	snow_brick_slab	retromcrenewed:stone_shape_slab	true	46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46
 item	snow_brick_stairs	retromcrenewed:stone_shape_stairs	true	46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46
 item	snow_brick_wall	retromcrenewed:stone_shape_wall	true	46,46,46,46,46,46,46,46,46,46,46,46,46,46,46,46
+item	spruce_boat	retromcrenewed:boats	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	spruce_button	retromcrenewed:wooden_shape_button	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
+item	spruce_chest_boat	retromcrenewed:boats	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	spruce_door	retromcrenewed:shape_door	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	spruce_fence	retromcrenewed:wooden_shape_fence	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	spruce_fence_gate	retromcrenewed:wooden_shape_fence_gate	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
@@ -907,6 +1131,8 @@ item	stripped_cherry_wood	retromcrenewed:cherry_log	true	3,3,3,3,3,3,3,3,3,3,3,3
 item	stripped_crimson_hyphae	retromcrenewed:crimson_stem	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	stripped_crimson_stem	retromcrenewed:crimson_stem	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	stripped_mangrove_wood	retromcrenewed:mangrove_wood	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	stripped_poplar_log	retromcrenewed:poplar_log	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	stripped_poplar_wood	retromcrenewed:poplar_log	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	stripped_warped_hyphae	retromcrenewed:warped_stem	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	stripped_warped_stem	retromcrenewed:warped_stem	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	sulfur_brick_double_slab	retromcrenewed:stone_shape_slab	true	41,41,41,41,41,41,41,41,41,41,41,41,41,41,41,41
@@ -934,6 +1160,7 @@ item	warped_fence	retromcrenewed:fireproof_shape_fence	true	9,9,9,9,9,9,9,9,9,9,
 item	warped_fence_gate	retromcrenewed:fireproof_shape_fence_gate	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	warped_hanging_sign	retromcrenewed:shape_hanging_sign	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	warped_hyphae	retromcrenewed:warped_stem	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	warped_planks	retromcrenewed:fireproof_planks	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	warped_pressure_plate	retromcrenewed:fireproof_shape_pressure_plate	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	warped_shelf	retromcrenewed:shelf	true	10,10,10,10,10,10,10,10,10,10,10,10,10,10,10,10
 item	warped_sign	retromcrenewed:shape_sign	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
@@ -941,16 +1168,33 @@ item	warped_slab	retromcrenewed:fireproof_shape_slab	true	9,9,9,9,9,9,9,9,9,9,9,
 item	warped_stairs	retromcrenewed:fireproof_shape_stairs	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	warped_trapdoor	retromcrenewed:fireproof_shape_trapdoor	true	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
 item	warped_wall_sign	retromcrenewed:shape_sign	false	9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9
+item	waxed_copper_bars	retromcrenewed:copper_bars	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	waxed_copper_door	retromcrenewed:item_copper_doors	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	waxed_exposed_copper_bars	retromcrenewed:copper_bars	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	waxed_exposed_copper_door	retromcrenewed:item_copper_doors	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	waxed_oxidized_copper_bars	retromcrenewed:copper_bars	true	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	waxed_oxidized_copper_door	retromcrenewed:item_copper_doors	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
+item	waxed_weathered_copper_bars	retromcrenewed:copper_bars	true	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+item	waxed_weathered_copper_door	retromcrenewed:item_copper_doors	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
+item	weathered_copper_bars	retromcrenewed:copper_bars	true	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
+item	weathered_copper_door	retromcrenewed:item_copper_doors	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	white_bed	retromcrenewed:item_bed	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	white_candle	retromcrenewed:candle	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	white_concrete	retromcrenewed:concrete	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	white_concrete_powder	retromcrenewed:concrete_powder	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+item	white_dye	retromcrenewed:modern_dye	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	white_shulker_box	retromcrenewed:shulker_box	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	white_wool_double_slab	retromcrenewed:woolen_shape_slab	true	91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91
+item	white_wool_slab	retromcrenewed:woolen_shape_slab	true	91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91
+item	white_wool_stairs	retromcrenewed:woolen_shape_stairs	true	91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91
 item	yellow_bed	retromcrenewed:item_bed	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	yellow_candle	retromcrenewed:candle	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	yellow_concrete	retromcrenewed:concrete	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	yellow_concrete_powder	retromcrenewed:concrete_powder	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	yellow_shulker_box	retromcrenewed:shulker_box	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
+item	yellow_wool_double_slab	retromcrenewed:woolen_shape_slab	true	95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95
+item	yellow_wool_slab	retromcrenewed:woolen_shape_slab	true	95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95
+item	yellow_wool_stairs	retromcrenewed:woolen_shape_stairs	true	95,95,95,95,95,95,95,95,95,95,95,95,95,95,95,95
 known	bretromcrenewed:amethyst_block
 known	bretromcrenewed:amethyst_cluster
 known	bretromcrenewed:ancient_debris
@@ -960,8 +1204,6 @@ known	bretromcrenewed:bamboo
 known	bretromcrenewed:bamboo_block
 known	bretromcrenewed:bamboo_fence
 known	bretromcrenewed:bamboo_fence_gate
-known	bretromcrenewed:bamboo_mosaic
-known	bretromcrenewed:bamboo_planks
 known	bretromcrenewed:bamboo_sapling
 known	bretromcrenewed:banner
 known	bretromcrenewed:barrel
@@ -994,10 +1236,10 @@ known	bretromcrenewed:cartography_table
 known	bretromcrenewed:cave_vines
 known	bretromcrenewed:cherry_leaves
 known	bretromcrenewed:cherry_log
-known	bretromcrenewed:cherry_planks
 known	bretromcrenewed:cherry_sapling
 known	bretromcrenewed:chiseled_bookshelf
 known	bretromcrenewed:chiseled_copper
+known	bretromcrenewed:chopped_log
 known	bretromcrenewed:chorus_flower
 known	bretromcrenewed:chorus_plant
 known	bretromcrenewed:cinnabar
@@ -1026,7 +1268,6 @@ known	bretromcrenewed:cornflower
 known	bretromcrenewed:crafter
 known	bretromcrenewed:crimson_fungus
 known	bretromcrenewed:crimson_nylium
-known	bretromcrenewed:crimson_planks
 known	bretromcrenewed:crimson_roots
 known	bretromcrenewed:crimson_stem
 known	bretromcrenewed:crying_obsidian
@@ -1037,7 +1278,6 @@ known	bretromcrenewed:cut_copper
 known	bretromcrenewed:cut_copper_double_slab
 known	bretromcrenewed:cut_copper_slab
 known	bretromcrenewed:cut_copper_stairs
-known	bretromcrenewed:dark_prismarine_stairs
 known	bretromcrenewed:decorated_pot
 known	bretromcrenewed:deepslate
 known	bretromcrenewed:dirt_path
@@ -1049,13 +1289,13 @@ known	bretromcrenewed:dripstone_block
 known	bretromcrenewed:ember_crystal
 known	bretromcrenewed:end_gateway
 known	bretromcrenewed:end_rod
-known	bretromcrenewed:exposed_copper_bars
 known	bretromcrenewed:exposed_copper_chest
 known	bretromcrenewed:exposed_copper_door
 known	bretromcrenewed:exposed_copper_trapdoor
 known	bretromcrenewed:exposed_cut_copper_stairs
 known	bretromcrenewed:exposed_lightning_rod
 known	bretromcrenewed:firefly_bush
+known	bretromcrenewed:fireproof_planks
 known	bretromcrenewed:fireproof_shape_button
 known	bretromcrenewed:fireproof_shape_cube
 known	bretromcrenewed:fireproof_shape_door
@@ -1093,28 +1333,16 @@ known	bretromcrenewed:lily_of_the_valley
 known	bretromcrenewed:lodestone
 known	bretromcrenewed:loom
 known	bretromcrenewed:magma_block
-known	bretromcrenewed:mangrove_door
-known	bretromcrenewed:mangrove_double_slab
-known	bretromcrenewed:mangrove_fence
-known	bretromcrenewed:mangrove_fence_gate
 known	bretromcrenewed:mangrove_leaves
 known	bretromcrenewed:mangrove_log
-known	bretromcrenewed:mangrove_planks
 known	bretromcrenewed:mangrove_propagule
 known	bretromcrenewed:mangrove_roots
-known	bretromcrenewed:mangrove_slab
-known	bretromcrenewed:mangrove_stairs
-known	bretromcrenewed:mangrove_trapdoor
 known	bretromcrenewed:mangrove_wood
 known	bretromcrenewed:medium_amethyst_bud
 known	bretromcrenewed:metal_chest
 known	bretromcrenewed:moss_block
 known	bretromcrenewed:moss_carpet
 known	bretromcrenewed:mud
-known	bretromcrenewed:mud_brick_double_slab
-known	bretromcrenewed:mud_brick_slab
-known	bretromcrenewed:mud_brick_stairs
-known	bretromcrenewed:mud_brick_wall
 known	bretromcrenewed:mud_bricks
 known	bretromcrenewed:muddy_mangrove_roots
 known	bretromcrenewed:nether_gold_ore
@@ -1131,7 +1359,6 @@ known	bretromcrenewed:ore_iron
 known	bretromcrenewed:ore_lapis
 known	bretromcrenewed:ore_quartz
 known	bretromcrenewed:ore_redstone
-known	bretromcrenewed:oxidized_copper_bars
 known	bretromcrenewed:oxidized_copper_chest
 known	bretromcrenewed:oxidized_copper_door
 known	bretromcrenewed:oxidized_copper_trapdoor
@@ -1140,20 +1367,21 @@ known	bretromcrenewed:oxidized_lightning_rod
 known	bretromcrenewed:packed_mud
 known	bretromcrenewed:piglin_head
 known	bretromcrenewed:pink_petals
+known	bretromcrenewed:planks
 known	bretromcrenewed:pointed_dripstone
 known	bretromcrenewed:pointed_red_dripstone
-known	bretromcrenewed:polished_blackstone_button
-known	bretromcrenewed:polished_blackstone_pressure_plate
+known	bretromcrenewed:poplar_leaves
+known	bretromcrenewed:poplar_log
+known	bretromcrenewed:poplar_sapling
 known	bretromcrenewed:potent_sulfur
 known	bretromcrenewed:powder_snow
 known	bretromcrenewed:prismarine
-known	bretromcrenewed:prismarine_bricks_stairs
-known	bretromcrenewed:prismarine_double_slab
-known	bretromcrenewed:prismarine_slab
-known	bretromcrenewed:prismarine_stairs
 known	bretromcrenewed:purpur_pillar
+known	bretromcrenewed:raw_ores_6
+known	bretromcrenewed:raw_ores_7
 known	bretromcrenewed:red_dripstone_block
 known	bretromcrenewed:red_sandstone
+known	bretromcrenewed:red_shrub
 known	bretromcrenewed:respawn_anchor
 known	bretromcrenewed:rooted_dirt
 known	bretromcrenewed:scaffolding
@@ -1162,6 +1390,7 @@ known	bretromcrenewed:sea_lantern
 known	bretromcrenewed:sea_pickle
 known	bretromcrenewed:seagrass
 known	bretromcrenewed:shelf
+known	bretromcrenewed:shelf_mushroom
 known	bretromcrenewed:short_dry_grass
 known	bretromcrenewed:shroomlight
 known	bretromcrenewed:shulker_box
@@ -1190,6 +1419,7 @@ known	bretromcrenewed:stone_shape_wall
 known	bretromcrenewed:stone_slab
 known	bretromcrenewed:stone_wall
 known	bretromcrenewed:stonecutter
+known	bretromcrenewed:straw_bed
 known	bretromcrenewed:stripped_log
 known	bretromcrenewed:stripped_log2
 known	bretromcrenewed:stripped_mangrove_log
@@ -1208,37 +1438,31 @@ known	bretromcrenewed:twisting_vines
 known	bretromcrenewed:twisting_vines_plant
 known	bretromcrenewed:warped_fungus
 known	bretromcrenewed:warped_nylium
-known	bretromcrenewed:warped_planks
 known	bretromcrenewed:warped_roots
 known	bretromcrenewed:warped_stem
 known	bretromcrenewed:warped_wart_block
-known	bretromcrenewed:waxed_copper_bars
 known	bretromcrenewed:waxed_copper_bulb
 known	bretromcrenewed:waxed_copper_chain
 known	bretromcrenewed:waxed_copper_chest
 known	bretromcrenewed:waxed_copper_door
 known	bretromcrenewed:waxed_copper_trapdoor
 known	bretromcrenewed:waxed_cut_copper_stairs
-known	bretromcrenewed:waxed_exposed_copper_bars
 known	bretromcrenewed:waxed_exposed_copper_chest
 known	bretromcrenewed:waxed_exposed_copper_door
 known	bretromcrenewed:waxed_exposed_copper_trapdoor
 known	bretromcrenewed:waxed_exposed_cut_copper_stairs
 known	bretromcrenewed:waxed_exposed_lightning_rod
 known	bretromcrenewed:waxed_lightning_rod
-known	bretromcrenewed:waxed_oxidized_copper_bars
 known	bretromcrenewed:waxed_oxidized_copper_chest
 known	bretromcrenewed:waxed_oxidized_copper_door
 known	bretromcrenewed:waxed_oxidized_copper_trapdoor
 known	bretromcrenewed:waxed_oxidized_cut_copper_stairs
 known	bretromcrenewed:waxed_oxidized_lightning_rod
-known	bretromcrenewed:waxed_weathered_copper_bars
 known	bretromcrenewed:waxed_weathered_copper_chest
 known	bretromcrenewed:waxed_weathered_copper_door
 known	bretromcrenewed:waxed_weathered_copper_trapdoor
 known	bretromcrenewed:waxed_weathered_cut_copper_stairs
 known	bretromcrenewed:waxed_weathered_lightning_rod
-known	bretromcrenewed:weathered_copper_bars
 known	bretromcrenewed:weathered_copper_chest
 known	bretromcrenewed:weathered_copper_door
 known	bretromcrenewed:weathered_copper_trapdoor
@@ -1264,13 +1488,15 @@ known	bretromcrenewed:wooden_shape_slab
 known	bretromcrenewed:wooden_shape_stairs
 known	bretromcrenewed:wooden_shape_trapdoor
 known	bretromcrenewed:wooden_shape_wall_sign
+known	bretromcrenewed:woolen_shape_double_slab
+known	bretromcrenewed:woolen_shape_slab
+known	bretromcrenewed:woolen_shape_stairs
 known	bretromcrenewed:yellow_glazed_terracotta
-known	iretromcrenewed:acacia_boat
-known	iretromcrenewed:acacia_chest_boat
 known	iretromcrenewed:amethyst_block
 known	iretromcrenewed:amethyst_cluster
 known	iretromcrenewed:amethyst_shard
 known	iretromcrenewed:ancient_debris
+known	iretromcrenewed:armadillo_scute
 known	iretromcrenewed:armor_stand
 known	iretromcrenewed:armor_trim_smithing_template
 known	iretromcrenewed:axolotl_bucket
@@ -1278,12 +1504,8 @@ known	iretromcrenewed:azalea
 known	iretromcrenewed:azalea_leaves
 known	iretromcrenewed:bamboo
 known	iretromcrenewed:bamboo_block
-known	iretromcrenewed:bamboo_chest_raft
 known	iretromcrenewed:bamboo_fence
 known	iretromcrenewed:bamboo_fence_gate
-known	iretromcrenewed:bamboo_mosaic
-known	iretromcrenewed:bamboo_planks
-known	iretromcrenewed:bamboo_raft
 known	iretromcrenewed:banner
 known	iretromcrenewed:barrel
 known	iretromcrenewed:barrier
@@ -1296,18 +1518,13 @@ known	iretromcrenewed:beetroot_soup
 known	iretromcrenewed:bell
 known	iretromcrenewed:belt
 known	iretromcrenewed:big_dripleaf
-known	iretromcrenewed:birch_boat
-known	iretromcrenewed:birch_chest_boat
-known	iretromcrenewed:black_dye
 known	iretromcrenewed:blackstone
 known	iretromcrenewed:blast_furnace
-known	iretromcrenewed:blue_dye
 known	iretromcrenewed:blue_ice
+known	iretromcrenewed:boats
 known	iretromcrenewed:bone_block
-known	iretromcrenewed:bordure_indented_banner_pattern
 known	iretromcrenewed:brittle_crust
 known	iretromcrenewed:brittle_ice
-known	iretromcrenewed:brown_dye
 known	iretromcrenewed:brown_glazed_terracotta
 known	iretromcrenewed:bubble_column
 known	iretromcrenewed:budding_amethyst
@@ -1318,11 +1535,8 @@ known	iretromcrenewed:calcite
 known	iretromcrenewed:campfire
 known	iretromcrenewed:candle
 known	iretromcrenewed:cartography_table
-known	iretromcrenewed:cherry_boat
-known	iretromcrenewed:cherry_chest_boat
 known	iretromcrenewed:cherry_leaves
 known	iretromcrenewed:cherry_log
-known	iretromcrenewed:cherry_planks
 known	iretromcrenewed:cherry_sapling
 known	iretromcrenewed:chest_smithing_template
 known	iretromcrenewed:chiseled_bookshelf
@@ -1365,10 +1579,8 @@ known	iretromcrenewed:coral_fan
 known	iretromcrenewed:coral_plant
 known	iretromcrenewed:cornflower
 known	iretromcrenewed:crafter
-known	iretromcrenewed:creeper_banner_pattern
 known	iretromcrenewed:crimson_fungus
 known	iretromcrenewed:crimson_nylium
-known	iretromcrenewed:crimson_planks
 known	iretromcrenewed:crimson_roots
 known	iretromcrenewed:crimson_stem
 known	iretromcrenewed:crossbow
@@ -1376,13 +1588,11 @@ known	iretromcrenewed:crying_obsidian
 known	iretromcrenewed:cubes
 known	iretromcrenewed:cubes_2
 known	iretromcrenewed:cubes_3
+known	iretromcrenewed:cushion
 known	iretromcrenewed:cut_copper
 known	iretromcrenewed:cut_copper_double_slab
 known	iretromcrenewed:cut_copper_slab
 known	iretromcrenewed:cut_copper_stairs
-known	iretromcrenewed:dark_oak_boat
-known	iretromcrenewed:dark_oak_chest_boat
-known	iretromcrenewed:dark_prismarine_stairs
 known	iretromcrenewed:decorated_pot
 known	iretromcrenewed:deepslate
 known	iretromcrenewed:diamond_spear
@@ -1399,13 +1609,13 @@ known	iretromcrenewed:elytra
 known	iretromcrenewed:ember_crystal
 known	iretromcrenewed:end_crystal
 known	iretromcrenewed:end_rod
-known	iretromcrenewed:exposed_copper_bars
+known	iretromcrenewed:explorer_map
 known	iretromcrenewed:exposed_copper_chest
 known	iretromcrenewed:exposed_copper_trapdoor
 known	iretromcrenewed:exposed_cut_copper_stairs
 known	iretromcrenewed:exposed_lightning_rod
-known	iretromcrenewed:field_masoned_banner_pattern
 known	iretromcrenewed:firefly_bush
+known	iretromcrenewed:fireproof_planks
 known	iretromcrenewed:fireproof_shape_button
 known	iretromcrenewed:fireproof_shape_cube
 known	iretromcrenewed:fireproof_shape_fence
@@ -1415,10 +1625,8 @@ known	iretromcrenewed:fireproof_shape_slab
 known	iretromcrenewed:fireproof_shape_stairs
 known	iretromcrenewed:fireproof_shape_trapdoor
 known	iretromcrenewed:fletching_table
-known	iretromcrenewed:flower_banner_pattern
 known	iretromcrenewed:frogspawn
 known	iretromcrenewed:gilded_blackstone
-known	iretromcrenewed:globe_banner_pattern
 known	iretromcrenewed:glow_berries
 known	iretromcrenewed:golden_spear
 known	iretromcrenewed:grindstone
@@ -1438,16 +1646,8 @@ known	iretromcrenewed:iron_nugget
 known	iretromcrenewed:iron_spear
 known	iretromcrenewed:iron_trapdoor
 known	iretromcrenewed:item_bed
-known	iretromcrenewed:item_copper_door
-known	iretromcrenewed:item_exposed_copper_door
-known	iretromcrenewed:item_oxidized_copper_door
-known	iretromcrenewed:item_waxed_copper_door
-known	iretromcrenewed:item_waxed_exposed_copper_door
-known	iretromcrenewed:item_waxed_oxidized_copper_door
-known	iretromcrenewed:item_waxed_weathered_copper_door
-known	iretromcrenewed:item_weathered_copper_door
-known	iretromcrenewed:jungle_boat
-known	iretromcrenewed:jungle_chest_boat
+known	iretromcrenewed:item_copper_doors
+known	iretromcrenewed:item_straw_bed
 known	iretromcrenewed:kelp
 known	iretromcrenewed:lantern
 known	iretromcrenewed:large_amethyst_bud
@@ -1461,30 +1661,19 @@ known	iretromcrenewed:lingering_potion
 known	iretromcrenewed:lodestone
 known	iretromcrenewed:lodestone_compass
 known	iretromcrenewed:loom
+known	iretromcrenewed:loom_pattern
 known	iretromcrenewed:magma_block
-known	iretromcrenewed:mangrove_boat
-known	iretromcrenewed:mangrove_chest_boat
-known	iretromcrenewed:mangrove_door
-known	iretromcrenewed:mangrove_fence
-known	iretromcrenewed:mangrove_fence_gate
 known	iretromcrenewed:mangrove_leaves
 known	iretromcrenewed:mangrove_log
-known	iretromcrenewed:mangrove_planks
 known	iretromcrenewed:mangrove_propagule
 known	iretromcrenewed:mangrove_roots
-known	iretromcrenewed:mangrove_slab
-known	iretromcrenewed:mangrove_stairs
-known	iretromcrenewed:mangrove_trapdoor
 known	iretromcrenewed:mangrove_wood
 known	iretromcrenewed:medium_amethyst_bud
 known	iretromcrenewed:metal_chest
-known	iretromcrenewed:mojang_banner_pattern
+known	iretromcrenewed:modern_dye
 known	iretromcrenewed:moss_block
 known	iretromcrenewed:moss_carpet
 known	iretromcrenewed:mud
-known	iretromcrenewed:mud_brick_slab
-known	iretromcrenewed:mud_brick_stairs
-known	iretromcrenewed:mud_brick_wall
 known	iretromcrenewed:mud_bricks
 known	iretromcrenewed:muddy_mangrove_roots
 known	iretromcrenewed:music_disc_5
@@ -1518,7 +1707,6 @@ known	iretromcrenewed:netherite_shovel
 known	iretromcrenewed:netherite_spear
 known	iretromcrenewed:netherite_sword
 known	iretromcrenewed:netherite_upgrade_smithing_template
-known	iretromcrenewed:oak_chest_boat
 known	iretromcrenewed:observer
 known	iretromcrenewed:oreChunk
 known	iretromcrenewed:ore_coal
@@ -1530,7 +1718,6 @@ known	iretromcrenewed:ore_iron
 known	iretromcrenewed:ore_lapis
 known	iretromcrenewed:ore_quartz
 known	iretromcrenewed:ore_redstone
-known	iretromcrenewed:oxidized_copper_bars
 known	iretromcrenewed:oxidized_copper_chest
 known	iretromcrenewed:oxidized_copper_trapdoor
 known	iretromcrenewed:oxidized_cut_copper_stairs
@@ -1538,20 +1725,19 @@ known	iretromcrenewed:oxidized_lightning_rod
 known	iretromcrenewed:packed_mud
 known	iretromcrenewed:piglin_head
 known	iretromcrenewed:pink_petals
+known	iretromcrenewed:planks
 known	iretromcrenewed:pointed_dripstone
 known	iretromcrenewed:pointed_red_dripstone
-known	iretromcrenewed:polished_blackstone_button
-known	iretromcrenewed:polished_blackstone_pressure_plate
+known	iretromcrenewed:poplar_leaves
+known	iretromcrenewed:poplar_log
+known	iretromcrenewed:poplar_sapling
 known	iretromcrenewed:popped_chorus_fruit
 known	iretromcrenewed:potent_sulfur
 known	iretromcrenewed:powder_snow
 known	iretromcrenewed:powder_snow_bucket
 known	iretromcrenewed:prismarine
-known	iretromcrenewed:prismarine_bricks_stairs
 known	iretromcrenewed:prismarine_crystals
 known	iretromcrenewed:prismarine_shard
-known	iretromcrenewed:prismarine_slab
-known	iretromcrenewed:prismarine_stairs
 known	iretromcrenewed:pufferfish_bucket
 known	iretromcrenewed:purpur_pillar
 known	iretromcrenewed:quiver
@@ -1559,11 +1745,16 @@ known	iretromcrenewed:rabbit
 known	iretromcrenewed:rabbit_foot
 known	iretromcrenewed:rabbit_hide
 known	iretromcrenewed:rabbit_stew
+known	iretromcrenewed:raw_ores_6
+known	iretromcrenewed:raw_ores_7
 known	iretromcrenewed:red_dripstone_block
 known	iretromcrenewed:red_sandstone
+known	iretromcrenewed:red_shrub
 known	iretromcrenewed:respawn_anchor
 known	iretromcrenewed:rooted_dirt
+known	iretromcrenewed:saddlebags
 known	iretromcrenewed:salmon_bucket
+known	iretromcrenewed:satchel
 known	iretromcrenewed:scaffolding
 known	iretromcrenewed:scorched_stone
 known	iretromcrenewed:sea_lantern
@@ -1573,12 +1764,12 @@ known	iretromcrenewed:shape_door
 known	iretromcrenewed:shape_hanging_sign
 known	iretromcrenewed:shape_sign
 known	iretromcrenewed:shelf
+known	iretromcrenewed:shelf_mushroom
 known	iretromcrenewed:shield
 known	iretromcrenewed:short_dry_grass
 known	iretromcrenewed:shroomlight
 known	iretromcrenewed:shulker_box
 known	iretromcrenewed:shulker_shell
-known	iretromcrenewed:skull_banner_pattern
 known	iretromcrenewed:slime_block
 known	iretromcrenewed:small_amethyst_bud
 known	iretromcrenewed:small_dripleaf
@@ -1594,8 +1785,6 @@ known	iretromcrenewed:spawn_egg
 known	iretromcrenewed:spectral_arrow
 known	iretromcrenewed:sponge
 known	iretromcrenewed:spore_blossom
-known	iretromcrenewed:spruce_boat
-known	iretromcrenewed:spruce_chest_boat
 known	iretromcrenewed:spyglass
 known	iretromcrenewed:stone
 known	iretromcrenewed:stone_shape_button
@@ -1634,42 +1823,36 @@ known	iretromcrenewed:twisting_vines
 known	iretromcrenewed:warped_fungus
 known	iretromcrenewed:warped_fungus_on_a_stick
 known	iretromcrenewed:warped_nylium
-known	iretromcrenewed:warped_planks
 known	iretromcrenewed:warped_roots
 known	iretromcrenewed:warped_stem
 known	iretromcrenewed:warped_wart_block
-known	iretromcrenewed:waxed_copper_bars
 known	iretromcrenewed:waxed_copper_bulb
 known	iretromcrenewed:waxed_copper_chain
 known	iretromcrenewed:waxed_copper_chest
 known	iretromcrenewed:waxed_copper_trapdoor
 known	iretromcrenewed:waxed_cut_copper_stairs
-known	iretromcrenewed:waxed_exposed_copper_bars
 known	iretromcrenewed:waxed_exposed_copper_chest
 known	iretromcrenewed:waxed_exposed_copper_trapdoor
 known	iretromcrenewed:waxed_exposed_cut_copper_stairs
 known	iretromcrenewed:waxed_exposed_lightning_rod
 known	iretromcrenewed:waxed_lightning_rod
-known	iretromcrenewed:waxed_oxidized_copper_bars
 known	iretromcrenewed:waxed_oxidized_copper_chest
 known	iretromcrenewed:waxed_oxidized_copper_trapdoor
 known	iretromcrenewed:waxed_oxidized_cut_copper_stairs
 known	iretromcrenewed:waxed_oxidized_lightning_rod
-known	iretromcrenewed:waxed_weathered_copper_bars
 known	iretromcrenewed:waxed_weathered_copper_chest
 known	iretromcrenewed:waxed_weathered_copper_trapdoor
 known	iretromcrenewed:waxed_weathered_cut_copper_stairs
 known	iretromcrenewed:waxed_weathered_lightning_rod
-known	iretromcrenewed:weathered_copper_bars
 known	iretromcrenewed:weathered_copper_chest
 known	iretromcrenewed:weathered_copper_trapdoor
 known	iretromcrenewed:weathered_cut_copper_stairs
 known	iretromcrenewed:weathered_lightning_rod
 known	iretromcrenewed:weeping_vines
-known	iretromcrenewed:white_dye
 known	iretromcrenewed:white_glazed_terracotta
 known	iretromcrenewed:wildflowers
 known	iretromcrenewed:wither_rose
+known	iretromcrenewed:wolf_armor
 known	iretromcrenewed:wood
 known	iretromcrenewed:wood2
 known	iretromcrenewed:wooden_shape_button
@@ -1681,5 +1864,7 @@ known	iretromcrenewed:wooden_shape_slab
 known	iretromcrenewed:wooden_shape_stairs
 known	iretromcrenewed:wooden_shape_trapdoor
 known	iretromcrenewed:wooden_spear
+known	iretromcrenewed:woolen_shape_slab
+known	iretromcrenewed:woolen_shape_stairs
 known	iretromcrenewed:yellow_glazed_terracotta
 renamed	villagertradesbackport:spawn_egg	illager_spawn_egg

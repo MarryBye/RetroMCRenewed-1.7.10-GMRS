@@ -18,8 +18,6 @@ import com.marrybye.retromcrenewed.modules.ocean.block.BlockDriedKelp;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockKelp;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockMagma;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockPrismarine;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockPrismarineSlab;
-import com.marrybye.retromcrenewed.modules.ocean.block.BlockPrismarineStairs;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockSeaLantern;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockSeaPickle;
 import com.marrybye.retromcrenewed.modules.ocean.block.BlockSeagrass;
@@ -48,11 +46,6 @@ public final class OceanBlocks {
     public static Block seaPickle;
     public static Block turtleEgg;
     public static Block prismarine;
-    public static Block prismarineStairs;
-    public static Block prismarineBrickStairs;
-    public static Block darkPrismarineStairs;
-    public static Block prismarineSlab;
-    public static Block prismarineDoubleSlab;
     public static Block seaLantern;
     public static Block sponge;
     public static Block driedKelpBlock;
@@ -122,28 +115,6 @@ public final class OceanBlocks {
         prismarine = new BlockPrismarine().setBlockName("prismarine")
             .setCreativeTab(CreativeTabs.tabBlock);
         GameRegistry.registerBlock(prismarine, ItemBlockMetadata.class, "prismarine");
-
-        prismarineStairs = new BlockPrismarineStairs(prismarine, BlockPrismarine.NORMAL, "prismarine_stairs");
-        GameRegistry.registerBlock(prismarineStairs, "prismarine_stairs");
-        prismarineBrickStairs = new BlockPrismarineStairs(
-            prismarine,
-            BlockPrismarine.BRICKS,
-            "prismarine_bricks_stairs");
-        GameRegistry.registerBlock(prismarineBrickStairs, "prismarine_bricks_stairs");
-        darkPrismarineStairs = new BlockPrismarineStairs(prismarine, BlockPrismarine.DARK, "dark_prismarine_stairs");
-        GameRegistry.registerBlock(darkPrismarineStairs, "dark_prismarine_stairs");
-
-        prismarineSlab = new BlockPrismarineSlab(false).setBlockName("prismarine_slab");
-        GameRegistry.registerBlock(prismarineSlab, null, "prismarine_slab");
-        prismarineDoubleSlab = new BlockPrismarineSlab(true).setBlockName("prismarine_slab");
-        GameRegistry.registerBlock(prismarineDoubleSlab, null, "prismarine_double_slab");
-        GameRegistry.registerItem(
-            new net.minecraft.item.ItemSlab(
-                prismarineSlab,
-                (net.minecraft.block.BlockSlab) prismarineSlab,
-                (net.minecraft.block.BlockSlab) prismarineDoubleSlab,
-                false),
-            "prismarine_slab");
 
         blueIce = new BlockBlueIce().setBlockName("blue_ice")
             .setCreativeTab(CreativeTabs.tabBlock);

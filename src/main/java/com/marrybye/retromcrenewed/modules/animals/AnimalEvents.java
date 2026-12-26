@@ -1,17 +1,24 @@
 package com.marrybye.retromcrenewed.modules.animals;
 
+import java.util.List;
+
 import net.minecraft.entity.ai.EntityAITargetNonTamed;
+import net.minecraft.entity.ai.RandomPositionGenerator;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntitySheep;
 import net.minecraft.entity.passive.EntityWolf;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.MathHelper;
+import net.minecraft.util.Vec3;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
 import com.marrybye.retromcrenewed.modules.animals.block.BlockHoney;
+import com.marrybye.retromcrenewed.modules.animals.entity.EntityArmadillo;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
 import com.marrybye.retromcrenewed.modules.animals.entity.TemptGoal;
 
@@ -19,6 +26,9 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** What newer versions changed about the animals of 1.7.10. */
 public final class AnimalEvents {
+
+    private static final double SPIDER_FEAR = 6;
+    private static final int SPIDER_LOOK_TICKS = 10;
 
     @SubscribeEvent
     public void onDrops(LivingDropsEvent event) {
@@ -39,6 +49,42 @@ public final class AnimalEvents {
             wolf.targetTasks.addTask(4, new EntityAITargetNonTamed(wolf, EntityRabbit.class, 200, false));
         if (event.entity instanceof EntityHorse horse && AnimalsConfig.modernTemptation)
             horse.tasks.addTask(3, new TemptGoal(horse, 1.25D, AnimalEvents::isHorseTreat));
+    }
+
+    /**
+     * Spiders keep away from armadillos that are not rolled up. Those of 1.7.10 have no list of goals, so they get a
+     * way
+     * to go instead.
+     */
+    @SubscribeEvent
+    public void onSpiderUpdate(LivingEvent.LivingUpdateEvent event) {
+        if (!(event.entityLiving instanceof EntitySpider spider) || spider.worldObj.isRemote
+            || spider.ticksExisted % SPIDER_LOOK_TICKS != 0) return;
+        List<?> near = spider.worldObj
+            .getEntitiesWithinAABB(EntityArmadillo.class, spider.boundingBox.expand(SPIDER_FEAR, 3, SPIDER_FEAR));
+        for (Object other : near) {
+            EntityArmadillo armadillo = (EntityArmadillo) other;
+            if (armadillo.isScared()) continue;
+            Vec3 place = RandomPositionGenerator.findRandomTargetBlockAwayFrom(
+                spider,
+                16,
+                7,
+                Vec3.createVectorHelper(armadillo.posX, armadillo.posY, armadillo.posZ));
+            if (place == null) return;
+            spider.setTarget(null);
+            spider.setPathToEntity(
+                spider.worldObj.getEntityPathToXYZ(
+                    spider,
+                    MathHelper.floor_double(place.xCoord),
+                    MathHelper.floor_double(place.yCoord),
+                    MathHelper.floor_double(place.zCoord),
+                    16,
+                    true,
+                    false,
+                    false,
+                    true));
+            return;
+        }
     }
 
     /** The tag {@code horse_tempt_items}. */

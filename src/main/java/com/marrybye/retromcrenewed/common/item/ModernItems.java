@@ -25,7 +25,11 @@ public final class ModernItems {
     /** Works after all modules have registered their items. Null for what we do not have. */
     public static ItemStack find(String name, int count) {
         ItemStack variant = VARIANTS.get(name);
-        if (variant != null) return new ItemStack(variant.getItem(), count, variant.getItemDamage());
+        if (variant != null) {
+            ItemStack stack = variant.copy();
+            stack.stackSize = count;
+            return stack;
+        }
         Item item = GameRegistry.findItem(RetroMCRenewed.MODID, name);
         return item == null ? null : new ItemStack(item, count);
     }

@@ -18,6 +18,7 @@ import net.minecraft.item.ItemSword;
 import net.minecraft.item.ItemTool;
 
 import com.google.common.collect.Multimap;
+import com.marrybye.retromcrenewed.api.combat.Weapons;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -87,6 +88,7 @@ public class WeaponRegistry {
         // 1. Check custom configured speeds
         String regName = getItemRegistryName(item);
         Float customSpeed = regName != null ? CUSTOM_SPEEDS.get(regName) : null;
+        if (customSpeed == null) customSpeed = Weapons.getAttackSpeed(regName);
         if (customSpeed != null) {
             return customSpeed;
         }
@@ -262,7 +264,7 @@ public class WeaponRegistry {
         Item item = stack.getItem();
 
         String regName = getItemRegistryName(item);
-        if (regName != null && CUSTOM_SWEEP_ITEMS.contains(regName)) {
+        if (regName != null && (CUSTOM_SWEEP_ITEMS.contains(regName) || Weapons.isSweeping(regName))) {
             return true;
         }
 
@@ -347,7 +349,8 @@ public class WeaponRegistry {
 
         // Custom configured speeds or damages
         String regName = getItemRegistryName(item);
-        if (regName != null && (CUSTOM_SPEEDS.containsKey(regName) || CUSTOM_DAMAGES.containsKey(regName))) {
+        if (regName != null && (CUSTOM_SPEEDS.containsKey(regName) || Weapons.getAttackSpeed(regName) != null
+            || CUSTOM_DAMAGES.containsKey(regName))) {
             return true;
         }
 

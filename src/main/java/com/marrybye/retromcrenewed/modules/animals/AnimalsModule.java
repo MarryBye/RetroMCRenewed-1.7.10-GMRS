@@ -4,16 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
+import net.minecraft.world.biome.BiomeGenMesa;
+import net.minecraft.world.biome.BiomeGenSavanna;
 import net.minecraft.world.biome.BiomeGenSnow;
 import net.minecraft.world.biome.BiomeGenTaiga;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.leash.Leashes;
+import com.marrybye.retromcrenewed.common.mount.ContainerMount;
+import com.marrybye.retromcrenewed.common.mount.MountGuis;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
+import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.animals.entity.EntityArmadillo;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityBee;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityCamel;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
@@ -25,7 +32,7 @@ import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.EntityRegistry;
 
-/** Rabbits and bees with everything that belongs to them, and mutton. */
+/** Rabbits, bees, camels and armadillos with everything that belongs to them, and mutton. */
 public class AnimalsModule extends Module {
 
     private static AnimalsModule instance;
@@ -46,7 +53,16 @@ public class AnimalsModule extends Module {
         ModEntityRegistry.registerMob(EntityRabbit.class, "rabbit");
         ModEntityRegistry.registerMob(EntityBee.class, "bee");
         ModEntityRegistry.registerMob(EntityCamel.class, "camel");
+        ModEntityRegistry.registerMob(EntityArmadillo.class, "armadillo");
+        ModGuis.register(MountGuis.GUI, MountGuis.GUI, new MountGuis() {
+
+            @Override
+            protected Object createScreen(EntityPlayer player, ContainerMount container) {
+                return AnimalsModule.this.createMountScreen(player, container);
+            }
+        });
         MinecraftForge.EVENT_BUS.register(new AnimalEvents());
+        MinecraftForge.EVENT_BUS.register(new WolfArmor());
         Leashes.setEnabled(AnimalsConfig.modernLeashes);
         MinecraftForge.EVENT_BUS.register(new LeashEvents());
     }
@@ -63,6 +79,7 @@ public class AnimalsModule extends Module {
     @Override
     public void postInit(FMLPostInitializationEvent event) {
         if (AnimalsConfig.spawnRabbits) addRabbits();
+        if (AnimalsConfig.spawnArmadillos) addArmadillos();
         if (AnimalsConfig.spawnCamels) EntityRegistry.addSpawn(
             EntityCamel.class,
             1,
@@ -71,6 +88,19 @@ public class AnimalsModule extends Module {
             EnumCreatureType.creature,
             BiomeGenBase.desert,
             BiomeGenBase.desertHills);
+    }
+
+    /** Savannas and badlands with all their variants, whose ids are 128 higher. */
+    private static void addArmadillos() {
+        BiomeGenBase[] biomes = BiomeGenBase.getBiomeGenArray();
+        for (int id = 0; id < biomes.length; id++) {
+            if (biomes[id] == null) continue;
+            BiomeGenBase base = id >= 128 && biomes[id - 128] != null ? biomes[id - 128] : biomes[id];
+            if (biomes[id] instanceof BiomeGenSavanna || base instanceof BiomeGenSavanna)
+                EntityRegistry.addSpawn(EntityArmadillo.class, 10, 2, 3, EnumCreatureType.creature, biomes[id]);
+            else if (biomes[id] instanceof BiomeGenMesa || base instanceof BiomeGenMesa)
+                EntityRegistry.addSpawn(EntityArmadillo.class, 6, 1, 2, EnumCreatureType.creature, biomes[id]);
+        }
     }
 
     /** The weights and group sizes of the biome files of 26.4. */
@@ -93,6 +123,11 @@ public class AnimalsModule extends Module {
     private static void addRabbits(int weight, List<BiomeGenBase> biomes) {
         EntityRegistry
             .addSpawn(EntityRabbit.class, weight, 2, 3, EnumCreatureType.creature, biomes.toArray(new BiomeGenBase[0]));
+    }
+
+    /** Only on the client. */
+    protected Object createMountScreen(EntityPlayer player, ContainerMount container) {
+        return null;
     }
 
     /** The particle dripping_honey; only on the client. */

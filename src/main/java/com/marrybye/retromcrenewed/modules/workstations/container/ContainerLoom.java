@@ -88,7 +88,7 @@ public class ContainerLoom extends AbstractContainerStation implements ISelectab
         ItemStack patternStack = this.getInput(PATTERN_SLOT);
         List<BannerPattern> patterns = new ArrayList<BannerPattern>();
         if (patternStack != null && patternStack.getItem() instanceof ItemLoomPattern) {
-            BannerPattern pattern = ((ItemLoomPattern) patternStack.getItem()).pattern;
+            BannerPattern pattern = ItemLoomPattern.getPattern(patternStack);
             patterns.add(pattern);
             return patterns;
         }

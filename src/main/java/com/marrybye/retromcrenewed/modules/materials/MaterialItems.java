@@ -96,7 +96,7 @@ public final class MaterialItems {
         netheriteHorseArmor = register("netherite_horse_armor", new Item().setMaxStackSize(1), CreativeTabs.tabMisc);
         FireproofItems.add(netheriteScrap, netheriteIngot, netheriteHorseArmor);
         FireproofItems.add(netherite.all());
-        ItemModernDye.registerAll();
+        new ItemModernDye();
     }
 
     private static Item material(String name, String ore) {

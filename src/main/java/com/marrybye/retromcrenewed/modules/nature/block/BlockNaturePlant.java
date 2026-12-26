@@ -212,6 +212,20 @@ public class BlockNaturePlant extends BlockModernPlant {
         }
     }
 
+    /** Any tool picks it up, unlike the bush. */
+    public static class RedShrub extends Spreading {
+
+        public RedShrub() {
+            // 26.4 only has sounds for breaking and placing it.
+            super("red_shrub", new ModernSound("red_shrub", soundTypeGrass), 16, 13);
+        }
+
+        @Override
+        public boolean isReplaceable(IBlockAccess world, int x, int y, int z) {
+            return true;
+        }
+    }
+
     public static class Bush extends Sheared {
 
         public Bush() {

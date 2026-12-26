@@ -19,9 +19,9 @@ import net.minecraft.util.EnumFacing;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.end.EndBlocks;
+import com.marrybye.retromcrenewed.common.block.Cauldrons;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
-import com.marrybye.retromcrenewed.modules.end.tile.TileEntityShulkerBox;
 
 /** A shulker box in the inventory with what is in it. */
 public class ItemShulkerBox extends ItemBlock {
@@ -47,6 +47,15 @@ public class ItemShulkerBox extends ItemBlock {
     @Override
     public String getUnlocalizedName(ItemStack stack) {
         return "tile.retromcrenewed." + BlockShulkerBox.getName(stack.getItemDamage());
+    }
+
+    @Override
+    public String getItemStackDisplayName(ItemStack stack) {
+        String name = super.getItemStackDisplayName(stack);
+        ChestTier tier = BlockShulkerBox.getTier(stack);
+        return tier == null ? name
+            : StatCollector
+                .translateToLocalFormatted("tile.retromcrenewed." + tier.getName() + "_shulker_box.name", name);
     }
 
     public static NBTTagList getContents(ItemStack stack) {
@@ -84,7 +93,7 @@ public class ItemShulkerBox extends ItemBlock {
     /** When the box burns on the ground, its content falls out. */
     public static void dropContents(EntityItem entity) {
         ItemStack stack = entity.getEntityItem();
-        ItemStack[] items = new ItemStack[TileEntityShulkerBox.SIZE];
+        ItemStack[] items = new ItemStack[ChestTier.getSlots(BlockShulkerBox.getTier(stack))];
         readItems(getContents(stack), items);
         for (ItemStack item : items) if (item != null) entity.worldObj
             .spawnEntityInWorld(new EntityItem(entity.worldObj, entity.posX, entity.posY, entity.posZ, item));
@@ -120,10 +129,8 @@ public class ItemShulkerBox extends ItemBlock {
     @Override
     public boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side,
         float hitX, float hitY, float hitZ) {
-        int water = world.getBlockMetadata(x, y, z);
-        if (world.isRemote || world.getBlock(x, y, z) != Blocks.cauldron
-            || water == 0
-            || BlockShulkerBox.getColor(stack) == BlockShulkerBox.NO_COLOR) return false;
+        int water = Cauldrons.getWater(world, x, y, z);
+        if (world.isRemote || water == 0 || BlockShulkerBox.getColor(stack) == BlockShulkerBox.NO_COLOR) return false;
         ItemStack washed = recolor(stack, BlockShulkerBox.NO_COLOR);
         player.inventory.setInventorySlotContents(player.inventory.currentItem, washed);
         Blocks.cauldron.func_150024_a(world, x, y, z, water - 1);
@@ -132,7 +139,12 @@ public class ItemShulkerBox extends ItemBlock {
     }
 
     public static ItemStack recolor(ItemStack stack, int color) {
-        ItemStack result = EndBlocks.getShulkerBox(color);
+        return change(stack, color, BlockShulkerBox.getTier(stack));
+    }
+
+    /** Keeps the content and the name. */
+    public static ItemStack change(ItemStack stack, int color, ChestTier tier) {
+        ItemStack result = new ItemStack(stack.getItem(), 1, BlockShulkerBox.getDamage(color, tier));
         if (stack.hasTagCompound()) result.setTagCompound(
             (NBTTagCompound) stack.getTagCompound()
                 .copy());

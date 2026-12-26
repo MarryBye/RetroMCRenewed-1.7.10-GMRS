@@ -49,6 +49,8 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
     /** What the clients know. */
     private final ItemStack[] sent = new ItemStack[SIZE];
     private long sentHidden;
+    private boolean isScoping;
+    private boolean sentScoping;
 
     public static PlayerAccessories get(EntityPlayer player) {
         return (PlayerAccessories) player.getExtendedProperties(IDENTIFIER);
@@ -93,6 +95,15 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
         this.hidden = places;
     }
 
+    /** Whether the player looks through the worn spyglass. */
+    public boolean isScoping() {
+        return this.isScoping && get(WornSlot.SPYGLASS) != null;
+    }
+
+    public void setScoping(boolean isScoping) {
+        this.isScoping = isScoping;
+    }
+
     /** The item of any place. Baubles sends its own ones if it is installed, so they are not among them then. */
     public ItemStack getOwn(int place) {
         if (place < FIRST_BAUBLE) return this.stacks[place];
@@ -120,19 +131,21 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
             ItemStack stack = getOwn(place);
             if (ItemStack.areItemStacksEqual(stack, this.sent[place])) continue;
             this.sent[place] = ItemStack.copyItemStack(stack);
-            if (message == null) message = new WornItems(this.player, this.hidden);
+            if (message == null) message = new WornItems(this.player);
             message.add(place, this.sent[place]);
         }
-        if (message == null && this.hidden != this.sentHidden) message = new WornItems(this.player, this.hidden);
+        if (message == null && (this.hidden != this.sentHidden || isScoping() != this.sentScoping))
+            message = new WornItems(this.player);
         if (message == null) return;
         this.sentHidden = this.hidden;
+        this.sentScoping = isScoping();
         AccessoriesNetwork.INSTANCE.sendTo(message, user);
         ((WorldServer) user.worldObj).getEntityTracker()
             .func_151247_a(user, AccessoriesNetwork.INSTANCE.getPacketFrom(message));
     }
 
     void sendAll(EntityPlayerMP to) {
-        WornItems message = new WornItems(this.player, this.hidden);
+        WornItems message = new WornItems(this.player);
         for (int place = 0; place < SIZE; place++) {
             ItemStack stack = getOwn(place);
             if (stack != null || to == this.player) message.add(place, ItemStack.copyItemStack(stack));

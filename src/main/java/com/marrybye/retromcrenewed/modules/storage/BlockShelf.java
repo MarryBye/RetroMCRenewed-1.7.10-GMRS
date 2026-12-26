@@ -40,8 +40,9 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockShelf extends BlockPlacedModel implements IVariantNames, IWaterloggable {
 
     public static final String[] WOODS = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
-        "cherry", "bamboo", "crimson", "warped" };
-    private static final int FIRST_FIREPROOF = 9;
+        "cherry", "bamboo", "crimson", "warped", "poplar" };
+    private static final int CRIMSON = 9;
+    private static final int WARPED = 10;
     private static final int MAX_CHAIN = 3;
     private static final int HOTBAR = 9;
     private static final float DEPTH = 5 / 16F;
@@ -60,6 +61,11 @@ public class BlockShelf extends BlockPlacedModel implements IVariantNames, IWate
 
     private static TileEntityShelf getTile(IBlockAccess world, int x, int y, int z) {
         return world.getTileEntity(x, y, z) instanceof TileEntityShelf shelf ? shelf : null;
+    }
+
+    private static boolean isFireproof(IBlockAccess world, int x, int y, int z) {
+        int wood = getWood(world, x, y, z);
+        return wood == CRIMSON || wood == WARPED;
     }
 
     private static int getWood(IBlockAccess world, int x, int y, int z) {
@@ -313,12 +319,12 @@ public class BlockShelf extends BlockPlacedModel implements IVariantNames, IWate
 
     @Override
     public int getFlammability(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
-        return getWood(world, x, y, z) >= FIRST_FIREPROOF ? 0 : super.getFlammability(world, x, y, z, face);
+        return isFireproof(world, x, y, z) ? 0 : super.getFlammability(world, x, y, z, face);
     }
 
     @Override
     public int getFireSpreadSpeed(IBlockAccess world, int x, int y, int z, ForgeDirection face) {
-        return getWood(world, x, y, z) >= FIRST_FIREPROOF ? 0 : super.getFireSpreadSpeed(world, x, y, z, face);
+        return isFireproof(world, x, y, z) ? 0 : super.getFireSpreadSpeed(world, x, y, z, face);
     }
 
     @Override

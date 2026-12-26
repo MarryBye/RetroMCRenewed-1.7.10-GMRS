@@ -31,9 +31,10 @@ public enum Shape {
 
     boolean fits(ShapeKind kind) {
         return switch (this) {
-            case WALL -> !kind.isWooden();
+            case WALL -> kind == ShapeKind.STONE;
             case FENCE, FENCE_GATE, DOOR, TRAPDOOR, SIGN, WALL_SIGN, HANGING_SIGN -> kind.isWooden();
-            default -> true;
+            case STAIRS, SLAB, DOUBLE_SLAB -> true;
+            default -> kind != ShapeKind.WOOL;
         };
     }
 

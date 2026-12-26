@@ -18,6 +18,9 @@ import net.minecraft.world.biome.WorldChunkManager;
  */
 public final class WorldGenBuriedTreasure {
 
+    /** In chunks; oceans can be far from the player. */
+    private static final int MAP_RADIUS = 256;
+
     public static final float FREQUENCY = 0.01F;
     /** World-space block offset inside a chunk used for the biome test, chest column and map target. */
     public static final int CHUNK_OFFSET = 8;
@@ -32,6 +35,16 @@ public final class WorldGenBuriedTreasure {
         if (rand.nextFloat() >= FREQUENCY) return false;
         BiomeGenBase biome = wcm.getBiomeGenAt(chunkX * 16 + CHUNK_OFFSET, chunkZ * 16 + CHUNK_OFFSET);
         return AquaBiomes.isBeach(biome);
+    }
+
+    /** For maps that were not made with a chest. */
+    public static int[] findNearest(World world, int blockX, int blockZ) {
+        OceanStructureData data = OceanStructureData.get(world);
+        int[] target = findNearestUnclaimedTarget(world, blockX, blockZ, MAP_RADIUS, data);
+        if (target == null) return null;
+        data.claimTreasureTarget(target[0], target[1]);
+        ensureGenerated(world, target[0] >> 4, target[1] >> 4, blockX >> 4, blockZ >> 4);
+        return target;
     }
 
     /**

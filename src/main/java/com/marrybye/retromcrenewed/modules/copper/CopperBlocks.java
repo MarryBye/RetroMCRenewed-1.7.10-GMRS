@@ -3,10 +3,11 @@ package com.marrybye.retromcrenewed.modules.copper;
 import java.util.function.IntFunction;
 
 import net.minecraft.block.Block;
+import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
+import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.item.ItemModernDoor;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopper;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopperBars;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopperBulb;
@@ -22,6 +23,7 @@ import com.marrybye.retromcrenewed.modules.copper.block.BlockCopperTrapdoor;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockLightningRod;
 import com.marrybye.retromcrenewed.modules.copper.block.TileEntityCopperChest;
 import com.marrybye.retromcrenewed.modules.copper.block.TileEntityLightningRod;
+import com.marrybye.retromcrenewed.modules.copper.item.ItemCopperDoor;
 import com.marrybye.retromcrenewed.modules.copper.item.ItemCopperFlat;
 import com.marrybye.retromcrenewed.modules.copper.item.ItemCopperSlab;
 
@@ -59,7 +61,7 @@ public final class CopperBlocks {
         slab = slabs(cutCopper);
         stairs = each("cut_copper_stairs", state -> new BlockCopperStairs(cutCopper, state));
         trapdoor = each(BlockCopperTrapdoor.KIND, BlockCopperTrapdoor::new);
-        bars = each("copper_bars", BlockCopperBars::new);
+        bars = bars();
         rod = each(BlockLightningRod.KIND, BlockLightningRod::new);
         chests = new Block[CopperFamily.STATES];
         chest = each(BlockCopperChest.KIND, state -> chests[state] = new BlockCopperChest(state));
@@ -104,15 +106,24 @@ public final class CopperBlocks {
         return new CopperFamily(blocks);
     }
 
+    private static CopperFamily bars() {
+        BlockCopperBars block = new BlockCopperBars();
+        GameRegistry.registerBlock(block, ItemBlockVariants.class, BlockCopperBars.KIND);
+        for (int state = 0; state < CopperFamily.STATES; state++) {
+            ModernBlocks.addVariant(block.getVariantName(state), block, state);
+            if (state > 0) MergedBlocks.add(block.getVariantName(state), block, state, 0);
+        }
+        return new CopperFamily(block);
+    }
+
     private static CopperFamily doors() {
         Block[] blocks = new Block[CopperFamily.STATES];
-        for (int state = 0; state < blocks.length; state++) {
-            Block block = blocks[state] = new BlockCopperDoor(state);
-            String name = CopperFamily.getName(BlockCopperDoor.KIND, state);
-            ItemModernDoor item = new ItemModernDoor(name.replace("_door", ""), block);
-            item.setTextureName("retromcrenewed:" + CopperFamily.getTexture(BlockCopperDoor.KIND, state));
-            ModernBlocks.registerWithItem(name, block, item);
-        }
+        for (int state = 0; state < blocks.length; state++) blocks[state] = new BlockCopperDoor(state);
+        ItemCopperDoor item = new ItemCopperDoor(blocks);
+        for (int state = 0; state < blocks.length; state++) ModernBlocks.registerWithItem(
+            CopperFamily.getName(BlockCopperDoor.KIND, state),
+            blocks[state],
+            new ItemStack(item, 1, state));
         return new CopperFamily(blocks);
     }
 

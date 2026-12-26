@@ -151,6 +151,7 @@ public final class Ores {
         // mod's pre-init, and everything below - ore-dicting, drops, world generation - depends on the answer.
         resolveMaterials();
         registerOreBlocks();
+        RawBlocks.register();
         // Every mod has registered its blocks by now, so rocks and foreign ores can be looked up by id.
         HostRock.resolve();
         HostRock.log();
@@ -212,6 +213,7 @@ public final class Ores {
         // chance before the smelting recipes, the drop tables and the icons are built on the answer.
         if (resolveMaterials() > 0) {
             registerOreBlocks();
+            RawBlocks.register();
             addOreDicting();
             addBlockOreDicting();
             resolveForeignBlocks();

@@ -13,6 +13,7 @@ import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.shape.IShapeBlock;
 import com.marrybye.retromcrenewed.common.shape.Shape;
+import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 
@@ -34,7 +35,8 @@ final class Cutting {
 
     static List<ItemStack> get(ItemStack input, boolean wooden) {
         ShapeMaterial material = find(input);
-        if (material == null || material.kind.isWooden() != wooden) return Collections.emptyList();
+        if (material == null || material.kind == ShapeKind.WOOL || material.kind.isWooden() != wooden)
+            return Collections.emptyList();
         List<ItemStack> result = new ArrayList<>();
         addShapes(result, material);
         if (material.pattern == null) {

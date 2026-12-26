@@ -13,7 +13,6 @@ import net.minecraft.entity.passive.EntityAnimal;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.AxisAlignedBB;
@@ -116,13 +115,14 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
         return BoatWoods.get(this.dataWatcher.getWatchableObjectString(DATA_WOOD));
     }
 
-    protected Item getItem() {
-        return this.getWood().boat;
+    protected ItemStack createItem() {
+        return this.getWood()
+            .getItem(false);
     }
 
     @Override
     public ItemStack getPickedResult(MovingObjectPosition target) {
-        return new ItemStack(this.getItem());
+        return this.createItem();
     }
 
     // Leash
@@ -354,7 +354,7 @@ public class EntityModernBoat extends EntityBoat implements IBubbleColumnInterac
         if (creative || this.getDamageTaken() > 40) {
             this.ejectPassengers();
             Leashes.detach(this, true);
-            if (!creative) this.func_145778_a(this.getItem(), 1, 0);
+            if (!creative) this.entityDropItem(this.createItem(), 0);
             this.setDead();
         }
         return true;

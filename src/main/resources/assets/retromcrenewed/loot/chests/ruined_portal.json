@@ -252,6 +252,32 @@
         }
       ],
       "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 19
+        },
+        {
+          "type": "minecraft:item",
+          "name": "retromcrenewed:bastion_map"
+        }
+      ],
+      "rolls": 1
+    },
+    {
+      "entries": [
+        {
+          "type": "minecraft:empty",
+          "weight": 19
+        },
+        {
+          "type": "minecraft:item",
+          "name": "retromcrenewed:fortress_map"
+        }
+      ],
+      "rolls": 1
     }
   ],
   "random_sequence": "minecraft:chests/ruined_portal"

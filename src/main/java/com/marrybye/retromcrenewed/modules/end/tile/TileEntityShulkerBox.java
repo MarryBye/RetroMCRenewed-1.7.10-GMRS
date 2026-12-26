@@ -13,6 +13,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.entity.GameModes;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.modules.end.ShulkerShape;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
 import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
@@ -20,7 +21,7 @@ import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
 /** ShulkerBoxBlockEntity of 26.4. */
 public class TileEntityShulkerBox extends TileEntity implements IInventory {
 
-    public static final int SIZE = 27;
+    private static final String NAME = "CustomName";
     private static final int EVENT_OPEN = 1;
     private static final float STEP = 0.1F;
     private static final double REACH = 8;
@@ -32,10 +33,12 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
         CLOSING
     }
 
-    private final ItemStack[] items = new ItemStack[SIZE];
+    private ItemStack[] items = new ItemStack[ChestTier.WOOD_SLOTS];
     private String customName;
     /** Of wool, or {@link BlockShulkerBox#NO_COLOR}. */
     private int color = BlockShulkerBox.NO_COLOR;
+    /** Null for the box of 26.4. */
+    private ChestTier tier;
     private int users;
     private State state = State.CLOSED;
     private float progress;
@@ -137,24 +140,47 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
         return this.color;
     }
 
+    public ChestTier getTier() {
+        return this.tier;
+    }
+
+    /** Before the content is read. */
+    private void setTier(ChestTier tier) {
+        this.tier = tier;
+        int size = ChestTier.getSlots(tier);
+        if (this.items.length != size) this.items = new ItemStack[size];
+    }
+
     /** For the picture on the client. */
     @Override
     public Packet getDescriptionPacket() {
+        NBTTagCompound tag = new NBTTagCompound();
+        if (this.customName != null) tag.setString(NAME, this.customName);
         return new S35PacketUpdateTileEntity(
             this.xCoord,
             this.yCoord,
             this.zCoord,
-            this.color + 1,
-            new NBTTagCompound());
+            BlockShulkerBox.getDamage(this.color, this.tier),
+            tag);
     }
 
     @Override
     public void onDataPacket(NetworkManager manager, S35PacketUpdateTileEntity packet) {
-        this.color = packet.func_148853_f() - 1;
+        this.readLook(new ItemStack(this.getBlockType(), 1, packet.func_148853_f()));
+        this.readName(packet.func_148857_g());
+    }
+
+    private void readLook(ItemStack stack) {
+        this.color = BlockShulkerBox.getColor(stack);
+        this.setTier(BlockShulkerBox.getTier(stack));
+    }
+
+    private void readName(NBTTagCompound tag) {
+        this.customName = tag.hasKey(NAME) ? tag.getString(NAME) : null;
     }
 
     public void readFromItem(ItemStack stack) {
-        this.color = BlockShulkerBox.getColor(stack);
+        this.readLook(stack);
         if (!this.worldObj.isRemote) this.worldObj.markBlockForUpdate(this.xCoord, this.yCoord, this.zCoord);
         ItemShulkerBox.readItems(ItemShulkerBox.getContents(stack), this.items);
         if (stack.hasDisplayName()) this.customName = stack.getDisplayName();
@@ -171,17 +197,19 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
         super.readFromNBT(tag);
         // Without a colour it is 0.
         this.color = tag.getByte("Color") - 1;
+        this.setTier(ChestTier.fromNumber(tag.getByte("Tier")));
         ItemShulkerBox.readItems(tag.getTagList("Items", 10), this.items);
-        this.customName = tag.hasKey("CustomName") ? tag.getString("CustomName") : null;
+        this.readName(tag);
     }
 
     @Override
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         tag.setByte("Color", (byte) (this.color + 1));
+        tag.setByte("Tier", ChestTier.toNumber(this.tier));
         NBTTagList list = ItemShulkerBox.writeItems(this.items);
         tag.setTag("Items", list);
-        if (this.customName != null) tag.setString("CustomName", this.customName);
+        if (this.customName != null) tag.setString(NAME, this.customName);
     }
 
     @Override
@@ -193,7 +221,7 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
 
     @Override
     public int getSizeInventory() {
-        return SIZE;
+        return this.items.length;
     }
 
     @Override

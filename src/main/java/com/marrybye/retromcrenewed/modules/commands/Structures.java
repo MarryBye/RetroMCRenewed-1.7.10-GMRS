@@ -74,6 +74,8 @@ public final class Structures {
     private static List<String> idsOf(MapGenStructure structure) {
         String name = structure.func_143025_a();
         List<String> ids = new ArrayList<>();
+        // Every biome has a camp of its own, and their places are known by name.
+        if (name.equals("RMC_Camp")) return ids;
         if (name.equals("Temple")) {
             for (int i = 1; i < TEMPLES.length; i += 2) ids.add("minecraft:" + TEMPLES[i]);
             return ids;
@@ -93,21 +95,22 @@ public final class Structures {
 
     /** Returns the chunk of the nearest one, or null. */
     public static ChunkCoordIntPair find(World world, String id, int chunkX, int chunkZ) {
+        return find(world, Collections.singletonList(id), chunkX, chunkZ, 0);
+    }
+
+    /**
+     * Returns the chunk of the nearest one of several kinds, or null.
+     *
+     * @param minDistance in chunks; nearer ones are left out
+     */
+    public static ChunkCoordIntPair find(World world, List<String> ids, int chunkX, int chunkZ, int minDistance) {
         List<StructurePlaces.Place> places = new ArrayList<>();
-        StructurePlaces.in(world.provider.dimensionId)
-            .forEach(
-                (name, place) -> {
-                    if (Ids.withNamespace(name)
-                        .equals(id)) places.add(place);
-                });
-        // Our own generators have told their places already.
-        if (places.isEmpty()) for (MapGenStructure structure : generators(world))
-            if (idsOf(structure).contains(id)) places.add(placeOf(world, structure, id));
+        for (String id : ids) places.addAll(placesOf(world, id));
         if (places.isEmpty()) return null;
         ChunkCoordIntPair best = null;
         long bestDistance = Long.MAX_VALUE;
         // Squares around the start. A corner is farther away than the next squares, so those are looked at as well.
-        for (int ring = 0; ring <= RADIUS && (long) ring * ring < bestDistance; ring++) {
+        for (int ring = minDistance; ring <= RADIUS && (long) ring * ring < bestDistance; ring++) {
             for (int dx = -ring; dx <= ring; dx++) {
                 int step = Math.abs(dx) == ring || ring == 0 ? 1 : 2 * ring;
                 for (int dz = -ring; dz <= ring; dz += step) {
@@ -122,6 +125,20 @@ public final class Structures {
             }
         }
         return best;
+    }
+
+    private static List<StructurePlaces.Place> placesOf(World world, String id) {
+        List<StructurePlaces.Place> places = new ArrayList<>();
+        StructurePlaces.in(world.provider.dimensionId)
+            .forEach(
+                (name, place) -> {
+                    if (Ids.withNamespace(name)
+                        .equals(id)) places.add(place);
+                });
+        // Our own generators have told their places already.
+        if (places.isEmpty()) for (MapGenStructure structure : generators(world))
+            if (idsOf(structure).contains(id)) places.add(placeOf(world, structure, id));
+        return places;
     }
 
     /** Asks in the same way as MapGenBase does while it generates, with the same random numbers. */

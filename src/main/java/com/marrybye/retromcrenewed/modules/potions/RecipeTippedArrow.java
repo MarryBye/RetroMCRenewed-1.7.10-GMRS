@@ -21,12 +21,7 @@ public class RecipeTippedArrow implements IRecipe {
 
     @Override
     public ItemStack getCraftingResult(InventoryCrafting grid) {
-        ItemStack potion = grid.getStackInRowAndColumn(1, 1);
-        ItemStack arrows = new ItemStack(PotionItems.tippedArrow, 8, potion.getItemDamage() & ~16384 | 8192);
-        if (potion.hasTagCompound()) arrows.setTagCompound(
-            (net.minecraft.nbt.NBTTagCompound) potion.getTagCompound()
-                .copy());
-        return arrows;
+        return PotionItems.dipArrows(grid.getStackInRowAndColumn(1, 1), 8);
     }
 
     @Override

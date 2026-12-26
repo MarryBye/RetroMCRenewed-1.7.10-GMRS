@@ -25,6 +25,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.IPlacedLook;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.end.EndGuis;
 import com.marrybye.retromcrenewed.modules.end.ShulkerShape;
@@ -38,6 +39,8 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
 
     public static final int NO_COLOR = -1;
+    /** All colours and none. */
+    private static final int LOOKS = DyeColors.COUNT + 1;
     /** Every tool and the hand get it, but only pickaxes are fast. */
     private static final Material SHELL = new Material(MapColor.purpleColor);
 
@@ -54,9 +57,18 @@ public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
         this.setCreativeTab(CreativeTabs.tabDecorations);
     }
 
+    /** The larger boxes continue the numbers of the colours. Null for the box of 26.4. */
+    public static ChestTier getTier(ItemStack stack) {
+        return ChestTier.fromNumber(stack.getItemDamage() / LOOKS);
+    }
+
+    public static int getDamage(int color, ChestTier tier) {
+        return color + 1 + ChestTier.toNumber(tier) * LOOKS;
+    }
+
     /** The colour of wool or {@link #NO_COLOR}. */
     public static int getColor(ItemStack stack) {
-        return stack.getItemDamage() - 1;
+        return stack.getItemDamage() % LOOKS - 1;
     }
 
     private static int getColor(IBlockAccess world, int x, int y, int z) {
@@ -67,6 +79,7 @@ public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
     @SideOnly(Side.CLIENT)
     public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
         for (int damage = 0; damage <= DyeColors.COUNT; damage++) list.add(new ItemStack(item, 1, damage));
+        for (ChestTier tier : ChestTier.values()) list.add(new ItemStack(item, 1, getDamage(NO_COLOR, tier)));
     }
 
     public static ForgeDirection getFacing(int meta) {
@@ -104,7 +117,7 @@ public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
     }
 
     private ItemStack createStack(TileEntityShulkerBox box) {
-        ItemStack stack = new ItemStack(this, 1, box == null ? 0 : box.getColor() + 1);
+        ItemStack stack = new ItemStack(this, 1, box == null ? 0 : getDamage(box.getColor(), box.getTier()));
         if (box != null) box.writeToItem(stack);
         return stack;
     }
@@ -148,7 +161,11 @@ public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
 
     @Override
     public ItemStack getPickBlock(MovingObjectPosition target, World world, int x, int y, int z, EntityPlayer player) {
-        return new ItemStack(this, 1, getColor(world, x, y, z) + 1);
+        return new ItemStack(
+            this,
+            1,
+            world.getTileEntity(x, y, z) instanceof TileEntityShulkerBox box ? getDamage(box.getColor(), box.getTier())
+                : 0);
     }
 
     @Override
@@ -250,7 +267,8 @@ public class BlockShulkerBox extends BlockContainer implements IPlacedLook {
 
     /** By the damage of the item. */
     public static String getName(int damage) {
-        return damage > 0 && damage <= DyeColors.COUNT ? DyeColors.getName(damage - 1) + "_shulker_box" : "shulker_box";
+        int color = damage % LOOKS - 1;
+        return color >= 0 ? DyeColors.getName(color) + "_shulker_box" : "shulker_box";
     }
 
     public static boolean isBox(ItemStack stack) {

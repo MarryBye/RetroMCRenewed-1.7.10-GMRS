@@ -55,6 +55,7 @@ public abstract class RendererLivingEntityMixin {
         float age, float yaw, float pitch, float scale, Operation<Void> original) {
         if (this.common$look == null) original.call(renderer, entity, swing, amount, age, yaw, pitch, scale);
         else this.common$look.render(entity, swing, amount, age, yaw, pitch, scale);
+        MobLooks.renderLayers(renderer, this.mainModel, entity, swing, amount, age, yaw, pitch, scale);
     }
 
     /** The models of 26.4 already have their size. */

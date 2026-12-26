@@ -56,6 +56,22 @@ public final class WorldGenOceanRuins {
     private WorldGenOceanRuins() {}
 
     /** For /locate. */
+    /** The structure ocean_ruin_warm of 26.4. */
+    static boolean isWarmAt(World world, int chunkX, int chunkZ) {
+        int x = chunkX * 16 + 8;
+        int z = chunkZ * 16 + 8;
+        return isAt(world, chunkX, chunkZ) && AquaBiomes.isWarm(
+            world.getWorldChunkManager()
+                .getBiomeGenAt(x, z),
+            world.getSeed(),
+            x,
+            z);
+    }
+
+    static boolean isColdAt(World world, int chunkX, int chunkZ) {
+        return isAt(world, chunkX, chunkZ) && !isWarmAt(world, chunkX, chunkZ);
+    }
+
     static boolean isAt(World world, int chunkX, int chunkZ) {
         if (!OceanConfig.generateOceans || !OceanConfig.generateOceanRuins) return false;
         return StructurePlaces.isRegionStart(world, chunkX, chunkZ, SPACING, SEPARATION, SALT, false)

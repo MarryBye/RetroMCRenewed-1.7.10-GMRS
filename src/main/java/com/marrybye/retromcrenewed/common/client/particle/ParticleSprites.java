@@ -29,6 +29,9 @@ public final class ParticleSprites {
     /** Single pictures of leaves. */
     public static final IIcon[][] LEAF = new IIcon[12][1];
     public static final IIcon[][] CHERRY_LEAF = new IIcon[12][1];
+    /** By the colour of the leaves. */
+    public static final IIcon[][][] POPLAR_LEAF = new IIcon[3][4][1];
+    private static final String[] POPLAR_COLORS = { "red", "orange", "yellow" };
     /** Single pictures, of which one is taken by chance. */
     public static final IIcon[][] GENERIC = new IIcon[8][1];
 
@@ -56,6 +59,8 @@ public final class ParticleSprites {
             LEAF[i][0] = register(event, "leaf_" + i);
             CHERRY_LEAF[i][0] = register(event, "cherry_" + i);
         }
+        for (int color = 0; color < POPLAR_COLORS.length; color++) for (int i = 0; i < 4; i++)
+            POPLAR_LEAF[color][i][0] = register(event, POPLAR_COLORS[color] + "_poplar_" + (i + 1));
         for (int i = 0; i < GENERIC.length; i++) GENERIC[i][0] = register(event, "generic_" + i);
         for (int i = 0; i < DRAGON_BREATH.length; i++) DRAGON_BREATH[i] = GENERIC[5 + i][0];
     }

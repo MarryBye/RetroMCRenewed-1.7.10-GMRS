@@ -10,7 +10,6 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
@@ -43,28 +42,34 @@ public final class SlotPanels {
     /** Knows which slots have a panel. */
     public interface Source {
 
-        /** The cells around this slot and the slot itself, or null if there is nothing to open. */
-        List<SlotCell> open(GuiContainer gui, Slot slot);
+        /**
+         * The cells around this slot and the slot itself, or null if there is nothing to open.
+         *
+         * @param below the slot over which the panel with this slot is open, or null if the slot is in no panel
+         */
+        List<SlotCell> open(GuiContainer gui, Slot slot, Slot below);
     }
 
     private static final class Panel {
 
         final Source source;
         final Slot anchor;
+        final Slot below;
         List<SlotCell> cells = Collections.emptyList();
         int left;
         int top;
         int right;
         int bottom;
 
-        Panel(Source source, Slot anchor) {
+        Panel(Source source, Slot anchor, Slot below) {
             this.source = source;
             this.anchor = anchor;
+            this.below = below;
         }
 
         boolean build(GuiContainer gui) {
             this.release();
-            List<SlotCell> built = this.source.open(gui, this.anchor);
+            List<SlotCell> built = this.source.open(gui, this.anchor, this.below);
             if (built == null) return false;
             this.cells = built;
             this.left = this.top = Integer.MAX_VALUE;
@@ -94,17 +99,8 @@ public final class SlotPanels {
     }
 
     private static final int BORDER = 4;
-    private static final int WINDOW_WIDTH = 176;
-    private static final int WINDOW_HEIGHT = 166;
-    /** The slot in the picture of the window from which the cells are copied. */
-    private static final int CELL_U = 7;
-    private static final int CELL_V = 83;
     /** Tooltips begin this much higher than the place that they are given. */
     private static final int TOOLTIP_OFFSET = 16;
-
-    private static final ResourceLocation WINDOW = new ResourceLocation(
-        "retromcrenewed",
-        "textures/gui/container/inventory.png");
 
     private static final List<Source> SOURCES = new ArrayList<>();
     /** The last one is on top. */
@@ -169,7 +165,7 @@ public final class SlotPanels {
     private static void openOver(GuiContainer gui, Slot slot) {
         for (Source source : SOURCES) {
             if (!OPEN.isEmpty() && getTop().source == source) continue;
-            Panel panel = new Panel(source, slot);
+            Panel panel = new Panel(source, slot, OPEN.isEmpty() ? null : getTop().anchor);
             if (!panel.build(gui)) continue;
             OPEN.add(panel);
             return;
@@ -219,34 +215,8 @@ public final class SlotPanels {
     }
 
     private static void drawWindow(Gui gui, Panel panel) {
-        Minecraft.getMinecraft()
-            .getTextureManager()
-            .bindTexture(WINDOW);
-        int left = panel.left;
-        int top = panel.top;
-        int width = panel.right - left;
-        int height = panel.bottom - top;
-        int halfWidth = width / 2;
-        int halfHeight = height / 2;
-        int farU = WINDOW_WIDTH - (width - halfWidth);
-        int farV = WINDOW_HEIGHT - (height - halfHeight);
-        // Quarters of the window, whose middle is covered below.
-        gui.drawTexturedModalRect(left, top, 0, 0, halfWidth, halfHeight);
-        gui.drawTexturedModalRect(left + halfWidth, top, farU, 0, width - halfWidth, halfHeight);
-        gui.drawTexturedModalRect(left, top + halfHeight, 0, farV, halfWidth, height - halfHeight);
-        gui.drawTexturedModalRect(
-            left + halfWidth,
-            top + halfHeight,
-            farU,
-            farV,
-            width - halfWidth,
-            height - halfHeight);
-        for (int x = left + BORDER; x < panel.right - BORDER; x += BORDER / 2) {
-            for (int y = top + BORDER; y < panel.bottom - BORDER; y += BORDER / 2)
-                gui.drawTexturedModalRect(x, y, BORDER, BORDER, BORDER / 2, BORDER / 2);
-        }
-        for (SlotCell cell : panel.cells)
-            gui.drawTexturedModalRect(cell.getX() - 1, cell.getY() - 1, CELL_U, CELL_V, SlotCell.SIZE, SlotCell.SIZE);
+        WindowPanel.draw(gui, panel.left, panel.top, panel.right - panel.left, panel.bottom - panel.top);
+        for (SlotCell cell : panel.cells) WindowPanel.drawSlot(gui, cell.getX() - 1, cell.getY() - 1);
     }
 
     private static void drawCell(Screen gui, SlotCell cell, boolean isOnTop, int mouseX, int mouseY) {

@@ -18,12 +18,16 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
+import com.marrybye.retromcrenewed.modules.offhand.client.Hands;
 import com.marrybye.retromcrenewed.modules.offhand.client.SecondItemRenderer;
 
 /** Minecraft.startUseItem of 26.4: the second hand is used when the main hand has nothing to do. */
@@ -41,6 +45,15 @@ public class MinecraftMixin {
     @WrapMethod(method = "func_147121_ag")
     private void offhand$useHands(Operation<Void> original) {
         this.offhand$done = false;
+        // A loaded crossbow is shot, whatever the other hand holds.
+        if (Hands.isBlocked(this.thePlayer, false)) {
+            Offhand.run(this.thePlayer, original::call);
+            return;
+        }
+        if (Hands.isBlocked(this.thePlayer, true)) {
+            original.call();
+            return;
+        }
         ItemStack main = this.thePlayer.inventory.getCurrentItem();
         int swing = this.thePlayer.swingProgressInt;
         original.call();
@@ -51,6 +64,16 @@ public class MinecraftMixin {
             || GameModes.isSpectator(this.thePlayer)
             || main != null && offhand$takesClick(main.getItem(), main)) return;
         Offhand.run(this.thePlayer, original::call);
+    }
+
+    @Inject(method = "func_147116_af", at = @At("HEAD"), cancellable = true)
+    private void offhand$blockAttack(CallbackInfo ci) {
+        if (Hands.isBlocked(this.thePlayer, false)) ci.cancel();
+    }
+
+    @ModifyVariable(method = "func_147115_a", at = @At("HEAD"), argsOnly = true)
+    private boolean offhand$blockMining(boolean isMining) {
+        return isMining && !Hands.isBlocked(this.thePlayer, false);
     }
 
     /** Items that end the click in 26.4, although the methods of 1.7.10 do not tell it. */

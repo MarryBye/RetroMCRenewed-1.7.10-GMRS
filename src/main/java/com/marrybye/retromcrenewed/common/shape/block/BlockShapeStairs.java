@@ -12,7 +12,7 @@ public class BlockShapeStairs extends BlockStairs implements IShapeBlock {
     private final ShapeKind kind;
 
     public BlockShapeStairs(ShapeKind kind) {
-        super(kind.isWooden() ? Blocks.planks : Blocks.stone, 0);
+        super(kind == ShapeKind.WOOL ? Blocks.wool : kind.isWooden() ? Blocks.planks : Blocks.stone, 0);
         this.kind = kind;
         this.useNeighborBrightness = true;
     }

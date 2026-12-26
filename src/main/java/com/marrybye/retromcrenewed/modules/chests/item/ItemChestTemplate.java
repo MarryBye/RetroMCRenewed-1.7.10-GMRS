@@ -4,11 +4,14 @@ import java.util.List;
 
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 
-import com.marrybye.retromcrenewed.modules.chests.ChestTier;
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.modules.workstations.item.ItemSmithingTemplate;
 
 import cpw.mods.fml.relauncher.Side;
@@ -30,6 +33,17 @@ public class ItemChestTemplate extends ItemSmithingTemplate {
     protected String getUse(ItemStack stack) {
         return ChestTier.get(stack.getItemDamage())
             .getName() + "_chest_upgrade";
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public void addInformation(ItemStack stack, EntityPlayer player, List lines, boolean advanced) {
+        super.addInformation(stack, player, lines, advanced);
+        // Below what it applies to; two lines about the ingredients follow.
+        lines.add(
+            lines.size() - 2,
+            " " + EnumChatFormatting.BLUE
+                + StatCollector.translateToLocal("item.retromcrenewed.smithing_template.chest_upgrade.vehicles"));
     }
 
     @Override

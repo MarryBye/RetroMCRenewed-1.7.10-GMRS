@@ -15,7 +15,6 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
-import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -29,14 +28,11 @@ public final class Scope {
     private static final float FIELD_OF_VIEW = 0.1F;
     private static final int BLACK = 0xFF000000;
 
-    /** Set while the player looks through a spyglass that is worn, not held. */
-    public static boolean isWornInUse;
     private float scale = 0.5F;
 
     public static boolean isActive() {
         Minecraft mc = Minecraft.getMinecraft();
-        return mc.thePlayer != null && mc.gameSettings.thirdPersonView == 0
-            && (isWornInUse || ItemSpyglass.isScoping(mc.thePlayer));
+        return mc.thePlayer != null && mc.gameSettings.thirdPersonView == 0 && ItemSpyglass.isScoping(mc.thePlayer);
     }
 
     @SubscribeEvent(priority = EventPriority.LOW)
@@ -113,7 +109,7 @@ public final class Scope {
         GL11.glTranslatef(0, -0.25F, 0);
         GL11.glRotatef(180, 0, 1, 0);
         GL11.glScalef(0.625F, -0.625F, -0.625F);
-        GL11.glTranslatef((Offhand.isUsing(event.entityPlayer) ? -2.5F : 2.5F) / 16, -0.0625F, 0);
+        GL11.glTranslatef((ItemSpyglass.isInLeftHand(event.entityPlayer) ? -2.5F : 2.5F) / 16, -0.0625F, 0);
         // The display "head" of the model.
         GL11.glTranslatef(0, 0, -1);
         GL11.glRotatef(90, 1, 0, 0);

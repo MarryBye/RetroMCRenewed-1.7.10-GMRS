@@ -29,6 +29,8 @@ import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityGrindsto
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityLectern;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiBarrel;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiEnchantingTable;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiFletchingTable;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiLoom;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiMachineFurnace;
@@ -46,6 +48,8 @@ import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntity
 import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntityGrindstoneRenderer;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntityLecternRenderer;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerCartographyTable;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerEnchantingTable;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerFletchingTable;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerSmithingTable;
 import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 
@@ -129,6 +133,10 @@ public class WorkstationsClientModule extends WorkstationsModule {
                 return new GuiLoom(player.inventory, world, x, y, z);
             case WorkstationGuis.GUI_SMITHING_TABLE:
                 return new GuiSmithingTable(new ContainerSmithingTable(player.inventory, world, x, y, z));
+            case WorkstationGuis.GUI_FLETCHING_TABLE:
+                return new GuiFletchingTable(new ContainerFletchingTable(player.inventory, world, x, y, z));
+            case WorkstationGuis.GUI_ENCHANTING_TABLE:
+                return new GuiEnchantingTable(new ContainerEnchantingTable(player.inventory, world, x, y, z));
             default:
                 return null;
         }
