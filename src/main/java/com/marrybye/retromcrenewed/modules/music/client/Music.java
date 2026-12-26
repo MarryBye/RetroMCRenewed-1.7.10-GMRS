@@ -101,6 +101,10 @@ final class Music {
         for (String biome : biomes) BIOMES.put(biome, overworld(music));
     }
 
+    static boolean isUnderWater(ResourceLocation sound) {
+        return UNDER_WATER.sound.equals(sound);
+    }
+
     /** Minecraft.getSituationalMusic. Null for silence. */
     static Music find() {
         Minecraft mc = Minecraft.getMinecraft();

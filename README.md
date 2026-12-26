@@ -68,7 +68,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
 | `menu` | Backgrounds of the main menu from different versions, the screens for worlds, servers, resource packs and options as in 26.4, also for the settings of Angelica, menus without the limit of 30 frames that react at once, a server list that does not wait for dead servers |
 | `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory |
-| `music` | All music of 26.4 with that of 1.7.10: for the menu, the biomes, caves, under water, the Nether and the End |
+| `music` | All music of 26.4 with that of 1.7.10: for the menu, the biomes, caves, under water, the Nether and the End; it gets dull and quieter while the player is under water |
 
 Everything can be set up in the game under *Mods → RetroMC Renewed → Config*. Every module has a file of its own in
 `config/retromcrenewed/`.

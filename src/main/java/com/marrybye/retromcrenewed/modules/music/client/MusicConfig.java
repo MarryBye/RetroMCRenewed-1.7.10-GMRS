@@ -27,5 +27,9 @@ public final class MusicConfig {
     @Option(comment = "How long the pauses between songs are: up to 20 minutes, up to 10 or none.")
     public static Frequency frequency = Frequency.DEFAULT;
 
+    @Option(
+        comment = "Music becomes dull and quieter while you are under water, except for the songs that belong there.")
+    public static boolean muffleUnderWater = true;
+
     private MusicConfig() {}
 }

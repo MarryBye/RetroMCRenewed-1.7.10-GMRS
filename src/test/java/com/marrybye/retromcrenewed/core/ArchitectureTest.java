@@ -44,6 +44,8 @@ public class ArchitectureTest {
         "io.netty.",
         "org.apache.",
         "org.lwjgl.",
+        // The sound engine of Minecraft.
+        "paulscode.sound.",
         "org.objectweb.asm.",
         "org.spongepowered.asm.",
         "com.llamalad7.mixinextras.",

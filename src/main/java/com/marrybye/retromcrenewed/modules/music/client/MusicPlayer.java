@@ -4,7 +4,6 @@ import java.util.Random;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.ISound;
-import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.audio.SoundHandler;
 import net.minecraft.util.MathHelper;
 
@@ -39,7 +38,7 @@ public final class MusicPlayer {
         }
         delay = Math.min(delay, music.maxDelay);
         if (current != null || --delay > 0) return;
-        ISound next = PositionedSoundRecord.func_147673_a(music.sound);
+        ISound next = new MusicSound(music.sound);
         sounds.playSound(next);
         current = next;
         delay = Integer.MAX_VALUE;

@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.music.client;
 
+import net.minecraftforge.common.MinecraftForge;
+
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -17,6 +19,7 @@ public class MusicClientModule extends Module {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         MusicConfig.FILE.load(event.getModConfigurationDirectory());
+        MinecraftForge.EVENT_BUS.register(new LowPass());
         MbUiRegistry.register(new OptionScreen(MusicConfig.FILE, UiIcons.NOTEBLOCK));
     }
 }
