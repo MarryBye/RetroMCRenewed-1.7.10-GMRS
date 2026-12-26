@@ -274,6 +274,8 @@ public class ContainerGrindstone extends Container {
             }
 
             slot.onPickupFromSlot(player, stackInSlot);
+            // Merging told the client of a stack with no items left, and the server sends nothing more after a click.
+            this.detectAndSendChanges();
         }
 
         return itemstack;

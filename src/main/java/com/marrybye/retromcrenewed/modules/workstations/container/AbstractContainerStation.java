@@ -232,6 +232,8 @@ public abstract class AbstractContainerStation extends Container {
                 return null;
             }
             slot.onPickupFromSlot(player, stack);
+            // Merging told the client of a stack with no items left, and the server sends nothing more after a click.
+            this.detectAndSendChanges();
         }
         return result;
     }

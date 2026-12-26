@@ -318,6 +318,8 @@ public class ContainerEnchantingTable extends Container {
         else slot.onSlotChanged();
         if (stack.stackSize == before.stackSize) return null;
         slot.onPickupFromSlot(player, stack);
+        // Merging told the client of a stack with no items left, and the server sends nothing more after a click.
+        this.detectAndSendChanges();
         return before;
     }
 }
