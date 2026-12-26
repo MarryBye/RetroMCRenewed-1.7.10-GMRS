@@ -17,7 +17,6 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.common.client.render.HeldItemTransforms;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.accessories.PlayerAccessories;
 import com.marrybye.retromcrenewed.modules.accessories.Quiver;
@@ -49,8 +48,7 @@ public final class WornLayers {
     private final ModelRenderer[] quiverStraps = new ModelRenderer[3];
     private final ModelRenderer[] satchelStraps = new ModelRenderer[3];
     private final ModelRenderer[] belts = new ModelRenderer[3];
-    private final ModelRenderer band = this.models.createWristband(-1, false);
-    private final ModelRenderer slimBand = this.models.createWristband(-1, true);
+    private final WatchModel watch = new WatchModel();
     private final RenderBlocks blocks = new RenderBlocks();
 
     public WornLayers() {
@@ -103,8 +101,7 @@ public final class WornLayers {
         if (worn.getShown(WornSlot.SPYGLASS) != null && !worn.isScoping()) drawSpyglass(3 + distance + cape);
         GL11.glPopMatrix();
 
-        ItemStack clock = worn.getShown(WornSlot.CLOCK);
-        if (clock != null) this.drawClock(model.bipedLeftArm, clock);
+        if (worn.getShown(WornSlot.CLOCK) != null) this.drawWatch(model.bipedLeftArm, player, event.partialRenderTick);
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
     }
 
@@ -187,19 +184,14 @@ public final class WornLayers {
         bind();
     }
 
-    private void drawClock(ModelRenderer arm, ItemStack clock) {
+    private void drawWatch(ModelRenderer arm, EntityPlayer player, float partialTicks) {
         // Slim arms are three pixels wide.
         ModelBox box = arm.cubeList.isEmpty() ? null : (ModelBox) arm.cubeList.get(0);
         boolean isSlim = box != null && box.posX2 - box.posX1 < 3.5F;
         GL11.glPushMatrix();
         arm.postRender(PIXEL);
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-        bind();
-        (isSlim ? this.slimBand : this.band).render(PIXEL);
-        GL11.glTranslatef((isSlim ? 2.5F : 3.5F) * PIXEL, 8 * PIXEL, 0);
-        GL11.glRotatef(90, 0, 1, 0);
-        GL11.glScalef(-0.25F, -0.25F, 0.25F);
-        HeldItemTransforms.renderSprite(clock, clock.getIconIndex());
+        this.watch.render(isSlim, player.worldObj, partialTicks);
         GL11.glPopMatrix();
     }
 }

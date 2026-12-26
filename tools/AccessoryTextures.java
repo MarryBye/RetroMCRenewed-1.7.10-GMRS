@@ -113,6 +113,7 @@ public class AccessoryTextures {
         save(draw(QUIVER, arrows), "items/quiver");
         save(draw(SATCHEL, null), "items/satchel");
         save(drawModels(), "entity/accessories");
+        save(drawWatch(), "entity/watch");
         save(draw(EYE, null), "gui/sprites/container/shown");
         save(draw(EYE_CLOSED, null), "gui/sprites/container/hidden");
     }
@@ -158,9 +159,54 @@ public class AccessoryTextures {
         leather(sheet, 0, 46, 7, 6, 3, true);
         leather(sheet, 0, 55, 7, 4, 3, true);
         box(sheet, 24, 46, 2, 2, 1, (x, y, width, height) -> COLORS[y == 0 ? 7 : 6]);
-        leather(sheet, 48, 0, 4, 2, 4, false);
-        leather(sheet, 48, 6, 3, 2, 4, false);
         return sheet;
+    }
+
+    /** The sheet of {@code WatchModel}: a golden case with an ivory dial on a strap. */
+    private static BufferedImage drawWatch() {
+        BufferedImage sheet = new BufferedImage(128, 64, BufferedImage.TYPE_INT_ARGB);
+        for (int width : new int[] { 16, 12 }) {
+            int v = width == 16 ? 0 : 23;
+            box(sheet, 0, v, width, 7, 16, (x, y, w, h) -> {
+                if (h != 7) return COLORS[0];
+                boolean isSeam = (y == 1 || y == 5) && x % 2 == 0;
+                return isSeam ? COLORS[4] : COLORS[y == 0 || y == 6 ? 0 : (x * 7 + y * 5) % 6 == 0 ? 2 : 1];
+            });
+            // The buckle is on the inner side, which is the right one of the box.
+            face(sheet, 5, v + 16, 6, 7, (x, y, w, h) -> {
+                if (y == 3 && x > 0) return GOLD[3];
+                return x == 0 || x == 5 || y == 0 || y == 6 ? GOLD[y == 0 ? 2 : 1] : COLORS[0];
+            });
+        }
+        watchCase(sheet, 0, 9, 13);
+        watchCase(sheet, 24, 13, 9);
+        watchCase(sheet, 56, 11, 11);
+        box(sheet, 64, 0, 9, 1, 1, (x, y, w, h) -> GOLD[x == 2 || x == 3 ? 3 : 2]);
+        box(sheet, 64, 2, 1, 9, 1, (x, y, w, h) -> GOLD[y == 2 || y == 3 ? 3 : 2]);
+        box(sheet, 84, 0, 1, 1, 1, (x, y, w, h) -> GOLD[2]);
+        box(sheet, 68, 2, 2, 1, 2, (x, y, w, h) -> GOLD[x % 2 == 0 ? 1 : 2]);
+        box(sheet, 76, 2, 4, 1, 1, (x, y, w, h) -> 0x1B2540);
+        box(sheet, 76, 4, 6, 1, 1, (x, y, w, h) -> 0x2B3B66);
+        return sheet;
+    }
+
+    private static final int[] GOLD = { 0x7A4A10, 0xB97A1C, 0xE8B93A, 0xFFF0A0 };
+
+    /** One of the boxes of the case, with its part of the dial. */
+    private static void watchCase(BufferedImage sheet, int u, int width, int height) {
+        box(sheet, u, 46, width, height, 3, (x, y, w, h) -> GOLD[(x + y) % 5 == 0 ? 2 : 1]);
+        face(sheet, u + 6 + width, 49, width, height, (x, y, w, h) -> {
+            int dx = x - w / 2;
+            int dy = y - h / 2;
+            int far = Math.max(Math.abs(dx), Math.abs(dy));
+            int near = Math.min(Math.abs(dx), Math.abs(dy));
+            if (far == 6 || far == 5 && near == 5) return GOLD[1];
+            // Twelve marks, those of the quarters longer.
+            if (near == 0 && far >= 4) return 0x4A2C1A;
+            if (far == 4 && near == 2) return 0xB08A5A;
+            if (far == 5 || far == 4 && near == 4) return 0xD9C9A0;
+            return dx * dx + dy * dy <= 4 ? 0xE6D8B4 : 0xF6EED6;
+        });
     }
 
     private interface Painter {

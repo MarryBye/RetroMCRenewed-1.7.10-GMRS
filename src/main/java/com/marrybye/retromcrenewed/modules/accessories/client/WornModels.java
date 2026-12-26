@@ -59,9 +59,4 @@ final class WornModels extends ModelBase {
             .addBox(-1.5F, 9.5F, -2.7F - distance, 3, 3, 1, -0.1F);
         return belt;
     }
-
-    /** Around the end of a sleeve. */
-    ModelRenderer createWristband(float left, boolean isSlim) {
-        return part(48, isSlim ? 6 : 0, left, 7, -2, isSlim ? 3 : 4, 2, 4, 0.35F);
-    }
 }
