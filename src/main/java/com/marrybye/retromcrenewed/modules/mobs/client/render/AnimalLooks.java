@@ -191,11 +191,11 @@ public final class AnimalLooks {
         ResourceLocation vanilla = new ResourceLocation("textures/entity/sheep/sheep.png");
         ResourceLocation wool = new ResourceLocation("textures/entity/sheep/sheep_fur.png");
         ToIntFunction<EntitySheep> color = AnimalLooks::getWoolColor;
+        // The wool of lambs has the shape of the lamb. A second model of it flickers through the first.
         MobLook<EntitySheep> lamb = AnimalLooks
             .<EntitySheep>climates(new SheepModel("sheep_baby"), "sheep/sheep", "_baby")
             .add(
                 TextureLayer.<EntitySheep>of(texture("sheep/sheep_wool_baby"))
-                    .model(new SheepModel("sheep_baby_wool"))
                     .when(sheep -> !sheep.getSheared())
                     .tint(color));
         ResourceLocation[] skins = textures("sheep/sheep", "", EntityLooks.CLIMATES);
