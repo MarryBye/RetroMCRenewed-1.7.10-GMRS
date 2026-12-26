@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.block.Block;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
@@ -19,6 +20,8 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 public class Chopping {
 
     private static final int BREAK_EFFECT = 2001;
+    /** Every block of a tree with its own sound would be far too loud. */
+    private static final int MOST_EFFECTS = 24;
     private static final float EXHAUSTION = 0.025F;
 
     /** After the mods that protect land. */
@@ -93,11 +96,37 @@ public class Chopping {
             int meta = world.getBlockMetadata(leaf.posX, leaf.posY, leaf.posZ);
             for (ItemStack drop : block.getDrops(world, leaf.posX, leaf.posY, leaf.posZ, meta, 0)) add(drops, drop);
         }
-        EntityFallingTree falling = new EntityFallingTree(world, tree, player, drops);
+        EntityFallingTree falling = TreesConfig.fallingTrees ? new EntityFallingTree(world, tree, player, drops) : null;
+        if (falling == null) showBreaking(world, tree);
         for (ChunkCoordinates leaf : tree.leaves) world.setBlock(leaf.posX, leaf.posY, leaf.posZ, Blocks.air, 0, 3);
         for (ChunkCoordinates log : tree.logs) world.setBlock(log.posX, log.posY, log.posZ, Blocks.air, 0, 3);
+        if (falling == null) {
+            // Where the player stands, not up in the crown.
+            ChunkCoordinates foot = tree.logs.get(0);
+            for (ItemStack stack : drops) drop(world, foot, stack);
+            return;
+        }
         world.spawnEntityInWorld(falling);
         world.playSoundAtEntity(falling, "mob.zombie.woodbreak", 1, 0.6F);
+    }
+
+    private static void showBreaking(World world, Tree tree) {
+        List<ChunkCoordinates> parts = new ArrayList<>(tree.logs);
+        parts.addAll(tree.leaves);
+        int step = Math.max(1, (parts.size() + MOST_EFFECTS - 1) / MOST_EFFECTS);
+        for (int i = 0; i < parts.size(); i += step) {
+            ChunkCoordinates at = parts.get(i);
+            Block block = world.getBlock(at.posX, at.posY, at.posZ);
+            if (block == TreesModule.choppedLog) block = tree.getKind();
+            int meta = world.getBlockMetadata(at.posX, at.posY, at.posZ);
+            world.playAuxSFX(BREAK_EFFECT, at.posX, at.posY, at.posZ, Block.getIdFromBlock(block) + (meta << 12));
+        }
+    }
+
+    private static void drop(World world, ChunkCoordinates at, ItemStack stack) {
+        EntityItem item = new EntityItem(world, at.posX + 0.5D, at.posY + 0.5D, at.posZ + 0.5D, stack);
+        item.delayBeforeCanPickup = 10;
+        world.spawnEntityInWorld(item);
     }
 
     private static void add(List<ItemStack> drops, ItemStack drop) {

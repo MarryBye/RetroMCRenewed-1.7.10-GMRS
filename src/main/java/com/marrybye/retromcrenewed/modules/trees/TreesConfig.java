@@ -8,8 +8,11 @@ public final class TreesConfig {
     public static final OptionFile FILE = new OptionFile("trees", TreesConfig.class);
 
     @Option(
-        comment = "Trunks get thinner with every blow, and after enough of them the whole tree falls. Sneaking breaks single logs.")
+        comment = "Trunks get thinner with every blow, and after enough of them the whole tree breaks. Sneaking breaks single logs.")
     public static boolean chopTrees = true;
+
+    @Option(comment = "A tree falls over before it breaks, instead of breaking at once.")
+    public static boolean fallingTrees = false;
 
     @Option(comment = "Only axes chop trees; with anything else the logs break one by one.")
     public static boolean onlyAxes = false;

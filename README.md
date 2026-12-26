@@ -54,7 +54,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `trims` | Armour trims with the templates of 26.4 and where they are found |
 | `village` | Modern trading, levels, reputation, villages, raids and illagers, wandering traders, mansions, outposts, crossbows, totems |
 | `foliage` | Leaves that players and mobs walk through, the Trailblazer enchantment |
-| `trees` | Trunks get thinner with every blow until the whole tree falls over with its leaves; logs that players have placed are safe |
+| `trees` | Trunks get thinner with every blow until the whole tree breaks at once with its leaves; it can also fall over (off by default); logs that players have placed are safe |
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
 | `cauldron` | Cauldrons with lava, powder snow and potions, filled by rain and snow; tipped arrows from a cauldron |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
