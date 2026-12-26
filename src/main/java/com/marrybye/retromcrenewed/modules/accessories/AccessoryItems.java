@@ -4,15 +4,19 @@ import java.util.HashMap;
 import java.util.Map;
 
 import net.minecraft.block.Block;
+import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemBelt;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemBundle;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemQuiver;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemSatchel;
+import com.marrybye.retromcrenewed.modules.accessories.item.ItemSatchelTemplate;
 import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
 import com.marrybye.retromcrenewed.modules.nature.NatureItems;
@@ -29,6 +33,7 @@ public final class AccessoryItems {
     public static Item quiver;
     public static Item bundle;
     public static Item satchel;
+    public static Item satchelTemplate;
 
     /** An item for each type of Baubles that has any. */
     private static final Map<String, ItemStack> BAUBLES = new HashMap<>();
@@ -40,6 +45,9 @@ public final class AccessoryItems {
         quiver = register(new ItemQuiver(), "quiver");
         bundle = register(new ItemBundle(), "bundle");
         satchel = register(new ItemSatchel(), "satchel");
+        satchelTemplate = register(new ItemSatchelTemplate(), "satchel_smithing_template")
+            .setCreativeTab(CreativeTabs.tabMaterials);
+        FireproofItems.add(stack -> isSatchel(stack) && ItemSatchel.getTier(stack) == ChestTier.NETHERITE);
     }
 
     private static Item register(Item item, String name) {

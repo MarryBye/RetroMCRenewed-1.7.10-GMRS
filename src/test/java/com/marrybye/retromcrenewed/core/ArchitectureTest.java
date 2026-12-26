@@ -92,7 +92,7 @@ public class ArchitectureTest {
             "spears");
         allow("nature", "waterlogging", "wetlands", "caves", "boats", "building", "workstations", "animals", "nether");
         allow("pale", "animals", "boats", "building", "caves", "nature", "workstations");
-        allow("accessories", "building", "nature", "potions");
+        allow("accessories", "building", "materials", "nature", "potions", "workstations");
         allow(
             "end",
             "movement",

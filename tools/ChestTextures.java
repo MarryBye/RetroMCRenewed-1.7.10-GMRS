@@ -14,7 +14,7 @@ import javax.imageio.ImageIO;
 /**
  * Chests of gold, iron, diamond and netherite, which 26.4 does not have: the copper chest in the colours of the blocks of
  * these metals, and the edges of the shulker boxes and the chests of boats of the same size. Also the templates that upgrade chests, and the picture of a chest for the empty slot of the smithing
- * table.
+ * table. The same for satchels: seam and buckle are of the metal, the template is of leather.
  *
  * java tools/ChestTextures.java <26.4 client.jar>
  */
@@ -24,6 +24,26 @@ public class ChestTextures {
     private static final String BLOCKS = "assets/minecraft/textures/block/";
     private static final String TEMPLATE = "netherite_upgrade_smithing_template";
     private static final int SLOT_COLOR = 0xFF555555;
+    private static final int SEAM = 0xFFC9AE6E;
+    /** Of the satchel, from dark to bright. */
+    private static final List<Integer> LEATHER = List.of(0xFF3B2412, 0xFF5C3519, 0xFF8A5228, 0xFFB5713A);
+    private static final String[] SATCHEL = {
+        "................",
+        "......####......",
+        "....##....##....",
+        "...#........#...",
+        "..#..........#..",
+        ".##############.",
+        "#..............#",
+        "#..............#",
+        "#..............#",
+        "##....####....##",
+        "#.####.##.####.#",
+        "#......##......#",
+        "#..............#",
+        ".#............#.",
+        "..############..",
+        "................" };
     private static final String[] CHEST = {
         "................",
         "................",
@@ -46,10 +66,13 @@ public class ChestTextures {
         try (ZipFile modern = new ZipFile(args[0])) {
             BufferedImage template = ImageIO.read(new File(ASSETS + "items/" + TEMPLATE + ".png"));
             BufferedImage shulker = ImageIO.read(new File(ASSETS + "entity/shulker/shulker.png"));
+            BufferedImage satchel = ImageIO.read(new File(ASSETS + "items/satchel.png"));
             List<Integer> wood = getColors(modern, "oak_planks");
             for (String metal : new String[] { "copper", "gold", "iron", "diamond", "netherite" }) {
                 List<Integer> colors = getColors(modern, metal + "_block");
                 write(paint(paint(template, wood, ChestTextures::isRed), colors, ChestTextures::isBlue), "items/" + metal + "_chest_smithing_template");
+                write(paint(paint(template, LEATHER, ChestTextures::isRed), colors, ChestTextures::isBlue), "items/" + metal + "_satchel_smithing_template");
+                write(paint(satchel, colors, ChestTextures::isMetal), "items/" + metal + "_satchel");
                 write(paintEdges(shulker, colors), "entity/shulker/" + metal + "_edges");
                 if (!metal.equals("copper")) for (String size : new String[] { "", "_double" }) {
                     BufferedImage copper = ImageIO.read(new File(ASSETS + "entity/chest/copper" + size + ".png"));
@@ -59,10 +82,20 @@ public class ChestTextures {
                 write(shrink(chest), "entity/chest_boat/" + metal + "_chest");
             }
         }
+        write(drawSlot(CHEST), "gui/sprites/container/slot/chest");
+        write(drawSlot(SATCHEL), "gui/sprites/container/slot/satchel");
+    }
+
+    private static BufferedImage drawSlot(String[] picture) {
         BufferedImage slot = new BufferedImage(16, 16, BufferedImage.TYPE_INT_ARGB);
         for (int y = 0; y < 16; y++) for (int x = 0; x < 16; x++)
-            if (CHEST[y].charAt(x) == '#') slot.setRGB(x, y, SLOT_COLOR);
-        write(slot, "gui/sprites/container/slot/chest");
+            if (picture[y].charAt(x) == '#') slot.setRGB(x, y, SLOT_COLOR);
+        return slot;
+    }
+
+    /** Buckle and seam of the satchel. */
+    private static boolean isMetal(int color) {
+        return color == SEAM || color >>> 24 != 0 && (color & 255) >= (color >> 16 & 255);
     }
 
     /** The colours of a block from dark to bright, and two darker ones for deep shadows. */

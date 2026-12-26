@@ -105,9 +105,11 @@ public final class HeldSlotsPanel implements SlotPanels.Source {
         List<ItemStack> contents = item.getContents(real.getStack());
         List<SlotCell> cells = new ArrayList<>();
         cells.add(new SlotCell(slot));
-        int most = item.getColumns();
-        int columns = Math.min(most, contents.size());
         int left = ((SlotPanels.Screen) gui).common$getLeft() + slot.xDisplayPosition;
+        // As many as the wider side of a small screen has room for.
+        int room = Math.max(left, gui.width - left - SlotCell.SIZE) / SlotCell.SIZE;
+        int most = Math.max(1, Math.min(item.getColumns(real.getStack()), room));
+        int columns = Math.min(most, contents.size());
         int width = SlotCell.SIZE * columns;
         boolean opensLeft = below != null && slot.xDisplayPosition > below.xDisplayPosition;
         if (opensLeft ? left < width : left + SlotCell.SIZE + width > gui.width) opensLeft = !opensLeft;

@@ -1856,6 +1856,7 @@ known	iretromcrenewed:rooted_dirt
 known	iretromcrenewed:saddlebags
 known	iretromcrenewed:salmon_bucket
 known	iretromcrenewed:satchel
+known	iretromcrenewed:satchel_smithing_template
 known	iretromcrenewed:scaffolding
 known	iretromcrenewed:scorched_stone
 known	iretromcrenewed:sea_lantern

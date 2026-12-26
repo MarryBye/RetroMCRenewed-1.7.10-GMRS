@@ -8,12 +8,15 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
+import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
+import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -39,6 +42,7 @@ public class AccessoriesModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         AccessoriesConfig.FILE.load(event.getModConfigurationDirectory());
         AccessoryItems.init();
+        SmithingRecipes.add(new SatchelUpgrade());
         CarriedLight.init();
         AccessoriesNetwork.init();
         HeldSlots.init();
@@ -86,6 +90,23 @@ public class AccessoriesModule extends Module {
                 Blocks.chest,
                 'I',
                 "ingotIron"));
+        for (ChestTier tier : ChestTier.values()) {
+            // As for chests, but of leather.
+            Object corner = tier == ChestTier.NETHERITE ? ChestTier.DIAMOND.material : tier.material;
+            Object middle = tier == ChestTier.NETHERITE ? MaterialItems.netheriteUpgrade : Items.leather;
+            GameRegistry.addRecipe(
+                new ShapedOreRecipe(
+                    new ItemStack(AccessoryItems.satchelTemplate, 1, tier.ordinal()),
+                    "#L#",
+                    "LXL",
+                    "#L#",
+                    '#',
+                    corner,
+                    'L',
+                    Items.leather,
+                    'X',
+                    middle));
+        }
         GameRegistry.addRecipe(new RecipeDyeBundle());
         RecipeSorter.register(
             "retromcrenewed:dye_bundle",

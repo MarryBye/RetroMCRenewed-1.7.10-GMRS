@@ -23,7 +23,7 @@ public interface IItemWithSlots extends IStorageItem {
     int getRoom(ItemStack holder, int slot, ItemStack stack);
 
     /** How many slots are beside each other. */
-    default int getColumns() {
+    default int getColumns(ItemStack holder) {
         return 4;
     }
 

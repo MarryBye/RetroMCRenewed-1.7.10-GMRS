@@ -95,7 +95,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `nature` | `waterlogging`, `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
 | `depths` | `building`, `caves`, `ores`, `workstations` |
 | `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
-| `accessories` | `building`, `nature`, `potions` |
+| `accessories` | `building`, `materials`, `nature`, `potions`, `workstations` |
 | `pale` | `animals`, `boats`, `building`, `caves`, `nature`, `workstations` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
 | `chests` | `boats`, `copper`, `end`, `materials`, `tweaks`, `workstations` |
@@ -326,7 +326,7 @@ its own: two copies of one shape flicker.
 `tools/SawmillTextures.java` makes the sawmill out of the stonecutter.
 
 `tools/ChestTextures.java <26.4 client.jar>` paints the chests of gold, iron, diamond and netherite and the templates for them
-from the copper chest.
+from the copper chest, and the satchels of these tiers with their templates.
 
 `tools/HorseArmorTextures.java <1.7.10 client.jar> <26.4 client.jar>` gives the horse armour of 1.7.10 the colours of
 copper and netherite.

@@ -8,6 +8,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
+import net.minecraft.util.StatCollector;
 
 import com.marrybye.retromcrenewed.common.item.IStorageItem;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
@@ -16,6 +17,8 @@ import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
 public abstract class ItemPouch extends Item implements IItemWithSlots {
 
     private static final String ITEMS = "Items";
+    /** So many lines of the contents, as with shulker boxes. */
+    private static final int SHOWN = 5;
 
     private final int slots;
 
@@ -24,16 +27,20 @@ public abstract class ItemPouch extends Item implements IItemWithSlots {
         this.setMaxStackSize(1);
     }
 
+    protected int getSlots(ItemStack holder) {
+        return this.slots;
+    }
+
     @Override
     public List<ItemStack> getContents(ItemStack holder) {
-        ItemStack[] contents = new ItemStack[this.slots];
+        ItemStack[] contents = new ItemStack[this.getSlots(holder)];
         if (holder.hasTagCompound()) {
             NBTTagList list = holder.getTagCompound()
                 .getTagList(ITEMS, 10);
             for (int i = 0; i < list.tagCount(); i++) {
                 NBTTagCompound tag = list.getCompoundTagAt(i);
                 int slot = tag.getByte("Slot");
-                if (slot >= 0 && slot < this.slots) contents[slot] = ItemStack.loadItemStackFromNBT(tag);
+                if (slot >= 0 && slot < contents.length) contents[slot] = ItemStack.loadItemStackFromNBT(tag);
             }
         }
         return Arrays.asList(contents);
@@ -74,8 +81,12 @@ public abstract class ItemPouch extends Item implements IItemWithSlots {
 
     @Override
     public void addInformation(ItemStack stack, EntityPlayer player, List tooltip, boolean advanced) {
-        for (ItemStack inside : getContents(stack))
-            if (inside != null) tooltip.add("§7" + inside.getDisplayName() + " x" + inside.stackSize);
+        int count = 0;
+        for (ItemStack inside : getContents(stack)) if (inside != null && ++count <= SHOWN)
+            tooltip.add("§7" + inside.getDisplayName() + " x" + inside.stackSize);
+        if (count > SHOWN) tooltip.add(
+            "§7§o"
+                + StatCollector.translateToLocalFormatted("container.retromcrenewed.shulkerBox.more", count - SHOWN));
     }
 
 }

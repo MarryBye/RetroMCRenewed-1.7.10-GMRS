@@ -1699,6 +1699,11 @@ item.clock
 item.retromcrenewed.spyglass
 item.retromcrenewed.belt
 item.retromcrenewed.satchel
+item.retromcrenewed.copper_satchel
+item.retromcrenewed.gold_satchel
+item.retromcrenewed.iron_satchel
+item.retromcrenewed.diamond_satchel
+item.retromcrenewed.netherite_satchel
 item.retromcrenewed.bundle
 item.retromcrenewed.white_bundle
 item.retromcrenewed.light_gray_bundle
@@ -1862,5 +1867,6 @@ item.dyePowder.purple
 item.dyePowder.magenta
 item.dyePowder.pink
 item.retromcrenewed.chest_smithing_template
+item.retromcrenewed.satchel_smithing_template
 item.retromcrenewed.netherite_upgrade_smithing_template
 item.retromcrenewed.armor_trim_smithing_template

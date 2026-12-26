@@ -41,7 +41,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `pale` | The pale garden: pale oak, pale moss, eyeblossoms, resin, creaking hearts and the creaking |
 | `redstone` | Observers, targets, crafters, slime blocks and the pistons that move with them |
 | `storage` | Shelves, chiseled bookshelves, decorated pots |
-| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and bundles, quiver, and everything made for Baubles |
+| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and bundles, quiver, satchel that becomes larger at the smithing table, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `animals` | Rabbits, bees with their nests, hives and honey, camels, armadillos, armor for wolves, saddlebags for horses and camels, mutton, the leashes of 26.4 |
