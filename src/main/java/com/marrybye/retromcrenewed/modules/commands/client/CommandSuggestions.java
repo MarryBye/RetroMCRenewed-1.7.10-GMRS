@@ -38,6 +38,7 @@ import com.marrybye.retromcrenewed.common.chat.Texts;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.text.ModernTextField;
+import com.marrybye.retromcrenewed.common.text.FormatCodes;
 import com.marrybye.retromcrenewed.modules.commands.Commands;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.SuggestionContext;
@@ -127,7 +128,7 @@ public final class CommandSuggestions {
         if (suggestions.isEmpty()) return;
         int width = 0;
         for (Suggestion suggestion : suggestions.getList())
-            width = Math.max(width, this.font.getStringWidth(suggestion.getText()));
+            width = Math.max(width, this.font.getStringWidth(FormatCodes.protect(suggestion.getText())));
         int x = getScreenX(
             suggestions.getRange()
                 .getStart(),
@@ -243,6 +244,7 @@ public final class CommandSuggestions {
                 this.usage.add(message(Commands.getParseException(parse)));
             }
         }
+        this.usage.replaceAll(FormatCodes::protect);
         this.usageWidth = 0;
         for (String line : this.usage) this.usageWidth = Math.max(this.usageWidth, this.font.getStringWidth(line));
         this.usageX = this.usage.isEmpty() ? 0 : getScreenX(at.startPos, this.usageWidth);
@@ -302,9 +304,10 @@ public final class CommandSuggestions {
                 done = end;
             }
         }
-        return result.append(EnumChatFormatting.GRAY)
-            .append(text, done, text.length())
-            .toString();
+        return FormatCodes.protect(
+            result.append(EnumChatFormatting.GRAY)
+                .append(text, done, text.length())
+                .toString());
     }
 
     /** Returns a tooltip for the mouse, or null. */
@@ -388,8 +391,9 @@ public final class CommandSuggestions {
                     hovered = true;
                 }
                 CommandSuggestions.this.font.drawStringWithShadow(
-                    this.entries.get(i + this.offset)
-                        .getText(),
+                    FormatCodes.protect(
+                        this.entries.get(i + this.offset)
+                            .getText()),
                     this.x + 1,
                     top + 2,
                     i + this.offset == this.current ? SELECTED : UNSELECTED);

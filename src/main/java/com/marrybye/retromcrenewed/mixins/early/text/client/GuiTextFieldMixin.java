@@ -5,7 +5,9 @@ import java.util.function.Consumer;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.GuiTextField;
+import net.minecraft.util.EnumChatFormatting;
 
+import org.lwjgl.input.Keyboard;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -13,6 +15,7 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
@@ -21,6 +24,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.marrybye.retromcrenewed.common.client.text.ModernTextField;
 import com.marrybye.retromcrenewed.common.client.text.TextSelection;
+import com.marrybye.retromcrenewed.common.text.FormatCodes;
 import com.marrybye.retromcrenewed.modules.text.client.TextConfig;
 
 /**
@@ -107,7 +111,7 @@ public abstract class GuiTextFieldMixin implements ModernTextField {
     @Override
     public int text$getScreenX(int index) {
         return index > this.text.length() ? this.xPosition
-            : this.xPosition + this.field_146211_a.getStringWidth(this.text.substring(0, index));
+            : this.xPosition + this.field_146211_a.getStringWidth(text$protect(this.text.substring(0, index)));
     }
 
     @Inject(method = { "setText", "writeText", "deleteFromCursor" }, at = @At("RETURN"))
@@ -146,12 +150,59 @@ public abstract class GuiTextFieldMixin implements ModernTextField {
     private void text$drag() {
         int x = TextSelection.mouseX() - this.xPosition - (this.enableBackgroundDrawing ? 4 : 0);
         String visible = this.text.substring(this.lineScrollOffset);
-        setSelectionPos(
-            this.lineScrollOffset + this.field_146211_a.trimStringToWidth(visible, Math.min(x, getWidth()))
-                .length());
+        setSelectionPos(this.lineScrollOffset + text$trim(visible, Math.min(x, getWidth())).length());
+    }
+
+    // "&c" in a command is no colour, see FormatCodes. Texts without a formatter stay as other mods want them.
+
+    @Unique
+    private String text$protect(String part) {
+        return this.text$formatter == null || part.indexOf('&') < 0 || this.text$formatter.format("", 0) == null ? part
+            : FormatCodes.protect(part);
+    }
+
+    @Unique
+    private String text$trim(String part, int width) {
+        String text = text$protect(part);
+        String visible = this.field_146211_a.trimStringToWidth(text, width);
+        return text.equals(part) ? visible : EnumChatFormatting.getTextWithoutFormattingCodes(visible);
+    }
+
+    @WrapOperation(
+        method = { "mouseClicked", "drawTextBox", "setSelectionPos" },
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/FontRenderer;trimStringToWidth(Ljava/lang/String;I)Ljava/lang/String;"))
+    private String text$trimCommand(FontRenderer font, String part, int width, Operation<String> original) {
+        return text$protect(part).equals(part) ? original.call(font, part, width) : text$trim(part, width);
+    }
+
+    @WrapOperation(
+        method = "drawTextBox",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/FontRenderer;getStringWidth(Ljava/lang/String;)I"))
+    private int text$measureCommand(FontRenderer font, String part, Operation<Integer> original) {
+        return original.call(font, text$protect(part));
     }
 
     // Keyboard
+
+    /**
+     * Copying and pasting with every keyboard layout: the game looks for the letters that Ctrl makes of C and V, which
+     * other alphabets do not have.
+     */
+    @ModifyVariable(method = "textboxKeyTyped", at = @At("HEAD"), argsOnly = true)
+    private char text$ignoreLayout(char typed, char same, int key) {
+        if (!GuiScreen.isCtrlKeyDown() || Keyboard.isKeyDown(Keyboard.KEY_RMENU)) return typed;
+        return switch (key) {
+            case Keyboard.KEY_A -> 1;
+            case Keyboard.KEY_C -> 3;
+            case Keyboard.KEY_V -> 22;
+            case Keyboard.KEY_X -> 24;
+            default -> typed;
+        };
+    }
 
     /** The game ignores the position and always starts at the cursor. */
     @ModifyExpressionValue(
@@ -208,10 +259,10 @@ public abstract class GuiTextFieldMixin implements ModernTextField {
             && this.text.length() < this.maxStringLength) {
             int x = this.xPosition + (this.enableBackgroundDrawing ? 4 : 0);
             int y = this.enableBackgroundDrawing ? this.yPosition + (this.height - 8) / 2 : this.yPosition;
-            String visible = this.field_146211_a
-                .trimStringToWidth(this.text.substring(this.lineScrollOffset), getWidth());
-            if (!visible.isEmpty()) x += this.field_146211_a.getStringWidth(visible) + 1;
-            this.field_146211_a.drawStringWithShadow(this.text$suggestion, x - 1, y, TEXT$SUGGESTION_COLOR);
+            String visible = text$trim(this.text.substring(this.lineScrollOffset), getWidth());
+            if (!visible.isEmpty()) x += this.field_146211_a.getStringWidth(text$protect(visible)) + 1;
+            this.field_146211_a
+                .drawStringWithShadow(FormatCodes.protect(this.text$suggestion), x - 1, y, TEXT$SUGGESTION_COLOR);
         }
         if (this.text$swapped) {
             this.text$swapped = false;

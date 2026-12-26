@@ -162,8 +162,9 @@ public final class EarlyMixins {
         new MixinSet("signs", "BlockSignMixin EntityPlayerMPMixin NetHandlerPlayServerMixin SignPacketMixin"),
         new MixinSet("signs.client", "GuiEditSignAccessor").clientOnly(),
         new MixinSet("text", "ItemWritableBookMixin"),
-        new MixinSet("text.client", "GuiButtonMixin GuiScreenBookAccessor GuiTextFieldMixin MinecraftMixin")
-            .clientOnly(),
+        new MixinSet(
+            "text.client",
+            "GuiButtonMixin GuiNewChatMixin GuiScreenBookAccessor GuiTextFieldMixin MinecraftMixin").clientOnly(),
         // It has a font renderer of its own, with an option for the modern font.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()
             .without(ANGELICA),

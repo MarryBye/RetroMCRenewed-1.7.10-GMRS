@@ -41,6 +41,7 @@ import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.tree.CommandNode;
 import com.marrybye.retromcrenewed.common.brigadier.tree.RootCommandNode;
 import com.marrybye.retromcrenewed.common.chat.Texts;
+import com.marrybye.retromcrenewed.common.text.FormatCodes;
 import com.marrybye.retromcrenewed.mixins.early.commands.CommandHandlerAccessor;
 import com.marrybye.retromcrenewed.modules.commands.command.AllCommands;
 import com.marrybye.retromcrenewed.modules.commands.network.CommandTree;
@@ -283,13 +284,17 @@ public final class Commands {
             .setChatClickEvent(new ClickEvent(ClickEvent.Action.SUGGEST_COMMAND, "/" + command));
         if (cursor > CONTEXT_LENGTH) context.appendText("...");
         context.appendText(
-            error.getInput()
-                .substring(Math.max(0, cursor - CONTEXT_LENGTH), cursor));
+            FormatCodes.protect(
+                error.getInput()
+                    .substring(Math.max(0, cursor - CONTEXT_LENGTH), cursor),
+                "§7"));
         if (cursor < error.getInput()
             .length()) {
             IChatComponent rest = new ChatComponentText(
-                error.getInput()
-                    .substring(cursor));
+                FormatCodes.protect(
+                    error.getInput()
+                        .substring(cursor),
+                    "§c§n"));
             rest.getChatStyle()
                 .setColor(EnumChatFormatting.RED)
                 .setUnderlined(true);
