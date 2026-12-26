@@ -19,10 +19,15 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     /**
      * FML would register the transformer when it is our turn. The core mod of Thaumcraft can be earlier, and
-     * {@link BaublesFallback} has to change it before it starts.
+     * {@link BaublesFallback} has to change it before it starts. If FML finds it after us, it is protected from
+     * transformers again, so {@link #getASMTransformerClass} repeats this when all core mods are known.
      */
     public RetroCore() {
         Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
+        reachDownloaders();
+    }
+
+    private static void reachDownloaders() {
         if (!BaublesFallback.isInstalled()) BaublesFallback.reachDownloaders();
     }
 
@@ -41,6 +46,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public String[] getASMTransformerClass() {
+        reachDownloaders();
         return null;
     }
 
