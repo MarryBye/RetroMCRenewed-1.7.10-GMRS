@@ -202,6 +202,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | An item in the hand or on the head of an entity that is no mob | `client.render.HeldItemLayer`, `HeadItemLayer` |
 | Bed as an item | `client.render.BedItemRenderer` |
 | Item that holds others: a slot for each opens beside it while the mouse is over it | `slots.IItemWithSlots`, `HeldSlots`; other panels beside slots are `client.gui.slots.SlotPanels` |
+| An item that holds others and cannot be put into another one | `item.IStorageItem` |
 | Grey outline of the item that belongs into an empty slot | `client.gui.slots.SlotOutline` |
 | Leashes: what can be leashed, ends that hold others, the rope | `leash.ILeashable`, `leash.Leashes`, `client.render.LeashRenderer` |
 | Mount whose rider can sprint | `entity.ISprintingMount` |

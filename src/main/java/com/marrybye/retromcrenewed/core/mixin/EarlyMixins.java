@@ -11,6 +11,7 @@ public final class EarlyMixins {
     /** Not a core mod: RetroCore adds it while Angelica draws the texts. */
     public static final String FONT_OF_ANGELICA = "Angelica font renderer";
     /** Does the same to the spread of grass and mycelium. */
+    private static final String NEI = "codechicken.nei.asm.NEICorePlugin";
     private static final String HODGEPODGE = "com.mitchej123.hodgepodge.core.HodgepodgeCore";
     /** Replaces the movement of dropped items. */
     private static final String[] ITEM_PHYSIC = { "com.creativemd.itemphysic.asm.ItemPhysicEarlyMixins",
@@ -22,6 +23,7 @@ public final class EarlyMixins {
             "TileEntityChestAccessor AnvilChunkLoaderMixin ClickActionAccessor ContainerMixin EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
                 + "EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
                 + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
+        new MixinSet("common.client", "GuiContainerManagerMixin").with(NEI),
         new MixinSet(
             "common.client",
             "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotMixin ItemShapePartMixin MinecraftAccessor ModelBipedMixin "

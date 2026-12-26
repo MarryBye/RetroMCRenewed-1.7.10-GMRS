@@ -9,8 +9,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 
+import com.marrybye.retromcrenewed.common.item.IStorageItem;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 /** Holds whole stacks of anything that holds nothing itself. */
 public abstract class ItemPouch extends Item implements IItemWithSlots {
@@ -58,7 +58,7 @@ public abstract class ItemPouch extends Item implements IItemWithSlots {
     /** No containers in containers. */
     @Override
     public boolean accepts(ItemStack stack) {
-        return !(stack.getItem() instanceof IItemWithSlots) && stack.getItem() != ModernBlocks.getItem("shulker_box");
+        return !IStorageItem.isStorage(stack);
     }
 
     @Override

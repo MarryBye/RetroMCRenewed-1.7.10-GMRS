@@ -14,6 +14,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.item.IStorageItem;
 import com.marrybye.retromcrenewed.modules.end.ShulkerShape;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
 import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
@@ -285,6 +286,6 @@ public class TileEntityShulkerBox extends TileEntity implements IInventory {
     /** A box does not fit into another one. */
     @Override
     public boolean isItemValidForSlot(int slot, ItemStack stack) {
-        return !BlockShulkerBox.isBox(stack);
+        return !IStorageItem.isStorage(stack);
     }
 }

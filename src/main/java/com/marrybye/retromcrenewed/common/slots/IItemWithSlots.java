@@ -4,11 +4,13 @@ import java.util.List;
 
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.item.IStorageItem;
+
 /**
  * An item that holds others. Its slots open beside it while the mouse is over it, in every screen; see
  * {@link HeldSlots} for what clicks do.
  */
-public interface IItemWithSlots {
+public interface IItemWithSlots extends IStorageItem {
 
     /** What is in each slot, null for an empty one. There may be more or fewer slots after a change. */
     List<ItemStack> getContents(ItemStack holder);

@@ -21,10 +21,11 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.block.Cauldrons;
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.item.IStorageItem;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
 
 /** A shulker box in the inventory with what is in it. */
-public class ItemShulkerBox extends ItemBlock {
+public class ItemShulkerBox extends ItemBlock implements IStorageItem {
 
     /** Where 1.11 kept it. */
     private static final String TAG = "BlockEntityTag";
