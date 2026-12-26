@@ -5,6 +5,7 @@ import net.minecraft.block.BlockVine;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
+import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,10 +17,15 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyConstant;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalFloatRef;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
+import com.marrybye.retromcrenewed.modules.movement.StepHeight;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IBubbleColumnInteractable;
 
@@ -62,6 +68,27 @@ public abstract class EntityMixin implements IBubbleColumnInteractable {
     private boolean aqua$bubbleAirAbove;
     @Unique
     private double aqua$bubbleBaseY;
+
+    /**
+     * 26.4 tries the height of every obstacle, 1.7.10 only the full step. Below a ceiling that is too high, so nobody
+     * could walk from a dirt path or farmland into a passage of two blocks.
+     */
+    @ModifyExpressionValue(
+        method = "moveEntity",
+        at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;stepHeight:F", ordinal = 1))
+    private float movement$findStep(float stepHeight, @Local(ordinal = 0) AxisAlignedBB start,
+        @Local(ordinal = 6) double wantedX, @Local(ordinal = 8) double wantedZ, @Share("step") LocalFloatRef step) {
+        step.set(StepHeight.find((Entity) (Object) this, start, wantedX, wantedZ, stepHeight));
+        return step.get();
+    }
+
+    /** Down again by as much. */
+    @ModifyExpressionValue(
+        method = "moveEntity",
+        at = @At(value = "FIELD", target = "Lnet/minecraft/entity/Entity;stepHeight:F", ordinal = 2))
+    private float movement$stepDown(float stepHeight, @Share("step") LocalFloatRef step) {
+        return step.get();
+    }
 
     @WrapOperation(
         method = "moveEntity",
