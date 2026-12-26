@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.building;
 
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
@@ -20,6 +21,9 @@ import net.minecraftforge.event.entity.player.UseHoeEvent;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.IGrowingTip;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
+import com.marrybye.retromcrenewed.common.shape.Shape;
+import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
+import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
 
@@ -40,6 +44,7 @@ public class ModernToolHandler {
     private static final int PODZOL = 2;
 
     private static final Map<Block, Block> STRIPPED = new HashMap<>();
+    private static final Map<Block, Map<Integer, ShapeMaterial>> FOREIGN = new HashMap<>();
     private static final Set<Block> EARTH = new HashSet<>();
 
     static {
@@ -51,6 +56,12 @@ public class ModernToolHandler {
     /** A log of its own block, and what an axe makes of it. The bits of the axis are the same. */
     public static void addStripped(Block log, Block stripped) {
         STRIPPED.put(log, stripped);
+    }
+
+    /** A log of another mod. The metadata is its kind, without the axis. */
+    public static void addStripped(Block log, int meta, ShapeMaterial wood) {
+        FOREIGN.computeIfAbsent(log, key -> new HashMap<>())
+            .put(meta, wood);
     }
 
     /** A block that a shovel turns into a path. */
@@ -74,9 +85,18 @@ public class ModernToolHandler {
         }
         Block block = world.getBlock(event.x, event.y, event.z);
         ModernBlocks.Variant result = null;
+        ShapeMaterial foreign = null;
         Item tool = held.getItem();
         if (tool instanceof ItemAxe) {
-            result = getStripped(block, world.getBlockMetadata(event.x, event.y, event.z));
+            int meta = world.getBlockMetadata(event.x, event.y, event.z);
+            result = getStripped(block, meta);
+            foreign = FOREIGN.getOrDefault(block, Collections.emptyMap())
+                .get(meta & ~AXIS);
+            if (foreign != null) {
+                // Those with bark on all sides have no axis.
+                int axis = (meta & AXIS) == AXIS ? 0 : meta & AXIS;
+                result = new ModernBlocks.Variant(ShapeBlocks.getBlock(foreign.kind, Shape.STRIPPED_LOG), axis);
+            }
         } else if (tool instanceof ItemSpade && event.face != 0
             && EARTH.contains(block)
             && world.isAirBlock(event.x, event.y + 1, event.z)
@@ -91,6 +111,7 @@ public class ModernToolHandler {
             return;
         }
         world.setBlock(event.x, event.y, event.z, result.block, result.meta, 3);
+        if (foreign != null) ShapeBlocks.setMaterial(world, event.x, event.y, event.z, foreign);
         playSound(world, event.x, event.y, event.z, tool instanceof ItemAxe ? STRIP : FLATTEN);
         held.damageItem(1, player);
         event.setCanceled(true);

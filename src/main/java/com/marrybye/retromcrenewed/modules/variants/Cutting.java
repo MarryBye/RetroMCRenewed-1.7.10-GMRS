@@ -49,7 +49,7 @@ final class Cutting {
         return result;
     }
 
-    private static ShapeMaterial find(ItemStack stack) {
+    static ShapeMaterial find(ItemStack stack) {
         if (Block.getBlockFromItem(stack.getItem()) instanceof IShapeBlock block) {
             return block.getShape() == Shape.CUBE ? ShapeMaterials.byNumber(stack.getItemDamage()) : null;
         }

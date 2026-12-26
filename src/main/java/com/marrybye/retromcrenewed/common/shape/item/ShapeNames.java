@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.common.shape.item;
 
+import java.util.regex.Pattern;
+
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
@@ -12,6 +14,9 @@ import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 final class ShapeNames {
 
     private static final String PREFIX = RetroMCRenewed.MODID + ".shape.";
+
+    /** Fir Wood Planks give a Fir Door, not a Fir Wood Planks Door. */
+    private static final Pattern PLANKS = Pattern.compile("( Wood(en)?)? Planks?$", Pattern.CASE_INSENSITIVE);
 
     private ShapeNames() {}
 
@@ -32,6 +37,8 @@ final class ShapeNames {
         Block block = origin.getBlock();
         ItemStack full = new ItemStack(block, 1, origin.getMeta());
         String name = full.getItem() != null ? full.getDisplayName() : block.getLocalizedName();
+        if (material.isForeign() && material.kind.isWooden()) name = PLANKS.matcher(name)
+            .replaceFirst("");
         if (material.pattern != null) {
             name = StatCollector.translateToLocalFormatted(PREFIX + "pattern." + material.pattern.id, name);
         }

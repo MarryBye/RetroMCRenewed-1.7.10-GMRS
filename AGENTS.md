@@ -245,7 +245,8 @@ new code.
 place. If two modules need the same accessor, it goes to `mixins/early/common`.
 
 **Add a block, item or mob.** Register it in `preInit` with a new name; texts go to `en_US`, `ru_RU` and `zh_CN`. Put it
-into the vanilla creative tab where 1.7.10 has similar things; the mod has no tab of its own. Its place in the tab is a line
+into the vanilla creative tab where 1.7.10 has similar things. The only tab of the mod, RetroMC Chipped, lists what is made
+of the stones and woods of other mods (`modules.variants.client.ChippedTab`) and only exists together with them. Its place in the tab is a line
 in `assets/retromcrenewed/creative/order.txt`, next to the things it belongs to; without one it comes last. Mobs use
 `ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
 order.

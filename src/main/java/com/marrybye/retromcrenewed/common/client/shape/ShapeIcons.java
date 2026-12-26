@@ -20,6 +20,7 @@ import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
+import com.marrybye.retromcrenewed.common.shape.block.BlockShapeLog;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -47,6 +48,8 @@ public final class ShapeIcons {
         IIcon full;
         IIcon trapdoor;
         IIcon sign;
+        IIcon log;
+        IIcon logEnd;
         /** Lower, lower flipped, upper, upper flipped. */
         final IIcon[] door = new IIcon[4];
         IIcon doorItem;
@@ -75,6 +78,10 @@ public final class ShapeIcons {
                     icons.full = paint(event.map, material, "shape_pattern/" + material.pattern.texture);
                 }
                 if (material.has(Shape.TRAPDOOR)) icons.trapdoor = getPart(event.map, material, "_trapdoor");
+                if (material.has(Shape.STRIPPED_LOG)) {
+                    icons.log = paint(event.map, material, "stripped_oak_log");
+                    icons.logEnd = paint(event.map, material, "stripped_oak_log_top");
+                }
                 if (material.has(Shape.SIGN)) icons.sign = getPart(event.map, material, "_sign");
                 if (material.has(Shape.HANGING_SIGN)) icons.hangingSign = getPart(event.map, material, "_hanging_sign");
                 if (material.has(Shape.DOOR)) {
@@ -160,7 +167,8 @@ public final class ShapeIcons {
         IIcon icon = null;
         Icons icons = ICONS.get(material);
         if (icons != null) {
-            icon = shape == Shape.TRAPDOOR ? icons.trapdoor : shape == Shape.DOOR ? icons.door[0] : null;
+            if (shape == Shape.STRIPPED_LOG) icon = side < 2 ? icons.logEnd : icons.log;
+            else icon = shape == Shape.TRAPDOOR ? icons.trapdoor : shape == Shape.DOOR ? icons.door[0] : null;
         }
         return icon != null ? icon : getFull(material, side);
     }
@@ -172,6 +180,12 @@ public final class ShapeIcons {
             if (icons != null && icons.door[0] != null) {
                 return icons.door[getDoorIcon(door.func_150012_g(world, x, y, z), side)];
             }
+        }
+        if (block.getShape() == Shape.STRIPPED_LOG) {
+            return get(
+                Shape.STRIPPED_LOG,
+                material,
+                BlockShapeLog.isEnd(side, world.getBlockMetadata(x, y, z)) ? 0 : 2);
         }
         return get(block.getShape(), material, side);
     }

@@ -22,6 +22,7 @@ import com.marrybye.retromcrenewed.common.shape.block.BlockShapeDoor;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeFence;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeFenceGate;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeHangingSign;
+import com.marrybye.retromcrenewed.common.shape.block.BlockShapeLog;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapePressurePlate;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeSign;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeSlab;
@@ -46,7 +47,9 @@ public final class ShapeBlocks {
     private static Item door;
     private static Item sign;
     private static Item hangingSign;
-    /** Whether the creative tabs also list what is made of the blocks of other mods. */
+    /**
+     * Whether the creative search also lists what is made of the blocks of other mods. They have a tab of their own.
+     */
     public static boolean showForeign;
 
     private ShapeBlocks() {}
@@ -101,6 +104,7 @@ public final class ShapeBlocks {
             case PRESSURE_PLATE -> new BlockShapePressurePlate(kind);
             case SIGN, WALL_SIGN -> new BlockShapeSign(kind, shape == Shape.SIGN);
             case HANGING_SIGN -> new BlockShapeHangingSign(kind);
+            case STRIPPED_LOG -> new BlockShapeLog(kind);
         };
         block.setBlockName(RetroMCRenewed.MODID + "." + getId(kind, shape))
             .setBlockTextureName("stone")
@@ -162,7 +166,8 @@ public final class ShapeBlocks {
      */
     public static void list(Item item, CreativeTabs tab, ShapeKind kind, Shape shape, List<ItemStack> list) {
         for (ShapeMaterial material : ShapeMaterials.getAll()) {
-            if (kind != null && material.kind != kind || material.isForeign() && !showForeign) continue;
+            if (kind != null && material.kind != kind || material.isForeign() && (tab != null || !showForeign))
+                continue;
             if (material.has(shape)) list.add(new ItemStack(item, 1, material.getNumber()));
             if (tab != null && shape != Shape.CUBE) continue;
             for (ShapeMaterial patterned : material.getPatterns()) {

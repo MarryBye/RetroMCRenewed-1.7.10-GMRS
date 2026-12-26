@@ -24,6 +24,7 @@ import com.marrybye.retromcrenewed.common.shape.block.BlockShapeCube;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeDoor;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeFence;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeFenceGate;
+import com.marrybye.retromcrenewed.common.shape.block.BlockShapeLog;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapePressurePlate;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeSign;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeSlab;
@@ -33,8 +34,8 @@ import com.marrybye.retromcrenewed.common.shape.block.BlockShapeWall;
 
 /** What our blocks with a material in the tile entity share, although they extend different blocks of 1.7.10. */
 @Mixin({ BlockShapeButton.class, BlockShapeCube.class, BlockShapeDoor.class, BlockShapeFence.class,
-    BlockShapeFenceGate.class, BlockShapePressurePlate.class, BlockShapeSign.class, BlockShapeSlab.class,
-    BlockShapeStairs.class, BlockShapeTrapdoor.class, BlockShapeWall.class })
+    BlockShapeFenceGate.class, BlockShapeLog.class, BlockShapePressurePlate.class, BlockShapeSign.class,
+    BlockShapeSlab.class, BlockShapeStairs.class, BlockShapeTrapdoor.class, BlockShapeWall.class })
 public abstract class ShapeBlockMixin extends Block implements IShapeBlock {
 
     private ShapeBlockMixin() {

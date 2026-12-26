@@ -10,8 +10,13 @@ import java.util.regex.Pattern;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.InventoryCrafting;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraft.item.crafting.CraftingManager;
+import net.minecraft.item.crafting.IRecipe;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.oredict.OreDictionary;
 
@@ -21,6 +26,8 @@ import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
+import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
+import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 /** Finds the stones and planks of other mods. A server and its clients have to find the same ones. */
 final class ForeignBlocks {
@@ -38,6 +45,15 @@ final class ForeignBlocks {
     private static final Pattern REFINED = Pattern.compile(
         "brick|tile|polish|chisel|smooth|carved|cobble|pillar|crack|moss|panel|engrave|ornate|circular|decor|layer|"
             + "raw|frame|paver|column");
+
+    private static final int LOG_KINDS = 4;
+    /** Stones whose names say nothing. */
+    private static final String[] KNOWN = { "Thaumcraft:blockCosmeticSolid/6", "Thaumcraft:blockCosmeticSolid/11",
+        "Botania:livingrock/0" };
+    /** The same, but they are a pattern already. */
+    private static final String KNOWN_BRICKS = "Thaumcraft:blockCosmeticSolid/7";
+    /** Not all mods add these to the ore dictionary. */
+    private static final String[] KNOWN_PLANKS = { "Botania:livingwood/1", "Botania:dreamwood/1" };
 
     private final Set<String> ignored = new HashSet<>(Arrays.asList(VariantsConfig.ignored));
     private int stones;
@@ -57,6 +73,9 @@ final class ForeignBlocks {
             else if (split < 0) addAll(block, true);
             else add(block, Integer.parseInt(entry.substring(split + 1)), true);
         }
+        addKnown(KNOWN);
+        addKnown(KNOWN_BRICKS);
+        addKnown(KNOWN_PLANKS);
         for (String ore : new TreeSet<>(Arrays.asList(OreDictionary.getOreNames()))) {
             boolean wood = ore.equals("plankWood");
             if (!wood && !ore.startsWith("stone") && !ore.equals("cobblestone")) continue;
@@ -64,7 +83,8 @@ final class ForeignBlocks {
                 Block block = stack.getItem() == null ? null : Block.getBlockFromItem(stack.getItem());
                 if (block == null) continue;
                 if (stack.getItemDamage() == OreDictionary.WILDCARD_VALUE) addAll(block, false);
-                else add(block, stack.getItemDamage(), false);
+                // Thaumcraft's planks share their block with machines.
+                else add(block, stack.getItemDamage(), wood);
             }
         }
         for (Object entry : Block.blockRegistry) {
@@ -75,9 +95,67 @@ final class ForeignBlocks {
                     .find()) add(block, meta, false);
             }
         }
+        if (VariantsConfig.woods) addLogs();
         if (this.stones + this.woods > 0) {
             LOG.info("Added shapes for " + this.stones + " stones and " + this.woods + " planks of other mods");
         }
+    }
+
+    private void addKnown(String... names) {
+        for (String name : names) {
+            int split = name.lastIndexOf('/');
+            Block block = Block.getBlockFromName(name.substring(0, split));
+            if (block != null) add(block, Integer.parseInt(name.substring(split + 1)), true);
+        }
+    }
+
+    /** Logs that give planks with shapes. An axe and the sawmill take their bark off. */
+    private static void addLogs() {
+        for (ItemStack ore : new ArrayList<>(OreDictionary.getOres("logWood"))) {
+            Block log = ore.getItem() == null ? null : Block.getBlockFromItem(ore.getItem());
+            if (log == null || log.getMaterial() != Material.wood) continue;
+            boolean all = ore.getItemDamage() == OreDictionary.WILDCARD_VALUE;
+            for (int meta = all ? 0 : ore.getItemDamage(); meta < (all ? LOG_KINDS : ore.getItemDamage() + 1); meta++) {
+                ItemStack stack = new ItemStack(log, 1, meta);
+                ItemStack planks = getPlanks(stack);
+                if (planks == null) continue;
+                ShapeMaterial wood = Cutting.find(planks);
+                wood.add(Shape.STRIPPED_LOG);
+                ItemStack stripped = wood.getStack(Shape.STRIPPED_LOG, 1);
+                ShapeMaterials.follow(stripped, wood);
+                ModernToolHandler.addStripped(log, meta, wood);
+                CuttingRecipes.SAWMILL.add(stack, stripped);
+                CuttingRecipes.SAWMILL.add(stack, planks);
+                CuttingRecipes.SAWMILL.add(stripped, planks);
+            }
+        }
+    }
+
+    /** The planks with shapes that a log alone gives on a workbench. */
+    private static ItemStack getPlanks(ItemStack log) {
+        InventoryCrafting grid = new InventoryCrafting(new Container() {
+
+            @Override
+            public boolean canInteractWith(EntityPlayer player) {
+                return true;
+            }
+        }, 1, 1);
+        grid.setInventorySlotContents(0, log);
+        for (Object entry : CraftingManager.getInstance()
+            .getRecipeList()) {
+            try {
+                IRecipe recipe = (IRecipe) entry;
+                ItemStack output = recipe.getRecipeOutput();
+                ShapeMaterial wood = output == null ? null : Cutting.find(output);
+                if (wood != null && wood.isForeign()
+                    && wood.pattern == null
+                    && wood.kind == ShapeKind.WOOD
+                    && recipe.matches(grid, null)) return output.copy();
+            } catch (RuntimeException e) {
+                // This recipe asks the world.
+            }
+        }
+        return null;
     }
 
     private static String getName(Block block) {
@@ -146,7 +224,7 @@ final class ForeignBlocks {
         } else {
             this.stones++;
             material.add(Shape.STAIRS, Shape.SLAB, Shape.WALL);
-            if (!REFINED.matcher(name)
+            if (!material.name.equals(KNOWN_BRICKS) && !REFINED.matcher(name)
                 .find()) StoneVariants.addPatterns(material, StoneVariants.ALL);
         }
     }
