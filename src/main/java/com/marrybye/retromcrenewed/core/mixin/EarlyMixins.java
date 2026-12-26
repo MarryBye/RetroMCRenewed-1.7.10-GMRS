@@ -22,7 +22,7 @@ public final class EarlyMixins {
                 + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
-            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
+            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotMixin ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
                 + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(

@@ -25,6 +25,7 @@ import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
+import com.marrybye.retromcrenewed.common.client.gui.Wheel;
 import com.marrybye.retromcrenewed.modules.village.client.ProfessionNames;
 import com.marrybye.retromcrenewed.modules.village.container.ContainerVillager;
 import com.marrybye.retromcrenewed.modules.village.network.VillageNetwork;
@@ -418,7 +419,7 @@ public class GuiVillager extends GuiContainer {
         int mouseX = Mouse.getEventX() * this.width / this.mc.displayWidth;
         int mouseY = this.height - Mouse.getEventY() * this.height / this.mc.displayHeight - 1;
         if (this.isOverTradeList(mouseX, mouseY)) {
-            this.setScrollAmount(this.scrollAmount - (delta / 120.0D) * SCROLL_RATE);
+            this.setScrollAmount(this.scrollAmount - Wheel.steps(delta) * SCROLL_RATE);
         }
     }
 

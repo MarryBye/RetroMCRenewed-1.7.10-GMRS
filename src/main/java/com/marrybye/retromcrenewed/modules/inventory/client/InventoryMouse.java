@@ -16,6 +16,7 @@ import net.minecraft.item.ItemStack;
 
 import org.lwjgl.input.Mouse;
 
+import com.marrybye.retromcrenewed.common.client.gui.Wheel;
 import com.marrybye.retromcrenewed.mixins.early.inventory.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
@@ -39,7 +40,6 @@ public final class InventoryMouse {
     private static final int QUICK_MOVE = 1;
     private static final int HOTBAR = 9;
     private static final int MAIN = 36;
-    private static final int WHEEL_STEP = 120;
     /** A fast mouse skips slots, so the way is walked in steps of this size. */
     private static final int STEP = 6;
     /** Panels that are closed keep their slots far outside. */
@@ -57,7 +57,7 @@ public final class InventoryMouse {
     private static Slot last;
     private static int lastX;
     private static int lastY;
-    private static int wheel;
+    private static float wheel;
 
     private InventoryMouse() {}
 
@@ -74,7 +74,7 @@ public final class InventoryMouse {
         int y = gui.height - Mouse.getEventY() * gui.height / mc.displayHeight - 1;
         int button = Mouse.getEventButton();
         boolean isDone = false;
-        if (Mouse.getEventDWheel() != 0) isDone = scroll(gui, getSlot(gui, x, y), Mouse.getEventDWheel());
+        if (Mouse.getEventDWheel() != 0) isDone = scroll(gui, getSlot(gui, x, y), Wheel.steps(Mouse.getEventDWheel()));
         if (button >= 0 && Mouse.getEventButtonState()) isDone = press(gui, x, y, button);
         else if (button >= 0) isDone = release(button);
         else if (dragged >= 0) {
@@ -212,7 +212,7 @@ public final class InventoryMouse {
         return slot.getSlotIndex() < HOTBAR ? 0 : 1;
     }
 
-    private static boolean scroll(GuiContainer gui, Slot slot, int amount) {
+    private static boolean scroll(GuiContainer gui, Slot slot, float amount) {
         if (HAS_TWEAKS || !InventoryConfig.wheel || slot == null || gui instanceof GuiContainerCreative) return false;
         int side = getSide(gui, slot);
         if (side < 0 || !slot.getHasStack()) return false;
@@ -230,8 +230,8 @@ public final class InventoryMouse {
         // Touchpads send parts of a step.
         if (wheel != 0 && wheel > 0 != amount > 0) wheel = 0;
         wheel += amount;
-        int count = Math.abs(wheel / WHEEL_STEP);
-        wheel %= WHEEL_STEP;
+        int count = (int) Math.abs(wheel);
+        wheel %= 1.0F;
         if (getCarried() != null || count == 0) return true;
         if (isResult(slot)) {
             if (isAway) while (count-- > 0 && slot.getHasStack() && takeResult(gui, slot, others));

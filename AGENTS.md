@@ -166,6 +166,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
 | Lines above and below the list of a screen | `client.gui.MenuTextures` |
+| How far the mouse wheel has turned, also with lwjgl3ify, and lists that it scrolls | `client.gui.Wheel` |
 | A window of any size with slots | `client.gui.slots.WindowPanel` |
 | Sprite of 26.4 that is stretched, also from our own assets | `client.gui.GuiSprite` |
 | Colours of dyes, the colour of a dye item | `util.DyeColors` |
