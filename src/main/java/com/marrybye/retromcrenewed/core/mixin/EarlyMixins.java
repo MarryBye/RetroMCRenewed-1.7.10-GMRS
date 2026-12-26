@@ -100,7 +100,7 @@ public final class EarlyMixins {
         new MixinSet("mobs.client", "RenderMixin").clientOnly(),
         new MixinSet(
             "building",
-            "EntityFallingBlockMixin EntityMixin EntityPlayerMixin ItemHoeMixin MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
+            "EntityFallingBlockMixin EntityMixin EntityPlayerMixin ItemHoeMixin ItemShearsMixin MixinBlockFence MixinBlockWall MixinEntityAIDoorInteract MixinHydrogeniumPathFinder "
                 + "MixinPathFinder MixinVillage MixinVillageCollection WorldMixin"),
         new MixinSet("building.client", "RenderGlobalMixin").clientOnly(),
         new MixinSet("workstations", "BlockEnchantmentTableMixin MixinItemMap"),
