@@ -1948,3 +1948,7 @@ item.retromcrenewed.spawn_egg.creaking.name=嘎枝刷怪蛋
 config.retromcrenewed.pale.title=苍白之园
 config.retromcrenewed.pale.category.general=常规
 config.retromcrenewed.pale.category.ids=编号
+nei.retromcrenewed.map.copy=复制
+nei.retromcrenewed.map.scale=缩小
+nei.retromcrenewed.map.lock=锁定
+nei.retromcrenewed.seconds=%s 秒

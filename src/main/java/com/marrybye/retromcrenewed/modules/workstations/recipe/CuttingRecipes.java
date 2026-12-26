@@ -74,6 +74,15 @@ public final class CuttingRecipes {
         this.sources.add(source);
     }
 
+    /** The items with recipes of their own, without those that only the sources know. */
+    public List<ItemStack> getInputs() {
+        List<ItemStack> inputs = new ArrayList<>();
+        this.recipes.forEach(
+            (item, variants) -> variants.keySet()
+                .forEach(damage -> inputs.add(new ItemStack(item, 1, damage))));
+        return inputs;
+    }
+
     public boolean hasRecipes(ItemStack input) {
         return !get(input).isEmpty();
     }

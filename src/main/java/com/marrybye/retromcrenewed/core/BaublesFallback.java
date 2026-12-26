@@ -103,7 +103,13 @@ public class BaublesFallback implements IClassTransformer {
 
     /** Changes the package in all names and descriptors of the constant pool. */
     static byte[] relocate(byte[] bytes) throws IOException {
-        String from = OURS.replace('.', '/');
+        return relocate(bytes, OURS, REAL);
+    }
+
+    /** @param from package with a dot at its end, as the other one */
+    static byte[] relocate(byte[] bytes, String from, String to) throws IOException {
+        String fromPath = from.replace('.', '/');
+        String toPath = to.replace('.', '/');
         DataInputStream in = new DataInputStream(new ByteArrayInputStream(bytes));
         ByteArrayOutputStream result = new ByteArrayOutputStream(bytes.length);
         DataOutputStream out = new DataOutputStream(result);
@@ -116,8 +122,8 @@ public class BaublesFallback implements IClassTransformer {
             if (tag == 1) {
                 out.writeUTF(
                     in.readUTF()
-                        .replace(from, "baubles/")
-                        .replace(OURS, REAL));
+                        .replace(fromPath, toPath)
+                        .replace(from, to));
                 continue;
             }
             byte[] value = new byte[switch (tag) {

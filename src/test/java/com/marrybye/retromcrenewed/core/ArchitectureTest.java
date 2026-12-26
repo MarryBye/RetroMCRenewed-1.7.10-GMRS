@@ -124,6 +124,7 @@ public class ArchitectureTest {
         allow("textures", "menu");
         allow("camps", "animals", "building", "commands", "copper", "nature", "ocean", "pale", "village", "weather");
         allow("terrain", "nature", "pale", "wetlands");
+        allow("nei", "accessories", "banners", "building", "end", "potions", "redstone", "workstations");
     }
 
     private static void allow(String module, String... used) {

@@ -87,12 +87,18 @@ public class TileEntityMachineFurnace extends TileEntity implements ISidedInvent
         if (input == null || input.getItem() == null) {
             return false;
         }
-        ItemStack result = FurnaceRecipes.smelting()
-            .getSmeltingResult(input);
+        return makes(
+            this.kind,
+            FurnaceRecipes.smelting()
+                .getSmeltingResult(input));
+    }
+
+    /** Whether a result of furnaces also comes out of a smoker or a blast furnace. */
+    public static boolean makes(BlockFurnaceMachine.FurnaceKind kind, ItemStack result) {
         if (result == null || result.getItem() == null) {
             return false;
         }
-        if (this.kind == BlockFurnaceMachine.FurnaceKind.SMOKER) {
+        if (kind == BlockFurnaceMachine.FurnaceKind.SMOKER) {
             return result.getItem() instanceof ItemFood;
         }
         if (ingotItems == null) {

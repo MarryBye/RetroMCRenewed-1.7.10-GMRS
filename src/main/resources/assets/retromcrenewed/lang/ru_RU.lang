@@ -4305,3 +4305,7 @@ item.retromcrenewed.spawn_egg.creaking.name=Яйцо призыва скрипу
 config.retromcrenewed.pale.title=Бледный сад
 config.retromcrenewed.pale.category.general=Общие
 config.retromcrenewed.pale.category.ids=Идентификаторы
+nei.retromcrenewed.map.copy=Копия
+nei.retromcrenewed.map.scale=Увеличить охват
+nei.retromcrenewed.map.lock=Закрепить
+nei.retromcrenewed.seconds=%s с

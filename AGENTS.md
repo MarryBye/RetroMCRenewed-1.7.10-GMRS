@@ -119,13 +119,14 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `music` | `caves` |
 | `textures` | `menu` |
 | `commands` | `text` (only on the client) |
+| `nei` | `accessories`, `banners`, `building`, `end`, `potions`, `redstone`, `workstations` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu`, `hud`, `music` and `textures` exist only on the client. They have no common class (the limit of book
+`text`, `cursor`, `menu`, `hud`, `music`, `textures` and `nei` exist only on the client. They have no common class (the limit of book
 pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
@@ -165,8 +166,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
-| Lines above and below the list of a screen | `client.gui.MenuTextures` |
 | How far the mouse wheel has turned, also with lwjgl3ify, and lists that it scrolls | `client.gui.Wheel` |
+| Lines above and below the list of a screen | `client.gui.MenuTextures` |
 | A window of any size with slots | `client.gui.slots.WindowPanel` |
 | Sprite of 26.4 that is stretched, also from our own assets | `client.gui.GuiSprite` |
 | Colours of dyes, the colour of a dye item | `util.DyeColors` |
@@ -179,8 +180,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
 | Structures that `/locate` finds | `world.StructurePlaces`; subclasses of `MapGenStructure` are found without it |
 | Text with a style and colour for every letter, also colours outside of the palette | `text.StyledText`, `text.TextStyle` |
-| Several lines of text that can be edited, with styles, selection and undo | `client.text.TextEditor`; its buttons are a `FormatBar` |
 | Text with `&` that other mods must not read as a colour, the colour at the end of a text | `text.FormatCodes` |
+| Several lines of text that can be edited, with styles, selection and undo | `client.text.TextEditor`; its buttons are a `FormatBar` |
 | The font of 26.4 | `client.text.ModernFont`; letters are drawn together by `GlyphBatch` |
 | Text, dye, glow and wax on both sides of any sign | `sign.SignData`, `sign.SignKind`, drawn by `client.sign.SignTexts` |
 | Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |
@@ -223,13 +224,13 @@ Accessories of other mods use the API of Baubles. Our own version of it is in `m
 installed. Its public names and signatures must stay as they are there. A place for one more item of ours is a value at the
 end of `WornSlot`.
 
-Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 `modules.nei` shows the recipes of our stations in Not Enough Items. `Stations` lists them; a new station needs a value
 there, a class in `RecipePages` and its icon. The pages are compiled against the signatures in `nei/client/original`, which
 `core/NeiPackage` replaces with those of the real mod while the game loads them.
 
 `core/HodgepodgeOverride` turns off the parts of Hodgepodge that do the same as this mod, without changing its config.
 
+Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 on every item that shows one.
 
 ## How to

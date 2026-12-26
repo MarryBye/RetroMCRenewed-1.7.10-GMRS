@@ -4305,3 +4305,7 @@ item.retromcrenewed.spawn_egg.creaking.name=Creaking Spawn Egg
 config.retromcrenewed.pale.title=Pale Garden
 config.retromcrenewed.pale.category.general=General
 config.retromcrenewed.pale.category.ids=IDs
+nei.retromcrenewed.map.copy=Copy
+nei.retromcrenewed.map.scale=Zoom out
+nei.retromcrenewed.map.lock=Lock
+nei.retromcrenewed.seconds=%s s

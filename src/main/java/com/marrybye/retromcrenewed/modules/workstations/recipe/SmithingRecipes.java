@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.workstations.recipe;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 import net.minecraft.item.Item;
@@ -25,6 +26,10 @@ public final class SmithingRecipes {
     /** An upgrade with netherite. */
     public static void add(Item base, Item result) {
         NETHERITE.results.put(base, result);
+    }
+
+    public static List<SmithingRecipe> getAll() {
+        return Collections.unmodifiableList(RECIPES);
     }
 
     /** The item that every upgrade with netherite needs besides the ingot. */

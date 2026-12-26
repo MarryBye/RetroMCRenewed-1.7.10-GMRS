@@ -23,6 +23,11 @@ final class TrimRecipe implements SmithingRecipe {
     }
 
     @Override
+    public boolean fitsManyItems() {
+        return true;
+    }
+
+    @Override
     public ItemStack craft(ItemStack template, ItemStack base, ItemStack addition) {
         ArmorTrim trim = new ArmorTrim(TrimMaterial.of(addition), TrimPattern.byMeta(template.getItemDamage()));
         if (trim.isSame(ArmorTrim.of(base))) return null;

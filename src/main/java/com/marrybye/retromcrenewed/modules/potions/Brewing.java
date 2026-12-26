@@ -1,7 +1,9 @@
 package com.marrybye.retromcrenewed.modules.potions;
 
 import java.util.ArrayList;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.function.UnaryOperator;
 
 import net.minecraft.init.Items;
@@ -68,6 +70,13 @@ public final class Brewing {
             lingering.setTagCompound(stack.getTagCompound());
             return lingering;
         });
+    }
+
+    /** The items above the bottles. */
+    public static Set<Item> getIngredients() {
+        Set<Item> items = new LinkedHashSet<>();
+        for (Recipe recipe : RECIPES) items.add(recipe.ingredient);
+        return items;
     }
 
     /** What a bottle becomes, or null if no recipe of ours fits. */
