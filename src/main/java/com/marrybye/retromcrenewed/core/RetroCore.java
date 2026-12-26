@@ -25,6 +25,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     public RetroCore() {
         Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
         reachDownloaders();
+        HodgepodgeOverride.apply();
     }
 
     private static void reachDownloaders() {
@@ -38,6 +39,8 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
+        // Again, in case its config was read after our constructor.
+        HodgepodgeOverride.apply();
         return EarlyMixins.select(
             FMLLaunchHandler.side()
                 .isClient(),

@@ -224,6 +224,12 @@ installed. Its public names and signatures must stay as they are there. A place 
 end of `WornSlot`.
 
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
+`modules.nei` shows the recipes of our stations in Not Enough Items. `Stations` lists them; a new station needs a value
+there, a class in `RecipePages` and its icon. The pages are compiled against the signatures in `nei/client/original`, which
+`core/NeiPackage` replaces with those of the real mod while the game loads them.
+
+`core/HodgepodgeOverride` turns off the parts of Hodgepodge that do the same as this mod, without changing its config.
+
 on every item that shows one.
 
 ## How to
