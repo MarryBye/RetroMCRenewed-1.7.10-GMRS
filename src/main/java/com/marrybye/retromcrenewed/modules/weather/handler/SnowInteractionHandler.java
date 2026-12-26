@@ -16,7 +16,6 @@ import net.minecraftforge.event.world.BlockEvent;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowLogging;
-import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -180,7 +179,7 @@ public class SnowInteractionHandler {
         }
     }
 
-    /** A block placed in the same position as a real snow layer keeps that snow instead of deleting it. */
+    /** Blocks that can stand in snow keep the layers that were there; all others replace them, as in 26.4. */
     @SubscribeEvent
     public void onPlace(BlockEvent.PlaceEvent event) {
         if (event.world.isRemote || !WeatherConfig.enabled
@@ -201,9 +200,6 @@ public class SnowInteractionHandler {
         if (SnowLogging.canHoldSnow(placed, placedMeta)) {
             int max = SnowLogging.maxLayersForBlock(placed, placedMeta);
             SnowLogging.setLayers(event.world, x, y, z, Math.min(layers, max));
-        } else if (SnowSupport.canPlaceSnowAt(event.world, x, y + 1, z)) {
-            int meta = Math.max(0, Math.min(7, layers - 1));
-            event.world.setBlock(x, y + 1, z, Blocks.snow_layer, meta, 3);
         }
     }
 
