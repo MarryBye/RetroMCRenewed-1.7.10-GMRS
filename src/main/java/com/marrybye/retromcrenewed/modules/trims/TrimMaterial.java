@@ -10,7 +10,7 @@ import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.item.OreNames;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 
-/** The materials of 26.4 without resin. The colours of their names are the nearest that 1.7.10 has. */
+/** The materials of 26.4. The colours of their names are the nearest that 1.7.10 has. */
 public enum TrimMaterial {
 
     AMETHYST(null, EnumChatFormatting.DARK_PURPLE),
@@ -22,10 +22,12 @@ public enum TrimMaterial {
     LAPIS("gemLapis", EnumChatFormatting.BLUE),
     NETHERITE("ingotNetherite", EnumChatFormatting.DARK_GRAY),
     QUARTZ("gemQuartz", EnumChatFormatting.GRAY),
-    REDSTONE("dustRedstone", EnumChatFormatting.DARK_RED);
+    REDSTONE("dustRedstone", EnumChatFormatting.DARK_RED),
+    RESIN(null, EnumChatFormatting.GOLD);
 
-    /** The ore dictionary has no name for amethyst that is ours only. */
+    /** The ore dictionary has no names for them that are ours only. */
     private static final String SHARD = "amethyst_shard";
+    private static final String BRICK = "resin_brick";
 
     public final EnumChatFormatting color;
     private final String ore;
@@ -41,13 +43,17 @@ public enum TrimMaterial {
     }
 
     static TrimMaterial of(ItemStack stack) {
-        ItemStack shard = ModernItems.find(SHARD, 1);
         for (TrimMaterial material : values()) {
-            boolean fits = material.ore == null ? shard != null && stack.getItem() == shard.getItem()
+            boolean fits = material.ore == null ? isOwn(stack, material == RESIN ? BRICK : SHARD)
                 : OreNames.is(stack, material.ore);
             if (fits) return material;
         }
         return null;
+    }
+
+    private static boolean isOwn(ItemStack stack, String name) {
+        ItemStack own = ModernItems.find(name, 1);
+        return own != null && stack.getItem() == own.getItem();
     }
 
     /** Whether there is armour of it. */

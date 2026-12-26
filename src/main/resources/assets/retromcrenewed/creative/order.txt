@@ -101,6 +101,17 @@ tile.retromcrenewed.poplar_mosaic
 tile.retromcrenewed.poplar_panels
 tile.retromcrenewed.carved_poplar
 tile.retromcrenewed.framed_poplar
+tile.retromcrenewed.pale_oak_log
+tile.retromcrenewed.pale_oak_wood
+tile.retromcrenewed.stripped_pale_oak_log
+tile.retromcrenewed.stripped_pale_oak_wood
+tile.retromcrenewed.pale_oak_planks
+tile.retromcrenewed.pale_oak_stairs
+tile.retromcrenewed.pale_oak_slab
+tile.retromcrenewed.pale_oak_mosaic
+tile.retromcrenewed.pale_oak_panels
+tile.retromcrenewed.carved_pale_oak
+tile.retromcrenewed.framed_pale_oak
 tile.retromcrenewed.bamboo_block
 tile.retromcrenewed.stripped_bamboo_block
 tile.retromcrenewed.bamboo_planks
@@ -286,6 +297,12 @@ tile.mud_bricks
 tile.retromcrenewed.mud_brick_stairs
 tile.retromcrenewed.mud_brick_slab
 tile.retromcrenewed.mud_brick_wall
+tile.retromcrenewed.resin_block
+tile.retromcrenewed.resin_bricks
+tile.retromcrenewed.resin_brick_stairs
+tile.retromcrenewed.resin_brick_slab
+tile.retromcrenewed.resin_brick_wall
+tile.retromcrenewed.chiseled_resin_bricks
 tile.sandStone.default
 tile.stairsSandStone
 tile.stoneSlab.sand
@@ -618,6 +635,8 @@ tile.gravel
 tile.sand.default
 tile.sand.red
 tile.moss_block
+tile.retromcrenewed.creaking_heart
+tile.retromcrenewed.pale_moss_block
 tile.brittle_crust
 tile.hellsand
 tile.retromcrenewed.soul_soil
@@ -989,6 +1008,7 @@ tile.sapling.roofed_oak
 tile.mangrove_propagule
 tile.retromcrenewed.cherry_sapling
 tile.retromcrenewed.poplar_sapling
+tile.retromcrenewed.pale_oak_sapling
 tile.azalea
 tile.flowering_azalea
 tile.leaves.oak
@@ -1002,6 +1022,7 @@ tile.retromcrenewed.cherry_leaves
 tile.retromcrenewed.red_poplar_leaves
 tile.retromcrenewed.orange_poplar_leaves
 tile.retromcrenewed.yellow_poplar_leaves
+tile.retromcrenewed.pale_oak_leaves
 tile.azalea_leaves
 tile.flowering_azalea_leaves
 tile.mangrove_roots
@@ -1029,6 +1050,8 @@ tile.flower2.tulipPink
 tile.flower2.oxeyeDaisy
 tile.retromcrenewed.cornflower
 tile.retromcrenewed.lily_of_the_valley
+tile.retromcrenewed.open_eyeblossom
+tile.retromcrenewed.closed_eyeblossom
 tile.retromcrenewed.wither_rose
 tile.retromcrenewed.cactus_flower
 tile.spore_blossom
@@ -1048,6 +1071,8 @@ tile.cactus
 tile.vine
 tile.hanging_roots
 tile.moss_carpet
+tile.retromcrenewed.pale_moss_carpet
+tile.retromcrenewed.pale_hanging_moss
 tile.retromcrenewed.weeping_vines
 tile.retromcrenewed.twisting_vines
 tile.retromcrenewed.crimson_roots
@@ -1111,6 +1136,7 @@ tile.retromcrenewed.dark_oak_fence
 tile.retromcrenewed.mangrove_fence
 tile.retromcrenewed.cherry_fence
 tile.retromcrenewed.poplar_fence
+tile.retromcrenewed.pale_oak_fence
 tile.retromcrenewed.bamboo_fence
 tile.retromcrenewed.crimson_fence
 tile.retromcrenewed.warped_fence
@@ -1190,6 +1216,7 @@ tile.retromcrenewed.dark_oak_shelf
 tile.retromcrenewed.mangrove_shelf
 tile.retromcrenewed.cherry_shelf
 tile.retromcrenewed.poplar_shelf
+tile.retromcrenewed.pale_oak_shelf
 tile.retromcrenewed.bamboo_shelf
 tile.retromcrenewed.crimson_shelf
 tile.retromcrenewed.warped_shelf
@@ -1202,6 +1229,7 @@ item.retromcrenewed.dark_oak_sign
 item.retromcrenewed.mangrove_sign
 item.retromcrenewed.cherry_sign
 item.retromcrenewed.poplar_sign
+item.retromcrenewed.pale_oak_sign
 item.retromcrenewed.bamboo_sign
 item.retromcrenewed.crimson_sign
 item.retromcrenewed.warped_sign
@@ -1214,6 +1242,7 @@ item.retromcrenewed.dark_oak_hanging_sign
 item.retromcrenewed.mangrove_hanging_sign
 item.retromcrenewed.cherry_hanging_sign
 item.retromcrenewed.poplar_hanging_sign
+item.retromcrenewed.pale_oak_hanging_sign
 item.retromcrenewed.bamboo_hanging_sign
 item.retromcrenewed.crimson_hanging_sign
 item.retromcrenewed.warped_hanging_sign
@@ -1443,6 +1472,11 @@ item.retromcrenewed.poplar_door
 tile.retromcrenewed.poplar_trapdoor
 tile.retromcrenewed.poplar_pressure_plate
 tile.retromcrenewed.poplar_button
+tile.retromcrenewed.pale_oak_fence_gate
+item.retromcrenewed.pale_oak_door
+tile.retromcrenewed.pale_oak_trapdoor
+tile.retromcrenewed.pale_oak_pressure_plate
+tile.retromcrenewed.pale_oak_button
 tile.retromcrenewed.bamboo_fence_gate
 item.retromcrenewed.bamboo_door
 tile.retromcrenewed.bamboo_trapdoor
@@ -1505,6 +1539,8 @@ item.retromcrenewed.cherry_boat
 item.retromcrenewed.cherry_chest_boat
 item.retromcrenewed.poplar_boat
 item.retromcrenewed.poplar_chest_boat
+item.retromcrenewed.pale_oak_boat
+item.retromcrenewed.pale_oak_chest_boat
 item.retromcrenewed.bamboo_raft
 item.retromcrenewed.bamboo_chest_raft
 item.saddle
@@ -1784,6 +1820,8 @@ item.string
 item.leather
 item.retromcrenewed.rabbit_hide
 item.retromcrenewed.honeycomb
+tile.retromcrenewed.resin_clump
+item.retromcrenewed.resin_brick
 item.bowl
 item.brick
 item.clay

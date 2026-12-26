@@ -33,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.ores.OresModule;
+import com.marrybye.retromcrenewed.modules.pale.PaleModule;
 import com.marrybye.retromcrenewed.modules.potions.PotionsModule;
 import com.marrybye.retromcrenewed.modules.redstone.RedstoneModule;
 import com.marrybye.retromcrenewed.modules.signs.SignsModule;
@@ -84,6 +85,7 @@ public class ModuleManager {
         add(village());
         add(nether());
         add(nature());
+        add(pale());
         add(storage());
         add(accessories());
         add(end());
@@ -277,5 +279,9 @@ public class ModuleManager {
 
     protected Module nature() {
         return new NatureModule();
+    }
+
+    protected Module pale() {
+        return new PaleModule();
     }
 }

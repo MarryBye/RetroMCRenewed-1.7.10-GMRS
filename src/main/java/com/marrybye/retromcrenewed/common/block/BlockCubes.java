@@ -8,6 +8,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
@@ -63,12 +64,13 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
             + "chiseled_packed_ice scorched_stone_bricks chiseled_scorched_stone cobbled_deepslate polished_deepslate "
             + "deepslate_bricks cracked_deepslate_bricks deepslate_tiles cracked_deepslate_tiles chiseled_deepslate "
             + "polished_tuff tuff_bricks chiseled_tuff chiseled_tuff_bricks polished_calcite polished_calcite_bricks "
-            + "raw_iron_block raw_copper_block raw_gold_block"),
+            + "raw_iron_block raw_copper_block raw_gold_block "
+            + "resin_block resin_bricks chiseled_resin_bricks"),
         new Family(
             Material.wood,
             "axe",
             "planks",
-            "mangrove_planks cherry_planks poplar_planks bamboo_planks bamboo_mosaic"),
+            "mangrove_planks cherry_planks poplar_planks bamboo_planks bamboo_mosaic pale_oak_planks"),
         new Family(ShapeKind.FIREPROOF_WOOD.material, "axe", "fireproof_planks", "crimson_planks warped_planks") };
 
     public static boolean has(String name) {
@@ -148,6 +150,12 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
     public static SoundType getSound(Block block, int meta) {
         return block instanceof BlockCubes cubes && cubes.cubes[meta] != null ? cubes.cubes[meta].sound
             : block.stepSound;
+    }
+
+    /** What breaks at once, as resin does, needs no tool. */
+    @Override
+    public boolean canHarvestBlock(EntityPlayer player, int meta) {
+        return this.getHardness(meta) == 0 || super.canHarvestBlock(player, meta);
     }
 
     /** The hardness of one of these. */

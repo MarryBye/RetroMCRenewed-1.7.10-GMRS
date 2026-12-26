@@ -24,7 +24,7 @@ public final class SpawnEggIcons {
             ("bat blaze cave_spider chicken cow creeper enderman ghast horse magma_cube mooshroom ocelot pig sheep "
                 + "silverfish skeleton slime spider squid villager witch wolf zombie zombified_piglin endermite shulker rabbit bee piglin piglin_brute hoglin zoglin strider happy_ghast "
                 + "axolotl bogged cod drowned elder_guardian frog frostbite guardian husk parched pufferfish salmon stray "
-                + "sulfur_cube tadpole tropical_fish turtle evoker pillager ravager vex vindicator camel wandering_trader armadillo "
+                + "sulfur_cube tadpole tropical_fish turtle evoker pillager ravager vex vindicator camel wandering_trader armadillo creaking "
                 // Painted by tools/SpawnEggs.java.
                 + "mired overgrown scorched corroded entangled claybound petrified sprouted charred caustic vinebound "
                 + "drifter calcified").split(" ")));

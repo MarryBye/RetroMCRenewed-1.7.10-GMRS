@@ -14199,5 +14199,300 @@
       "retromcrenewed:item/armor/repair_wolf3",
       "retromcrenewed:item/armor/repair_wolf4"
     ]
+  },
+  "block.creaking_heart.break": {
+    "category": "block",
+    "sounds": [
+      {
+        "name": "retromcrenewed:block/creaking_heart/break/creaking_heart_break",
+        "volume": 0.5
+      }
+    ]
+  },
+  "block.creaking_heart.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/fall/creaking_heart_fall"
+    ]
+  },
+  "block.creaking_heart.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/hit/creaking_heart_hit1",
+      "retromcrenewed:block/creaking_heart/hit/creaking_heart_hit2",
+      "retromcrenewed:block/creaking_heart/hit/creaking_heart_hit3",
+      "retromcrenewed:block/creaking_heart/hit/creaking_heart_hit4",
+      "retromcrenewed:block/creaking_heart/hit/creaking_heart_hit5"
+    ]
+  },
+  "block.creaking_heart.hurt": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/hurt/trail1",
+      "retromcrenewed:block/creaking_heart/hurt/trail2",
+      "retromcrenewed:block/creaking_heart/hurt/trail3",
+      "retromcrenewed:block/creaking_heart/hurt/trail4",
+      "retromcrenewed:block/creaking_heart/hurt/trail5",
+      "retromcrenewed:block/creaking_heart/hurt/trail6",
+      "retromcrenewed:block/creaking_heart/hurt/trail7"
+    ]
+  },
+  "block.creaking_heart.idle": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/idle/creaking_heart_idle1",
+      "retromcrenewed:block/creaking_heart/idle/creaking_heart_idle2",
+      "retromcrenewed:block/creaking_heart/idle/creaking_heart_idle3",
+      "retromcrenewed:block/creaking_heart/idle/creaking_heart_idle4"
+    ]
+  },
+  "block.creaking_heart.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/place/creaking_heart_place1",
+      "retromcrenewed:block/creaking_heart/place/creaking_heart_place2",
+      "retromcrenewed:block/creaking_heart/place/creaking_heart_place3",
+      "retromcrenewed:block/creaking_heart/place/creaking_heart_place4"
+    ]
+  },
+  "block.creaking_heart.spawn": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/spawnmob/creaking_heart_spawnmob"
+    ]
+  },
+  "block.creaking_heart.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/creaking_heart/step/creaking_heart_step1",
+      "retromcrenewed:block/creaking_heart/step/creaking_heart_step2",
+      "retromcrenewed:block/creaking_heart/step/creaking_heart_step3",
+      "retromcrenewed:block/creaking_heart/step/creaking_heart_step4",
+      "retromcrenewed:block/creaking_heart/step/creaking_heart_step5",
+      "retromcrenewed:block/creaking_heart/step/creaking_heart_step6"
+    ]
+  },
+  "block.eyeblossom.close": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/eyeblossom/eyeblossom_close1",
+      "retromcrenewed:block/eyeblossom/eyeblossom_close2",
+      "retromcrenewed:block/eyeblossom/eyeblossom_close3"
+    ]
+  },
+  "block.eyeblossom.close_long": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/eyeblossom/eyeblossom_close_long"
+    ]
+  },
+  "block.eyeblossom.idle": {
+    "category": "ambient",
+    "sounds": [
+      "retromcrenewed:block/eyeblossom/eyeblossom_idle1",
+      "retromcrenewed:block/eyeblossom/eyeblossom_idle2",
+      "retromcrenewed:block/eyeblossom/eyeblossom_idle3",
+      "retromcrenewed:block/eyeblossom/eyeblossom_idle4",
+      "retromcrenewed:block/eyeblossom/eyeblossom_idle5",
+      "retromcrenewed:block/eyeblossom/eyeblossom_idle6"
+    ]
+  },
+  "block.eyeblossom.open": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/eyeblossom/eyeblossom_open1",
+      "retromcrenewed:block/eyeblossom/eyeblossom_open2",
+      "retromcrenewed:block/eyeblossom/eyeblossom_open3",
+      "retromcrenewed:block/eyeblossom/eyeblossom_open4"
+    ]
+  },
+  "block.eyeblossom.open_long": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/eyeblossom/eyeblossom_open_long"
+    ]
+  },
+  "block.pale_hanging_moss.idle": {
+    "category": "ambient",
+    "sounds": [
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss1",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss2",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss3",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss4",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss5",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss6",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss7",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss8",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss9",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss10",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss11",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss12",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss13",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss14",
+      "retromcrenewed:block/pale_hanging_moss/pale_hanging_moss15"
+    ]
+  },
+  "block.resin.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin/resin_break1",
+      "retromcrenewed:block/resin/resin_break2",
+      "retromcrenewed:block/resin/resin_break3",
+      "retromcrenewed:block/resin/resin_break4",
+      "retromcrenewed:block/resin/resin_break5"
+    ]
+  },
+  "block.resin.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin/resin_fall"
+    ]
+  },
+  "block.resin.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin/resin_place1",
+      "retromcrenewed:block/resin/resin_place2",
+      "retromcrenewed:block/resin/resin_place3",
+      "retromcrenewed:block/resin/resin_place4"
+    ]
+  },
+  "block.resin.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin/resin_step1",
+      "retromcrenewed:block/resin/resin_step2",
+      "retromcrenewed:block/resin/resin_step3",
+      "retromcrenewed:block/resin/resin_step4",
+      "retromcrenewed:block/resin/resin_step5"
+    ]
+  },
+  "block.resin_bricks.break": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin_bricks/resin_brick_break"
+    ]
+  },
+  "block.resin_bricks.fall": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin_bricks/resin_brick_fall"
+    ]
+  },
+  "block.resin_bricks.hit": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin_bricks/resin_brick_hit1",
+      "retromcrenewed:block/resin_bricks/resin_brick_hit2",
+      "retromcrenewed:block/resin_bricks/resin_brick_hit3",
+      "retromcrenewed:block/resin_bricks/resin_brick_hit4",
+      "retromcrenewed:block/resin_bricks/resin_brick_hit5"
+    ]
+  },
+  "block.resin_bricks.place": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin_bricks/resin_brick_place1",
+      "retromcrenewed:block/resin_bricks/resin_brick_place2",
+      "retromcrenewed:block/resin_bricks/resin_brick_place3",
+      "retromcrenewed:block/resin_bricks/resin_brick_place4",
+      "retromcrenewed:block/resin_bricks/resin_brick_place5"
+    ]
+  },
+  "block.resin_bricks.step": {
+    "category": "block",
+    "sounds": [
+      "retromcrenewed:block/resin_bricks/resin_brick_step1",
+      "retromcrenewed:block/resin_bricks/resin_brick_step2",
+      "retromcrenewed:block/resin_bricks/resin_brick_step3",
+      "retromcrenewed:block/resin_bricks/resin_brick_step4",
+      "retromcrenewed:block/resin_bricks/resin_brick_step5"
+    ]
+  },
+  "entity.creaking.activate": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_activate"
+    ]
+  },
+  "entity.creaking.ambient": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_idle1",
+      "retromcrenewed:mob/creaking/creaking_idle2",
+      "retromcrenewed:mob/creaking/creaking_idle3",
+      "retromcrenewed:mob/creaking/creaking_idle4",
+      "retromcrenewed:mob/creaking/creaking_idle5",
+      "retromcrenewed:mob/creaking/creaking_idle6"
+    ]
+  },
+  "entity.creaking.attack": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_attack1",
+      "retromcrenewed:mob/creaking/creaking_attack2",
+      "retromcrenewed:mob/creaking/creaking_attack3",
+      "retromcrenewed:mob/creaking/creaking_attack4"
+    ]
+  },
+  "entity.creaking.deactivate": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_deactivate"
+    ]
+  },
+  "entity.creaking.death": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_death"
+    ]
+  },
+  "entity.creaking.freeze": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_freeze1",
+      "retromcrenewed:mob/creaking/creaking_freeze2",
+      "retromcrenewed:mob/creaking/creaking_freeze3",
+      "retromcrenewed:mob/creaking/creaking_freeze4"
+    ]
+  },
+  "entity.creaking.spawn": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_spawn"
+    ]
+  },
+  "entity.creaking.step": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_step1",
+      "retromcrenewed:mob/creaking/creaking_step2",
+      "retromcrenewed:mob/creaking/creaking_step3",
+      "retromcrenewed:mob/creaking/creaking_step4",
+      "retromcrenewed:mob/creaking/creaking_step5"
+    ]
+  },
+  "entity.creaking.sway": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_sway1",
+      "retromcrenewed:mob/creaking/creaking_sway2",
+      "retromcrenewed:mob/creaking/creaking_sway3",
+      "retromcrenewed:mob/creaking/creaking_sway4"
+    ]
+  },
+  "entity.creaking.twitch": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_twitch"
+    ]
+  },
+  "entity.creaking.unfreeze": {
+    "category": "hostile",
+    "sounds": [
+      "retromcrenewed:mob/creaking/creaking_unfreeze1",
+      "retromcrenewed:mob/creaking/creaking_unfreeze2",
+      "retromcrenewed:mob/creaking/creaking_unfreeze3"
+    ]
   }
 }

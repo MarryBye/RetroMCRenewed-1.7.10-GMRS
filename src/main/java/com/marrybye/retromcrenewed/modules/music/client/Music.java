@@ -121,6 +121,8 @@ final class Music {
 
         Music cave = findCave(world, x, y, z);
         if (cave != null) return cave;
+        // So is the pale garden.
+        if (biome.biomeName.equals("Pale Garden")) return null;
         boolean isWater = BiomeDictionary.isBiomeOfType(biome, Type.OCEAN)
             || BiomeDictionary.isBiomeOfType(biome, Type.RIVER);
         if (isWater && player.isInsideOfMaterial(Material.water)) return UNDER_WATER;

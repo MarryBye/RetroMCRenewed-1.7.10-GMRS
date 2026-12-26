@@ -23,7 +23,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | --- | --- |
 | `waterlogging` | Slabs, stairs, fences and other blocks hold water |
 | `boats` | Boats and rafts of 26.4 for every wood, also with a chest; two can sit in one |
-| `movement` | Swimming, crawling, modern sneaking, water physics and the poses of the player |
+| `movement` | Swimming, crawling, modern sneaking, Swift Sneak, water physics and the poses of the player |
 | `ocean` | Ocean biomes, corals, kelp, monuments, shipwrecks, ruins and treasure maps, fish, guardians and drowned, tridents, conduits, bubble columns, modern fishing |
 | `wetlands` | Mangrove swamps, mud, frogs and tadpoles |
 | `caves` | Large caves; lush, dripstone, ice, hot and sulfur caves; axolotls and geysers |
@@ -36,8 +36,9 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `materials` | Copper and netherite with tools, armour and horse armour, nuggets and dyes of modern Minecraft |
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils; happy ghasts that carry four riders |
 | `depths` | Deepslate layer, granite, diorite, andesite and tuff in the ground, large ore veins, blocks of deepslate, tuff and calcite |
-| `variants` | Sawmill recipes, all shapes and patterns for every stone and wood, also for those of other mods |
+| `variants` | Sawmill recipes, all shapes and patterns for every stone and wood; those of other mods have the creative tab RetroMC Chipped |
 | `nature` | Bamboo, cherry groves, new flowers and plants, amethyst geodes, spyglass, leaf litter, falling leaves, light and barrier blocks, candles, scaffolding |
+| `pale` | The pale garden: pale oak, pale moss, eyeblossoms, resin, creaking hearts and the creaking |
 | `redstone` | Observers, targets, crafters, slime blocks and the pistons that move with them |
 | `storage` | Shelves, chiseled bookshelves, decorated pots |
 | `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and bundles, quiver, and everything made for Baubles |
@@ -46,7 +47,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `animals` | Rabbits, bees with their nests, hives and honey, camels, armadillos, armor for wolves, saddlebags for horses and camels, mutton, the leashes of 26.4 |
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
 | `chests` | Chests that become larger at the smithing table: copper, gold, iron, diamond and netherite with 36 to 70 slots, twice as many in pairs |
-| `camps` | Abandoned camps in 16 biomes, maps to camps, End cities, bastions, fortresses and other structures |
+| `camps` | Abandoned camps in 17 biomes, maps to camps, End cities, bastions, fortresses and other structures |
 | `terrain` | World types "TC Realistic World" with mountain ranges, underground rivers, continents and islands |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `signs` | Signs with text on both sides that can be edited later, with styles, any colour, gradients, dyes, glow and wax; hanging signs of all woods, also of other mods |

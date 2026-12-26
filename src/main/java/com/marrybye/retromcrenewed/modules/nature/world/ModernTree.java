@@ -13,19 +13,19 @@ import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.Soils;
 
 /** What the features tree and fallen_tree of 26.4 have in common. */
-abstract class ModernTree extends WorldGenAbstractTree {
+public abstract class ModernTree extends WorldGenAbstractTree {
 
     static final int AXIS_X = 4;
     static final int AXIS_Z = 8;
-    static final ForgeDirection[] SIDES = { ForgeDirection.NORTH, ForgeDirection.EAST, ForgeDirection.SOUTH,
+    protected static final ForgeDirection[] SIDES = { ForgeDirection.NORTH, ForgeDirection.EAST, ForgeDirection.SOUTH,
         ForgeDirection.WEST };
 
-    final int flags;
+    protected final int flags;
     private final String log;
-    World world;
-    Random random;
+    protected World world;
+    protected Random random;
 
-    ModernTree(boolean notify, String log) {
+    protected ModernTree(boolean notify, String log) {
         super(notify);
         this.flags = notify ? 3 : 2;
         this.log = log;
@@ -35,7 +35,7 @@ abstract class ModernTree extends WorldGenAbstractTree {
         return side.offsetX != 0 ? AXIS_X : AXIS_Z;
     }
 
-    boolean canGrowOn(int x, int y, int z) {
+    protected boolean canGrowOn(int x, int y, int z) {
         return Soils.supportsPlants(this.world, x, y, z, this.world.getBlock(x, y, z));
     }
 
@@ -52,7 +52,7 @@ abstract class ModernTree extends WorldGenAbstractTree {
         return true;
     }
 
-    boolean isFree(int x, int y, int z) {
+    protected boolean isFree(int x, int y, int z) {
         Block block = this.world.getBlock(x, y, z);
         Material material = block.getMaterial();
         return block.isAir(this.world, x, y, z) || block.isLeaves(this.world, x, y, z)
@@ -62,7 +62,7 @@ abstract class ModernTree extends WorldGenAbstractTree {
             || block == Blocks.snow_layer;
     }
 
-    boolean placeLog(int x, int y, int z, int axis) {
+    protected boolean placeLog(int x, int y, int z, int axis) {
         if (!this.isFree(x, y, z)) return false;
         this.world.setBlock(x, y, z, NatureBlocks.findBlock(this.log), axis, this.flags);
         return true;

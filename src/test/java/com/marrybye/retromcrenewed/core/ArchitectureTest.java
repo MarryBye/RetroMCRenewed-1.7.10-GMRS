@@ -91,6 +91,7 @@ public class ArchitectureTest {
             "village",
             "spears");
         allow("nature", "waterlogging", "wetlands", "caves", "boats", "building", "workstations", "animals", "nether");
+        allow("pale", "animals", "boats", "building", "caves", "nature", "workstations");
         allow("accessories", "building", "nature", "potions");
         allow(
             "end",
@@ -121,8 +122,8 @@ public class ArchitectureTest {
         allow("hud");
         allow("music", "caves");
         allow("textures", "menu");
-        allow("camps", "animals", "building", "commands", "copper", "nature", "ocean", "village", "weather");
-        allow("terrain", "nature", "wetlands");
+        allow("camps", "animals", "building", "commands", "copper", "nature", "ocean", "pale", "village", "weather");
+        allow("terrain", "nature", "pale", "wetlands");
     }
 
     private static void allow(String module, String... used) {

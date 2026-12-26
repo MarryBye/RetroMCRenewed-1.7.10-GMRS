@@ -38,6 +38,11 @@ final class NatureParticles {
             return new Leaf(world, x, y, z, pick(world, ParticleSprites.POPLAR_LEAF[color]), false);
         }
 
+        /** Falls like that of the poplar. */
+        static Leaf of(World world, double x, double y, double z, IIcon[][] pictures) {
+            return new Leaf(world, x, y, z, pick(world, pictures), false);
+        }
+
         static Leaf tinted(World world, double x, double y, double z, int color) {
             Leaf leaf = new Leaf(world, x, y, z, pick(world, ParticleSprites.LEAF), false);
             leaf.setRBGColorF((color >> 16 & 255) / 255F, (color >> 8 & 255) / 255F, (color & 255) / 255F);

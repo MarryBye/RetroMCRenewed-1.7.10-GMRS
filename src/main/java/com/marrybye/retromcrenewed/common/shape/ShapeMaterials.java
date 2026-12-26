@@ -31,8 +31,9 @@ public final class ShapeMaterials {
             + "orange_terracotta magenta_terracotta light_blue_terracotta yellow_terracotta lime_terracotta "
             + "pink_terracotta gray_terracotta light_gray_terracotta cyan_terracotta purple_terracotta blue_terracotta "
             + "brown_terracotta green_terracotta red_terracotta black_terracotta "
-            + "polished_calcite polished_calcite_brick poplar white_wool orange_wool magenta_wool light_blue_wool yellow_wool lime_wool pink_wool gray_wool light_gray_wool cyan_wool purple_wool blue_wool brown_wool green_wool red_wool black_wool")
-                .split(" "));
+            + "polished_calcite polished_calcite_brick poplar white_wool orange_wool magenta_wool light_blue_wool "
+            + "yellow_wool lime_wool pink_wool gray_wool light_gray_wool cyan_wool purple_wool blue_wool brown_wool "
+            + "green_wool red_wool black_wool pale_oak resin_brick").split(" "));
 
     private static final Map<String, ShapeMaterial> BY_NAME = new LinkedHashMap<>();
     private static ShapeMaterial[] byNumber = new ShapeMaterial[ShapeMaterial.MAX_MATERIALS];

@@ -46,7 +46,7 @@ public class ItemSpawnEgg extends Item {
         "sulfur_enderman", "vine_enderman", "canyon_enderman", "dripstone_enderman", "sand_slime", "mud_slime",
         "ice_slime", "moss_slime", "ember_slime", "vine_slime", "clay_slime", "dripstone_slime", "turtle", "frog",
         "tadpole", "piglin", "piglin_brute", "hoglin", "zoglin", "strider", "endermite", "shulker", "rabbit", "bee",
-        "happy_ghast", "camel", "wandering_trader", "armadillo" };
+        "happy_ghast", "camel", "wandering_trader", "armadillo", "creaking" };
     /**
      * Shell and spots in the order of {@link #KINDS}. Mobs of 1.21.1 have its colours, the others those of their body.
      */
@@ -69,7 +69,7 @@ public class ItemSpawnEgg extends Item {
         { 0xD07444, 0xFFC77C }, { 0x6D533D, 0x160A00 }, { 0x995F40, 0xF9F3A4 }, { 0x592A10, 0xF9F3A4 },
         { 0xC66E55, 0x5F6464 }, { 0xC66E55, 0xE6E6E6 }, { 0x9C3436, 0x4D494D }, { 0x161616, 0x6E6E6E },
         { 0x946794, 0x4D3852 }, { 0x995F40, 0x734831 }, { 0xEDC343, 0x43241B }, { 0xF9F9F9, 0xBCBCBC },
-        { 0xFCC369, 0xCB9337 }, { 0x456296, 0xEABD93 }, { 0xAD716D, 0x824848 } };
+        { 0xFCC369, 0xCB9337 }, { 0x456296, 0xEABD93 }, { 0xAD716D, 0x824848 }, { 0x5F5F5F, 0xFC7812 } };
     private static final int ELDER_GUARDIAN = 2;
     /** The four fish in the order of {@code EntityAquaFish.TYPE_*}. */
     private static final int FIRST_FISH = 3;

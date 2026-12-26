@@ -1010,28 +1010,39 @@ public class ModernTextures {
             + "poplar_planks poplar_log poplar_log_top stripped_poplar_log stripped_poplar_log_top poplar_sapling "
             + "poplar_trapdoor poplar_sign poplar_hanging_sign poplar_shelf red_shrub shelf_mushroom_particle "
             + "shelf_mushroom_stage0 shelf_mushroom_stage1 red_poplar_leaves orange_poplar_leaves "
-            + "yellow_poplar_leaves").split(" ")) {
+            + "yellow_poplar_leaves pale_oak_planks pale_oak_log pale_oak_log_top stripped_pale_oak_log "
+            + "stripped_pale_oak_log_top pale_oak_sapling pale_oak_trapdoor pale_oak_sign pale_oak_hanging_sign "
+            + "pale_oak_shelf pale_oak_leaves pale_moss_block pale_moss_carpet pale_moss_carpet_side_small "
+            + "pale_moss_carpet_side_tall pale_hanging_moss pale_hanging_moss_tip open_eyeblossom "
+            + "open_eyeblossom_emissive closed_eyeblossom resin_clump resin_block resin_bricks chiseled_resin_bricks "
+            + "creaking_heart creaking_heart_top creaking_heart_awake creaking_heart_top_awake "
+            + "creaking_heart_dormant creaking_heart_top_dormant").split(" ")) {
             copyOwn(assets, "blocks/" + block, "block/" + block);
         }
         write(assets, "blocks/cherry_leaves_opaque", opaqueLeaves("cherry"));
+        write(assets, "blocks/pale_oak_leaves_opaque", opaqueLeaves("pale_oak"));
         for (String color : new String[] { "red", "orange", "yellow" }) {
             write(assets, "blocks/" + color + "_poplar_leaves_opaque", opaqueLeaves(color + "_poplar"));
             for (int i = 1; i <= 4; i++) {
                 write(assets, "blocks/particle/" + color + "_poplar_" + i, read("particle/" + color + "_poplar_" + i));
             }
         }
-        write(assets, "gui/hanging_signs/poplar", read("gui/hanging_signs/poplar"));
-        for (String wood : new String[] { "cherry", "bamboo", "poplar" }) {
+        for (String wood : new String[] { "poplar", "pale_oak" })
+            write(assets, "gui/hanging_signs/" + wood, read("gui/hanging_signs/" + wood));
+        for (String wood : new String[] { "cherry", "bamboo", "poplar", "pale_oak" }) {
             write(assets, "blocks/" + wood + "_door_upper", read("block/" + wood + "_door_top"));
             write(assets, "blocks/" + wood + "_door_lower", read("block/" + wood + "_door_bottom"));
         }
         for (String plant : ("cherry_sapling wither_rose cornflower lily_of_the_valley bush firefly_bush "
-            + "short_dry_grass tall_dry_grass cactus_flower poplar_sapling red_shrub").split(" ")) {
+            + "short_dry_grass tall_dry_grass cactus_flower poplar_sapling red_shrub pale_oak_sapling pale_hanging_moss "
+            + "open_eyeblossom closed_eyeblossom").split(" ")) {
             write(assets, "items/" + plant, read("block/" + plant));
         }
         for (String item : ("bamboo pink_petals wildflowers leaf_litter barrier cherry_door cherry_sign cherry_boat "
             + "cherry_chest_boat bamboo_door bamboo_sign bamboo_raft bamboo_chest_raft mangrove_sign "
-            + "poplar_door poplar_sign poplar_hanging_sign poplar_boat poplar_chest_boat").split(" ")) {
+            + "poplar_door poplar_sign poplar_hanging_sign poplar_boat poplar_chest_boat "
+            + "pale_oak_door pale_oak_sign pale_oak_hanging_sign pale_oak_boat pale_oak_chest_boat resin_clump "
+            + "resin_brick creaking_spawn_egg").split(" ")) {
             write(assets, "items/" + item, read("item/" + item));
         }
         // As items and as the particles that show the blocks.
@@ -1041,18 +1052,22 @@ public class ModernTextures {
             write(assets, "items/" + light, read("item/" + light));
             write(assets, "blocks/" + light, read("item/" + light));
         }
-        for (String wood : new String[] { "cherry", "bamboo", "mangrove", "poplar" }) {
+        for (String wood : new String[] { "cherry", "bamboo", "mangrove", "poplar", "pale_oak" }) {
             write(assets, "gui/signs/" + wood, read("gui/signs/" + wood));
         }
-        for (String wood : new String[] { "cherry", "bamboo", "poplar" }) {
+        for (String wood : new String[] { "cherry", "bamboo", "poplar", "pale_oak" }) {
             write(assets, "entity/boat/" + wood, read("entity/boat/" + wood));
             write(assets, "entity/chest_boat/" + wood, read("entity/chest_boat/" + wood));
         }
         for (int i = 0; i < 12; i++) {
             write(assets, "blocks/particle/leaf_" + i, read("particle/leaf_" + i));
             write(assets, "blocks/particle/cherry_" + i, read("particle/cherry_" + i));
+            write(assets, "blocks/particle/pale_oak_" + i, read("particle/pale_oak_" + i));
         }
         write(assets, "blocks/particle/firefly", read("particle/firefly"));
+        for (String part : new String[] { "creaking", "creaking_eyes" })
+            write(assets, "entity/creaking/" + part, read("entity/creaking/" + part));
+        write(assets, "trims/palettes/resin", read("palettes/trim/resin"));
         write(assets, "colormap/dry_foliage", read("colormap/dry_foliage"));
     }
 

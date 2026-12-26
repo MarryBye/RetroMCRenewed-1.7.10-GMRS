@@ -83,6 +83,7 @@ public final class EarlyMixins {
             "nature",
             "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin ItemInWorldManagerMixin"),
         new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin PlayerControllerMPMixin").clientOnly(),
+        new MixinSet("pale", "GenLayerBiomeMixin"),
         new MixinSet("terrain", "BiomeMixin"),
         new MixinSet("camps.client", "MapInstanceMixin").clientOnly(),
         new MixinSet("caves.client", "ChunkMixin").clientOnly(),

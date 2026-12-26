@@ -96,10 +96,11 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 | `depths` | `building`, `caves`, `ores`, `workstations` |
 | `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
 | `accessories` | `building`, `nature`, `potions` |
+| `pale` | `animals`, `boats`, `building`, `caves`, `nature`, `workstations` |
 | `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
 | `chests` | `boats`, `copper`, `end`, `materials`, `tweaks`, `workstations` |
-| `camps` | `animals`, `building`, `commands`, `copper`, `nature`, `ocean`, `village`, `weather` |
-| `terrain` | `nature`, `wetlands` |
+| `camps` | `animals`, `building`, `commands`, `copper`, `nature`, `ocean`, `pale`, `village`, `weather` |
+| `terrain` | `nature`, `pale`, `wetlands` |
 | `redstone` | `animals`, `building`, `waterlogging`, `workstations` |
 | `animals` | `potions`, `building`, `caves`, `wetlands` |
 | `storage` | `building`, `waterlogging`, `wetlands` |
@@ -213,7 +214,7 @@ What animals follow is `modules.animals.Temptation`. Chests that form pairs only
 `modules.tweaks.chest.IPairedChest`.
 
 Flowers that attract bees are added with `modules.animals.BeeFlowers.add`, doors get their sounds from
-`modules.building.DoorSounds`, copper of all ages is a `modules.copper.CopperFamily`.
+`modules.building.DoorSounds`, falling leaves with pictures of their own from `NatureClientModule.addLeaf`, copper of all ages is a `modules.copper.CopperFamily`.
 
 Accessories of other mods use the API of Baubles. Our own version of it is in `modules.accessories.baubles.original`;
 `core/BaublesFallback` gives its classes the package `baubles` while the game loads them, and only if Baubles itself is not

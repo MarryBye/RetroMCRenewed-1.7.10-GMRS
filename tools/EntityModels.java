@@ -26,7 +26,7 @@ public class EntityModels {
         "drowned_baby_outer", "zombie_baby_helmet", "zombie_baby_chestplate", "zombie_baby_leggings",
         "zombie_baby_boots", "zombie_villager_baby_helmet", "zombie_villager_baby_chestplate",
         "zombie_villager_baby_leggings", "zombie_villager_baby_boots", "drowned_baby_helmet",
-        "drowned_baby_chestplate", "drowned_baby_leggings", "drowned_baby_boots");
+        "drowned_baby_chestplate", "drowned_baby_leggings", "drowned_baby_boots", "creaking");
 
     public static void main(String[] args) throws Exception {
         Map<?, ?> roots = (Map<?, ?>) Class.forName("net.minecraft.client.model.geom.LayerDefinitions")

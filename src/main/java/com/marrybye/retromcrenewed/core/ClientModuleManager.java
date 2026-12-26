@@ -33,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.nether.client.NetherClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
 import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
 import com.marrybye.retromcrenewed.modules.ores.client.OresClientModule;
+import com.marrybye.retromcrenewed.modules.pale.client.PaleClientModule;
 import com.marrybye.retromcrenewed.modules.potions.client.PotionsClientModule;
 import com.marrybye.retromcrenewed.modules.redstone.client.RedstoneClientModule;
 import com.marrybye.retromcrenewed.modules.signs.client.SignsClientModule;
@@ -268,5 +269,10 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module nature() {
         return new NatureClientModule();
+    }
+
+    @Override
+    protected Module pale() {
+        return new PaleClientModule();
     }
 }

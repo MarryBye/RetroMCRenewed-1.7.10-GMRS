@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.modules.nature.client;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockOldLeaf;
 import net.minecraft.client.Minecraft;
@@ -8,6 +11,7 @@ import net.minecraft.client.resources.IReloadableResourceManager;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
+import net.minecraft.util.IIcon;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
@@ -39,9 +43,13 @@ public class NatureClientModule extends NatureModule {
 
     private static final float CHERRY_CHANCE = 0.1F;
     private static final float LEAF_CHANCE = 0.01F;
+    private static final float OWN_CHANCE = 0.02F;
     private static final int SPRUCE = 1;
     private static final float SMALL_FLAME = 0.5F;
     private static final int NO_TINT = 0xFFFFFF;
+
+    /** Leaves of other modules with pictures of their own. */
+    private static final Map<Block, IIcon[][]> OWN_LEAVES = new HashMap<>();
 
     private final DryFoliage dryFoliage = new DryFoliage();
 
@@ -99,6 +107,10 @@ public class NatureClientModule extends NatureModule {
             "pink_petals_" + i,
             "wildflowers_" + i,
             "leaf_litter_" + i);
+    }
+
+    public static void addLeaf(Block leaves, IIcon[][] pictures) {
+        OWN_LEAVES.put(leaves, pictures);
     }
 
     @Override
@@ -164,7 +176,8 @@ public class NatureClientModule extends NatureModule {
     public void showLeaf(World world, int x, int y, int z, Block leaves) {
         if (!NatureConfig.fallingLeaves) return;
         boolean cherry = leaves == NatureBlocks.cherryLeaves;
-        if (world.rand.nextFloat() >= (cherry ? CHERRY_CHANCE : LEAF_CHANCE)
+        IIcon[][] own = OWN_LEAVES.get(leaves);
+        if (world.rand.nextFloat() >= (cherry ? CHERRY_CHANCE : own != null ? OWN_CHANCE : LEAF_CHANCE)
             || leaves instanceof BlockOldLeaf && (world.getBlockMetadata(x, y, z) & 3) == SPRUCE
             || World.doesBlockHaveSolidTopSurface(world, x, y - 1, z)
             || world.getBlock(x, y - 1, z)
@@ -177,6 +190,7 @@ public class NatureClientModule extends NatureModule {
         else if (leaves == NatureBlocks.poplarLeaves) show(
             NatureParticles.Leaf
                 .poplar(world, leafX, y - 0.05D, leafZ, BlockPoplarLeaves.getColor(world.getBlockMetadata(x, y, z))));
+        else if (own != null) show(NatureParticles.Leaf.of(world, leafX, y - 0.05D, leafZ, own));
         else if (color != NO_TINT) show(NatureParticles.Leaf.tinted(world, leafX, y - 0.05D, leafZ, color));
     }
 }

@@ -1,7 +1,7 @@
 package com.marrybye.retromcrenewed.modules.animals;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.HashMap;
+import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockDoublePlant;
@@ -21,13 +21,20 @@ public final class BeeFlowers {
     private static final int TALL_GRASS = 2;
     private static final int LARGE_FERN = 3;
     private static final int FLOWERING = 1;
-    private static final Set<Block> MORE = new HashSet<>();
+    private static final int ALL = 0xFFFF;
+    /** With a bit for each metadata that is a flower. */
+    private static final Map<Block, Integer> MORE = new HashMap<>();
 
     private BeeFlowers() {}
 
     /** For the flowers of other modules. */
     public static void add(Block flower) {
-        MORE.add(flower);
+        add(flower, ALL);
+    }
+
+    /** @param metas a bit for each metadata that attracts bees */
+    public static void add(Block flower, int metas) {
+        MORE.put(flower, metas);
     }
 
     static void init() {
@@ -47,7 +54,7 @@ public final class BeeFlowers {
     }
 
     private static boolean isFlower(Block block, int meta) {
-        if (block instanceof BlockFlower || MORE.contains(block)) return true;
+        if (block instanceof BlockFlower || (MORE.getOrDefault(block, 0) >> meta & 1) != 0) return true;
         return (block == CaveBlocks.azalea || block == CaveBlocks.azaleaLeaves) && (meta & FLOWERING) != 0;
     }
 

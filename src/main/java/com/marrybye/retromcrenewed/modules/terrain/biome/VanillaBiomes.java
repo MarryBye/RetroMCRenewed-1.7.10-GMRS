@@ -6,6 +6,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 
 import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
+import com.marrybye.retromcrenewed.modules.pale.world.PaleBiomes;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandsConfig;
 import com.marrybye.retromcrenewed.modules.wetlands.world.WetlandBiomes;
 
@@ -97,6 +98,7 @@ final class VanillaBiomes {
                     : h == 3 && !variant ? taigaHills : h == 2 && !variant ? forestHills : extremeHills;
             case 2:
                 if (h == 4) {
+                    if (PaleBiomes.isGenerated()) return PaleBiomes.paleGarden;
                     return roofedForest;
                 }
                 return variant && h == 2 ? forestHills : variant && h == 3 ? birchForestHills : extremeHills;
@@ -115,7 +117,8 @@ final class VanillaBiomes {
     static boolean isPlaced(BiomeGenBase biome) {
         return biome == NatureBiomes.dappledForest || biome == NatureBiomes.bambooJungle
             || biome == NatureBiomes.cherryGrove
-            || biome == WetlandBiomes.mangroveSwamp;
+            || biome == WetlandBiomes.mangroveSwamp
+            || biome == PaleBiomes.paleGarden;
     }
 
     private static boolean hasDappledForest() {

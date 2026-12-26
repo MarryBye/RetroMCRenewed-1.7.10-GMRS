@@ -18,6 +18,7 @@ import com.marrybye.retromcrenewed.modules.nature.block.BlockPoplarLeaves;
 import com.marrybye.retromcrenewed.modules.nature.world.CherryTree;
 import com.marrybye.retromcrenewed.modules.nature.world.NaturePlants;
 import com.marrybye.retromcrenewed.modules.nature.world.PoplarTree;
+import com.marrybye.retromcrenewed.modules.pale.world.PaleOakTree;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 
 /** The features in the pools abandoned_camp/trees of 26.4, made by the trees of 1.7.10. */
@@ -82,6 +83,9 @@ final class CampTrees {
             case "spruce_on_snow":
                 // It wants snow below, but the templates have dirt there, so it never grows in 26.4 either.
                 return;
+            case "pale_oak_checked":
+                tree = PaleOakTree.natural(false);
+                break;
             case "red_poplar":
             case "orange_poplar":
             case "yellow_poplar":

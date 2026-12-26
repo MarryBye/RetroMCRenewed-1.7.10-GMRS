@@ -40,7 +40,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 public class BlockShelf extends BlockPlacedModel implements IVariantNames, IWaterloggable {
 
     public static final String[] WOODS = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
-        "cherry", "bamboo", "crimson", "warped", "poplar" };
+        "cherry", "bamboo", "crimson", "warped", "poplar", "pale_oak" };
     private static final int CRIMSON = 9;
     private static final int WARPED = 10;
     private static final int MAX_CHAIN = 3;

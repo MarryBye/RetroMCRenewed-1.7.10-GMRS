@@ -11,9 +11,9 @@ import com.marrybye.retromcrenewed.modules.camps.item.ExplorerTarget;
 /** The maps in the loot tables abandoned_camp_common_chest and abandoned_camp_secret_chest of 26.4. */
 final class CampMaps {
 
-    /** Without the pale garden, which 1.7.10 does not have. */
     private static final CampBiome[] CAMPS = { CampBiome.BAMBOO_JUNGLE, CampBiome.CHERRY_GROVE, CampBiome.BIRCH_FOREST,
-        CampBiome.DAPPLED_FOREST, CampBiome.FLOWER_FOREST, CampBiome.SWAMP, CampBiome.WINDSWEPT_FOREST };
+        CampBiome.DAPPLED_FOREST, CampBiome.FLOWER_FOREST, CampBiome.PALE_GARDEN, CampBiome.SWAMP,
+        CampBiome.WINDSWEPT_FOREST };
     /** Without ancient cities and trial chambers. */
     private static final ExplorerTarget[] SECRETS = { ExplorerTarget.MINESHAFT, ExplorerTarget.DESERT_PYRAMID,
         ExplorerTarget.JUNGLE_PYRAMID, ExplorerTarget.WARM_OCEAN_RUINS, ExplorerTarget.WOODLAND_MANSION };

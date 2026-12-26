@@ -12,10 +12,11 @@ import net.minecraft.world.biome.BiomeGenBase;
 import com.marrybye.retromcrenewed.common.world.StructurePlaces;
 import com.marrybye.retromcrenewed.modules.camps.CampsConfig;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
+import com.marrybye.retromcrenewed.modules.pale.world.PaleBiomes;
 
 /**
- * The kinds of camps, one for each biome of 26.4, with the biomes of 1.7.10 that became it. 1.7.10 has no meadow and no
- * pale garden.
+ * The kinds of camps, one for each biome of 26.4, with the biomes of 1.7.10 that became it. 1.7.10 has no
+ * meadow.
  */
 public enum CampBiome {
 
@@ -28,6 +29,7 @@ public enum CampBiome {
     OLD_GROWTH_BIRCH_FOREST(mutated(birchForest), mutated(birchForestHills)),
     OLD_GROWTH_PINE_TAIGA(megaTaiga, megaTaigaHills),
     OLD_GROWTH_SPRUCE_TAIGA(mutated(megaTaiga), mutated(megaTaigaHills)),
+    PALE_GARDEN,
     SAVANNA(savanna),
     SNOWY_TAIGA(coldTaiga, coldTaigaHills),
     SPARSE_JUNGLE(jungleEdge),
@@ -75,6 +77,8 @@ public enum CampBiome {
                 return biome == NatureBiomes.cherryGrove;
             case DAPPLED_FOREST:
                 return biome == NatureBiomes.dappledForest;
+            case PALE_GARDEN:
+                return biome == PaleBiomes.paleGarden;
             default:
                 for (int own : this.biomes) if (own == biome.biomeID) return true;
                 return false;

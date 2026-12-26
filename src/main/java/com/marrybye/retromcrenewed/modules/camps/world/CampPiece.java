@@ -14,6 +14,8 @@ import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
 import com.marrybye.retromcrenewed.modules.copper.CopperFamily;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockSegments;
+import com.marrybye.retromcrenewed.modules.pale.PaleBlocks;
+import com.marrybye.retromcrenewed.modules.pale.block.BlockCreakingHeart;
 import com.marrybye.retromcrenewed.modules.village.world.JigsawLayout;
 import com.marrybye.retromcrenewed.modules.village.world.TemplateBlock;
 import com.marrybye.retromcrenewed.modules.village.world.VillagePiece;
@@ -24,6 +26,7 @@ public class CampPiece extends VillagePiece {
 
     /** Metadata of chests by direction: south, west, north, east. */
     private static final int[] WALL = { 3, 4, 2, 5 };
+    private static final String[] HORIZONTAL = { "north", "east", "south", "west" };
     private static final int HANGING = 8;
     /** Leaves with this bit do not decay. */
     private static final int PERSISTENT = 4;
@@ -108,6 +111,15 @@ public class CampPiece extends VillagePiece {
             case "cherry_leaves":
                 set(world, x, y, z, NatureBlocks.cherryLeaves, PERSISTENT);
                 return true;
+            case "pale_oak_leaves":
+                set(world, x, y, z, PaleBlocks.leaves, PERSISTENT);
+                return true;
+            case "pale_moss_carpet":
+                set(world, x, y, z, PaleBlocks.carpet, getCarpet(block, rotation));
+                return true;
+            case "creaking_heart":
+                set(world, x, y, z, PaleBlocks.creakingHeart, BlockCreakingHeart.DORMANT);
+                return true;
             case "red_poplar_leaves":
             case "orange_poplar_leaves":
             case "yellow_poplar_leaves":
@@ -116,6 +128,15 @@ public class CampPiece extends VillagePiece {
             default:
                 return false;
         }
+    }
+
+    /** Metadata of a pale moss carpet: 0, or the sides of the part above it. */
+    private static int getCarpet(TemplateBlock block, int rotation) {
+        int sides = 0;
+        if (block.is("bottom", "true")) return sides;
+        for (int side = 0; side < HORIZONTAL.length; side++)
+            if (!block.is(HORIZONTAL[side], "none")) sides |= 1 << (side + rotation & 3);
+        return sides;
     }
 
     private boolean placeSegments(World world, int x, int y, int z, TemplateBlock block, Block segments, String amount,
