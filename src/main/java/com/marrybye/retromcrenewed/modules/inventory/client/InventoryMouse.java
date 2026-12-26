@@ -19,6 +19,7 @@ import org.lwjgl.input.Mouse;
 import com.marrybye.retromcrenewed.mixins.early.inventory.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
+import com.marrybye.retromcrenewed.modules.inventory.SlotKinds;
 import com.marrybye.retromcrenewed.modules.inventory.Sorting;
 import com.marrybye.retromcrenewed.modules.inventory.network.SortSlots;
 
@@ -63,12 +64,7 @@ public final class InventoryMouse {
     /** The current event of the mouse. @return whether it is not for the screen any more */
     public static boolean handle(GuiContainer gui) {
         Minecraft mc = Minecraft.getMinecraft();
-        // The terminals of AE2 have a wheel and clicks of their own.
-        if (mc.gameSettings.touchscreen || mc.thePlayer == null
-            || gui.getClass()
-                .getName()
-                .startsWith("appeng."))
-            return false;
+        if (mc.gameSettings.touchscreen || mc.thePlayer == null) return false;
         if (screen != gui) {
             screen = gui;
             stop();
@@ -138,7 +134,7 @@ public final class InventoryMouse {
             if (canAdd(slot, carried)) click(gui, slot, RIGHT, PICKUP);
             return;
         }
-        if (dragged != LEFT || !slot.getHasStack()) return;
+        if (dragged != LEFT || !slot.getHasStack() || !isUsable(slot)) return;
         if (carried == null) {
             if (InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) click(gui, slot, LEFT, QUICK_MOVE);
             return;
@@ -151,6 +147,10 @@ public final class InventoryMouse {
             // The first click has put the items into the slot, unless one can only take from it.
             if (!isResult(slot)) click(gui, slot, LEFT, PICKUP);
         }
+    }
+
+    private static boolean isUsable(Slot slot) {
+        return slot.func_111238_b() && SlotKinds.isReal(slot, getPlayer());
     }
 
     /** Whether a click with the right button puts one item there. */
@@ -204,7 +204,7 @@ public final class InventoryMouse {
      * @return -1 for slots that take no part, as armour
      */
     private static int getSide(GuiContainer gui, Slot slot) {
-        if (slot.xDisplayPosition < NOWHERE || !slot.func_111238_b()) return -1;
+        if (slot.xDisplayPosition < NOWHERE || !isUsable(slot)) return -1;
         InventoryPlayer inventory = getPlayer().inventory;
         boolean isOwn = slot.inventory == inventory;
         if (!(gui.inventorySlots instanceof ContainerPlayer)) return isOwn ? slot.getSlotIndex() < MAIN ? 0 : -1 : 1;
@@ -222,20 +222,27 @@ public final class InventoryMouse {
             int otherSide = getSide(gui, other);
             if (otherSide >= 0 && otherSide != side) others.add(other);
         }
-        if (others.isEmpty()) return false;
+        boolean isAway = amount < 0 != InventoryConfig.wheelInverted;
+        ItemStack stack = slot.getStack();
+        // The screen may have another use for the wheel, such as a list.
+        if (getCarried() == null && (isAway ? findPlaces(others, stack, 1).isEmpty() : !hasSame(others, stack)))
+            return false;
         // Touchpads send parts of a step.
         if (wheel != 0 && wheel > 0 != amount > 0) wheel = 0;
         wheel += amount;
         int count = Math.abs(wheel / WHEEL_STEP);
         wheel %= WHEEL_STEP;
-        boolean isAway = amount < 0 != InventoryConfig.wheelInverted;
-        ItemStack carried = getCarried();
-        if (carried != null || count == 0) return true;
+        if (getCarried() != null || count == 0) return true;
         if (isResult(slot)) {
             if (isAway) while (count-- > 0 && slot.getHasStack() && takeResult(gui, slot, others));
         } else if (isAway) push(gui, slot, others, count);
         else pull(gui, slot, others, count);
         return true;
+    }
+
+    private static boolean hasSame(List<Slot> slots, ItemStack stack) {
+        for (Slot slot : slots) if (slot.getHasStack() && isSame(slot.getStack(), stack)) return true;
+        return false;
     }
 
     /** Places for these items: first beside others of their kind, then the empty ones. */
@@ -264,15 +271,25 @@ public final class InventoryMouse {
         return getCarried() == null;
     }
 
+    /** Whether the items are at the mouse now: some screens do something else with a click. */
+    private static boolean pickUp(GuiContainer gui, Slot slot, ItemStack stack) {
+        ItemStack wanted = stack.copy();
+        click(gui, slot, LEFT, PICKUP);
+        return getCarried() != null && isSame(getCarried(), wanted);
+    }
+
     private static void push(GuiContainer gui, Slot slot, List<Slot> others, int count) {
         ItemStack stack = slot.getStack();
         int left = Math.min(count, stack.stackSize);
         List<Slot> places = findPlaces(others, stack, left);
         if (places.isEmpty() || !slot.canTakeStack(getPlayer())) return;
-        click(gui, slot, LEFT, PICKUP);
+        if (!pickUp(gui, slot, stack)) return;
         for (Slot place : places) {
             while (left > 0 && canAdd(place, getCarried())) {
+                int before = getCarried().stackSize;
                 click(gui, place, RIGHT, PICKUP);
+                // It only shows the item, or the screen does something else.
+                if (getCarried() != null && getCarried().stackSize >= before) break;
                 left--;
             }
         }
@@ -291,7 +308,7 @@ public final class InventoryMouse {
             int moved = Math.min(left, inside.stackSize);
             left -= moved;
             boolean takesAll = moved == inside.stackSize;
-            click(gui, from, LEFT, PICKUP);
+            if (!pickUp(gui, from, stack)) return;
             if (takesAll) click(gui, slot, LEFT, PICKUP);
             else for (int j = 0; j < moved; j++) click(gui, slot, RIGHT, PICKUP);
             if (getCarried() != null) click(gui, from, LEFT, PICKUP);

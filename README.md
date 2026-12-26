@@ -58,7 +58,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
 | `cauldron` | Cauldrons with lava, powder snow and potions, filled by rain and snow; tipped arrows from a cauldron |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
-| `inventory` | Moving items by dragging and with the wheel in all screens, as Mouse Tweaks does; the middle button sorts |
+| `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; the middle button sorts |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |

@@ -21,6 +21,8 @@ public final class Sorting {
     private static final int HOTBAR = 9;
     private static final int MAIN = 36;
     private static final int SMALLEST = 5;
+    /** Slots are 18 pixels apart; what is further away has another purpose. */
+    private static final int NEAR = 24;
 
     /** By number, which keeps the items of a mod and most families together; full stacks first. */
     private static final Comparator<ItemStack> ORDER = Comparator
@@ -63,13 +65,15 @@ public final class Sorting {
     public static List<Slot> getGroup(Container container, Slot slot, EntityPlayer player) {
         if (container instanceof IFixedOrder || slot.inventory instanceof InventoryCrafting)
             return Collections.emptyList();
-        List<Slot> group = new ArrayList<>();
-        List<Integer> columns = new ArrayList<>();
+        List<Slot> alike = new ArrayList<>();
         for (Object entry : container.inventorySlots) {
             Slot other = (Slot) entry;
-            if (other.inventory != slot.inventory || other.getClass() != slot.getClass()) continue;
-            if (other.getHasStack() && !other.canTakeStack(player)) return Collections.emptyList();
-            group.add(other);
+            if (other.inventory == slot.inventory && other.getClass() == slot.getClass()) alike.add(other);
+        }
+        List<Slot> group = getField(alike, slot);
+        List<Integer> columns = new ArrayList<>();
+        for (Slot other : group) {
+            if (!SlotKinds.isReal(other, player)) return Collections.emptyList();
             if (!columns.contains(other.xDisplayPosition)) columns.add(other.xDisplayPosition);
         }
         if (columns.size() < SMALLEST && !(slot.inventory instanceof TileEntityDispenser))
@@ -81,14 +85,37 @@ public final class Sorting {
         return group;
     }
 
+    /**
+     * Machines often keep their input, output and upgrades in one inventory. Only the slots that touch each other
+     * belong together.
+     */
+    static List<Slot> getField(List<Slot> slots, Slot start) {
+        List<Slot> found = new ArrayList<>();
+        List<Slot> left = new ArrayList<>(slots);
+        left.remove(start);
+        found.add(start);
+        for (int i = 0; i < found.size(); i++) {
+            Slot slot = found.get(i);
+            left.removeIf(other -> {
+                int x = Math.abs(other.xDisplayPosition - slot.xDisplayPosition);
+                int y = Math.abs(other.yDisplayPosition - slot.yDisplayPosition);
+                return (x == 0 && y < NEAR || y == 0 && x < NEAR) && found.add(other);
+            });
+        }
+        // In the order of the container.
+        List<Slot> field = new ArrayList<>(slots);
+        field.retainAll(found);
+        return field;
+    }
+
     public static void sort(List<Slot> slots) {
         List<ItemStack> stacks = new ArrayList<>();
         for (Slot slot : slots) if (slot.getHasStack()) stacks.add(
             slot.getStack()
                 .copy());
         if (stacks.isEmpty()) return;
-        int limit = slots.get(0)
-            .getSlotStackLimit();
+        int limit = Integer.MAX_VALUE;
+        for (Slot slot : slots) limit = Math.min(limit, slot.getSlotStackLimit());
         // Something keeps more than a stack in a slot and has its own rules.
         for (ItemStack stack : stacks) if (stack.stackSize > Math.min(limit, stack.getMaxStackSize())) return;
         List<ItemStack> sorted = merge(stacks, limit);
