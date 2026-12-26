@@ -119,11 +119,13 @@ public final class Sorting {
         // Something keeps more than a stack in a slot and has its own rules.
         for (ItemStack stack : stacks) if (stack.stackSize > Math.min(limit, stack.getMaxStackSize())) return;
         List<ItemStack> sorted = merge(stacks, limit);
-        for (int i = 0; i < slots.size(); i++) {
-            Slot slot = slots.get(i);
-            ItemStack stack = i < sorted.size() ? sorted.get(i) : null;
-            if (!ItemStack.areItemStacksEqual(slot.getStack(), stack)) slot.putStack(stack);
-        }
+        for (int i = 0; i < sorted.size(); i++) put(slots.get(i), sorted.get(i));
+        // From the end: some inventories are lists, where everything behind an emptied slot moves up.
+        for (int i = slots.size() - 1; i >= sorted.size(); i--) put(slots.get(i), null);
+    }
+
+    private static void put(Slot slot, ItemStack stack) {
+        if (!ItemStack.areItemStacksEqual(slot.getStack(), stack)) slot.putStack(stack);
     }
 
     static List<ItemStack> merge(List<ItemStack> stacks, int limit) {
