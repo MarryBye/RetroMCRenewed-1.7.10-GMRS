@@ -8,6 +8,7 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.URL;
+import java.util.Map;
 import java.util.Set;
 import java.util.zip.ZipFile;
 
@@ -43,6 +44,9 @@ public class BaublesFallback implements IClassTransformer {
     private static final String CORE_MOD = ".DepLoader";
     private static final String DOWNLOADER = CORE_MOD + "$DepLoadInst";
 
+    /** Names without a file and the files that were read, both of the class loader; null if it has none. */
+    private static Field[] caches = findCaches();
+
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
         try {
@@ -50,12 +54,51 @@ public class BaublesFallback implements IClassTransformer {
             if (bytes == null && name.startsWith(REAL)) {
                 if (Launch.classLoader.getResource(MAIN_CLASS) != null) return null;
                 byte[] ours = Launch.classLoader.getClassBytes(OURS + name.substring(REAL.length()));
-                return ours == null ? null : relocate(ours);
+                if (ours == null) return null;
+                ours = relocate(ours);
+                publish(name, ours);
+                return ours;
             }
             return bytes != null && name.startsWith(BRIDGE) ? relocate(bytes) : bytes;
         } catch (IOException e) {
             throw new IllegalStateException(name, e);
         }
+    }
+
+    /**
+     * CodeChickenCore and Not Enough Items read the file of a class while it is being loaded. If there is none they
+     * load
+     * the class instead, for the second time, and the game stops.
+     */
+    private static void publish(String name, byte[] bytes) {
+        if (caches == null) return;
+        try {
+            ((Set<?>) caches[0].get(Launch.classLoader)).remove(name);
+            @SuppressWarnings("unchecked")
+            Map<String, byte[]> files = (Map<String, byte[]>) caches[1].get(Launch.classLoader);
+            files.put(name, bytes);
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            caches = null;
+            warnAboutCaches(e);
+        }
+    }
+
+    private static Field[] findCaches() {
+        try {
+            Field missing = LaunchClassLoader.class.getDeclaredField("negativeResourceCache");
+            Field files = LaunchClassLoader.class.getDeclaredField("resourceCache");
+            missing.setAccessible(true);
+            files.setAccessible(true);
+            return new Field[] { missing, files };
+        } catch (ReflectiveOperationException | RuntimeException e) {
+            warnAboutCaches(e);
+            return null;
+        }
+    }
+
+    private static void warnAboutCaches(Exception e) {
+        LogManager.getLogger("RetroMC Renewed")
+            .warn("Not Enough Items may need Baubles installed", e);
     }
 
     /** Changes the package in all names and descriptors of the constant pool. */
