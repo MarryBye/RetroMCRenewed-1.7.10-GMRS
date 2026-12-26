@@ -41,7 +41,7 @@ public final class PaleBiomes {
         return PaleConfig.generatePaleGardens && paleGarden != null;
     }
 
-    /** In 26.4 it takes the places of the dark forest in the mountains, which 1.7.10 does not have: every fourth. */
+    /** In 26.4 it takes the places of the dark forest in the mountains, which 1.7.10 does not have: every third. */
     public static boolean replacesDarkForest(int biome, int random) {
         return isGenerated() && biome == BiomeGenBase.roofedForest.biomeID && random == 0;
     }

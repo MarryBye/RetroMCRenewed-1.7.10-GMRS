@@ -21,7 +21,7 @@ public abstract class GenLayerBiomeMixin extends GenLayer {
     private int[] nature$addBamboo(int[] biomes, int areaX, int areaZ, int width, int depth) {
         for (int z = 0; z < depth; z++) for (int x = 0; x < width; x++) {
             this.initChunkSeed(areaX + x + 1001, areaZ + z);
-            if (NatureBiomes.replacesJungle(biomes[x + z * width], this.nextInt(10)))
+            if (NatureBiomes.replacesJungle(biomes[x + z * width], this.nextInt(3)))
                 biomes[x + z * width] = NatureBiomes.bambooJungle.biomeID;
         }
         return biomes;

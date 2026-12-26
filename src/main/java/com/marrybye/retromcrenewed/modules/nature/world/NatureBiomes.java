@@ -12,14 +12,21 @@ public final class NatureBiomes {
 
     private static final ModuleLogger LOG = new ModuleLogger("nature", () -> false);
     /** The biomes of 1.7.10 in the same climate have 10. */
-    private static final int CHERRY_WEIGHT = 3;
-    private static final int DAPPLED_WEIGHT = 3;
+    private static final int CHERRY_WEIGHT = 6;
+    private static final int DAPPLED_WEIGHT = 7;
+    /** On top of the 10 it has beside the 30 of the ice plains. */
+    private static final int COLD_TAIGA_WEIGHT = 10;
+    /** One of so many climate zones has the jungles, mega taigas and mesas. */
+    private static final int RARE_ZONES = 7;
 
     public static BiomeGenBase cherryGrove;
     public static BiomeGenBase bambooJungle;
     public static BiomeGenBase dappledForest;
     private static BiomeManager.BiomeEntry cherryEntry;
     private static BiomeManager.BiomeEntry dappledEntry;
+    private static final BiomeManager.BiomeEntry COLD_TAIGA = new BiomeManager.BiomeEntry(
+        BiomeGenBase.coldTaiga,
+        COLD_TAIGA_WEIGHT);
 
     private NatureBiomes() {}
 
@@ -68,6 +75,11 @@ public final class NatureBiomes {
     public static void updateForgeList() {
         list(BiomeManager.BiomeType.WARM, cherryEntry, NatureConfig.generateCherryGroves);
         list(BiomeManager.BiomeType.COOL, dappledEntry, NatureConfig.generateDappledForests);
+        list(BiomeManager.BiomeType.ICY, COLD_TAIGA, NatureConfig.evenBiomes);
+    }
+
+    public static int getRareZones(int vanilla) {
+        return NatureConfig.evenBiomes ? Math.min(vanilla, RARE_ZONES) : vanilla;
     }
 
     private static void list(BiomeManager.BiomeType climate, BiomeManager.BiomeEntry entry, boolean isGenerated) {
@@ -83,7 +95,11 @@ public final class NatureBiomes {
         BiomeIds.check(LOG, bambooJungle);
     }
 
-    /** Every tenth jungle grew bamboo in the layers of 1.14, the last ones that work like those of 1.7.10. */
+    /**
+     * Every tenth jungle grew bamboo in the layers of 1.14, the last ones that work like those of 1.7.10. That was one
+     * in
+     * more than 10000 blocks, so here it is every third.
+     */
     public static boolean replacesJungle(int biome, int random) {
         return NatureConfig.generateBamboo && bambooJungle != null
             && biome == BiomeGenBase.jungle.biomeID

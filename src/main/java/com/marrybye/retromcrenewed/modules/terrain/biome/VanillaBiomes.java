@@ -2,6 +2,8 @@ package com.marrybye.retromcrenewed.modules.terrain.biome;
 
 import static net.minecraft.world.biome.BiomeGenBase.*;
 
+import java.util.function.ObjIntConsumer;
+
 import net.minecraft.world.biome.BiomeGenBase;
 
 import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
@@ -135,6 +137,24 @@ final class VanillaBiomes {
 
     private static boolean hasMangroves() {
         return WetlandsConfig.generateMangroveSwamps && WetlandBiomes.mangroveSwamp != null;
+    }
+
+    /**
+     * Biomes that share a place with the usual one. Their places of 26.4 depend on two or three noises at once, which
+     * left thousands of blocks between them, or 1.7.10 has no place for them.
+     */
+    static void addNeighbours(TerrainKind kind, int t, int h, ObjIntConsumer<BiomeGenBase> places) {
+        if (kind == TerrainKind.MIDDLE) {
+            if (t == 1 && h <= 2 && hasDappledForest()) places.accept(NatureBiomes.dappledForest, 6);
+            if (t == 1 && h == 3) places.accept(megaTaiga, 5);
+            if (t == 2 && h >= 1 && h <= 2 && hasCherries()) places.accept(NatureBiomes.cherryGrove, 2);
+            if (t == 2 && h == 4 && PaleBiomes.isGenerated()) places.accept(PaleBiomes.paleGarden, 5);
+            if (t == 3 && h >= 3 && hasBamboo()) places.accept(NatureBiomes.bambooJungle, 5);
+            if (t == 4) places.accept(mesa, 4);
+        } else if (kind == TerrainKind.PLATEAU) {
+            if (t == 1 && h <= 3) places.accept(extremeHillsPlus, 4);
+            if (t >= 1 && t <= 2 && h <= 2 && hasCherries()) places.accept(NatureBiomes.cherryGrove, 3);
+        }
     }
 
     /** A rarer biome that only 1.7.10 has in the same place, or null. */

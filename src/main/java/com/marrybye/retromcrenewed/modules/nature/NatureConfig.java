@@ -19,6 +19,9 @@ public final class NatureConfig {
     @Option(
         comment = "Bamboo jungles in new chunks, and bamboo in other jungles. Worlds have to be loaded again after a change.")
     public static boolean generateBamboo = true;
+    @Option(
+        comment = "Jungles, mega taigas, mesas and cold taigas are about as common as the other biomes. Not in TCRW, which has its own places for them. Worlds have to be loaded again after a change.")
+    public static boolean evenBiomes = true;
     @Option(comment = "Amethyst geodes in new chunks.")
     public static boolean generateGeodes = true;
     @Option(

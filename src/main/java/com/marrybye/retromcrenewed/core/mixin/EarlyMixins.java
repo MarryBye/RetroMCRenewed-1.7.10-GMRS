@@ -81,7 +81,7 @@ public final class EarlyMixins {
             "MineshaftCorridorMixin MineshaftCrossMixin MineshaftRoomAccessor StructureMineshaftStartMixin WorldGenLiquidsMixin"),
         new MixinSet(
             "nature",
-            "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin ItemInWorldManagerMixin"),
+            "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin GenLayerEdgeMixin ItemInWorldManagerMixin"),
         new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin PlayerControllerMPMixin").clientOnly(),
         new MixinSet("pale", "GenLayerBiomeMixin"),
         new MixinSet("terrain", "BiomeMixin"),

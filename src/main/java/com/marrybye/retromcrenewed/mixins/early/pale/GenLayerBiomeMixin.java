@@ -21,7 +21,7 @@ public abstract class GenLayerBiomeMixin extends GenLayer {
     private int[] pale$addPaleGardens(int[] biomes, int areaX, int areaZ, int width, int depth) {
         for (int z = 0; z < depth; z++) for (int x = 0; x < width; x++) {
             this.initChunkSeed(areaX + x + 2003, areaZ + z);
-            if (PaleBiomes.replacesDarkForest(biomes[x + z * width], this.nextInt(4)))
+            if (PaleBiomes.replacesDarkForest(biomes[x + z * width], this.nextInt(3)))
                 biomes[x + z * width] = PaleBiomes.paleGarden.biomeID;
         }
         return biomes;

@@ -66,6 +66,14 @@ public final class BiomeTable {
                     slots.get(index(kind, climate))
                         .add(new BiomeEntry(rare, RARE_WEIGHT));
                 }
+                List<BiomeEntry> slot = slots.get(index(kind, climate));
+                VanillaBiomes.addNeighbours(
+                    kind,
+                    climate / 2 / BANDS,
+                    climate / 2 % BANDS,
+                    (neighbour, weight) -> {
+                        if (!matches(neighbour, excluded)) slot.add(new BiomeEntry(neighbour, weight));
+                    });
             }
         }
         for (Candidate candidate : findModded(included, excluded)) {
