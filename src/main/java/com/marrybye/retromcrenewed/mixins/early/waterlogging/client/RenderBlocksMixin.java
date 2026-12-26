@@ -18,6 +18,7 @@ import com.marrybye.retromcrenewed.common.client.render.WaterShaderCompat;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.render.FluidlogRenderState;
+import com.marrybye.retromcrenewed.modules.waterlogging.client.render.ShaderLayers;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.render.WaterCellRenderer;
 
 @Mixin(RenderBlocks.class)
@@ -77,7 +78,7 @@ public abstract class RenderBlocksMixin {
                     WaterShaderCompat.end(tessellator, previous);
                 }
             }
-            cir.setReturnValue(rendered);
+            if (!ShaderLayers.isMovedToTranslucent(block)) cir.setReturnValue(rendered);
         }
     }
 

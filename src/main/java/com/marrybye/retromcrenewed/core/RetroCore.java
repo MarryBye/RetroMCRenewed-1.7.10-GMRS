@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.core;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -26,6 +27,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
         Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
         reachDownloaders();
         HodgepodgeOverride.apply();
+        AngelicaOverride.drawsTexts();
     }
 
     private static void reachDownloaders() {
@@ -41,10 +43,12 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     public List<String> getMixins(Set<String> loadedCoreMods) {
         // Again, in case its config was read after our constructor.
         HodgepodgeOverride.apply();
+        Set<String> loaded = new HashSet<>(loadedCoreMods);
+        if (AngelicaOverride.drawsTexts()) loaded.add(EarlyMixins.FONT_OF_ANGELICA);
         return EarlyMixins.select(
             FMLLaunchHandler.side()
                 .isClient(),
-            loadedCoreMods);
+            loaded);
     }
 
     @Override

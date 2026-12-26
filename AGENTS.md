@@ -230,6 +230,8 @@ there, a class in `RecipePages` and its icon. The pages are compiled against the
 
 `core/HodgepodgeOverride` turns off the parts of Hodgepodge that do the same as this mod, without changing its config.
 
+`core/AngelicaOverride` turns off the texts of Angelica while its own modern font is off, so that those of `text` are drawn.
+
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 on every item that shows one.
 

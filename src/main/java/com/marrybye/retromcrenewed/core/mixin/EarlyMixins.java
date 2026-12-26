@@ -8,6 +8,8 @@ import java.util.Set;
 public final class EarlyMixins {
 
     private static final String ANGELICA = "com.gtnewhorizons.angelica.loading.AngelicaTweaker";
+    /** Not a core mod: RetroCore adds it while Angelica draws the texts. */
+    public static final String FONT_OF_ANGELICA = "Angelica font renderer";
     /** Does the same to the spread of grass and mycelium. */
     private static final String HODGEPODGE = "com.mitchej123.hodgepodge.core.HodgepodgeCore";
     /** Replaces the movement of dropped items. */
@@ -157,7 +159,7 @@ public final class EarlyMixins {
             "cursor.client",
             "GuiAchievementsMixin GuiButtonMixin GuiChatMixin GuiContainerCreativeMixin GuiScrollingListMixin "
                 + "GuiSlotMixin GuiTextFieldMixin ResourcePackListEntryMixin TessellatorMixin").clientOnly(),
-        new MixinSet("accessories.client", "DynamicLightsMixin").clientOnly()
+        new MixinSet("accessories.client", "DynamicLightsMixin InteractionHandMixin").clientOnly()
             .with(ANGELICA),
         new MixinSet("signs", "BlockSignMixin EntityPlayerMPMixin NetHandlerPlayServerMixin SignPacketMixin"),
         new MixinSet("signs.client", "GuiEditSignAccessor").clientOnly(),
@@ -165,9 +167,9 @@ public final class EarlyMixins {
         new MixinSet(
             "text.client",
             "GuiButtonMixin GuiNewChatMixin GuiScreenBookAccessor GuiTextFieldMixin MinecraftMixin").clientOnly(),
-        // It has a font renderer of its own, with an option for the modern font.
+        // Angelica may have a font renderer of its own.
         new MixinSet("text.client", "FontRendererMixin").clientOnly()
-            .without(ANGELICA),
+            .without(FONT_OF_ANGELICA),
         new MixinSet(
             "menu.client",
             "CategoryEntryMixin GuiControlsAccessor GuiCreateWorldAccessor GuiCreateWorldMixin GuiKeyBindingListMixin "
