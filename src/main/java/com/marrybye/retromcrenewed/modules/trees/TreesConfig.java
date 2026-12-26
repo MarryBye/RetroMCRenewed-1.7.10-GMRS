@@ -18,7 +18,7 @@ public final class TreesConfig {
     public static boolean onlyAxes = false;
 
     @Option(comment = "Percent of the logs of a tree that a felled one gives.", min = 1, max = 100)
-    public static int woodShare = 75;
+    public static int logShare = 100;
 
     @Option(
         comment = "How fast the number of blows grows with the size of a tree: 4 for a small oak and 24 for a large jungle tree with 10.",

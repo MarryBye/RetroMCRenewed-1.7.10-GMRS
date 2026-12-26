@@ -84,7 +84,7 @@ public class Chopping {
 
     private static void fell(World world, Tree tree, EntityPlayer player) {
         List<ItemStack> drops = new ArrayList<>();
-        int wood = Tree.getWood(tree.logs.size(), TreesConfig.woodShare);
+        int wood = Tree.getWood(tree.logs.size(), TreesConfig.logShare);
         while (wood > 0) {
             ItemStack stack = new ItemStack(tree.getKind(), 1, tree.getKindMeta());
             stack.stackSize = Math.min(wood, stack.getMaxStackSize());
