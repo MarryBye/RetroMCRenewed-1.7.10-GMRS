@@ -14,8 +14,6 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.entity.player.PlayerCapabilities;
-import net.minecraft.potion.Potion;
-import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
@@ -130,18 +128,6 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         this.movement$glidingTicks = this.isGliding() ? this.movement$glidingTicks + 1 : 0;
         if (!this.worldObj.isRemote && this.isGliding())
             Gliding.tick((EntityPlayer) (Object) this, this.movement$glidingTicks);
-
-        if (!this.worldObj.isRemote && MovementConfig.effectsWhileCrawling
-            && !this.capabilities.isFlying
-            && this.getPose() == Pose.SWIMMING
-            && !this.isInWater()) {
-            if (this.getActivePotionEffect(Potion.moveSlowdown) == null) {
-                this.addPotionEffect(new PotionEffect(Potion.moveSlowdown.id, 10, 0, true));
-            }
-            if (this.getActivePotionEffect(Potion.digSlowdown) == null) {
-                this.addPotionEffect(new PotionEffect(Potion.digSlowdown.id, 10, 0, true));
-            }
-        }
     }
 
     // based on 1.16

@@ -43,9 +43,6 @@ public final class MovementConfig {
     @Option(category = "movement", comment = "Allow climbing vines and climbing by pressing jump.")
     public static boolean newClimbingBehavior = false;
 
-    @Option(category = "movement", comment = "Apply slowness and mining fatigue while crawling.")
-    public static boolean effectsWhileCrawling = true;
-
     @Option(
         category = "movement",
         comment = "Replenish air slowly when out of water instead of immediately.",
