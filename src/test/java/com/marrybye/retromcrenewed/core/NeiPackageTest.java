@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.core;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertTrue;
 
 import java.io.ByteArrayOutputStream;
@@ -24,13 +25,25 @@ public class NeiPackageTest {
         assertFalse(pages.contains("client/original"));
     }
 
+    /** Forge loads them as parents of our pages, in the game but not in the development client. */
+    @Test
+    public void copiesKeepTheirNames() throws IOException {
+        String name = "original.recipe.TemplateRecipeHandler";
+        byte[] bytes = read(name);
+        assertSame(bytes, new NeiPackage().transform(NeiPackage.PAGES + name, NeiPackage.PAGES + name, bytes));
+    }
+
     private static ClassReader relocate(String name) throws IOException {
-        String path = "/" + NeiPackage.PAGES.replace('.', '/') + name + ".class";
+        return new ClassReader(NeiPackage.relocate(read(name)));
+    }
+
+    private static byte[] read(String name) throws IOException {
+        String path = "/" + NeiPackage.PAGES.replace('.', '/') + name.replace('.', '/') + ".class";
         try (InputStream in = NeiPackageTest.class.getResourceAsStream(path)) {
             ByteArrayOutputStream bytes = new ByteArrayOutputStream();
             byte[] buffer = new byte[4096];
             for (int count = in.read(buffer); count >= 0; count = in.read(buffer)) bytes.write(buffer, 0, count);
-            return new ClassReader(NeiPackage.relocate(bytes.toByteArray()));
+            return bytes.toByteArray();
         }
     }
 }

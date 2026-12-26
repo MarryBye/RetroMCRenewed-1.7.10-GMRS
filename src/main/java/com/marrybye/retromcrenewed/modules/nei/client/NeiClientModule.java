@@ -19,13 +19,14 @@ public class NeiClientModule extends Module {
 
     @Override
     public void init(FMLInitializationEvent event) {
-        this.run(RecipePages::sendIcons);
+        // No method references: they would load the pages outside of the try block.
+        this.run(() -> RecipePages.sendIcons());
     }
 
     /** After all recipes. */
     @Override
     public void loadComplete(FMLLoadCompleteEvent event) {
-        this.run(RecipePages::register);
+        this.run(() -> RecipePages.register());
     }
 
     private void run(Runnable action) {

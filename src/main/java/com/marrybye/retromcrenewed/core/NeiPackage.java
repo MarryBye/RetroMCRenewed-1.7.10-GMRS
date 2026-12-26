@@ -14,9 +14,13 @@ public class NeiPackage implements IClassTransformer {
     static final String PAGES = "com.marrybye.retromcrenewed.modules.nei.client.";
     private static final String COPY = PAGES + "original.";
 
+    /**
+     * The copies stay as they are: Forge loads the parent of every class before our turn comes, and that is still the
+     * copy then.
+     */
     @Override
     public byte[] transform(String name, String transformedName, byte[] bytes) {
-        return bytes != null && name.startsWith(PAGES) ? relocate(bytes) : bytes;
+        return bytes != null && name.startsWith(PAGES) && !name.startsWith(COPY) ? relocate(bytes) : bytes;
     }
 
     static byte[] relocate(byte[] bytes) {
