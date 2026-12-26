@@ -191,7 +191,7 @@ final class VillageLayout {
     }
 
     private void add(TemplatePool.Element element, int x, int y, int z, int rotation, StructureBoundingBox box,
-        int groundLevelDelta, Space space, int depth, int priority, boolean outside) {
+        int groundLevelDelta, Space space, int depth, int priority, boolean onGround) {
         this.components.add(new VillagePiece(element, x, y, z, rotation, box));
         if (!element.feature && StructureTemplate.get(element.name)
             .hasWorkstation()) {
@@ -212,7 +212,7 @@ final class VillageLayout {
                     priority,
                     this.placedCount++));
         }
-        if (outside && element.rigid
+        if (onGround && element.rigid
             && !element.feature
             && box.getXSize() >= MIN_PAD_SIZE
             && box.getZSize() >= MIN_PAD_SIZE) {
@@ -280,7 +280,9 @@ final class VillageLayout {
                     if (expandTo > 0) {
                         box.maxY = Math.max(box.maxY, box.minY + Math.max(expandTo + 1, box.maxY - box.minY));
                     }
-                    boolean isPlot = outside && jigsaw.getHorizontalFront() >= 0;
+                    // Most houses stand inside the box of their street, which only follows the ground.
+                    boolean onGround = outside || !source.element.rigid;
+                    boolean isPlot = onGround && jigsaw.getHorizontalFront() >= 0;
                     if (space.fits(box, isPlot)) {
                         space.take(box, isPlot);
                         if (limit != null) {
@@ -297,7 +299,7 @@ final class VillageLayout {
                             space,
                             source.depth + 1,
                             jigsaw.placementPriority,
-                            outside);
+                            onGround);
                         return;
                     }
                 }
