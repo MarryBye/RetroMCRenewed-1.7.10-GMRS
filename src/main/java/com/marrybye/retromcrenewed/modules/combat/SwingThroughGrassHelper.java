@@ -36,8 +36,9 @@ public final class SwingThroughGrassHelper {
                 }
             }
         }
-        if (block instanceof BlockLeavesBase) {
-            return CombatConfig.swingThroughLeaves;
+        // Leaves that let entities through have no collision box and are found below.
+        if (block instanceof BlockLeavesBase && CombatConfig.swingThroughLeaves) {
+            return true;
         }
         if (block instanceof net.minecraft.block.BlockWeb) {
             return true;

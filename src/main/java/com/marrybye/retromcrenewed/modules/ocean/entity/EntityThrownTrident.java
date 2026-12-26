@@ -351,7 +351,8 @@ public class EntityThrownTrident extends Entity implements IProjectile, IThrowab
         Vec3 start = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
         Vec3 end = Vec3
             .createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
-        MovingObjectPosition hit = this.worldObj.rayTraceBlocks(start, end);
+        // Like arrows, tridents fly through what has no collision box.
+        MovingObjectPosition hit = this.worldObj.func_147447_a(start, end, false, true, false);
         Vec3 traceStart = Vec3.createVectorHelper(this.posX, this.posY, this.posZ);
         Vec3 traceEnd = Vec3
             .createVectorHelper(this.posX + this.motionX, this.posY + this.motionY, this.posZ + this.motionZ);
