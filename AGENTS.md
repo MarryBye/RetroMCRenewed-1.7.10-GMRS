@@ -27,8 +27,12 @@ comment when they differ.
 
    An own id is for blocks that do something, or that world generation compares by identity. Whoever merges blocks that
    exist in worlds adds the old names to `MergedBlocks`.
+
+   Items share ids as well: things that differ only in name and picture are one `ItemVariants` with the damage value, and
+   new ones go to the end. Its `add` puts the old name into `MergedBlocks` by itself.
 5. **No client classes in common code.** A dedicated server crashes when it loads one.
-6. There is no integration with Et Futurum Requiem and Neorism for now. Do not add one without being asked.
+6. There is no integration with Et Futurum Requiem and Neorism for now. Do not add one without being asked. The other way
+   round, Neorism and Thaumic Yule are built against this mod: see [Mods that use this one](#mods-that-use-this-one).
 7. `docs/` is reference material for ports. `docs/legacy-mods/` (clones of the old mods) and `ref/` (Mojang jars) are not
    committed.
 
@@ -241,7 +245,8 @@ new code.
 place. If two modules need the same accessor, it goes to `mixins/early/common`.
 
 **Add a block, item or mob.** Register it in `preInit` with a new name; texts go to `en_US`, `ru_RU` and `zh_CN`. Put it
-into the vanilla creative tab where 1.7.10 has similar things; the mod has no tab of its own. Mobs use
+into the vanilla creative tab where 1.7.10 has similar things; the mod has no tab of its own. Its place in the tab is a line
+in `assets/retromcrenewed/creative/order.txt`, next to the things it belongs to; without one it comes last. Mobs use
 `ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
 order.
 
@@ -257,12 +262,23 @@ the ones that are missing. New argument types go to the end of `ArgumentTypes`. 
 **Add world generation.** `WorldFeatures.add` in `init`. Use the random you get and stay within the 2x2 chunks that are
 being populated, otherwise generation cascades.
 
+The `terrain` module calculates its landscapes from the files of Tectonic in `worldgen/terrain`. They are unchanged copies; do
+not edit them, and keep `LICENSE-Tectonic.txt` beside them. The world types `TCRW` and `TCRW_LARGE`, the seeds of the noises
+and the file with the settings of a world keep the names of Tectonic Continents. `TerrainParityTest` and `TerrainWorldTest`
+check the results.
+
 **Port a feature of 26.4**
 1. Read the original classes and data, and note the numbers.
 2. Look for a module that it belongs to and for systems in `common` that it can use.
 3. Port it with an option to turn it off if it changes vanilla behaviour.
 4. Add tests for logic without the game, then try it in the game: first and third person, multiplayer, after reloading
    the world.
+
+## Mods that use this one
+
+Thaumic Yule and Neorism need RetroMC Renewed and are compiled against its release on GitHub. Besides `api` they use
+`common.ui.config`, `common.ui.screen` and `common.ui.widget`. Keep the public names and signatures there as they are, or change
+both mods as well: a missing class or method only shows when their screens open.
 
 ## Style
 

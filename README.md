@@ -79,7 +79,8 @@ Everything can be set up in the game under *Mods → RetroMC Renewed → Config*
    world or a zip file into the window. The original stays as it is, the converted world is put next to it. From a
    console: `java -jar RetroMCRenewed-<version>-1.7.10-GMRS-migrator.jar <world>`. It needs neither the game nor the mod and also
    takes worlds from older versions of this mod.
-2. Remove the nine old mods and add this one.
+2. Remove the nine old mods and add this one. Remove Tectonic Continents too if you have it: its world types are in the
+   `terrain` module now, under the same names, and worlds keep their landscape.
 3. The files in `config/retromcrenewed/` start with the values of the old mods.
 4. A world that was not converted can be opened, too: names change when it loads, and blocks chunk by chunk while they are
    read. Make a copy of it before. If Oceans And Caves and Villager Trades Backport were
@@ -89,7 +90,7 @@ Everything can be set up in the game under *Mods → RetroMC Renewed → Config*
 
 Integrations are optional and are found while the game starts, among them Not Enough Items, Tinkers' Construct,
 Biomes O' Plenty, Thaumcraft, Xaero's Minimap, Angelica and OptiFine. There is no integration with Et Futurum Requiem and
-Neorism at the moment. With Angelica its own font is used instead of the one of the `text` module.
+Neorism at the moment, and the game does not start together with Et Futurum Requiem. With Angelica its own font is used instead of the one of the `text` module.
 
 The package `com.marrybye.retromcrenewed.api` is for other mods, see [API.md](API.md).
 
