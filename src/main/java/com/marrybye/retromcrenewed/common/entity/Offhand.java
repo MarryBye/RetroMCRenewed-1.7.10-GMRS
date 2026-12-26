@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.common.entity;
 
+import java.util.function.BiPredicate;
 import java.util.function.Supplier;
 
 import net.minecraft.entity.Entity;
@@ -63,7 +64,18 @@ public final class Offhand {
         void offhand$setOffhand();
     }
 
+    /** Tells whether something else is in a hand (true: the second one), so that its item is not to be seen. */
+    private static BiPredicate<EntityPlayer, Boolean> taken = (player, offhand) -> false;
+
     private Offhand() {}
+
+    public static void setTaken(BiPredicate<EntityPlayer, Boolean> predicate) {
+        taken = predicate;
+    }
+
+    public static boolean isTaken(EntityPlayer player, boolean offhand) {
+        return taken.test(player, offhand);
+    }
 
     private static Inventory inventory(EntityPlayer player) {
         return (Inventory) player.inventory;

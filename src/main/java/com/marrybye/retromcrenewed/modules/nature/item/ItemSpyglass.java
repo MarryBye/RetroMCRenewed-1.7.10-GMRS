@@ -32,9 +32,15 @@ public class ItemSpyglass extends Item {
     public static boolean isScoping(Entity entity) {
         if (!(entity instanceof EntityPlayer player)) return false;
         if (worn.test(player)) return true;
-        if (!player.isUsingItem()) return false;
+        // While one hand is drawn, the use of the other one is hidden.
+        if (!player.isUsingItem() && !Offhand.isUsing(player)) return false;
         ItemStack stack = Offhand.getUsedItem(player);
         return stack != null && stack.getItem() instanceof ItemSpyglass;
+    }
+
+    /** Whether a worn one is in this hand, together with what the hand holds. */
+    public static boolean isWornInHand(EntityPlayer player, boolean isOffhand) {
+        return worn.test(player) && isInLeftHand(player) == isOffhand;
     }
 
     /** Which arm holds it. A worn one is taken with a free hand. */

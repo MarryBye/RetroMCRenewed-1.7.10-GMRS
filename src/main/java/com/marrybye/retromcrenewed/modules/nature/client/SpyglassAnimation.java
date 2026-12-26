@@ -7,6 +7,7 @@ import net.minecraft.util.MathHelper;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimation;
 import com.marrybye.retromcrenewed.common.client.animation.BipedPose;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 
 /** HumanoidModel.ArmPose.SPYGLASS. */
@@ -19,7 +20,8 @@ final class SpyglassAnimation implements BipedAnimation {
     public void after(BipedPose pose) {
         if (!(pose.entity instanceof EntityPlayer player) || !ItemSpyglass.isScoping(player)) return;
         ModelBiped model = pose.model;
-        boolean isLeft = ItemSpyglass.isInLeftHand(player);
+        // The pose of the second hand is that of the main one, seen in a mirror.
+        boolean isLeft = ItemSpyglass.isInLeftHand(player) != Offhand.isActive(player);
         ModelRenderer arm = isLeft ? model.bipedLeftArm : model.bipedRightArm;
         float head = model.bipedHead.rotateAngleX;
         arm.rotateAngleX = MathHelper.clamp_float(head - ARM_X - (model.isSneak ? ANGLE : 0), -2.4F, 3.3F);

@@ -19,6 +19,7 @@ import com.marrybye.retromcrenewed.common.client.particle.FlameParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -28,6 +29,7 @@ import com.marrybye.retromcrenewed.modules.nature.NatureItems;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockCandle;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockPoplarLeaves;
+import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 import com.marrybye.retromcrenewed.modules.nature.world.NatureBiomes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -90,6 +92,7 @@ public class NatureClientModule extends NatureModule {
         }
         MinecraftForge.EVENT_BUS.register(new Scope());
         BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new SpyglassAnimation());
+        Offhand.setTaken(ItemSpyglass::isWornInHand);
         for (int i = 1; i <= 4; i++) PlacedModels.add(
             "bamboo" + i + "_age0",
             "bamboo" + i + "_age1",

@@ -177,7 +177,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | The font of 26.4 | `client.text.ModernFont`; letters are drawn together by `GlyphBatch` |
 | Text, dye, glow and wax on both sides of any sign | `sign.SignData`, `sign.SignKind`, drawn by `client.sign.SignTexts` |
 | Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |
-| The second hand of players: its item, whether it is used, doing something with it | `entity.Offhand`; drawing it: `client.render.HandMirror` |
+| The second hand of players: its item, whether it is used, doing something with it, an item from elsewhere that takes its place | `entity.Offhand`; drawing it: `client.render.HandMirror` |
 | Spectator mode | `entity.GameModes` |
 | Mobs that the vanilla spawner cannot place | `entity.PlayerAreaSpawner` |
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |
