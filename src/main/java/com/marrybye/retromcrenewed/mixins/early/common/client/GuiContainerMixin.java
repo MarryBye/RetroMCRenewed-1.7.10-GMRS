@@ -89,12 +89,13 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         if (SlotPanels.delays(common$self(), slot)) ci.cancel();
     }
 
+    /** After the lists of Not Enough Items, which it draws right behind the foreground. */
     @Inject(
         method = "drawScreen",
         at = @At(
-            value = "INVOKE",
-            target = "Lnet/minecraft/client/gui/inventory/GuiContainer;drawGuiContainerForegroundLayer(II)V",
-            shift = At.Shift.AFTER))
+            value = "FIELD",
+            target = "Lnet/minecraft/client/Minecraft;thePlayer:Lnet/minecraft/client/entity/EntityClientPlayerMP;",
+            ordinal = 0))
     private void common$drawPanels(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
         SlotPanels.draw(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop);
     }
