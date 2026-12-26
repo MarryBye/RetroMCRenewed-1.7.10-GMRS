@@ -1579,7 +1579,6 @@ item.horsearmorgold
 item.horsearmordiamond
 item.retromcrenewed.netherite_horse_armor
 item.record
-item.retromcrenewed.disc_fragment_5
 item.monsterPlacer
 
 # food

@@ -42,7 +42,7 @@ public class TrimsModule extends Module {
     }
 
     private static ItemStack get(TrimPattern pattern, int count) {
-        return new ItemStack(template, count, pattern.ordinal());
+        return new ItemStack(template, count, pattern.number);
     }
 
     @Override

@@ -48,7 +48,7 @@ public class ItemTrimTemplate extends ItemSmithingTemplate {
     @SideOnly(Side.CLIENT)
     @SuppressWarnings("unchecked")
     public void getSubItems(Item item, CreativeTabs tab, List list) {
-        for (TrimPattern pattern : TrimPattern.values()) list.add(new ItemStack(item, 1, pattern.ordinal()));
+        for (TrimPattern pattern : TrimPattern.values()) list.add(new ItemStack(item, 1, pattern.number));
     }
 
     @Override

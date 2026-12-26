@@ -38,6 +38,7 @@ import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.Pose;
+import com.marrybye.retromcrenewed.modules.movement.SwiftSneak;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementInputStorage;
 import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
 import com.marrybye.retromcrenewed.modules.movement.network.PacketSendKey;
@@ -301,14 +302,11 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
             this.movementInput.jump = false;
         }
 
-        if (!this.movementInput.sneak && this.isForcedDown()) {
-            this.movementInput.moveStrafe = (float) ((double) this.movementInput.moveStrafe * 0.3);
-            this.movementInput.moveForward = (float) ((double) this.movementInput.moveForward * 0.3);
-        }
-
-        if (this.movementInput.sneak && !this.isForcedDown()) {
-            this.movementInput.moveStrafe = (float) ((double) this.movementInput.moveStrafe / 0.3);
-            this.movementInput.moveForward = (float) ((double) this.movementInput.moveForward / 0.3);
+        double factor = this.isForcedDown() ? SwiftSneak.getSpeed(this) : 1;
+        if (this.movementInput.sneak) factor /= 0.3;
+        if (factor != 1) {
+            this.movementInput.moveStrafe = (float) (this.movementInput.moveStrafe * factor);
+            this.movementInput.moveForward = (float) (this.movementInput.moveForward * factor);
         }
     }
 

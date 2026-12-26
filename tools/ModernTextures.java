@@ -463,7 +463,7 @@ public class ModernTextures {
             + "dragon_breath lingering_potion tipped_arrow_head tipped_arrow_base spectral_arrow "
             + "spruce_boat birch_boat jungle_boat acacia_boat dark_oak_boat mangrove_boat oak_chest_boat "
             + "spruce_chest_boat birch_chest_boat jungle_chest_boat acacia_chest_boat dark_oak_chest_boat "
-            + "mangrove_chest_boat disc_fragment_5 music_disc_otherside music_disc_5 music_disc_pigstep "
+            + "mangrove_chest_boat music_disc_otherside music_disc_pigstep "
             + "music_disc_relic music_disc_creator music_disc_creator_music_box music_disc_precipice "
             + "music_disc_tears music_disc_lava_chicken music_disc_bounce music_disc_flurry").split(" ")) {
             write(assets, "items/" + name, read("item/" + name));

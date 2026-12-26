@@ -4114,15 +4114,6 @@
       }
     ]
   },
-  "music_disc.5": {
-    "category": "record",
-    "sounds": [
-      {
-        "name": "retromcrenewed:records/5",
-        "stream": true
-      }
-    ]
-  },
   "music_disc.pigstep": {
     "category": "record",
     "sounds": [
@@ -5846,20 +5837,6 @@
       {
         "name": "minecraft:music/game/calm3",
         "stream": true
-      }
-    ]
-  },
-  "music.overworld.deep_dark": {
-    "category": "music",
-    "sounds": [
-      {
-        "name": "retromcrenewed:music/game/ancestry",
-        "stream": true
-      },
-      {
-        "name": "retromcrenewed:music/game/deeper",
-        "stream": true,
-        "volume": 0.4
       }
     ]
   },

@@ -40,14 +40,11 @@ final class Music {
     private static final int CAVE_DEPTH = 8;
     private static final int CAVE_RANGE = 8;
     private static final int CAVE_BLOCKS = 12;
-    /** The deep dark does not exist here, but its music belongs to the depth. */
-    private static final int DEEP = 12;
     private static final int PEAK = 100;
     private static final Music LUSH_CAVES = overworld("lush_caves");
     private static final Music DRIPSTONE_CAVES = overworld("dripstone_caves");
     /** The ice caves of 26.4 have it as well. */
     private static final Music SULFUR_CAVES = overworld("sulfur_caves");
-    private static final Music DEEP_DARK = overworld("deep_dark");
     private static final Music STONY_PEAKS = overworld("stony_peaks");
     private static final Music JAGGED_PEAKS = overworld("jagged_peaks");
 
@@ -180,7 +177,7 @@ final class Music {
                 else if (block == CaveBlocks.sulfur || block == Blocks.packed_ice) sulfur++;
             }
         int most = Math.max(lush, Math.max(dripstone, sulfur));
-        if (most < CAVE_BLOCKS) lastCave = y < DEEP ? DEEP_DARK : null;
+        if (most < CAVE_BLOCKS) lastCave = null;
         else lastCave = most == lush ? LUSH_CAVES : most == dripstone ? DRIPSTONE_CAVES : SULFUR_CAVES;
         return lastCave;
     }

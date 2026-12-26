@@ -26,6 +26,7 @@ public class MovementModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         MovementConfig.FILE.load(event.getModConfigurationDirectory());
         MovementNetwork.register();
+        SwiftSneak.init();
     }
 
     /** Client only: the server started or stopped the Riptide spin of the local player. */

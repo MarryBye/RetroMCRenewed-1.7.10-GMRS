@@ -32,6 +32,8 @@ public final class LegacyIds {
     private static final Set<String> REMOVED = new HashSet<>(
         Arrays.asList(
             "oceansandcaves:sulfur_cube_bucket",
+            RetroMCRenewed.MODID + ":music_disc_5",
+            RetroMCRenewed.MODID + ":disc_fragment_5",
             RetroMCRenewed.MODID + ":phantom_membrane",
             RetroMCRenewed.MODID + ":pottery_sherd"));
 

@@ -31,7 +31,8 @@ public final class TradeRebalance {
         COMMON.put(VillagerBiomeType.JUNGLE, entries("feather_falling", "projectile_protection", "power"));
         COMMON.put(VillagerBiomeType.SAVANNA, entries("knockback", "binding_curse", "sweeping_edge"));
         COMMON.put(VillagerBiomeType.SNOW, entries("aqua_affinity", "looting", "frost_walker"));
-        COMMON.put(VillagerBiomeType.SWAMP, entries("depth_strider", "respiration", "vanishing_curse"));
+        // 26.4 has the curse of vanishing here and swift sneak only in ancient cities.
+        COMMON.put(VillagerBiomeType.SWAMP, entries("depth_strider", "respiration", "swift_sneak"));
         COMMON.put(VillagerBiomeType.TAIGA, entries("blast_protection", "fire_aspect", "flame"));
     }
 

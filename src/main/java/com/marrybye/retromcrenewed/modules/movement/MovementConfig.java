@@ -80,6 +80,9 @@ public final class MovementConfig {
         legacy = "miscellaneous.crawlingId")
     public static int crawlingId = 31;
 
+    @Option(category = "ids", comment = "Id of the enchantment Swift Sneak. -1 takes a free one.", min = -1, max = 255)
+    public static int swiftSneakId = -1;
+
     private MovementConfig() {}
 
     public static void save() {
