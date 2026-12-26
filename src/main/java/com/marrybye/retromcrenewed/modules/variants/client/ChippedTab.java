@@ -64,11 +64,13 @@ final class ChippedTab extends CreativeTabs {
                         .getDisplayName(),
                     String.CASE_INSENSITIVE_ORDER));
         for (ShapeMaterial material : materials) {
-            list.add(material.getFull(1));
+            int first = list.size();
             for (Shape shape : SHAPES) {
                 add(list, material, shape);
                 for (ShapeMaterial patterned : material.getPatterns()) add(list, patterned, shape);
             }
+            // In front of them what they are made of.
+            if (list.size() > first) list.add(first, material.getFull(1));
         }
     }
 

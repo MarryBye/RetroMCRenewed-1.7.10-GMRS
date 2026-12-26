@@ -42,8 +42,11 @@ final class Cutting {
         if (material.pattern == null) {
             if (wooden) result.add(new ItemStack(Items.stick, 2));
             for (ShapeMaterial patterned : material.getPatterns()) {
-                result.add(patterned.getFull(1));
-                addShapes(result, patterned);
+                ItemStack original = patterned.getOriginal(Shape.CUBE, 1);
+                if (original == null && !patterned.has(Shape.CUBE)) continue;
+                result.add(original != null ? original : patterned.getFull(1));
+                ShapeMaterial own = original == null ? patterned : find(original);
+                if (own != null) addShapes(result, own);
             }
         }
         return result;
@@ -60,7 +63,9 @@ final class Cutting {
     private static void addShapes(List<ItemStack> result, ShapeMaterial material) {
         for (Shape shape : SHAPES) {
             ItemStack part = KnownParts.get(material, shape, shape == Shape.SLAB ? 2 : 1);
-            if (part != null) result.add(part);
+            // Some mods have one kind of stairs for a stone and its bricks.
+            if (part != null && result.stream()
+                .noneMatch(part::isItemEqual)) result.add(part);
         }
     }
 }

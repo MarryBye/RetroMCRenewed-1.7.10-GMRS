@@ -72,6 +72,8 @@ final class KnownParts {
     }
 
     static ItemStack get(ShapeMaterial material, Shape shape, int count) {
+        ItemStack original = material.getOriginal(shape, count);
+        if (original != null) return original;
         return material.has(shape) ? material.getStack(shape, count)
             : material.isForeign() || material.pattern != null ? null : get(material.getName(shape), count);
     }

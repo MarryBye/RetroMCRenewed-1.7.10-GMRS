@@ -28,6 +28,8 @@ public final class ShapeMaterial {
     public final ShapePattern pattern;
     private final Set<Shape> shapes = EnumSet.noneOf(Shape.class);
     private final Map<ShapePattern, ShapeMaterial> patterns = new EnumMap<>(ShapePattern.class);
+    /** What the mod of the block has itself. The value can be null. */
+    private final Map<Shape, ItemStack> originals = new EnumMap<>(Shape.class);
     private int number;
 
     ShapeMaterial(String name, Block block, int meta, int number) {
@@ -95,7 +97,24 @@ public final class ShapeMaterial {
         return this;
     }
 
+    /** Another mod has this shape itself. Ours is not made any more, but stays as it is where it was placed. */
+    public void replace(Shape shape, ItemStack original) {
+        this.originals.put(shape.getItemShape(), original);
+    }
+
+    /** The item of the other mod for a shape, or null. */
+    public ItemStack getOriginal(Shape shape, int count) {
+        ItemStack original = this.originals.get(shape.getItemShape());
+        return original == null ? null : new ItemStack(original.getItem(), count, original.getItemDamage());
+    }
+
+    /** Whether this shape is made. */
     public boolean has(Shape shape) {
+        return this.isDrawn(shape) && !this.originals.containsKey(shape.getItemShape());
+    }
+
+    /** Whether this shape can be in a world. */
+    public boolean isDrawn(Shape shape) {
         return this.shapes.contains(shape.getItemShape());
     }
 

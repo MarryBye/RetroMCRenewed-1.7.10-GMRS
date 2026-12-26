@@ -974,6 +974,9 @@ retromcrenewed.multiplayer.status.pinging=检测中…
 ## Blocks of 26.4
 tile.retromcrenewed.iron_trapdoor.name=铁活板门
 tile.retromcrenewed.prismarine_wall.name=海晶石墙
+tile.retromcrenewed.cut_sandstone_wall.name=切制砂岩墙
+tile.retromcrenewed.prismarine_brick_wall.name=海晶石砖墙
+tile.retromcrenewed.dark_prismarine_wall.name=暗海晶石墙
 tile.retromcrenewed.red_sandstone.name=红砂岩
 tile.retromcrenewed.chiseled_red_sandstone.name=雕纹红砂岩
 tile.retromcrenewed.cut_red_sandstone.name=切制红砂岩

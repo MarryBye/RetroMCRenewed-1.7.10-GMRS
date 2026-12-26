@@ -77,23 +77,24 @@ public final class ShapeIcons {
                 if (material.pattern != null) {
                     icons.full = paint(event.map, material, "shape_pattern/" + material.pattern.texture);
                 }
-                if (material.has(Shape.TRAPDOOR)) icons.trapdoor = getPart(event.map, material, "_trapdoor");
-                if (material.has(Shape.STRIPPED_LOG)) {
+                if (material.isDrawn(Shape.TRAPDOOR)) icons.trapdoor = getPart(event.map, material, "_trapdoor");
+                if (material.isDrawn(Shape.STRIPPED_LOG)) {
                     icons.log = paint(event.map, material, "stripped_oak_log");
                     icons.logEnd = paint(event.map, material, "stripped_oak_log_top");
                 }
-                if (material.has(Shape.SIGN)) icons.sign = getPart(event.map, material, "_sign");
-                if (material.has(Shape.HANGING_SIGN)) icons.hangingSign = getPart(event.map, material, "_hanging_sign");
-                if (material.has(Shape.DOOR)) {
+                if (material.isDrawn(Shape.SIGN)) icons.sign = getPart(event.map, material, "_sign");
+                if (material.isDrawn(Shape.HANGING_SIGN))
+                    icons.hangingSign = getPart(event.map, material, "_hanging_sign");
+                if (material.isDrawn(Shape.DOOR)) {
                     icons.door[0] = getPart(event.map, material, "_door_lower");
                     icons.door[1] = new IconFlipped(icons.door[0], true, false);
                     icons.door[2] = getPart(event.map, material, "_door_upper");
                     icons.door[3] = new IconFlipped(icons.door[2], true, false);
                 }
             } else {
-                if (material.has(Shape.DOOR)) icons.doorItem = getPart(event.map, material, "_door");
-                if (material.has(Shape.SIGN)) icons.signItem = getPart(event.map, material, "_sign");
-                if (material.has(Shape.HANGING_SIGN)) {
+                if (material.isDrawn(Shape.DOOR)) icons.doorItem = getPart(event.map, material, "_door");
+                if (material.isDrawn(Shape.SIGN)) icons.signItem = getPart(event.map, material, "_sign");
+                if (material.isDrawn(Shape.HANGING_SIGN)) {
                     icons.hangingSignItem = getPart(event.map, material, "_hanging_sign");
                 }
             }

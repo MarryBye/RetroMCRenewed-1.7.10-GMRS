@@ -235,6 +235,10 @@ The common class registers content; the client class overrides methods, calls `s
 Where common code needs the client, the module has a method that does nothing on a server and that the client class
 overrides (`WaterloggingModule.getClientWorld`).
 
+**Shapes of other mods.** `modules.variants` completes the stones and woods of other mods. What a mod has itself is found by
+`ForeignParts`, by recipe and by English name (`PartNames`), and is never made a second time: the sawmill and the stonecutter give
+the item of the mod. `ShapeMaterial.has` is false for such a shape, but parts of it in old worlds stay (`isDrawn`).
+
 **Add an option.** A `public static` field with `@Option(comment = "...")` in the config class of the module, plus
 `config.retromcrenewed.<module>.<field>` and its `.tooltip` in every language file. File and screen follow by themselves.
 Modules with an older config class (`synchronizeConfiguration`) have a `...ConfigProvider` for the screen; use `Option` in

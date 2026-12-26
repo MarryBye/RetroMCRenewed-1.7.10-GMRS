@@ -3383,6 +3383,9 @@ retromcrenewed.multiplayer.status.pinging=Pinging...
 ## Blocks of 26.4
 tile.retromcrenewed.iron_trapdoor.name=Iron Trapdoor
 tile.retromcrenewed.prismarine_wall.name=Prismarine Wall
+tile.retromcrenewed.cut_sandstone_wall.name=Cut Sandstone Wall
+tile.retromcrenewed.prismarine_brick_wall.name=Prismarine Brick Wall
+tile.retromcrenewed.dark_prismarine_wall.name=Dark Prismarine Wall
 tile.retromcrenewed.red_sandstone.name=Red Sandstone
 tile.retromcrenewed.chiseled_red_sandstone.name=Chiseled Red Sandstone
 tile.retromcrenewed.cut_red_sandstone.name=Cut Red Sandstone

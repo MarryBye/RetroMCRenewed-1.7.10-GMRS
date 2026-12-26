@@ -3383,6 +3383,9 @@ retromcrenewed.multiplayer.status.pinging=Соединение...
 ## Blocks of 26.4
 tile.retromcrenewed.iron_trapdoor.name=Железный люк
 tile.retromcrenewed.prismarine_wall.name=Призмариновая ограда
+tile.retromcrenewed.cut_sandstone_wall.name=Ограда из пиленого песчаника
+tile.retromcrenewed.prismarine_brick_wall.name=Ограда из призмаринового кирпича
+tile.retromcrenewed.dark_prismarine_wall.name=Тёмная призмариновая ограда
 tile.retromcrenewed.red_sandstone.name=Красный песчаник
 tile.retromcrenewed.chiseled_red_sandstone.name=Резной красный песчаник
 tile.retromcrenewed.cut_red_sandstone.name=Пиленый красный песчаник

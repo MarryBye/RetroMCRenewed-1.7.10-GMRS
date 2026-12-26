@@ -29,6 +29,8 @@ import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
+import cpw.mods.fml.common.registry.LanguageRegistry;
+
 /** Finds the stones and planks of other mods. A server and its clients have to find the same ones. */
 final class ForeignBlocks {
 
@@ -42,7 +44,7 @@ final class ForeignBlocks {
             + "grindstone|millstone|headstone|gravestone|tombstone|waystone|stonecutter|furnace|machine|casing|infused|"
             + "button|plate|lamp|torch|altar|door|slab|stair|wall|fence|(^|[^a-z])ore([^a-z]|$)");
     /** Those that are a pattern already only get shapes. */
-    private static final Pattern REFINED = Pattern.compile(
+    static final Pattern REFINED = Pattern.compile(
         "brick|tile|polish|chisel|smooth|carved|cobble|pillar|crack|moss|panel|engrave|ornate|circular|decor|layer|"
             + "raw|frame|paver|column");
 
@@ -95,9 +97,16 @@ final class ForeignBlocks {
                     .find()) add(block, meta, false);
             }
         }
+        int kept = new ForeignParts(this).search();
         if (VariantsConfig.woods) addLogs();
         if (this.stones + this.woods > 0) {
-            LOG.info("Added shapes for " + this.stones + " stones and " + this.woods + " planks of other mods");
+            LOG.info(
+                "Added shapes for " + this.stones
+                    + " stones and "
+                    + this.woods
+                    + " planks of other mods, without "
+                    + kept
+                    + " that these mods have themselves");
         }
     }
 
@@ -120,7 +129,9 @@ final class ForeignBlocks {
                 ItemStack planks = getPlanks(stack);
                 if (planks == null) continue;
                 ShapeMaterial wood = Cutting.find(planks);
+                boolean hasOwn = wood.getOriginal(Shape.STRIPPED_LOG, 1) != null;
                 wood.add(Shape.STRIPPED_LOG);
+                if (hasOwn) continue;
                 ItemStack stripped = wood.getStack(Shape.STRIPPED_LOG, 1);
                 ShapeMaterials.follow(stripped, wood);
                 ModernToolHandler.addStripped(log, meta, wood);
@@ -168,8 +179,11 @@ final class ForeignBlocks {
 
     /** The metadata with names of their own. The list for the creative tabs only exists on the client. */
     private static List<Integer> getVariants(Block block) {
+        return getVariants(Item.getItemFromBlock(block));
+    }
+
+    static List<Integer> getVariants(Item item) {
         List<Integer> result = new ArrayList<>();
-        Item item = Item.getItemFromBlock(block);
         if (item == null) return result;
         result.add(0);
         if (!item.getHasSubtypes()) return result;
@@ -178,7 +192,8 @@ final class ForeignBlocks {
             try {
                 String name = item.getUnlocalizedName(new ItemStack(item, 1, meta));
                 // Many mods make up names for metadata that they do not use, but translate only the real ones.
-                if (names.add(name) && meta > 0 && StatCollector.canTranslate(name + ".name")) result.add(meta);
+                if (names.add(name) && meta > 0 && StatCollector.canTranslate(getKey(new ItemStack(item, 1, meta))))
+                    result.add(meta);
             } catch (RuntimeException e) {
                 // There is no such variant.
                 break;
@@ -188,6 +203,15 @@ final class ForeignBlocks {
     }
 
     private void add(Block block, int meta, boolean wanted) {
+        this.add(block, meta, wanted, false);
+    }
+
+    /** A block that is the pattern of another one. It only gets the shapes that these have. */
+    void addPattern(ItemStack stack) {
+        this.add(Block.getBlockFromItem(stack.getItem()), stack.getItemDamage(), true, true);
+    }
+
+    private void add(Block block, int meta, boolean wanted, boolean refined) {
         String id = getName(block);
         String mod = id.substring(0, id.indexOf(':') + 1);
         if (mod.equals("minecraft:") || mod.equals(RetroMCRenewed.MODID + ":")
@@ -209,6 +233,10 @@ final class ForeignBlocks {
         Cutting.add(material);
         if (wood) {
             this.woods++;
+            if (refined) {
+                material.add(Shape.STAIRS, Shape.SLAB);
+                return;
+            }
             material.add(
                 Shape.STAIRS,
                 Shape.SLAB,
@@ -224,8 +252,10 @@ final class ForeignBlocks {
         } else {
             this.stones++;
             material.add(Shape.STAIRS, Shape.SLAB, Shape.WALL);
-            if (!material.name.equals(KNOWN_BRICKS) && !REFINED.matcher(name)
-                .find()) StoneVariants.addPatterns(material, StoneVariants.ALL);
+            if (!refined && !material.name.equals(KNOWN_BRICKS)
+                && !REFINED.matcher(name)
+                    .find())
+                StoneVariants.addPatterns(material, StoneVariants.ALL);
         }
     }
 
@@ -246,6 +276,24 @@ final class ForeignBlocks {
             return new ItemStack(block, 1, meta).getUnlocalizedName();
         } catch (RuntimeException e) {
             return "";
+        }
+    }
+
+    /** The key of the name that players see. Some mods change it in this method only. */
+    private static String getKey(ItemStack stack) {
+        return stack.getItem()
+            .getUnlocalizedNameInefficiently(stack) + ".name";
+    }
+
+    /** The name in English, which servers know too, or null. */
+    static String getEnglish(ItemStack stack) {
+        try {
+            String name = LanguageRegistry.instance()
+                .getStringLocalization(getKey(stack), "en_US");
+            return name == null || name.isEmpty() ? null : name;
+        } catch (RuntimeException e) {
+            // There is no such variant.
+            return null;
         }
     }
 
