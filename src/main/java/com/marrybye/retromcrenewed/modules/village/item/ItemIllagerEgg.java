@@ -60,9 +60,7 @@ public class ItemIllagerEgg extends Item {
 
     @Override
     public String getItemStackDisplayName(ItemStack stack) {
-        return (StatCollector.translateToLocal("item.monsterPlacer.name")
-            .trim() + " "
-            + StatCollector.translateToLocal("entity." + getEgg(stack).getEntityId() + ".name")).trim();
+        return StatCollector.translateToLocal("item.retromcrenewed.spawn_egg." + getEgg(stack).getName() + ".name");
     }
 
     @Override

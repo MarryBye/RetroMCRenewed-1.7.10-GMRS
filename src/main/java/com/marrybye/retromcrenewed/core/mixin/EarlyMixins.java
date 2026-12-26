@@ -19,7 +19,7 @@ public final class EarlyMixins {
             "common",
             "TileEntityChestAccessor AnvilChunkLoaderMixin ClickActionAccessor ContainerMixin EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
                 + "EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
-                + "ItemBlockMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
+                + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
             "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
