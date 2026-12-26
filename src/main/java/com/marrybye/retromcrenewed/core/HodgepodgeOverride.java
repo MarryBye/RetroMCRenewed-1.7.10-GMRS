@@ -25,7 +25,9 @@ final class HodgepodgeOverride {
 
     private static final String[] FIXES = {
         // It also makes a colour of "&c" in commands, and the keys of the text field jump over it.
-        "fixChatWrappedColors", "fixTextFieldSelectionReplaceLength", "fixFenceConnections" };
+        "fixChatWrappedColors", "fixTextFieldSelectionReplaceLength", "fixFenceConnections",
+        // The player is at another place in the creative inventory.
+        "clipPlayerRenderInGuis" };
 
     private static boolean isReported;
 

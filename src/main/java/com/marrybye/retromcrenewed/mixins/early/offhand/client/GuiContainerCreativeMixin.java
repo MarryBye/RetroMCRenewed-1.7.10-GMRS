@@ -6,6 +6,7 @@ import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.multiplayer.PlayerControllerMP;
 import net.minecraft.client.renderer.InventoryEffectRenderer;
 import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.Slot;
@@ -21,6 +22,9 @@ import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.marrybye.retromcrenewed.common.client.gui.Clip;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 
 /** The inventory of CreativeModeInventoryScreen in 26.4. */
@@ -90,5 +94,16 @@ public abstract class GuiContainerCreativeMixin extends InventoryEffectRenderer 
                 .sendSlotPacket(slot.getStack(), slot.slotNumber - this.inventorySlots.inventorySlots.size() + 45);
         }
         controller.sendSlotPacket(Offhand.getItem(this.mc.thePlayer), Offhand.SCREEN_SLOT);
+    }
+
+    /** InventoryScreen.extractEntityInInventoryFollowsMouse of 26.4 keeps the model inside of its frame. */
+    @WrapOperation(
+        method = "drawGuiContainerBackgroundLayer",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/inventory/GuiInventory;func_147046_a(IIIFFLnet/minecraft/entity/EntityLivingBase;)V"))
+    private void offhand$clipModel(int x, int y, int scale, float mouseX, float mouseY, EntityLivingBase entity,
+        Operation<Void> original) {
+        Clip.draw(this.guiLeft + 73, this.guiTop + 6, 32, 43, () -> original.call(x, y, scale, mouseX, mouseY, entity));
     }
 }

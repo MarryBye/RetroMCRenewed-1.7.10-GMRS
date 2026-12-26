@@ -166,6 +166,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
+| Drawing only inside of a part of the screen | `client.gui.Clip` |
 | How far the mouse wheel has turned, also with lwjgl3ify, and lists that it scrolls | `client.gui.Wheel` |
 | Lines above and below the list of a screen | `client.gui.MenuTextures` |
 | A window of any size with slots | `client.gui.slots.WindowPanel` |

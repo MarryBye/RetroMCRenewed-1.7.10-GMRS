@@ -19,6 +19,7 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
@@ -64,6 +65,17 @@ public class MinecraftMixin {
             || GameModes.isSpectator(this.thePlayer)
             || main != null && offhand$takesClick(main.getItem(), main)) return;
         Offhand.run(this.thePlayer, original::call);
+    }
+
+    /** Vanilla counts from the end of the container, where our slots are now, so the server never got the block. */
+    @ModifyArg(
+        method = "func_147112_ai",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/multiplayer/PlayerControllerMP;sendSlotPacket(Lnet/minecraft/item/ItemStack;I)V"),
+        index = 1)
+    private int offhand$getHotbarSlot(int slot) {
+        return 36 + this.thePlayer.inventory.currentItem;
     }
 
     @Inject(method = "func_147116_af", at = @At("HEAD"), cancellable = true)
