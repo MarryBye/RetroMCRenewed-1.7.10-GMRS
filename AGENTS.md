@@ -407,3 +407,11 @@ resource pack that the `textures` module turns on, and the font and the spawn eg
 screens it puts the sprites of 26.4 into the sheets of 1.7.10. It needs both game jars:
 `java tools/ModernTextures.java <1.7.10 client.jar> <26.4 client.jar>`. Textures that only our own content uses stay in
 `assets/retromcrenewed`.
+
+## Sounds
+
+Music, records and all other sounds of 10 KB and more are not the files of 26.4, but smaller copies with 32 kHz and the lowest
+quality of Vorbis; without this the jar has 244 MB instead of less than 100. Compress new ones the same way, always from the
+original of 26.4 and never from a copy, and keep the number of channels (records and sounds with a place are mono):
+`ffmpeg -i <original.ogg> -vn -map_metadata -1 -ar 32000 -c:a libvorbis -flags +qscale -global_quality -118 <copy.ogg>`.
+ffmpeg ignores `-q:a -1`. `SoundFormatTest` finds music and records that were forgotten.
