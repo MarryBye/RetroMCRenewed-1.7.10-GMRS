@@ -65,6 +65,7 @@ public class InventoryClientModule extends InventoryModule {
     private static void describeMoves(GuiContainer gui, Slot slot, SlotHints.Lines lines) {
         if (SlotHints.isInItem(slot)) {
             String inventory = StatCollector.translateToLocal("container.inventory");
+            lines.click(StowKey.KEY, inventory);
             lines.shiftClick(inventory);
             lines.gamepad(GamepadAction.QUICK_MOVE, inventory);
             return;

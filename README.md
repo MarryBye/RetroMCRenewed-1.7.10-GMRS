@@ -106,7 +106,7 @@ key that is set.
 | --- | --- | --- |
 | Item into the other hand | F | X |
 | Item of a slot into the other hand | F | Left stick |
-| Item into a worn bag | Alt + click | X |
+| Item into a worn bag, or out of it | Alt + click | X |
 | Item past the bags | Shift + click | LT + X |
 | Sort | Middle button | View |
 | Crawl | Z | LT + right stick |

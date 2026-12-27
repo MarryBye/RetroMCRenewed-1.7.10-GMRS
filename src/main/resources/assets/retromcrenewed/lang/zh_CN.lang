@@ -2080,7 +2080,7 @@ config.retromcrenewed.workstations.anvilCost.tooltip=铁砧工作所需的等级
 config.retromcrenewed.workstations.repairLevels=物品的修理工具包
 config.retromcrenewed.workstations.repairLevels.tooltip=通常规则不适用的物品所需的最低工具包：modid:item=wood、stone、iron、gold、diamond、netherite 或 none。
 key.retromcrenewed.sort=整理光标下的容器
-key.retromcrenewed.stow=放入佩戴的包（按住并点击）
+key.retromcrenewed.stow=放入或取出佩戴的包（按住并点击）
 retromcrenewed.gamepad.quick_move=移动物品（优先放入包）
 retromcrenewed.gamepad.move_past_bags=移动物品（跳过包）
 retromcrenewed.gamepad.slot_offhand=将槽位与副手交换

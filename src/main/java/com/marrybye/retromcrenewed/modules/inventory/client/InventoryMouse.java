@@ -57,6 +57,8 @@ public final class InventoryMouse {
     private static boolean isTaken;
     private static Slot last;
     private static int lastAccessoryPlace = -1;
+    /** Whether the drag began in the open storage; the key moves items only one way until the button is released. */
+    private static boolean isFromStorage;
     private static int lastX;
     private static int lastY;
     private static float wheel;
@@ -104,6 +106,7 @@ public final class InventoryMouse {
         isTaken = false;
         last = null;
         lastAccessoryPlace = -1;
+        isFromStorage = false;
     }
 
     private static boolean press(GuiContainer gui, int x, int y, int button) {
@@ -121,8 +124,9 @@ public final class InventoryMouse {
                     lastY = y;
                     return true;
                 }
-                if (button == LEFT && !HAS_TWEAKS && getCarried() == null) {
+                if (button == LEFT && getCarried() == null && (!HAS_TWEAKS || StowKey.isHeld())) {
                     dragged = LEFT;
+                    isFromStorage = true;
                 }
                 lastX = x;
                 lastY = y;
@@ -192,7 +196,8 @@ public final class InventoryMouse {
             if (carried != null) InventoryTabs.clickPlace(gui, place, RIGHT, false);
             return;
         }
-        if (dragged == LEFT && InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
+        if (dragged != LEFT) return;
+        if (StowKey.isHeld() ? isFromStorage : InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
             InventoryTabs.clickPlace(gui, place, LEFT, true);
         }
     }
@@ -205,7 +210,7 @@ public final class InventoryMouse {
         }
         if (dragged != LEFT || !slot.getHasStack() || !isUsable(slot)) return;
         if (carried == null) {
-            if (StowKey.isHeld() && InventoryTabs.stow(gui, slot)) return;
+            if (StowKey.isHeld() && (isFromStorage || InventoryTabs.stow(gui, slot))) return;
             if (InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
                 if (!InventoryTabs.quickMove(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
             }

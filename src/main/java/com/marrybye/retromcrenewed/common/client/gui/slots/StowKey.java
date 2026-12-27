@@ -7,7 +7,7 @@ import org.lwjgl.input.Keyboard;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.client.input.KeyConflictContext;
 
-/** The key that sends an item into a worn storage while it is clicked, or dragged over. */
+/** The key that sends an item into a worn storage, or out of one, while it is clicked or dragged over. */
 public final class StowKey {
 
     public static final KeyBinding KEY = new KeyBinding(

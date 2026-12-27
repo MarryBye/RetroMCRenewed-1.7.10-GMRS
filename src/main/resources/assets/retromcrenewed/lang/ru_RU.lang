@@ -4435,7 +4435,7 @@ config.retromcrenewed.workstations.anvilCost.tooltip=Сколько уровне
 config.retromcrenewed.workstations.repairLevels=Наборы для предметов
 config.retromcrenewed.workstations.repairLevels.tooltip=Наименьший набор для предметов, с которыми общие правила не справляются: modid:item=wood, stone, iron, gold, diamond, netherite или none.
 key.retromcrenewed.sort=Сортировать хранилище под курсором
-key.retromcrenewed.stow=Убрать в надетую сумку (держать и кликнуть)
+key.retromcrenewed.stow=В надетую сумку или из неё (держать и кликнуть)
 retromcrenewed.gamepad.quick_move=Перенести предмет
 retromcrenewed.gamepad.move_past_bags=Перенести мимо сумок
 retromcrenewed.gamepad.slot_offhand=Слот — во вторую руку

@@ -4435,7 +4435,7 @@ config.retromcrenewed.workstations.anvilCost.tooltip=Levels that work on the anv
 config.retromcrenewed.workstations.repairLevels=Repair Kits of Items
 config.retromcrenewed.workstations.repairLevels.tooltip=The least repair kit for items where the usual rules fail: modid:item=wood, stone, iron, gold, diamond, netherite or none.
 key.retromcrenewed.sort=Sort Inventory Under Cursor
-key.retromcrenewed.stow=Put Into Worn Bag (hold and click)
+key.retromcrenewed.stow=Into or Out of Worn Bag (hold and click)
 retromcrenewed.gamepad.quick_move=Move Item
 retromcrenewed.gamepad.move_past_bags=Move Past the Bags
 retromcrenewed.gamepad.slot_offhand=Swap Slot With Off Hand
