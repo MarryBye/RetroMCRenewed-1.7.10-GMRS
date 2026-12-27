@@ -160,7 +160,7 @@ public class SpearsModule extends Module {
                 .getAttributeValue(),
             strength);
         boolean hit = false;
-        for (Entity target : SpearHits.find(player, player.getLook(1), 0)) {
+        for (Entity target : SpearHits.find(player, player.getLook(1), 0, false)) {
             hit |= SpearHits.stab(player, stack, target, damage, strength, true, true, false);
             if (stack.stackSize <= 0) break;
         }

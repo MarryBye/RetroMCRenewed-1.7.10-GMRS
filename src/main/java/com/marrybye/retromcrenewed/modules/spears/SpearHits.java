@@ -23,6 +23,7 @@ import com.marrybye.retromcrenewed.common.entity.GameModes;
 /** ProjectileUtil.getHitEntitiesAlong and LivingEntity.stabAttack of 26.4 with the attack range of spears. */
 final class SpearHits {
 
+    /** Only of charges. In 26.4 stabs miss whoever is closer as well, here they hit up to the eyes of the player. */
     private static final double MIN_REACH = 2;
     private static final double MAX_REACH = 4.5D;
     private static final double CREATIVE_REACH = 6.5D;
@@ -38,16 +39,16 @@ final class SpearHits {
     /**
      * Everything in the way of the point.
      *
-     * @param speed how fast the attacker moves in the direction it looks, in blocks a tick
+     * @param speed   how fast the attacker moves in the direction it looks, in blocks a tick
+     * @param charges with a lowered spear, not with a left click
      */
-    static List<Entity> find(EntityLivingBase attacker, Vec3 look, double speed) {
+    static List<Entity> find(EntityLivingBase attacker, Vec3 look, double speed, boolean charges) {
         List<Entity> hits = new ArrayList<>();
-        double min = MIN_REACH;
+        double min = getMinReach(attacker instanceof EntityPlayer, charges);
         double max = MAX_REACH;
         if (attacker instanceof EntityPlayer player) {
             if (player.capabilities.isCreativeMode) max = CREATIVE_REACH;
         } else {
-            min *= MOB_FACTOR;
             max *= MOB_FACTOR;
         }
         max += Math.max(0, speed);
@@ -76,6 +77,16 @@ final class SpearHits {
         return hits;
     }
 
+    static double getMinReach(boolean player, boolean charges) {
+        if (!charges) return 0;
+        return player ? MIN_REACH : MIN_REACH * MOB_FACTOR;
+    }
+
+    /** Also if it begins inside of the box. */
+    static boolean crosses(AxisAlignedBB box, Vec3 from, Vec3 to) {
+        return box.isVecInside(from) || box.calculateIntercept(from, to) != null;
+    }
+
     private static Vec3 vec(double x, double y, double z) {
         return Vec3.createVectorHelper(x, y, z);
     }
@@ -92,7 +103,7 @@ final class SpearHits {
     }
 
     private static boolean isInWay(EntityLivingBase attacker, AxisAlignedBB box, Vec3 from, Vec3 to) {
-        if (box.isVecInside(from) || box.calculateIntercept(from, to) != null) return true;
+        if (crosses(box, from, to)) return true;
         MovingObjectPosition near = box.expand(MARGIN, MARGIN, MARGIN)
             .calculateIntercept(from, to);
         if (near == null) return false;

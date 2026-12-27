@@ -104,7 +104,7 @@ public final class SpearCharges {
             .getBaseValue();
         long now = attacker.worldObj.getTotalWorldTime();
         boolean affected = false;
-        for (Entity target : SpearHits.find(attacker, look, speed / TICKS)) {
+        for (Entity target : SpearHits.find(attacker, look, speed / TICKS, true)) {
             Entity whole = target instanceof EntityDragonPart part && part.entityDragonObj instanceof Entity dragon
                 ? dragon
                 : target;
