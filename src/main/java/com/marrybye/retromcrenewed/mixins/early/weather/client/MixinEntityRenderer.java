@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.mixins.early.weather.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.client.renderer.EntityRenderer;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
@@ -15,11 +16,22 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
+import com.marrybye.retromcrenewed.modules.weather.world.ChangedBiomes;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
 
 /** Makes the drawn weather agree with the biomes where this module lets snow settle. */
 @Mixin(EntityRenderer.class)
 public class MixinEntityRenderer {
+
+    @WrapOperation(
+        method = { "renderRainSnow", "addRainParticles" },
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/multiplayer/WorldClient;getBiomeGenForCoords(II)Lnet/minecraft/world/biome/BiomeGenBase;"),
+        require = 0)
+    private BiomeGenBase weather$biomeOfLand(WorldClient world, int x, int z, Operation<BiomeGenBase> original) {
+        return ChangedBiomes.getForWeather(world, x, z, original.call(world, x, z));
+    }
 
     /**
      * Vanilla picks rain or snow by temperature alone. Some modded biomes, such as the Dead Forest of Biomes O' Plenty,

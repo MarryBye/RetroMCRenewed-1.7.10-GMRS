@@ -133,7 +133,7 @@ public final class EarlyMixins {
         new MixinSet(
             "weather",
             "MixinBiomeRain MixinBlockCollision MixinBlockMushroom "
-                + "MixinBlockSnow MixinItemInWorldManager MixinWorld"),
+                + "MixinBlockSnow MixinItemInWorldManager MixinWorld MixinWorldServer"),
         new MixinSet("weather.client", "MixinAngelicaBlender MixinAngelicaWeather").clientOnly()
             .with(ANGELICA),
         new MixinSet(

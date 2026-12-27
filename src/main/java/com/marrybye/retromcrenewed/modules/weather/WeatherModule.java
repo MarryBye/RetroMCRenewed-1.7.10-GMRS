@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.weather;
 
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
@@ -73,6 +74,11 @@ public class WeatherModule extends Module {
     /** The snow map of the client; a dedicated server has none. */
     public int getClientSnowLayers(int x, int y, int z) {
         return 0;
+    }
+
+    /** What the server told about a column with a changed biome, or null. */
+    public BiomeGenBase getClientOriginalBiome(int x, int z) {
+        return null;
     }
 
     /** The snow map of one chunk on the client, or null. */

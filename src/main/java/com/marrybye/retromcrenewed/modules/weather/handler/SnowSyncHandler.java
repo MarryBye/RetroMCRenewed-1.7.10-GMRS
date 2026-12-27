@@ -1,6 +1,8 @@
 package com.marrybye.retromcrenewed.modules.weather.handler;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.WeakHashMap;
@@ -11,13 +13,16 @@ import net.minecraft.server.management.PlayerManager;
 import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.world.ChunkWatchEvent;
 
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
+import com.marrybye.retromcrenewed.modules.weather.network.OriginalBiomesMessage;
 import com.marrybye.retromcrenewed.modules.weather.network.SnowChunkMessage;
 import com.marrybye.retromcrenewed.modules.weather.network.SnowConfigSyncMessage;
 import com.marrybye.retromcrenewed.modules.weather.network.WeatherNetwork;
+import com.marrybye.retromcrenewed.modules.weather.world.ChangedBiomes;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowChunkStorage;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowLogging;
 
@@ -58,6 +63,28 @@ public class SnowSyncHandler {
     @SubscribeEvent
     public void onChunkWatch(ChunkWatchEvent.Watch event) {
         sendChunk(event.player, event.chunk);
+        OriginalBiomesMessage biomes = ChangedBiomes
+            .describe(event.player.worldObj.getChunkFromChunkCoords(event.chunk.chunkXPos, event.chunk.chunkZPos));
+        if (biomes != null) WeatherNetwork.INSTANCE.sendTo(biomes, event.player);
+    }
+
+    /** Another mod has changed the biome of a column. */
+    public static void onBiomeChanged(World world, int x, int z, BiomeGenBase biome) {
+        if (!(world instanceof WorldServer) || !ChangedBiomes.contains(biome)) return;
+        OriginalBiomesMessage message = ChangedBiomes.describe(world.getChunkFromBlockCoords(x, z));
+        if (message == null) return;
+        for (EntityPlayerMP player : getWatchers(world, x >> 4, z >> 4))
+            WeatherNetwork.INSTANCE.sendTo(message, player);
+    }
+
+    private static List<EntityPlayerMP> getWatchers(World world, int chunkX, int chunkZ) {
+        PlayerManager manager = ((WorldServer) world).getPlayerManager();
+        List<EntityPlayerMP> watchers = new ArrayList<>();
+        for (EntityPlayer player : world.playerEntities) {
+            if (player instanceof EntityPlayerMP watcher && manager.isPlayerWatchingChunk(watcher, chunkX, chunkZ))
+                watchers.add(watcher);
+        }
+        return watchers;
     }
 
     @SubscribeEvent
@@ -105,12 +132,8 @@ public class SnowSyncHandler {
         if (!(world instanceof WorldServer)) {
             return;
         }
-        PlayerManager manager = ((WorldServer) world).getPlayerManager();
-        for (EntityPlayer player : world.playerEntities) {
-            if (player instanceof EntityPlayerMP
-                && manager.isPlayerWatchingChunk((EntityPlayerMP) player, chunkX, chunkZ)) {
-                sendChunk((EntityPlayerMP) player, new ChunkCoordIntPair(chunkX, chunkZ));
-            }
+        for (EntityPlayerMP player : getWatchers(world, chunkX, chunkZ)) {
+            sendChunk(player, new ChunkCoordIntPair(chunkX, chunkZ));
         }
     }
 

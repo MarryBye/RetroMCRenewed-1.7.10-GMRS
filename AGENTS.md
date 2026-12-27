@@ -256,6 +256,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Another place where bows find arrows | `modules.potions.Arrows.setStore` |
 | Maps that the cartography table accepts | `item.ICartographyMap` |
 
+Biomes that another mod puts over a few blocks, like the nodes of Thaumcraft, keep the weather of the land around them:
+`modules.weather.world.ChangedBiomes`. A bridge adds them there.
+
 What animals follow is `modules.animals.Temptation`. Chests that form pairs only with some neighbours are a
 `modules.tweaks.chest.IPairedChest`.
 

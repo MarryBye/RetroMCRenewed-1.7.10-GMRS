@@ -124,7 +124,11 @@ public final class SnowSupport {
         }
         // IBlockAccess.getBiomeGenForCoords is @SideOnly(CLIENT) and stripped from the dedicated server runtime, so
         // server and World callers must go through World. ChunkCache/WorldSlice fallback only runs on the client.
-        BiomeGenBase biome = world != null ? world.getBiomeGenForCoords(x, z) : access.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = ChangedBiomes.getForWeather(
+            world,
+            x,
+            z,
+            world != null ? world.getBiomeGenForCoords(x, z) : access.getBiomeGenForCoords(x, z));
         if (biome == null) {
             return false;
         }
@@ -161,7 +165,7 @@ public final class SnowSupport {
         if (!WeatherConfig.enabled || isExcludedDimension(world)) {
             return original;
         }
-        BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
+        BiomeGenBase biome = ChangedBiomes.getForWeather(world, x, z, world.getBiomeGenForCoords(x, z));
         byte type = biome == null ? BIOME_EXCLUDED : biomeClass(biome);
         if (type == BIOME_EXCLUDED) {
             return original;

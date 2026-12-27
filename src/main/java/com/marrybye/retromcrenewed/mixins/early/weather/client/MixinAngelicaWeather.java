@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.mixins.early.weather.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.multiplayer.WorldClient;
 import net.minecraft.world.biome.BiomeGenBase;
 
 import org.spongepowered.asm.mixin.Mixin;
@@ -9,6 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.marrybye.retromcrenewed.modules.weather.world.ChangedBiomes;
 import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
 
 /**
@@ -18,6 +20,18 @@ import com.marrybye.retromcrenewed.modules.weather.world.SnowSupport;
 @Pseudo
 @Mixin(targets = "com.gtnewhorizons.angelica.render.WeatherColumns", remap = false)
 public class MixinAngelicaWeather {
+
+    @WrapOperation(
+        method = "sample",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/multiplayer/WorldClient;getBiomeGenForCoords(II)Lnet/minecraft/world/biome/BiomeGenBase;",
+            remap = true),
+        remap = false,
+        require = 0)
+    private BiomeGenBase weather$biomeOfLand(WorldClient world, int x, int z, Operation<BiomeGenBase> original) {
+        return ChangedBiomes.getForWeather(world, x, z, original.call(world, x, z));
+    }
 
     @WrapOperation(
         method = "sample",

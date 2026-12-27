@@ -48,7 +48,8 @@ public final class DesertWeather {
 
     /** True when a sandstorm blows over this column during bad weather. Absolute winter turns it into snowfall. */
     public static boolean isStormColumn(World world, int x, int z) {
-        return isDesert(world.getBiomeGenForCoords(x, z)) && !SnowSupport.isExcludedDimension(world)
+        return isDesert(ChangedBiomes.getForWeather(world, x, z, world.getBiomeGenForCoords(x, z)))
+            && !SnowSupport.isExcludedDimension(world)
             && !SnowSupport.isSnowyBiome(world, x, z);
     }
 

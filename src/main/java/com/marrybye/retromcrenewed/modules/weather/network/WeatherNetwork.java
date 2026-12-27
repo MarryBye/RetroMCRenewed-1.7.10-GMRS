@@ -16,6 +16,7 @@ public final class WeatherNetwork {
         INSTANCE.registerMessage(SnowNoopLayerHandler.class, SnowLayerMessage.class, 0, Side.CLIENT);
         INSTANCE.registerMessage(SnowNoopChunkHandler.class, SnowChunkMessage.class, 1, Side.CLIENT);
         INSTANCE.registerMessage(SnowNoopConfigHandler.class, SnowConfigSyncMessage.class, 2, Side.CLIENT);
+        INSTANCE.registerMessage(OriginalBiomesNoopHandler.class, OriginalBiomesMessage.class, 3, Side.CLIENT);
         WeatherModule.LOG.debug("Registered snow network placeholders on the server side.");
     }
 }

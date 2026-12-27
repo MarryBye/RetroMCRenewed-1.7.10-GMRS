@@ -19,6 +19,7 @@ public final class ThaumcraftBridge implements IBridge {
 
     @Override
     public void complete() {
+        ThaumcraftBiomes.register();
         ThaumcraftOres.register();
         ThaumcraftAspects.registerAll();
     }

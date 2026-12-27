@@ -21,6 +21,7 @@ public class SnowClientSyncHandler {
         Chunk chunk = event.getChunk();
         if (chunk != null) {
             SnowClientData.clearChunk(chunk.xPosition, chunk.zPosition);
+            OriginalBiomes.clearChunk(chunk.xPosition, chunk.zPosition);
         }
     }
 
@@ -29,6 +30,7 @@ public class SnowClientSyncHandler {
         if (event.world != null && event.world.isRemote) {
             // Also posted on every dimension change, so the server configuration has to stay until the disconnect.
             SnowClientData.clear();
+            OriginalBiomes.clear();
             SnowBakedData.clear();
         }
     }
