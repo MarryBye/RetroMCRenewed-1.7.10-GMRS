@@ -22,7 +22,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
-import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+import com.marrybye.retromcrenewed.common.client.gui.slots.StowKey;
 
 /** The panels of {@link SlotPanels}. */
 @Mixin(GuiContainer.class)
@@ -160,7 +160,7 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
     @Unique
     private boolean common$moveToStorage(Slot slot, int button) {
         if (slot == null || button != 0 || this.mc.thePlayer.inventory.getItemStack() != null) return false;
-        return KeyModifier.ALT.isActive() && InventoryTabs.stow(common$self(), slot)
+        return StowKey.isHeld() && InventoryTabs.stow(common$self(), slot)
             || isShiftKeyDown() && InventoryTabs.quickMove(common$self(), slot);
     }
 

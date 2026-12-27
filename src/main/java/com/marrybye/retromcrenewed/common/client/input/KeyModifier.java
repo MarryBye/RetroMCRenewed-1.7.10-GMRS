@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.common.client.input;
 import java.util.Locale;
 
 import net.minecraft.client.settings.GameSettings;
+import net.minecraft.util.StatCollector;
 
 import org.lwjgl.input.Keyboard;
 
@@ -16,6 +17,8 @@ public enum KeyModifier {
     CONTROL("CTRL"),
     SHIFT("SHIFT"),
     ALT("ALT");
+
+    private static final String[] MOUSE_BUTTONS = { "left", "right", "middle" };
 
     private final String prefix;
 
@@ -65,8 +68,16 @@ public enum KeyModifier {
 
     /** Formats a modifier + LWJGL key code into a display label (e.g. {@code CTRL + F}). */
     public String format(int keyCode) {
-        String base = GameSettings.getKeyDisplayString(keyCode);
-        return formatWithLabel(base);
+        return formatWithLabel(getKeyName(keyCode));
+    }
+
+    /** The game only knows "Button 1" for the mouse and "LMENU" for Alt. */
+    public static String getKeyName(int keyCode) {
+        if (keyCode == Keyboard.KEY_LMENU) return ALT.prefix;
+        int button = keyCode + 100;
+        return button >= 0 && button < MOUSE_BUTTONS.length
+            ? StatCollector.translateToLocal("retromcrenewed.key.mouse." + MOUSE_BUTTONS[button])
+            : GameSettings.getKeyDisplayString(keyCode);
     }
 
     /** Pure string formatter (usable in unit tests without LWJGL/Minecraft). */

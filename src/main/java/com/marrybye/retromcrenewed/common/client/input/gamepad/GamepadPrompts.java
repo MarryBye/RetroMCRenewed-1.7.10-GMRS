@@ -77,6 +77,7 @@ public final class GamepadPrompts {
         private final List<String> labels = new ArrayList<>();
 
         Bar add(String key, GamepadButton... of) {
+            if (of.length == 0) return this;
             this.buttons.add(of);
             this.labels.add(StatCollector.translateToLocal(RetroMCRenewed.MODID + "." + key));
             return this;

@@ -9,6 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.original.api.BaublesApi;
 
 import cpw.mods.fml.relauncher.Side;
@@ -19,7 +20,8 @@ public class BaubleItemHelper {
     /** @return whether shift is held */
     @SideOnly(Side.CLIENT)
     public static boolean addSlotInformation(List<String> tooltip, String[] types) {
-        boolean details = GuiScreen.isShiftKeyDown();
+        // A gamepad has no Shift.
+        boolean details = GuiScreen.isShiftKeyDown() || InputModeManager.isGamepadMode();
         if (!details) {
             tooltip.add(StatCollector.translateToLocal("tooltip.retromcrenewed.accessory.shift"));
             return false;

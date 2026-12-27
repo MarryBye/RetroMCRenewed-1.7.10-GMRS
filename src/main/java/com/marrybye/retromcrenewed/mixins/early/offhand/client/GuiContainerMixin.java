@@ -31,6 +31,12 @@ public abstract class GuiContainerMixin {
         if (offhand$exchange(key)) ci.cancel();
     }
 
+    /** The key may be a button of the mouse. */
+    @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
+    private void offhand$exchangeByMouse(int x, int y, int button, CallbackInfo ci) {
+        if (offhand$exchange(button - 100)) ci.cancel();
+    }
+
     /** The search of the creative inventory only asks this. */
     @Inject(method = "checkHotbarKeys", at = @At("HEAD"), cancellable = true)
     private void offhand$exchange(int key, CallbackInfoReturnable<Boolean> cir) {

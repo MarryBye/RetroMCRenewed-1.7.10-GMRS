@@ -1287,7 +1287,7 @@ tile.retromcrenewed.bamboo_shelf.name=竹展示架
 tile.retromcrenewed.crimson_shelf.name=绯红木展示架
 tile.retromcrenewed.warped_shelf.name=诡异木展示架
 container.retromcrenewed.crafter=合成器
-gui.retromcrenewed.slot.kept=保留给 %s,右键清除
+gui.retromcrenewed.slot.kept=保留给 %s，%s清除
 gui.retromcrenewed.togglable_slot=点击以禁用槽位
 
 ## Bundles
@@ -2018,8 +2018,6 @@ retromcrenewed.gamepad.prompt.split=拆分
 retromcrenewed.gamepad.prompt.tab=切换标签页
 retromcrenewed.gamepad.prompt.switch_panel=切换面板
 retromcrenewed.inventory.tab.not_equipped=未装备
-retromcrenewed.inventory.stow.key=Alt + 左键
-retromcrenewed.inventory.hint.shift_lmb=Shift+左键
 retromcrenewed.inventory.hint.quick=移动
 retromcrenewed.inventory.hint.offhand=副手
 config.retromcrenewed.group.general=常规
@@ -2048,3 +2046,13 @@ retromcrenewed.carry.hands_full=你的双手已被占用
 retromcrenewed.carry.in_use=有人正在查看它
 retromcrenewed.carry.protected=此处受到保护
 retromcrenewed.carry.no_room=这里没有空间
+
+key.retromcrenewed.sort=整理光标下的容器
+key.retromcrenewed.stow=放入佩戴的包（按住并点击）
+retromcrenewed.gamepad.quick_move=移动物品（优先放入包）
+retromcrenewed.gamepad.move_past_bags=移动物品（跳过包）
+retromcrenewed.gamepad.slot_offhand=将槽位与副手交换
+retromcrenewed.inventory.hint.sort=整理
+retromcrenewed.key.mouse.left=左键
+retromcrenewed.key.mouse.right=右键
+retromcrenewed.key.mouse.middle=中键

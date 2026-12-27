@@ -56,7 +56,18 @@ public enum GamepadAction {
             mc.ingameGUI.getChatGUI()
                 .printChatMessage(saved);
         }
-    };
+    },
+    CRAWL("movement", "key.retromcrenewed.toggle_crawling", Use.HOLD,
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.RS)),
+    SPYGLASS("gameplay", "key.retromcrenewed.spyglass", Use.HOLD,
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.DPAD_UP)),
+    /** As with Shift, but into the worn storages if they take it. */
+    QUICK_MOVE("inventory", "retromcrenewed.gamepad.quick_move", Use.SLOT, GamepadBinding.of(GamepadButton.WEST)),
+    /** Into the other inventory, even if a worn storage would take it. */
+    MOVE_PAST_BAGS("inventory", "retromcrenewed.gamepad.move_past_bags", Use.SLOT,
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.WEST)),
+    SORT("inventory", "key.retromcrenewed.sort", Use.SLOT, GamepadBinding.of(GamepadButton.BACK)),
+    SLOT_OFFHAND("inventory", "retromcrenewed.gamepad.slot_offhand", Use.SLOT, GamepadBinding.of(GamepadButton.LS));
 
     enum Use {
         /** Holds the key of this name as long as the button. */
@@ -66,7 +77,9 @@ public enum GamepadAction {
         /** Presses the key once. */
         CLICK,
         /** Has no key. */
-        OWN
+        OWN,
+        /** Only in screens, for the slot below the cursor. */
+        SLOT
     }
 
     private final String category;
@@ -83,6 +96,11 @@ public enum GamepadAction {
     }
 
     void run(Minecraft mc) {}
+
+    /** Actions of screens may have the same button as those of the game itself. */
+    public boolean overlaps(GamepadAction other) {
+        return (this.use == Use.SLOT) == (other.use == Use.SLOT);
+    }
 
     public String category() {
         return this.category;

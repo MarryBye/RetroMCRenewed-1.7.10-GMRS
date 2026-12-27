@@ -1,7 +1,10 @@
 package com.marrybye.retromcrenewed.common.client.input.gamepad;
 
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import net.minecraft.client.Minecraft;
@@ -21,6 +24,7 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotCell;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiScreenAccessor;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiSlotAccessor;
@@ -41,6 +45,11 @@ public final class GamepadGuiNavigator {
     private static final int LEFT = 0;
     private static final int RIGHT = 1;
     private static final int QUICK_MOVE = 1;
+    private static final int HOTBAR_KEY = 2;
+    private static final Map<GamepadAction, BiConsumer<GuiContainer, Slot>> SLOT_ACTIONS = new EnumMap<>(
+        GamepadAction.class);
+
+    private static final String BUTTON = "button:";
 
     private static GuiScreen screen;
     /** Null while the mouse is moved freely. */
@@ -87,7 +96,7 @@ public final class GamepadGuiNavigator {
         for (int i = 0; i < buttons.size(); i++) {
             GuiButton button = buttons.get(i);
             if (button.visible && button.enabled) targets
-                .add(new FocusTarget("button:" + i, button.xPosition, button.yPosition, button.width, button.height));
+                .add(new FocusTarget(BUTTON + i, button.xPosition, button.yPosition, button.width, button.height));
         }
         targets.addAll(ScreenLists.getRows());
         if (gui instanceof GuiContainer container) addSlots(container, targets);
@@ -156,7 +165,7 @@ public final class GamepadGuiNavigator {
         useMouse(state, GamepadButton.SOUTH, LEFT);
         if (screen instanceof GuiContainer container) {
             useMouse(state, GamepadButton.NORTH, RIGHT);
-            if (state.justPressed(GamepadButton.WEST)) moveAway(container);
+            useSlot(container, state);
         }
         if (state.justPressed(GamepadButton.EAST)) goBack();
     }
@@ -183,6 +192,11 @@ public final class GamepadGuiNavigator {
         }
         int held = heldTicks++;
         if (targets.isEmpty() || held > 0 && (held < REPEAT_AFTER || (held - REPEAT_AFTER) % REPEAT_EVERY != 0)) return;
+        IGamepadSlider slider = findSlider();
+        if (slider != null && dx != 0) {
+            slider.gamepadStep(dx, held < REPEAT_AFTER ? 0 : (held - REPEAT_AFTER) / REPEAT_EVERY + 1);
+            return;
+        }
         FocusTarget from = focus == null ? new FocusTarget("", (int) cursorX, (int) cursorY, 1, 1) : focus;
         FocusTarget next = FocusTarget.findNext(from, dx, dy, targets);
         // The rest of a list comes before what is below it.
@@ -193,6 +207,14 @@ public final class GamepadGuiNavigator {
         }
         focus = next;
         pointAt(next);
+    }
+
+    /** The slider that has the focus, or null. */
+    private static IGamepadSlider findSlider() {
+        if (focus == null || !focus.id.startsWith(BUTTON)) return null;
+        List<GuiButton> buttons = ((GuiScreenAccessor) screen).retromc$getButtons();
+        int index = Integer.parseInt(focus.id.substring(BUTTON.length()));
+        return index < buttons.size() && buttons.get(index) instanceof IGamepadSlider slider ? slider : null;
     }
 
     private static int getDirection(GamepadState state, GamepadButton back, GamepadButton forward, float stick) {
@@ -219,6 +241,7 @@ public final class GamepadGuiNavigator {
             if (own.gamepadSwitchSection(direction)) focusFirst();
         } else if (screen instanceof GuiContainer container && InventoryTabs.hasTabs(container))
             InventoryTabs.openNext(direction);
+        else if (screen instanceof IGamepadSections sections) sections.gamepadSwitchSection(direction);
     }
 
     private static void focusFirst() {
@@ -231,6 +254,11 @@ public final class GamepadGuiNavigator {
         GuiScreenAccessor mouse = (GuiScreenAccessor) screen;
         int x = (int) cursorX;
         int y = (int) cursorY;
+        IGamepadSlider slider = findSlider();
+        if (slider != null) {
+            if (state.justPressed(button) && mouseButton == LEFT) slider.gamepadPress();
+            return;
+        }
         if (state.justPressed(button) && pressed < 0) {
             pressed = mouseButton;
             pressedAt = Minecraft.getSystemTime();
@@ -255,8 +283,26 @@ public final class GamepadGuiNavigator {
         chosenRow = row;
     }
 
-    /** As with Shift, but into the worn storages if they take it. */
-    private static void moveAway(GuiContainer gui) {
+    /** What another module does with the slot below the cursor. */
+    public static void setSlotAction(GamepadAction action, BiConsumer<GuiContainer, Slot> listener) {
+        SLOT_ACTIONS.put(action, listener);
+    }
+
+    private static void useSlot(GuiContainer gui, GamepadState state) {
+        if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.QUICK_MOVE)) moveAway(gui, true);
+        if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.MOVE_PAST_BAGS)) moveAway(gui, false);
+        GuiContainerInvoker slots = (GuiContainerInvoker) gui;
+        Slot slot = slots.common$findSlot((int) cursorX, (int) cursorY);
+        if (slot == null) return;
+        if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.SLOT_OFFHAND)
+            && Minecraft.getMinecraft().thePlayer.inventory.getItemStack() == null)
+            slots.common$click(slot, slot.slotNumber, Offhand.EXCHANGE_BUTTON, HOTBAR_KEY);
+        for (Map.Entry<GamepadAction, BiConsumer<GuiContainer, Slot>> entry : SLOT_ACTIONS.entrySet())
+            if (GamepadGameplayHandler.isActionJustPressed(state, entry.getKey())) entry.getValue()
+                .accept(gui, slot);
+    }
+
+    private static void moveAway(GuiContainer gui, boolean isIntoBags) {
         SlotPanels.Screen window = (SlotPanels.Screen) gui;
         int place = InventoryTabs
             .findPlace(gui, (int) cursorX - window.common$getLeft(), (int) cursorY - window.common$getTop());
@@ -267,7 +313,7 @@ public final class GamepadGuiNavigator {
         GuiContainerInvoker slots = (GuiContainerInvoker) gui;
         Slot slot = slots.common$findSlot((int) cursorX, (int) cursorY);
         if (slot == null || !slot.getHasStack() || !gui.inventorySlots.inventorySlots.contains(slot)) return;
-        if (!InventoryTabs.stow(gui, slot)) slots.common$click(slot, slot.slotNumber, LEFT, QUICK_MOVE);
+        if (!isIntoBags || !InventoryTabs.stow(gui, slot)) slots.common$click(slot, slot.slotNumber, LEFT, QUICK_MOVE);
     }
 
     /** Every frame. */
@@ -313,8 +359,12 @@ public final class GamepadGuiNavigator {
         GamepadPrompts.Bar bar = new GamepadPrompts.Bar().add("gamepad.prompt.select", GamepadButton.SOUTH);
         if (gui instanceof GuiContainer container) {
             bar.add("gamepad.prompt.split", GamepadButton.NORTH)
-                .add("inventory.hint.quick", GamepadButton.WEST);
-            if (InventoryTabs.hasTabs(container)) bar.add("gamepad.prompt.tab", GamepadButton.LB, GamepadButton.RB);
+                .add(
+                    "inventory.hint.quick",
+                    GamepadConfig.binding(GamepadAction.QUICK_MOVE)
+                        .buttons());
+            if (InventoryTabs.hasTabs(container) || gui instanceof IGamepadSections)
+                bar.add("gamepad.prompt.tab", GamepadButton.LB, GamepadButton.RB);
         } else if (gui instanceof IGamepadNavigable own && own.gamepadHasSections())
             bar.add("gamepad.prompt.switch_panel", GamepadButton.LB, GamepadButton.RB);
         bar.add("gamepad.prompt.back", GamepadButton.EAST)

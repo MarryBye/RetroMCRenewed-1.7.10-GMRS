@@ -46,6 +46,8 @@ public final class GamepadGameplayHandler {
                     if (isPressed && !SWITCHED_ON.remove(action)) SWITCHED_ON.add(action);
                     hold(action, key, SWITCHED_ON.contains(action));
                     break;
+                case SLOT:
+                    break;
                 default:
                     hold(action, key, isActionDown(state, action));
             }
@@ -75,20 +77,21 @@ public final class GamepadGameplayHandler {
 
     public static boolean isActionDown(GamepadState state, GamepadAction action) {
         GamepadBinding binding = GamepadConfig.binding(action);
-        return state.isBindingDown(binding) && !isShadowedByChord(state, binding);
+        return state.isBindingDown(binding) && !isShadowedByChord(state, action, binding);
     }
 
     public static boolean isActionJustPressed(GamepadState state, GamepadAction action) {
         GamepadBinding binding = GamepadConfig.binding(action);
-        return state.isBindingJustPressed(binding) && !isShadowedByChord(state, binding);
+        return state.isBindingJustPressed(binding) && !isShadowedByChord(state, action, binding);
     }
 
     /** With a trigger held that makes something else of the button. */
-    private static boolean isShadowedByChord(GamepadState state, GamepadBinding plain) {
+    private static boolean isShadowedByChord(GamepadState state, GamepadAction action, GamepadBinding plain) {
         if (plain.modifier() != GamepadModifier.NONE) return false;
         for (GamepadAction other : GamepadAction.values()) {
             GamepadBinding binding = GamepadConfig.binding(other);
-            if (binding.modifier() != GamepadModifier.NONE && binding.button() == plain.button()
+            if (action.overlaps(other) && binding.modifier() != GamepadModifier.NONE
+                && binding.button() == plain.button()
                 && binding.modifier()
                     .isActive(state))
                 return true;

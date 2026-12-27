@@ -31,6 +31,13 @@ public final class GamepadBinding {
         return this.button;
     }
 
+    /** Everything that has to be pressed. */
+    public GamepadButton[] buttons() {
+        if (this.button == null) return new GamepadButton[0];
+        return this.modifier == GamepadModifier.NONE ? new GamepadButton[] { this.button }
+            : new GamepadButton[] { this.modifier.button(), this.button };
+    }
+
     public boolean isUnbound() {
         return this.button == null;
     }

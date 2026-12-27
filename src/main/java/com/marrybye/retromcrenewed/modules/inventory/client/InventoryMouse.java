@@ -15,11 +15,13 @@ import net.minecraft.item.ItemStack;
 
 import org.lwjgl.input.Mouse;
 
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.gui.Wheel;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
-import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+import com.marrybye.retromcrenewed.common.client.gui.slots.StowKey;
+import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
@@ -37,7 +39,6 @@ public final class InventoryMouse {
 
     private static final int LEFT = 0;
     private static final int RIGHT = 1;
-    private static final int MIDDLE = 2;
     private static final int PICKUP = 0;
     private static final int QUICK_MOVE = 1;
     private static final int HOTBAR = 9;
@@ -130,7 +131,10 @@ public final class InventoryMouse {
         }
         Slot slot = getSlot(gui, x, y);
         ItemStack carried = getCarried();
-        if (button == MIDDLE && slot != null && carried == null && sort(gui, slot)) {
+        if (KeyBindingExt.matches(InventoryClientModule.SORT, button - 100) && slot != null
+            && carried == null
+            && !isCopying(button, slot)
+            && sort(gui, slot)) {
             dragged = button;
             isTaken = true;
         } else
@@ -138,12 +142,17 @@ public final class InventoryMouse {
                 dragged = button;
                 isTaken = true;
                 click(gui, slot, RIGHT, PICKUP);
-            } else if (button == LEFT && carried == null && (!HAS_TWEAKS || KeyModifier.ALT.isActive())) {
+            } else if (button == LEFT && carried == null && (!HAS_TWEAKS || StowKey.isHeld())) {
                 // The screen itself takes the first item.
                 dragged = button;
             }
         last = slot;
         return isTaken;
+    }
+
+    /** In creative mode the middle button copies an item. */
+    private static boolean isCopying(int button, Slot slot) {
+        return button == 2 && getPlayer().capabilities.isCreativeMode && slot.getHasStack();
     }
 
     private static boolean release(int button) {
@@ -196,7 +205,7 @@ public final class InventoryMouse {
         }
         if (dragged != LEFT || !slot.getHasStack() || !isUsable(slot)) return;
         if (carried == null) {
-            if (KeyModifier.ALT.isActive() && InventoryTabs.stow(gui, slot)) return;
+            if (StowKey.isHeld() && InventoryTabs.stow(gui, slot)) return;
             if (InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
                 if (!InventoryTabs.quickMove(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
             }
@@ -365,22 +374,27 @@ public final class InventoryMouse {
         }
     }
 
-    private static boolean sort(GuiContainer gui, Slot slot) {
+    /** The key was pressed at the keyboard. @return whether there was something to sort */
+    public static boolean sortBelowMouse(GuiContainer gui) {
+        Slot slot = getSlot(gui, Cursors.mouseX(), Cursors.mouseY());
+        return slot != null && getCarried() == null && sort(gui, slot);
+    }
+
+    static boolean canSort(GuiContainer gui, Slot slot) {
         EntityPlayer player = getPlayer();
-        // In creative mode the middle button copies an item.
-        if (HAS_SORTER || !InventoryConfig.sort || player.capabilities.isCreativeMode && slot.getHasStack())
-            return false;
-        int window = gui.inventorySlots.windowId;
-        if (slot.inventory == player.inventory) {
-            int index = RealSlots.find(gui, slot)
-                .getSlotIndex();
-            if (index >= MAIN) return false;
-            InventoryModule.CHANNEL.sendToServer(new SortSlots(window, index, true));
-            return true;
-        }
-        if (Sorting.getGroup(gui.inventorySlots, slot, player)
-            .isEmpty()) return false;
-        InventoryModule.CHANNEL.sendToServer(new SortSlots(window, slot.slotNumber, false));
+        if (HAS_SORTER || !InventoryConfig.sort || !isUsable(slot)) return false;
+        return slot.inventory == player.inventory ? RealSlots.find(gui, slot)
+            .getSlotIndex() < MAIN
+            : !Sorting.getGroup(gui.inventorySlots, slot, player)
+                .isEmpty();
+    }
+
+    static boolean sort(GuiContainer gui, Slot slot) {
+        if (!canSort(gui, slot)) return false;
+        boolean isOwn = slot.inventory == getPlayer().inventory;
+        int index = isOwn ? RealSlots.find(gui, slot)
+            .getSlotIndex() : slot.slotNumber;
+        InventoryModule.CHANNEL.sendToServer(new SortSlots(gui.inventorySlots.windowId, index, isOwn));
         return true;
     }
 }

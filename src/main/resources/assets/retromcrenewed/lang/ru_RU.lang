@@ -3707,7 +3707,7 @@ tile.retromcrenewed.bamboo_shelf.name=Бамбуковая полка
 tile.retromcrenewed.crimson_shelf.name=Багровая полка
 tile.retromcrenewed.warped_shelf.name=Искажённая полка
 container.retromcrenewed.crafter=Сборщик
-gui.retromcrenewed.slot.kept=Место для: %s, правый клик освободит
+gui.retromcrenewed.slot.kept=Место для: %s, %s освободит
 gui.retromcrenewed.togglable_slot=Нажмите, чтобы отключить слот
 
 ## Bundles
@@ -4381,8 +4381,6 @@ retromcrenewed.gamepad.prompt.split=Разделить
 retromcrenewed.gamepad.prompt.tab=Вкладка
 retromcrenewed.gamepad.prompt.switch_panel=Сменить панель
 retromcrenewed.inventory.tab.not_equipped=Не надето
-retromcrenewed.inventory.stow.key=Alt + ЛКМ
-retromcrenewed.inventory.hint.shift_lmb=Shift+ЛКМ
 retromcrenewed.inventory.hint.quick=Перенести
 retromcrenewed.inventory.hint.offhand=Вторая рука
 
@@ -4403,3 +4401,13 @@ retromcrenewed.carry.hands_full=Руки заняты
 retromcrenewed.carry.in_use=Туда сейчас кто-то смотрит
 retromcrenewed.carry.protected=Это место защищено
 retromcrenewed.carry.no_room=Здесь нет места
+
+key.retromcrenewed.sort=Сортировать хранилище под курсором
+key.retromcrenewed.stow=Убрать в надетую сумку (держать и кликнуть)
+retromcrenewed.gamepad.quick_move=Перенести предмет
+retromcrenewed.gamepad.move_past_bags=Перенести мимо сумок
+retromcrenewed.gamepad.slot_offhand=Слот — во вторую руку
+retromcrenewed.inventory.hint.sort=Сортировать
+retromcrenewed.key.mouse.left=ЛКМ
+retromcrenewed.key.mouse.right=ПКМ
+retromcrenewed.key.mouse.middle=СКМ

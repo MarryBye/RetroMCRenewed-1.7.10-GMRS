@@ -149,7 +149,7 @@ final class GamepadBindList extends GuiListExtended {
         if (targetBind == null || targetBind.isUnbound()) return null;
         StringBuilder sb = new StringBuilder();
         for (GamepadAction other : GamepadAction.values()) {
-            if (other != target && targetBind.equals(GamepadConfig.binding(other))) {
+            if (other != target && target.overlaps(other) && targetBind.equals(GamepadConfig.binding(other))) {
                 if (sb.length() > 0) sb.append(", ");
                 sb.append(I18n.format(other.translationKey()));
             }

@@ -19,6 +19,9 @@ import java.util.Map;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.KeyBinding;
 
+import org.lwjgl.input.Keyboard;
+import org.lwjgl.input.Mouse;
+
 /**
  * NonConflictKeys + KeyModifier runtime registry and persistence.
  * <ul>
@@ -199,6 +202,16 @@ public final class KeyBindingExt {
     /** Whether this key of a screen is meant, with what has to be held for it. */
     public static boolean matches(KeyBinding key, int code) {
         return code != 0 && code == key.getKeyCode() && getModifier(key).isActive();
+    }
+
+    /** Whether it is held now, also in screens, where the game does not follow its keys. */
+    public static boolean isHeld(KeyBinding key) {
+        int code = key.getKeyCode();
+        if (code == 0 || !getModifier(key).isActive()) return false;
+        // Both keys of a pair do the same.
+        KeyModifier itself = KeyModifier.fromKeyCode(code);
+        if (itself != KeyModifier.NONE) return itself.isActive();
+        return code < 0 ? Mouse.isButtonDown(code + 100) : Keyboard.isKeyDown(code);
     }
 
     /** Presses it once, whatever key it has. */

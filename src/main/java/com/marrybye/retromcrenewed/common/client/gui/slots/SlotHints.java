@@ -6,11 +6,13 @@ import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.inventory.Slot;
-import net.minecraft.util.StatCollector;
 
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
+import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadAction;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadBinding;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadConfig;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 
@@ -26,16 +28,23 @@ public final class SlotHints {
             this.lines.add(control + " → " + action);
         }
 
-        /** @param mouse the key of the text with what to press at the mouse */
-        public void mouse(String mouse, String action) {
-            if (!InputModeManager.isGamepadMode()) add(StatCollector.translateToLocal(mouse), action);
+        /** A click with Shift, which the game itself does not let change. */
+        public void shiftClick(String action) {
+            if (!InputModeManager.isGamepadMode())
+                add(KeyModifier.SHIFT.formatWithLabel(KeyModifier.getKeyName(LEFT)), action);
         }
 
-        public void gamepad(GamepadButton button, String action) {
-            if (InputModeManager.isGamepadMode()) add(
-                InputModeManager.activeStyle()
-                    .label(button),
-                action);
+        /** A click while the key is held; nothing if it has none. */
+        public void click(KeyBinding key, String action) {
+            if (!InputModeManager.isGamepadMode() && key.getKeyCode() != 0)
+                add(KeyBindingExt.displayName(key) + " + " + KeyModifier.getKeyName(LEFT), action);
+        }
+
+        /** As the player has set it; nothing if it has no button. */
+        public void gamepad(GamepadAction button, String action) {
+            GamepadBinding binding = GamepadConfig.binding(button);
+            if (InputModeManager.isGamepadMode() && !binding.isUnbound())
+                add(binding.format(InputModeManager.activeStyle()), action);
         }
 
         /** As the player has set it; nothing if it has no key. */
@@ -54,6 +63,8 @@ public final class SlotHints {
         void describe(GuiContainer gui, Slot slot, Lines lines);
     }
 
+    /** The number that keys give to the left button of the mouse. */
+    private static final int LEFT = -100;
     private static final List<Source> SOURCES = new ArrayList<>();
 
     private SlotHints() {}

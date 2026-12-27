@@ -56,7 +56,7 @@ public final class GamepadConfig {
         GamepadBinding target = binding(action);
         if (target == null || target.isUnbound()) return false;
         for (GamepadAction other : GamepadAction.values()) {
-            if (other != action && target.equals(binding(other))) return true;
+            if (other != action && action.overlaps(other) && target.equals(binding(other))) return true;
         }
         return false;
     }

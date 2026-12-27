@@ -143,7 +143,7 @@ public final class EarlyMixins {
                 + "MixinRenderBlocksSnow MixinWorldChunkManager").clientOnly(),
         new MixinSet("cauldron", "BlockCauldronMixin WorldServerMixin"),
         new MixinSet("cauldron.client", "BlockCauldronMixin RenderBlocksMixin").clientOnly(),
-        new MixinSet("inventory.client", "GuiScreenMixin").clientOnly(),
+        new MixinSet("inventory.client", "GuiContainerMixin GuiScreenMixin").clientOnly(),
         new MixinSet("music.client", "MusicTickerMixin").clientOnly(),
         new MixinSet("skins", "MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
         new MixinSet("skins.client", "MixinRenderPlayer MixinSkinManager").clientOnly(),

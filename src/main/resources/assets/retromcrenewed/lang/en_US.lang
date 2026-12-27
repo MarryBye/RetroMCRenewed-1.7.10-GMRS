@@ -3707,7 +3707,7 @@ tile.retromcrenewed.bamboo_shelf.name=Bamboo Shelf
 tile.retromcrenewed.crimson_shelf.name=Crimson Shelf
 tile.retromcrenewed.warped_shelf.name=Warped Shelf
 container.retromcrenewed.crafter=Crafter
-gui.retromcrenewed.slot.kept=Kept for %s, right click frees it
+gui.retromcrenewed.slot.kept=Kept for %s, %s frees it
 gui.retromcrenewed.togglable_slot=Click to disable slot
 
 ## Bundles
@@ -4381,8 +4381,6 @@ retromcrenewed.gamepad.prompt.split=Split
 retromcrenewed.gamepad.prompt.tab=Switch Tab
 retromcrenewed.gamepad.prompt.switch_panel=Switch Panel
 retromcrenewed.inventory.tab.not_equipped=Not equipped
-retromcrenewed.inventory.stow.key=Alt + LMB
-retromcrenewed.inventory.hint.shift_lmb=Shift+LMB
 retromcrenewed.inventory.hint.quick=Move
 retromcrenewed.inventory.hint.offhand=Offhand
 
@@ -4403,3 +4401,13 @@ retromcrenewed.carry.hands_full=Your hands are full
 retromcrenewed.carry.in_use=Somebody is looking into it
 retromcrenewed.carry.protected=This place is protected
 retromcrenewed.carry.no_room=There is no room here
+
+key.retromcrenewed.sort=Sort Inventory Under Cursor
+key.retromcrenewed.stow=Put Into Worn Bag (hold and click)
+retromcrenewed.gamepad.quick_move=Move Item
+retromcrenewed.gamepad.move_past_bags=Move Past the Bags
+retromcrenewed.gamepad.slot_offhand=Swap Slot With Off Hand
+retromcrenewed.inventory.hint.sort=Sort
+retromcrenewed.key.mouse.left=LMB
+retromcrenewed.key.mouse.right=RMB
+retromcrenewed.key.mouse.middle=MMB

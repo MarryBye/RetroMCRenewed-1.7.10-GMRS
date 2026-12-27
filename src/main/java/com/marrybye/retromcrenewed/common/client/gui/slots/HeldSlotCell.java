@@ -10,6 +10,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
+import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
 
@@ -92,7 +95,11 @@ final class HeldSlotCell extends SlotCell {
     @Override
     protected String getTooltip(int x, int y) {
         if (this.kept == null || !isOver(x, y)) return null;
-        return StatCollector.translateToLocalFormatted("gui.retromcrenewed.slot.kept", this.kept.getDisplayName());
+        return StatCollector.translateToLocalFormatted(
+            "gui.retromcrenewed.slot.kept",
+            this.kept.getDisplayName(),
+            InputModeManager.isGamepadMode() ? InputModeManager.activeStyle()
+                .label(GamepadButton.NORTH) : KeyModifier.getKeyName(-99));
     }
 
     @Override
