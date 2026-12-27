@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.weather.client;
 
+import java.util.List;
+
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockSlab;
 import net.minecraft.block.BlockStairs;
@@ -20,7 +22,6 @@ import com.marrybye.retromcrenewed.modules.weather.world.SnowLogging;
  */
 public final class SnowRenderUtil {
 
-    private static final double INSET = 0.0D;
     private static final double LAYER_HEIGHT = 0.125D;
 
     // Read-only helper block; renderStandardBlock only reads its icon and side visibility.
@@ -65,6 +66,8 @@ public final class SnowRenderUtil {
         double minY = halfBase ? 0.5D : 0.0D;
         double top = snowTopHeight(block, metadata, clamped);
 
+        List<SnowOutline.Area> areas = SnowOutline.of(world, x, y, z, block);
+
         FakeSnowAccess access = ACCESSES.get();
         access.setTarget(world, x, y, z, clamped - 1, FAKE, top);
 
@@ -73,12 +76,14 @@ public final class SnowRenderUtil {
         boolean previousEnableAO = renderer.enableAO;
         renderer.blockAccess = access;
         renderer.renderAllFaces = false;
-        renderer.overrideBlockBounds(INSET, minY, INSET, 1.0D - INSET, top, 1.0D - INSET);
         // Do not run ambient occlusion on the fake layer. The original plant or fence occupies the same cell and
         // neighbouring solid blocks produce dark corner gradients on the snow that do not exist on the flat snow
         // surface around it. Color-multiplier rendering keeps the world lightmap and directional face shading.
-        renderer.renderStandardBlockWithColorMultiplier(FAKE, x, y, z, 1.0F, 1.0F, 1.0F);
-        renderer.unlockBlockBounds();
+        for (SnowOutline.Area area : areas) {
+            renderer.overrideBlockBounds(area.minX, minY, area.minZ, area.maxX, top, area.maxZ);
+            renderer.renderStandardBlockWithColorMultiplier(FAKE, x, y, z, 1.0F, 1.0F, 1.0F);
+            renderer.unlockBlockBounds();
+        }
         renderer.enableAO = previousEnableAO;
         renderer.renderAllFaces = previousAllFaces;
         renderer.blockAccess = previousAccess;
