@@ -13,12 +13,11 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.marrybye.retromcrenewed.common.client.render.ShaderHooks;
 import com.marrybye.retromcrenewed.common.client.render.TessellatorAccess;
-import com.marrybye.retromcrenewed.common.client.render.WaterShaderCompat;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterloggingConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.render.FluidlogRenderState;
-import com.marrybye.retromcrenewed.modules.waterlogging.client.render.ShaderLayers;
 import com.marrybye.retromcrenewed.modules.waterlogging.client.render.WaterCellRenderer;
 
 @Mixin(RenderBlocks.class)
@@ -47,11 +46,13 @@ public abstract class RenderBlocksMixin {
             boolean rendered = false;
             if (WaterloggingConfig.renderWater) {
                 Tessellator tessellator = TessellatorAccess.current();
-                short previous = WaterShaderCompat.begin(tessellator);
+                short previous = ShaderHooks.get()
+                    .beginWater(tessellator);
                 try {
                     rendered = WaterCellRenderer.render(tessellator, this.blockAccess, x, y, z);
                 } finally {
-                    WaterShaderCompat.end(tessellator, previous);
+                    ShaderHooks.get()
+                        .endWater(tessellator, previous);
                 }
             }
             cir.setReturnValue(rendered);
@@ -71,14 +72,17 @@ public abstract class RenderBlocksMixin {
             boolean rendered = false;
             if (WaterloggingConfig.renderWater && FluidlogManager.getWaterLevel(this.blockAccess, x, y, z) >= 0) {
                 Tessellator tessellator = TessellatorAccess.current();
-                short previous = WaterShaderCompat.begin(tessellator);
+                short previous = ShaderHooks.get()
+                    .beginWater(tessellator);
                 try {
                     rendered = WaterCellRenderer.render(tessellator, this.blockAccess, x, y, z);
                 } finally {
-                    WaterShaderCompat.end(tessellator, previous);
+                    ShaderHooks.get()
+                        .endWater(tessellator, previous);
                 }
             }
-            if (!ShaderLayers.isMovedToTranslucent(block)) cir.setReturnValue(rendered);
+            if (!ShaderHooks.get()
+                .isMovedToTranslucent(block)) cir.setReturnValue(rendered);
         }
     }
 

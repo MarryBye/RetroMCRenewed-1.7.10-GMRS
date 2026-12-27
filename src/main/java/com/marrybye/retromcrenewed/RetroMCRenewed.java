@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed;
 
+import com.marrybye.retromcrenewed.bridges.IBridge;
+import com.marrybye.retromcrenewed.bridges.mods.options.ModOptions;
 import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.core.LegacyIds;
 import com.marrybye.retromcrenewed.core.ModuleManager;
@@ -41,6 +43,10 @@ public class RetroMCRenewed {
         serverSide = "com.marrybye.retromcrenewed.core.ModuleManager")
     public static ModuleManager modules;
 
+    public RetroMCRenewed() {
+        ModOptions.turnOff();
+    }
+
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent event) {
         modules.create();
@@ -53,6 +59,7 @@ public class RetroMCRenewed {
     public void init(FMLInitializationEvent event) {
         NetworkRegistry.INSTANCE.registerGuiHandler(this, new ModGuis());
         modules.forEach(module -> module.init(event));
+        modules.forEachBridge(IBridge::init);
     }
 
     @Mod.EventHandler
@@ -63,6 +70,7 @@ public class RetroMCRenewed {
     @Mod.EventHandler
     public void loadComplete(FMLLoadCompleteEvent event) {
         modules.forEach(module -> module.loadComplete(event));
+        modules.forEachBridge(IBridge::complete);
         LegacyIds.onLoadComplete();
     }
 

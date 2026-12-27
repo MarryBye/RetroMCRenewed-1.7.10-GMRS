@@ -1,9 +1,9 @@
 package com.marrybye.retromcrenewed.modules.accessories.client;
 
-import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.function.BooleanSupplier;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -14,11 +14,9 @@ import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoriesConfig;
 import com.marrybye.retromcrenewed.modules.accessories.CarriedLight;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 
@@ -29,11 +27,9 @@ import cpw.mods.fml.common.gameevent.TickEvent;
  */
 public final class LanternLights {
 
-    private static final ModuleLogger LOG = new ModuleLogger("accessories", () -> false);
     private static final int INTERVAL = 2;
 
-    private static Method areLightsEnabled;
-    private static boolean lookedUp;
+    private static BooleanSupplier smoothLights = () -> false;
 
     private final Map<EntityPlayer, ChunkCoordinates> places = new HashMap<>();
     private World world;
@@ -46,7 +42,7 @@ public final class LanternLights {
         if (now != this.world) this.places.clear();
         this.world = now;
         if (now == null) return;
-        boolean shown = AccessoriesConfig.lanternLight && !hasSmoothLights();
+        boolean shown = AccessoriesConfig.lanternLight && !smoothLights.getAsBoolean();
         for (Object entity : now.playerEntities) {
             EntityPlayer player = (EntityPlayer) entity;
             int light = shown ? CarriedLight.getLight(player) : 0;
@@ -86,25 +82,8 @@ public final class LanternLights {
         this.world.setBlock(place.posX, place.posY, place.posZ, Blocks.air, 0, 2);
     }
 
-    /** Whether the dynamic lights of Angelica are on. */
-    private static boolean hasSmoothLights() {
-        if (!lookedUp) {
-            lookedUp = true;
-            try {
-                if (Loader.isModLoaded("angelica")) {
-                    areLightsEnabled = Class.forName("com.gtnewhorizons.angelica.dynamiclights.DynamicLights")
-                        .getMethod("isEnabled");
-                }
-            } catch (ReflectiveOperationException e) {
-                LOG.error("Cannot use the dynamic lights of Angelica", e);
-            }
-        }
-        try {
-            return areLightsEnabled != null && (Boolean) areLightsEnabled.invoke(null);
-        } catch (ReflectiveOperationException e) {
-            areLightsEnabled = null;
-            LOG.error("Cannot use the dynamic lights of Angelica", e);
-            return false;
-        }
+    /** Whether another mod shows the light for now. */
+    public static void setSmoothLights(BooleanSupplier areOn) {
+        smoothLights = areOn;
     }
 }

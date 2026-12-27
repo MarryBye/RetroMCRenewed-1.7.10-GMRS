@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.tweaks;
+package com.marrybye.retromcrenewed.bridges.mods.thaumcraft;
 
 import java.util.UUID;
 
@@ -9,6 +9,8 @@ import net.minecraft.entity.ai.attributes.IAttributeInstance;
 import net.minecraft.entity.boss.IBossDisplayData;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
+
+import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

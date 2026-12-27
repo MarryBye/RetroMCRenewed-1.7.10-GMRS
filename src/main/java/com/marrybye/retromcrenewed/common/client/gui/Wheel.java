@@ -10,7 +10,8 @@ import net.minecraftforge.common.MinecraftForge;
 
 import org.lwjgl.input.Mouse;
 
-import cpw.mods.fml.common.Loader;
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
+
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -28,7 +29,7 @@ public final class Wheel {
     }
 
     /** What LWJGL counts for one step of the wheel. lwjgl3ify counts 1. */
-    private static final float STEP = Loader.isModLoaded("lwjgl3ify") ? 1.0F : 120.0F;
+    private static final float STEP = OtherMod.LWJGL3IFY.isLoaded() ? 1.0F : 120.0F;
 
     /** The lists of the last frame. */
     private static final List<IList> LISTS = new ArrayList<>();

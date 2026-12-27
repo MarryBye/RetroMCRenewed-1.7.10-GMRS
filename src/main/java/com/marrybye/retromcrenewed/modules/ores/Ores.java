@@ -9,9 +9,6 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.marrybye.retromcrenewed.modules.ores.compat.MachineCompat;
-import com.marrybye.retromcrenewed.modules.ores.compat.ThaumcraftCompat;
-import com.marrybye.retromcrenewed.modules.ores.compat.TinkersCompat;
 import com.marrybye.retromcrenewed.modules.ores.config.OresConfig;
 import com.marrybye.retromcrenewed.modules.ores.ore.BlockFortuneOre;
 import com.marrybye.retromcrenewed.modules.ores.ore.ForeignOreBlock;
@@ -40,6 +37,13 @@ public final class Ores {
     private static int pages;
 
     /** Reads the catalogue; the blocks and items of the game have to exist. */
+    private static final List<Runnable> AFTER = new ArrayList<>();
+
+    /** Does something with the finished ores, for bridges to other mods. */
+    public static void whenReady(Runnable action) {
+        AFTER.add(action);
+    }
+
     static void create() {
         oreStorage = new OreCatalog().build();
         nextMeta = oreStorage.size();
@@ -230,11 +234,9 @@ public final class Ores {
         // in init so they see the final materials; they also build themselves lazily, should anything manage to break
         // a block before this point.
         OreSwapper.build();
-        // Late enough that every mod has registered its dusts, gems and machine recipes; see MachineCompat.
-        MachineCompat.register();
-        // Same reason, plus: Tinkers has to have registered its fluids and Thaumcraft its own aspects first.
-        TinkersCompat.register();
-        ThaumcraftCompat.register();
+        // Late enough that every mod has registered its dusts, gems, fluids and machines.
+        OreMachines.register();
+        AFTER.forEach(Runnable::run);
         debug("Post-initialization finished: %d ores generating their own blocks.", countOres(true));
     }
 

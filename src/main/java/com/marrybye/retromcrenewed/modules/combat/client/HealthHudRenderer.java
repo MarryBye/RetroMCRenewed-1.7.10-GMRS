@@ -19,10 +19,10 @@ import net.minecraftforge.common.MinecraftForge;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.mixins.early.combat.client.AccessorGuiIngame;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.Side;
@@ -64,7 +64,7 @@ public class HealthHudRenderer {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
         if (event.type == RenderGameOverlayEvent.ElementType.HEALTH && player != null
             && player.getMaxHealth() <= 20.0F
-            && Loader.isModLoaded("TConstruct")) {
+            && OtherMod.TINKERS_CONSTRUCT.isLoaded()) {
             this.onRenderHealth(event);
         }
     }

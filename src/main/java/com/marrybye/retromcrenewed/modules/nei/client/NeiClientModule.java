@@ -2,16 +2,16 @@ package com.marrybye.retromcrenewed.modules.nei.client;
 
 import org.apache.logging.log4j.LogManager;
 
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.core.Module;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 
 /** Shows the recipes of all stations of this mod in Not Enough Items. */
 public class NeiClientModule extends Module {
 
-    private boolean active = Loader.isModLoaded("NotEnoughItems");
+    private boolean active = OtherMod.NOT_ENOUGH_ITEMS.isLoaded();
 
     public NeiClientModule() {
         super("nei");

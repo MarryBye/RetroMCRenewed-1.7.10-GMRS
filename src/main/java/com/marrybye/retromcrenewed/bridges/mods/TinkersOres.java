@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.ores.compat;
+package com.marrybye.retromcrenewed.bridges.mods;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -16,12 +16,12 @@ import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import net.minecraftforge.fluids.FluidStack;
 
+import com.marrybye.retromcrenewed.modules.ores.OreMachines;
 import com.marrybye.retromcrenewed.modules.ores.Ores;
 import com.marrybye.retromcrenewed.modules.ores.config.OresConfig;
 import com.marrybye.retromcrenewed.modules.ores.ore.Ore;
 
 import cpw.mods.fml.common.FMLLog;
-import cpw.mods.fml.common.Loader;
 
 /**
  * Tinkers' Construct smeltery support: an ore chunk (and the ore block it came from) melts into the material's molten
@@ -29,7 +29,7 @@ import cpw.mods.fml.common.Loader;
  *
  * <p>
  * Tinkers builds its own melting recipes from a hard-coded material list plus whatever another mod registers by hand,
- * exactly like the grinders in {@link MachineCompat} do, so without this every chunk outside iron/gold/copper/tin/…
+ * exactly like the grinders in {@link OreMachines} do, so without this every chunk outside iron/gold/copper/tin/…
  * is simply not a smeltery input at all. Here every enabled ore whose material has a molten fluid gets one.
  *
  * <p>
@@ -46,11 +46,10 @@ import cpw.mods.fml.common.Loader;
  * the chunks it would have dropped, so melting the block is never better than mining it and melting the chunks. An
  * input Tinkers already has a recipe for is left alone, so its own materials keep their own balance and temperatures.
  */
-public final class TinkersCompat {
+public final class TinkersOres {
 
-    private TinkersCompat() {}
+    private TinkersOres() {}
 
-    private static final String MODID = "TConstruct";
     private static final String SMELTERY_CLASS = "tconstruct.library.crafting.Smeltery";
     private static final String FLUID_TYPE_CLASS = "tconstruct.library.crafting.FluidType";
 
@@ -68,7 +67,6 @@ public final class TinkersCompat {
      */
     public static void register() {
         if (!OresConfig.tinkersIntegration) return;
-        if (!Loader.isModLoaded(MODID)) return;
 
         Smeltery smeltery = Smeltery.create();
         if (smeltery == null) {

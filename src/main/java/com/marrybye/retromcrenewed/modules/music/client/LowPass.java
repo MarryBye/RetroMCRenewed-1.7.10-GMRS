@@ -11,9 +11,9 @@ import org.lwjgl.openal.AL10;
 import org.lwjgl.openal.EFX10;
 import org.lwjgl.openal.EFXUtil;
 
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 
-import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 import paulscode.sound.Library;
@@ -28,7 +28,7 @@ public final class LowPass {
     private static final double LOWEST = 0.01D;
 
     /** That mod does the same with all sounds. */
-    private static boolean isOff = Loader.isModLoaded("soundfilters");
+    private static boolean isOff = OtherMod.SOUND_FILTERS.isLoaded();
     private static ISound song;
     private static String name;
     private static Library library;

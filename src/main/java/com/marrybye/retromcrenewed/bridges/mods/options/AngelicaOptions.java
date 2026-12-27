@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.core;
+package com.marrybye.retromcrenewed.bridges.mods.options;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,16 +15,16 @@ import org.apache.logging.log4j.LogManager;
  * while our font is on, so that the one of the text module takes its place. A font of the system that the player has
  * chosen there stays.
  */
-final class AngelicaOverride {
+public final class AngelicaOptions {
 
     private static final String CONFIG = "com.gtnewhorizons.angelica.config.AngelicaConfig";
 
-    private AngelicaOverride() {}
+    private AngelicaOptions() {}
 
     /**
      * Whether texts are drawn by Angelica. Has to come after it has read its config and before it chooses its mixins.
      */
-    static boolean drawsTexts() {
+    public static boolean drawsTexts() {
         if (Launch.classLoader.findResource(CONFIG.replace('.', '/') + ".class") == null) return false;
         File configDir = new File(Launch.minecraftHome == null ? new File(".") : Launch.minecraftHome, "config");
         try {

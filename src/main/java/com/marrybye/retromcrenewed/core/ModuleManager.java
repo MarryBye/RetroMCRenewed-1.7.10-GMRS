@@ -1,7 +1,6 @@
 package com.marrybye.retromcrenewed.core;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
@@ -12,6 +11,7 @@ import com.marrybye.retromcrenewed.bridges.DepthsOresBridge;
 import com.marrybye.retromcrenewed.bridges.EndNetherBridge;
 import com.marrybye.retromcrenewed.bridges.IBridge;
 import com.marrybye.retromcrenewed.bridges.TrimsOceanBridge;
+import com.marrybye.retromcrenewed.bridges.mods.ModBridges;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoriesModule;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
@@ -61,6 +61,7 @@ import com.marrybye.retromcrenewed.modules.workstations.WorkstationsModule;
 public class ModuleManager {
 
     private final List<Module> modules = new ArrayList<>();
+    private final List<IBridge> bridges = new ArrayList<>();
 
     /** A module comes after the ones whose content it uses. */
     public void create() {
@@ -116,9 +117,12 @@ public class ModuleManager {
     }
 
     /** What connects modules that do not know each other. */
-    protected List<IBridge> createBridges() {
-        return Arrays
-            .asList(new AnimalsBuildingBridge(), new DepthsOresBridge(), endAndNether(), new TrimsOceanBridge());
+    protected void addBridges(List<IBridge> bridges) {
+        bridges.add(new AnimalsBuildingBridge());
+        bridges.add(new DepthsOresBridge());
+        bridges.add(endAndNether());
+        bridges.add(new TrimsOceanBridge());
+        ModBridges.add(bridges);
     }
 
     protected IBridge endAndNether() {
@@ -127,7 +131,12 @@ public class ModuleManager {
 
     /** After all modules have registered their content. */
     public final void connect() {
-        createBridges().forEach(IBridge::connect);
+        addBridges(this.bridges);
+        this.bridges.forEach(IBridge::connect);
+    }
+
+    public final void forEachBridge(Consumer<IBridge> action) {
+        this.bridges.forEach(action);
     }
 
     public final void forEach(Consumer<Module> action) {

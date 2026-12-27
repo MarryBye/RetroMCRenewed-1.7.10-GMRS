@@ -7,6 +7,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.function.BiConsumer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
@@ -23,8 +24,6 @@ import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.ui.screen.MbConfigScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
 import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
-import com.marrybye.retromcrenewed.modules.weather.client.compat.NeiSnowBridge;
-import com.marrybye.retromcrenewed.modules.weather.client.compat.XaeroSnowBridge;
 
 /**
  * Draws a generated snow cap along the top edge of every detected UI element. Container panels, every button in
@@ -58,7 +57,25 @@ public final class SnowGuiElements {
         }
     };
 
+    private static final List<BiConsumer<GuiScreen, List<SnowGuiRect>>> SOURCES = new ArrayList<>();
+    private static final List<IHudSource> HUD_SOURCES = new ArrayList<>();
+
     private SnowGuiElements() {}
+
+    /** Where another mod draws over the screens. */
+    public static void addSource(BiConsumer<GuiScreen, List<SnowGuiRect>> source) {
+        SOURCES.add(source);
+    }
+
+    public static void addHudSource(IHudSource source) {
+        HUD_SOURCES.add(source);
+    }
+
+    /** Where another mod draws over the game. */
+    public interface IHudSource {
+
+        void collect(int width, int height, List<SnowGuiRect> out);
+    }
 
     /**
      * Clears the rectangles collected by text field, tooltip and custom screen hooks for the frame that is starting.
@@ -127,7 +144,7 @@ public final class SnowGuiElements {
         addContainerPanel(screen);
         addButtons(screen);
         addConfigScreen(screen);
-        NeiSnowBridge.collect(screen, RECTS);
+        for (BiConsumer<GuiScreen, List<SnowGuiRect>> source : SOURCES) source.accept(screen, RECTS);
         Collections.sort(RECTS, PANELS_FIRST);
         drawRects(screen.width, screen.height, RECTS);
     }
@@ -236,7 +253,7 @@ public final class SnowGuiElements {
             return;
         }
         HUD_RECTS.clear();
-        XaeroSnowBridge.collectHud(width, height, HUD_RECTS);
+        for (IHudSource source : HUD_SOURCES) source.collect(width, height, HUD_RECTS);
         drawRects(width, height, HUD_RECTS);
     }
 

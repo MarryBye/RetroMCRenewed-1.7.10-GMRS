@@ -1,17 +1,10 @@
-package com.marrybye.retromcrenewed.core;
-
-import java.util.ArrayList;
-import java.util.List;
-
-import net.minecraft.launchwrapper.Launch;
-
-import org.apache.logging.log4j.LogManager;
+package com.marrybye.retromcrenewed.bridges.mods.options;
 
 /**
  * Hodgepodge changes some of the same things as this mod: the chat, text fields, lists, the inventory. Two versions of
  * one thing break each other, so those of Hodgepodge are turned off, whatever its config says. The config itself stays.
  */
-final class HodgepodgeOverride {
+final class HodgepodgeOptions {
 
     private static final String CONFIG = "com.mitchej123.hodgepodge.config.";
 
@@ -36,44 +29,16 @@ final class HodgepodgeOverride {
         // players to fall into the void on world join and rejoin (especially with TCRW and modded worldgen).
         "preventEntityChunkLoading", "throttleChunkGeneration" };
 
-    private static boolean isReported;
-
-    private HodgepodgeOverride() {}
+    private HodgepodgeOptions() {}
 
     /** Has to come after Hodgepodge has read its config and before it chooses its mixins. */
-    static void apply() {
-        if (Launch.classLoader.findResource(CONFIG.replace('.', '/') + "TweaksConfig.class") == null) return;
-        List<String> changed = new ArrayList<>();
-        turnOff("TweaksConfig", TWEAKS, changed);
-        turnOff("FixesConfig", FIXES, changed);
-        turnOff("SpeedupsConfig", SPEEDUPS, changed);
-        if (isReported || changed.isEmpty()) return;
-        isReported = true;
-        LogManager.getLogger("RetroMC Renewed")
-            .info("Turned off in Hodgepodge, because this mod does it: {}", String.join(", ", changed));
+    static void turnOff() {
+        turnOff("TweaksConfig", TWEAKS);
+        turnOff("FixesConfig", FIXES);
+        turnOff("SpeedupsConfig", SPEEDUPS);
     }
 
-    private static void turnOff(String config, String[] options, List<String> changed) {
-        Class<?> type;
-        try {
-            type = Class.forName(CONFIG + config, true, Launch.classLoader);
-        } catch (ClassNotFoundException | LinkageError e) {
-            return;
-        }
-        turnOff(type, options, changed);
-    }
-
-    static void turnOff(Class<?> type, String[] options, List<String> changed) {
-        for (String option : options) {
-            try {
-                if (!type.getField(option)
-                    .getBoolean(null)) continue;
-                type.getField(option)
-                    .setBoolean(null, false);
-                changed.add(option);
-            } catch (ReflectiveOperationException | RuntimeException e) {
-                // Not every version has every option.
-            }
-        }
+    private static void turnOff(String config, String[] options) {
+        ModOptions.turnOff("Hodgepodge", ModOptions.find(CONFIG + config), null, options);
     }
 }

@@ -1,6 +1,5 @@
 package com.marrybye.retromcrenewed.core;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraftforge.common.MinecraftForge;
@@ -8,6 +7,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.bridges.IBridge;
 import com.marrybye.retromcrenewed.bridges.client.EndNetherClientBridge;
 import com.marrybye.retromcrenewed.bridges.client.TexturesMenuBridge;
+import com.marrybye.retromcrenewed.bridges.mods.client.ClientModBridges;
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.client.shape.ShapeClient;
@@ -80,10 +80,10 @@ public class ClientModuleManager extends ModuleManager {
     }
 
     @Override
-    protected List<IBridge> createBridges() {
-        List<IBridge> bridges = new ArrayList<>(super.createBridges());
+    protected void addBridges(List<IBridge> bridges) {
+        super.addBridges(bridges);
         bridges.add(new TexturesMenuBridge());
-        return bridges;
+        ClientModBridges.add(bridges);
     }
 
     @Override

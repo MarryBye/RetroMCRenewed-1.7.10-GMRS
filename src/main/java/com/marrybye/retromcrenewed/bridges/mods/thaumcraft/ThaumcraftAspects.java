@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.tweaks;
+package com.marrybye.retromcrenewed.bridges.mods.thaumcraft;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Constructor;
@@ -31,6 +31,7 @@ import com.marrybye.retromcrenewed.common.shape.item.ItemShape;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeDoor;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeHangingSign;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeSign;
+import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 
 /**
  * Registers Thaumcraft 4 aspects for all blocks, items, shapes and entities of RetroMC Renewed via reflection so that

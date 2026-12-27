@@ -35,7 +35,7 @@ import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
-import com.marrybye.retromcrenewed.modules.movement.compat.MorphIntegration;
+import com.marrybye.retromcrenewed.modules.movement.MovementModule;
 import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
 import com.marrybye.retromcrenewed.modules.movement.network.PacketSpinAttack;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
@@ -275,7 +275,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
             return false;
         }
 
-        if (MorphIntegration.isMorphing(this.aqua$getPlayer())) {
+        if (MovementModule.isMorphing(this.aqua$getPlayer())) {
             return false;
         }
 

@@ -16,6 +16,7 @@ import java.util.regex.Pattern;
 
 import org.junit.Test;
 
+import com.marrybye.retromcrenewed.bridges.mods.thaumcraft.ThaumcraftAspects;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 

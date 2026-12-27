@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.weather.client.compat;
+package com.marrybye.retromcrenewed.bridges.mods.client;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
@@ -9,17 +9,13 @@ import net.minecraft.client.Minecraft;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
 import com.marrybye.retromcrenewed.modules.weather.client.SnowGuiRect;
 
-import cpw.mods.fml.common.Loader;
-
 /**
  * Soft bridge for Xaero's Minimap. Reads the minimap HUD position and size reflectively so a snow cap can be drawn
  * along the top edge of the minimap frame when it is visible.
  */
-public final class XaeroSnowBridge {
+public final class XaeroSnow {
 
     private static boolean initialized;
-    private static boolean modChecked;
-    private static boolean modLoaded;
     private static boolean available;
 
     private static Object modInstance;
@@ -43,16 +39,9 @@ public final class XaeroSnowBridge {
     private static Field minimapFromRightField;
     private static Field minimapFromBottomField;
 
-    private XaeroSnowBridge() {}
+    private XaeroSnow() {}
 
     public static void collectHud(int screenWidth, int screenHeight, List<SnowGuiRect> out) {
-        if (!modChecked) {
-            modChecked = true;
-            modLoaded = Loader.isModLoaded("XaeroMinimap") || Loader.isModLoaded("xaerominimap");
-        }
-        if (!modLoaded) {
-            return;
-        }
         if (!initialized) {
             initialize();
         }

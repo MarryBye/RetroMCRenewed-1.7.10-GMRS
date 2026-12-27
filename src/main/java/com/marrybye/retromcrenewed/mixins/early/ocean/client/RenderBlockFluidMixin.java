@@ -20,8 +20,8 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.marrybye.retromcrenewed.common.client.render.ShaderHooks;
 import com.marrybye.retromcrenewed.common.client.render.TessellatorAccess;
-import com.marrybye.retromcrenewed.common.client.render.WaterShaderCompat;
 import com.marrybye.retromcrenewed.modules.waterlogging.ModWaters;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
 
@@ -46,11 +46,13 @@ public abstract class RenderBlockFluidMixin {
         RenderBlocks renderer, Operation<Boolean> original) {
         if (!ModWaters.isModern(block)) return original.call(world, x, y, z, block, model, renderer);
         Tessellator tessellator = TessellatorAccess.current();
-        short previous = WaterShaderCompat.begin(tessellator);
+        short previous = ShaderHooks.get()
+            .beginWater(tessellator);
         try {
             return original.call(world, x, y, z, block, model, renderer);
         } finally {
-            WaterShaderCompat.end(tessellator, previous);
+            ShaderHooks.get()
+                .endWater(tessellator, previous);
         }
     }
 

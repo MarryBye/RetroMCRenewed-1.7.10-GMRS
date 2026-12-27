@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.ores.compat;
+package com.marrybye.retromcrenewed.bridges.mods.thaumcraft;
 
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
@@ -10,7 +10,6 @@ import com.marrybye.retromcrenewed.modules.ores.config.OresConfig;
 import com.marrybye.retromcrenewed.modules.ores.ore.Ore;
 
 import cpw.mods.fml.common.FMLLog;
-import cpw.mods.fml.common.Loader;
 
 /**
  * Thaumcraft aspects for the ore chunks and the generated ore blocks.
@@ -23,15 +22,13 @@ import cpw.mods.fml.common.Loader;
  * {@code terra} for the rock it came out of.
  *
  * <p>
- * Everything is reflective and guarded by {@link Loader#isModLoaded}, so Thaumcraft stays a soft dependency; a
+ * Everything is reflective and guarded by {@code OtherMod}, so Thaumcraft stays a soft dependency; a
  * material whose smelted form Thaumcraft knows nothing about falls back to the aspects any ore has - {@code terra}
  * with {@code metallum} for a metal or {@code vitreus} for a gem.
  */
-public final class ThaumcraftCompat {
+public final class ThaumcraftOres {
 
-    private ThaumcraftCompat() {}
-
-    private static final String MODID = "Thaumcraft";
+    private ThaumcraftOres() {}
 
     /** How much {@code terra} the surrounding rock is worth; Thaumcraft's own ores sit in this range. */
     private static final int ROCK_ASPECT = 1;
@@ -39,7 +36,6 @@ public final class ThaumcraftCompat {
     /** Registers the aspects of every enabled ore's chunk and ore blocks. Called from {@link OresModule#postInit}. */
     public static void register() {
         if (!OresConfig.thaumcraftIntegration) return;
-        if (!Loader.isModLoaded(MODID)) return;
 
         Aspects aspects = Aspects.create();
         if (aspects == null) {

@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.weather.client.compat;
+package com.marrybye.retromcrenewed.bridges.mods.client;
 
 import java.lang.reflect.Array;
 import java.lang.reflect.Field;
@@ -13,19 +13,16 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
 import com.marrybye.retromcrenewed.modules.weather.client.SnowGuiRect;
 
-import cpw.mods.fml.common.Loader;
-
 /**
  * Soft bridge for NotEnoughItems. NEI widgets are not GuiButtons, so the vanilla detection cannot see them. Their
  * public widget tree is read reflectively, which keeps WeatherModule free of a hard NEI dependency and disables the
  * bridge
  * quietly if NEI changes.
  */
-public final class NeiSnowBridge {
+public final class NeiSnow {
 
     private static final String LAYOUT_MANAGER = "codechicken.nei.LayoutManager";
     private static final String WIDGET = "codechicken.nei.Widget";
-    private static final String MOD_ID = "NotEnoughItems";
 
     private static boolean initialized;
     private static boolean available;
@@ -38,10 +35,10 @@ public final class NeiSnowBridge {
     private static Field widthField;
     private static Field heightField;
 
-    private NeiSnowBridge() {}
+    private NeiSnow() {}
 
     public static void collect(GuiScreen screen, List<SnowGuiRect> out) {
-        if (!(screen instanceof GuiContainer) || !Loader.isModLoaded(MOD_ID)) {
+        if (!(screen instanceof GuiContainer)) {
             return;
         }
         if (!initialized) {

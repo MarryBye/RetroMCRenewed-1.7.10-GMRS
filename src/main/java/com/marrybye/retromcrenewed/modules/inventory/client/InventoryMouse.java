@@ -20,14 +20,13 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
 import com.marrybye.retromcrenewed.modules.inventory.Sorting;
 import com.marrybye.retromcrenewed.modules.inventory.network.SortSlots;
-
-import cpw.mods.fml.common.Loader;
 
 /**
  * What Mouse Tweaks 2 does with the mouse in every screen with slots, and sorting. It only clicks on slots as the
@@ -47,8 +46,8 @@ public final class InventoryMouse {
     private static final int STEP = 6;
 
     /** Those mods do the same. */
-    private static final boolean HAS_TWEAKS = Loader.isModLoaded("MouseTweaks");
-    private static final boolean HAS_SORTER = Loader.isModLoaded("inventorybogosorter");
+    private static final boolean HAS_TWEAKS = OtherMod.MOUSE_TWEAKS.isLoaded();
+    private static final boolean HAS_SORTER = OtherMod.BOGO_SORTER.isLoaded();
 
     private static GuiContainer screen;
     /** The button that began something here, or -1. */

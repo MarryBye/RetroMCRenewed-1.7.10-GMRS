@@ -31,6 +31,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.common.entity.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.common.entity.ISprintingMount;
@@ -48,19 +49,6 @@ import com.mojang.authlib.GameProfile;
 @SuppressWarnings("unused")
 @Mixin(EntityPlayerSP.class)
 public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implements IPlayerSPSwimming {
-
-    @Unique
-    private static Boolean aqua$betterSprintingLoaded;
-
-    @Unique
-    private static boolean aqua$isBetterSprintingLoaded() {
-        Boolean loaded = aqua$betterSprintingLoaded;
-        if (loaded == null) {
-            loaded = cpw.mods.fml.common.Loader.isModLoaded("bettersprinting");
-            aqua$betterSprintingLoaded = loaded;
-        }
-        return loaded;
-    }
 
     @Shadow
     protected Minecraft mc;
@@ -335,7 +323,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
 
         this.aqua$refreshCrouching();
         // handle sprinting behaviour DEFENSIVELY!!!
-        if (!aqua$isBetterSprintingLoaded()) { // && !inWater
+        if (!OtherMod.BETTER_SPRINTING.isLoaded()) { // && !inWater
             if (this.isSprinting() != this.aqua$movementStorage.isSprinting) {
                 this.setSprinting(this.aqua$movementStorage.isSprinting);
             }
@@ -344,7 +332,7 @@ public abstract class EntityPlayerSPMixin extends AbstractClientPlayer implement
                 this.setSprinting(this.aqua$movementStorage.isSprinting);
             }
         }
-        if (!aqua$isBetterSprintingLoaded()) {
+        if (!OtherMod.BETTER_SPRINTING.isLoaded()) {
             boolean isSaturated = (float) this.getFoodStats()
                 .getFoodLevel() > 6.0F || this.capabilities.allowFlying;
 

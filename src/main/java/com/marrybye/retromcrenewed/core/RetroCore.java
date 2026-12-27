@@ -8,6 +8,8 @@ import java.util.Set;
 import net.minecraft.launchwrapper.Launch;
 
 import com.gtnewhorizon.gtnhmixins.IEarlyMixinLoader;
+import com.marrybye.retromcrenewed.bridges.mods.options.AngelicaOptions;
+import com.marrybye.retromcrenewed.bridges.mods.options.ModOptions;
 import com.marrybye.retromcrenewed.core.mixin.EarlyMixins;
 
 import cpw.mods.fml.relauncher.FMLLaunchHandler;
@@ -26,9 +28,8 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     public RetroCore() {
         Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
         reachDownloaders();
-        HodgepodgeOverride.apply();
-        CompatOverrides.apply();
-        AngelicaOverride.drawsTexts();
+        ModOptions.prepare();
+        AngelicaOptions.drawsTexts();
     }
 
     private static void reachDownloaders() {
@@ -42,11 +43,9 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
 
     @Override
     public List<String> getMixins(Set<String> loadedCoreMods) {
-        // Again, in case its config was read after our constructor.
-        HodgepodgeOverride.apply();
-        CompatOverrides.apply();
+        ModOptions.turnOff();
         Set<String> loaded = new HashSet<>(loadedCoreMods);
-        if (AngelicaOverride.drawsTexts()) loaded.add(EarlyMixins.FONT_OF_ANGELICA);
+        if (AngelicaOptions.drawsTexts()) loaded.add(EarlyMixins.FONT_OF_ANGELICA);
         return EarlyMixins.select(
             FMLLaunchHandler.side()
                 .isClient(),

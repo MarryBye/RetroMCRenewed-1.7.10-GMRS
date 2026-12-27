@@ -1,21 +1,58 @@
-package com.marrybye.retromcrenewed.common.client.render;
+package com.marrybye.retromcrenewed.bridges.mods.client;
 
 import java.lang.reflect.Method;
+import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.init.Blocks;
 
-import cpw.mods.fml.relauncher.Side;
-import cpw.mods.fml.relauncher.SideOnly;
+import com.marrybye.retromcrenewed.common.client.render.ShaderHooks;
+import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 
 /**
- * Assigns the vanilla water shader material id to water geometry emitted for waterlogged blocks and underwater plants
- * during chunk meshing so Angelica/Iris shaders render their surface, waves and reflections identically to normal
- * water blocks. Uses cached reflection so this mod has no hard compile dependency on Angelica internals.
+ * Shader packs of Angelica draw the water of waterlogged blocks and plants like any other water, and may move whole
+ * blocks into another pass.
  */
-@SideOnly(Side.CLIENT)
-public final class WaterShaderCompat {
+final class AngelicaShaders extends ShaderHooks {
+
+    private static final ModuleLogger LOG = new ModuleLogger("angelica", () -> false);
+
+    private static Object settings;
+    private static Method getLayers;
+    private static Method getPass;
+
+    static {
+        try {
+            Class<?> type = Class.forName("net.coderbot.iris.block_rendering.BlockRenderingSettings");
+            getPass = Class.forName("com.gtnewhorizons.angelica.rendering.celeritas.BlockRenderLayer")
+                .getMethod("toVanillaPass");
+            getLayers = type.getMethod("getBlockTypeIds");
+            settings = type.getField("INSTANCE")
+                .get(null);
+        } catch (ReflectiveOperationException | LinkageError e) {
+            turnOff(e);
+        }
+    }
+
+    private static void turnOff(Throwable e) {
+        settings = null;
+        LOG.error("Cannot ask Angelica for the layers of shader packs", e);
+    }
+
+    /** Complementary, for example, moves panes of glass. */
+    @Override
+    public boolean isMovedToTranslucent(Block block) {
+        if (settings == null) return false;
+        try {
+            Map<?, ?> layers = (Map<?, ?>) getLayers.invoke(settings);
+            Object layer = layers == null ? null : layers.get(block);
+            return layer != null && (Integer) getPass.invoke(layer) == 1;
+        } catch (ReflectiveOperationException e) {
+            turnOff(e);
+            return false;
+        }
+    }
 
     private static final long RETRY_INTERVAL_NANOS = 500_000_000L;
     private static volatile boolean initialized;
@@ -26,12 +63,10 @@ public final class WaterShaderCompat {
     private static volatile Method setOverrideMethod;
     private static volatile short waterMaterialId = -1;
 
-    private WaterShaderCompat() {}
-
     private static void refreshState() {
         long now = System.nanoTime();
         if (initialized && now - lastCheckNanos < RETRY_INTERVAL_NANOS) return;
-        synchronized (WaterShaderCompat.class) {
+        synchronized (AngelicaShaders.class) {
             now = System.nanoTime();
             if (initialized && now - lastCheckNanos < RETRY_INTERVAL_NANOS) return;
             lastCheckNanos = now;
@@ -61,8 +96,8 @@ public final class WaterShaderCompat {
         }
     }
 
-    /** Returns the previous override which must be passed to {@link #end(Tessellator, short)}. */
-    public static short begin(Tessellator tessellator) {
+    @Override
+    public short beginWater(Tessellator tessellator) {
         refreshState();
         if (!available || tessellator == null) return -1;
         try {
@@ -78,7 +113,8 @@ public final class WaterShaderCompat {
         }
     }
 
-    public static void end(Tessellator tessellator, short previous) {
+    @Override
+    public void endWater(Tessellator tessellator, short previous) {
         if (!available || tessellator == null) return;
         try {
             Class<?> tessClass = stateAwareClass;

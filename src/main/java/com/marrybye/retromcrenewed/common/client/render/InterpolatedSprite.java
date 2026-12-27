@@ -9,7 +9,7 @@ import net.minecraft.client.renderer.texture.TextureUtil;
 import net.minecraft.client.resources.data.AnimationMetadataSection;
 import net.minecraft.util.IIcon;
 
-import cpw.mods.fml.common.Loader;
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 
 /**
  * Animated texture with {@code "interpolate": true}, which 1.7.10 ignores: every tick between two frames shows a blend
@@ -26,7 +26,7 @@ public final class InterpolatedSprite extends TextureAtlasSprite {
 
     public static IIcon register(IIconRegister register, String name) {
         // Angelica reads the option itself and pads its sprites, so its own icon has to be used there.
-        if (register instanceof TextureMap && !Loader.isModLoaded("angelica")) {
+        if (register instanceof TextureMap && !OtherMod.ANGELICA.isLoaded()) {
             InterpolatedSprite sprite = new InterpolatedSprite(name);
             if (((TextureMap) register).setTextureEntry(name, sprite)) return sprite;
         }

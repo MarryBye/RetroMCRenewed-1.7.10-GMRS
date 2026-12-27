@@ -9,9 +9,8 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.modules.trims.ArmorTrim;
-
-import cpw.mods.fml.common.Loader;
 
 /**
  * Draws trims over worn armour. Every renderer asks for the texture of a piece just before it is drawn, so this also
@@ -22,7 +21,7 @@ public final class TrimRenderer {
     private static final int LEGGINGS = 2;
 
     /** Angelica draws enchanted armour later than the game does, which would cover the trim. */
-    private static final boolean DRAWN_LATER = Loader.isModLoaded("angelica");
+    private static final boolean DRAWN_LATER = OtherMod.ANGELICA.isLoaded();
 
     /** The trim of the piece that is about to be drawn, or null. */
     private static ResourceLocation next;
