@@ -39,6 +39,13 @@ public class SkinsConfigProvider implements MbConfigScreenProvider {
             () -> SkinsConfig.modernModel,
             value -> SkinsConfig.modernModel = value,
             true);
+        bool(
+            builder,
+            layers,
+            "defaultSkinVariants",
+            () -> SkinsConfig.defaultSkinVariants,
+            value -> SkinsConfig.defaultSkinVariants = value,
+            true);
         bool(builder, layers, "hat", () -> SkinsConfig.hat, value -> SkinsConfig.hat = value, true);
         bool(builder, layers, "jacket", () -> SkinsConfig.jacket, value -> SkinsConfig.jacket = value, true);
         bool(

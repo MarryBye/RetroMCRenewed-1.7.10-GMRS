@@ -73,7 +73,14 @@ public final class ClientSkins {
 
     /** The modern skin to draw this player with, or null to leave the player to the game. */
     public static PlayerSkin skinOf(AbstractClientPlayer player) {
-        return SkinsConfig.modernModel ? LOADED.get(player.getLocationSkin()) : null;
+        if (!SkinsConfig.modernModel) return null;
+        ResourceLocation location = player.getLocationSkin();
+        PlayerSkin loaded = LOADED.get(location);
+        if (loaded != null) return loaded;
+        if (SkinsConfig.defaultSkinVariants && AbstractClientPlayer.locationStevePng.equals(location)) {
+            return DefaultPlayerSkins.of(player);
+        }
+        return null;
     }
 
     /** False when another mod draws players in its own way. That mod then gets the skins and does the rest. */

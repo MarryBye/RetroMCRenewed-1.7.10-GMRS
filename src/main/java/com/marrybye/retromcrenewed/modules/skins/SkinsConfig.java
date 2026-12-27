@@ -25,6 +25,8 @@ public final class SkinsConfig {
 
     /** 64x64 model with the second layer and slim arms. When false, players use the vanilla 1.7.10 model. */
     public static boolean modernModel = true;
+    /** Players without a custom skin get one of the 18 default 26.4 skins by UUID instead of only classic Steve. */
+    public static boolean defaultSkinVariants = true;
     public static boolean hat = true;
     public static boolean jacket = true;
     public static boolean rightSleeve = true;
@@ -74,6 +76,12 @@ public final class SkinsConfig {
             "modernModel",
             modernModel,
             "64x64 skins with the second layer and slim arms. Off = vanilla 1.7.10 model.");
+        defaultSkinVariants = bool(
+            write,
+            LAYERS,
+            "defaultSkinVariants",
+            defaultSkinVariants,
+            "Give players without a custom skin one of the 18 default skins of 26.4 (Steve, Alex, Ari, Efe, Kai, Makena, Noor, Sunny, Zuri) based on their UUID.");
         hat = bool(write, LAYERS, "hat", hat, "Show the head layer.");
         jacket = bool(write, LAYERS, "jacket", jacket, "Show the body layer.");
         rightSleeve = bool(write, LAYERS, "rightSleeve", rightSleeve, "Show the right arm layer.");
