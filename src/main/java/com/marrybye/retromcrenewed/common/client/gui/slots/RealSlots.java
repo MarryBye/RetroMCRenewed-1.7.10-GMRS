@@ -60,7 +60,7 @@ public final class RealSlots {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
         boolean isDone = action.run(player, getContainer(gui));
         if (gui instanceof GuiContainerCreative) player.inventoryContainer.detectAndSendChanges();
-        else HeldSlots.send(action);
+        else HeldSlots.send(action.in(gui.inventorySlots));
         return isDone;
     }
 }

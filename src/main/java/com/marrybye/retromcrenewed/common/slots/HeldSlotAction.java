@@ -58,6 +58,8 @@ public class HeldSlotAction implements IMessage {
     private static final Kind[] KINDS = Kind.values();
 
     private Kind kind;
+    /** The server may have opened another one in the meantime, in which the slot is something else. */
+    private int window;
     private int slot;
     private int place;
     private int button;
@@ -95,6 +97,15 @@ public class HeldSlotAction implements IMessage {
         return number >= 0 && number < container.inventorySlots.size() ? container.getSlot(number) : null;
     }
 
+    public HeldSlotAction in(Container container) {
+        this.window = container.windowId;
+        return this;
+    }
+
+    boolean isFor(Container container) {
+        return this.window == container.windowId;
+    }
+
     /** @return whether something has changed */
     public boolean run(EntityPlayer player, Container container) {
         Slot slot = getSlot(container, this.slot);
@@ -105,6 +116,7 @@ public class HeldSlotAction implements IMessage {
     public void fromBytes(ByteBuf buffer) {
         int number = buffer.readUnsignedByte();
         this.kind = number < KINDS.length ? KINDS[number] : null;
+        this.window = buffer.readInt();
         this.slot = buffer.readShort();
         this.place = buffer.readShort();
         this.button = buffer.readUnsignedByte();
@@ -114,6 +126,7 @@ public class HeldSlotAction implements IMessage {
     @Override
     public void toBytes(ByteBuf buffer) {
         buffer.writeByte(this.kind.ordinal());
+        buffer.writeInt(this.window);
         buffer.writeShort(this.slot);
         buffer.writeShort(this.place);
         buffer.writeByte(this.button);
@@ -126,7 +139,7 @@ public class HeldSlotAction implements IMessage {
         public IMessage onMessage(HeldSlotAction message, MessageContext context) {
             EntityPlayerMP player = context.getServerHandler().playerEntity;
             Container container = player.openContainer;
-            if (!player.isEntityAlive() || !container.canInteractWith(player)) return null;
+            if (!player.isEntityAlive() || !message.isFor(container) || !container.canInteractWith(player)) return null;
             message.run(player, container);
             container.detectAndSendChanges();
             if (container != player.inventoryContainer) player.inventoryContainer.detectAndSendChanges();

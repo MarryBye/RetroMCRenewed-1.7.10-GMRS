@@ -171,19 +171,39 @@ public class HeldSlotsTest {
                 .isEmpty());
     }
 
-    /** Clients can send anything. */
-    @Test
-    public void messagesWithWrongSlotsDoNothing() {
-        Container empty = new Container() {
+    private static Container container() {
+        return new Container() {
 
             @Override
             public boolean canInteractWith(net.minecraft.entity.player.EntityPlayer player) {
                 return true;
             }
         };
+    }
+
+    @Test
+    public void messageIsOnlyForTheWindowItWasSentFrom() {
+        Container container = container();
+        container.windowId = 7;
+        ByteBuf buffer = Unpooled.buffer();
+        HeldSlotAction.stow(new Slot(new InventoryBasic("", false, 1), 0, 0, 0))
+            .in(container)
+            .toBytes(buffer);
+        HeldSlotAction received = new HeldSlotAction();
+        received.fromBytes(buffer);
+        assertTrue(received.isFor(container));
+        container.windowId = 8;
+        assertFalse(received.isFor(container));
+    }
+
+    /** Clients can send anything. */
+    @Test
+    public void messagesWithWrongSlotsDoNothing() {
+        Container empty = container();
         for (int kind : new int[] { 0, 1, 2, 3, 200 }) for (int slot : new int[] { -1, 0, 9999 }) {
             ByteBuf buffer = Unpooled.buffer();
             buffer.writeByte(kind)
+                .writeInt(0)
                 .writeShort(slot)
                 .writeShort(-7)
                 .writeByte(9)
