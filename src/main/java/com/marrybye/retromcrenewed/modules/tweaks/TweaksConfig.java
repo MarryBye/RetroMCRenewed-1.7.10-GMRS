@@ -47,6 +47,9 @@ public final class TweaksConfig {
     private static final String INFINITE_POTIONS_COMMENT = "Very long potion effects never run out and show the infinity sign, like infinite effects of modern Minecraft. Off keeps the countdown.";
     private static final String INFINITE_POTION_HOURS_COMMENT = "Potion effects of at least this many hours are infinite. Needs infinitePotions. Use the same value on the server and the client.";
 
+    private static final String WAIT_COMMENT = "The loading screen stays, and the player does not move, until the land below them has arrived, like modern Minecraft. Off lets them in at once, and they may sink into the ground of a new world.";
+    private static final String CHUNKS_COMMENT = "How many chunks the server sends to each player in a tick. 5 is the speed of the game itself; more fills the view faster and needs a better connection for a moment.";
+
     private static final int BIT_ENABLED = 1 << 0;
     private static final int BIT_CHESTS_ALLOW_ADJACENT = 1 << 1;
     private static final int BIT_CHESTS_SNEAK = 1 << 2;
@@ -72,6 +75,10 @@ public final class TweaksConfig {
     public static boolean enabled = true;
     /** Write diagnostic messages to the log (off by default). */
     public static boolean debugLogging = false;
+    /** Nobody enters a world before the land below them is there. */
+    public static boolean waitForLand = true;
+    /** Chunks for each player in a tick. A packet with more than 20 could become too large. */
+    public static int chunksPerTick = 15;
 
     // Chests
     /** Allow chests to be placed next to any chest, not only when they form a valid large chest. */
@@ -179,6 +186,16 @@ public final class TweaksConfig {
         return effective(BIT_MINECART, minecartChestNoExtraChest);
     }
 
+    /** Only for the own client. */
+    public static boolean isWaitForLand() {
+        return enabled && waitForLand;
+    }
+
+    /** Runs only on the server that owns the world, so the value is not synced. */
+    public static int getChunksPerTick() {
+        return enabled ? chunksPerTick : 0;
+    }
+
     /** Runs only on the server that owns the world, so the value is not synced. */
     public static boolean isModernMobCap() {
         return enabled && modernMobCap;
@@ -243,6 +260,8 @@ public final class TweaksConfig {
 
         enabled = configuration.getBoolean("enabled", GENERAL, enabled, ENABLED_COMMENT);
         debugLogging = configuration.getBoolean("debugLogging", GENERAL, debugLogging, DEBUG_COMMENT);
+        waitForLand = configuration.getBoolean("waitForLand", GENERAL, waitForLand, WAIT_COMMENT);
+        chunksPerTick = configuration.getInt("chunksPerTick", GENERAL, chunksPerTick, 5, 20, CHUNKS_COMMENT);
 
         chestsAllowAdjacent = configuration
             .getBoolean("chestsAllowAdjacent", CHESTS, chestsAllowAdjacent, CHESTS_ALLOW_ADJACENT_COMMENT);
@@ -290,6 +309,10 @@ public final class TweaksConfig {
             .set(enabled);
         configuration.get(GENERAL, "debugLogging", false, DEBUG_COMMENT)
             .set(debugLogging);
+        configuration.get(GENERAL, "waitForLand", true, WAIT_COMMENT)
+            .set(waitForLand);
+        configuration.get(GENERAL, "chunksPerTick", 15, CHUNKS_COMMENT, 5, 20)
+            .set(chunksPerTick);
 
         configuration.get(CHESTS, "chestsAllowAdjacent", true, CHESTS_ALLOW_ADJACENT_COMMENT)
             .set(chestsAllowAdjacent);

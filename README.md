@@ -63,7 +63,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; keys to sort and to put items into worn bags |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
-| `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
+| `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions, faster chunks, no falling while a world loads and other small fixes |
 | `nei` | Recipes of all workstations in Not Enough Items, if it is installed |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |
 | `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode with its menu and the view of mobs, and the menu of F3 + F4 |

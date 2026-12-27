@@ -153,10 +153,13 @@ public final class EarlyMixins {
         new MixinSet(
             "tweaks",
             "BlockBoundsAccessor MixinBlock MixinBlockCactus MixinBlockChest MixinBlockReed "
-                + "MixinBlockTrapDoor MixinEnchantment MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest "
+                + "MixinBlockTrapDoor MixinEnchantment MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest MixinEntityPlayerMP "
                 + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
                 + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
-        new MixinSet("tweaks.client", "MixinPotion MixinTileEntityChestRenderer").clientOnly(),
+        new MixinSet(
+            "tweaks.client",
+            "MixinEntityClientPlayerMP MixinNetHandlerPlayClient MixinPotion MixinTileEntityChestRenderer")
+                .clientOnly(),
         new MixinSet(
             "textures.client",
             "GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "

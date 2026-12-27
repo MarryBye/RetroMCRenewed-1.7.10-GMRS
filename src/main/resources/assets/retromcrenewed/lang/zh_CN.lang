@@ -2088,3 +2088,7 @@ retromcrenewed.inventory.hint.sort=整理
 retromcrenewed.key.mouse.left=左键
 retromcrenewed.key.mouse.right=右键
 retromcrenewed.key.mouse.middle=中键
+config.retromcrenewed.tweaks.waitForLand=等待地形加载
+config.retromcrenewed.tweaks.waitForLand.tooltip=加载界面会一直显示到脚下的地形到达，与现代 Minecraft 相同。关闭后，在新世界中可能会陷入地下。
+config.retromcrenewed.tweaks.chunksPerTick=每刻区块数
+config.retromcrenewed.tweaks.chunksPerTick.tooltip=服务器每刻向每位玩家发送的区块数量。5 是游戏本身的速度，数值越大，周围的世界出现得越快。

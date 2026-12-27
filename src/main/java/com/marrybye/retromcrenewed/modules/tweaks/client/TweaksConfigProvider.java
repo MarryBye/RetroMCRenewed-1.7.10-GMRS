@@ -42,6 +42,22 @@ public class TweaksConfigProvider implements MbConfigScreenProvider {
             () -> TweaksConfig.debugLogging,
             value -> TweaksConfig.debugLogging = value,
             false);
+        builder.bool(
+            general,
+            "config.retromcrenewed.tweaks.waitForLand",
+            "config.retromcrenewed.tweaks.waitForLand.tooltip",
+            () -> TweaksConfig.waitForLand,
+            value -> TweaksConfig.waitForLand = value,
+            true);
+        builder.integer(
+            general,
+            "config.retromcrenewed.tweaks.chunksPerTick",
+            "config.retromcrenewed.tweaks.chunksPerTick.tooltip",
+            () -> TweaksConfig.chunksPerTick,
+            value -> TweaksConfig.chunksPerTick = value,
+            15,
+            5,
+            20);
 
         MbConfigCategory chests = builder
             .category("chests", "config.retromcrenewed.tweaks.category.chests", UiIcons.HOPPER);

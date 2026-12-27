@@ -7,6 +7,7 @@ import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 
 public class TweaksClientModule extends TweaksModule {
@@ -15,6 +16,11 @@ public class TweaksClientModule extends TweaksModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MbUiRegistry.register(OptionGroup.GENERAL, new TweaksConfigProvider());
+    }
+
+    @SubscribeEvent
+    public void onTick(TickEvent.ClientTickEvent event) {
+        if (event.phase == TickEvent.Phase.END) WorldEntry.update();
     }
 
     @SubscribeEvent
