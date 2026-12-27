@@ -33,7 +33,10 @@ public final class ThaumcraftOres {
     /** How much {@code terra} the surrounding rock is worth; Thaumcraft's own ores sit in this range. */
     private static final int ROCK_ASPECT = 1;
 
-    /** Registers the aspects of every enabled ore's chunk and ore blocks. Called from {@link OresModule#postInit}. */
+    /**
+     * Registers the aspects of every enabled ore's chunk and ore blocks. Only once
+     * Thaumcraft has registered its own, see {@link ThaumcraftAspects}.
+     */
     public static void register() {
         if (!OresConfig.thaumcraftIntegration) return;
 
@@ -65,6 +68,9 @@ public final class ThaumcraftOres {
             if (chunkAspects == null) continue;
 
             if (ore.oreDicted && aspects.assign(new ItemStack(Ores.itemChunk, 1, ore.meta), chunkAspects)) chunks++;
+
+            // Raw blocks of metals have a recipe. Those of gems can only be taken apart.
+            if (!ore.hasChunk() && ore.rawBlock() != null) aspects.assign(ore.rawBlock(), aspects.plusEarth(list, 7));
 
             // A silk-touched ore block holds everything the chunks it would have dropped hold.
             Object blockAspects = aspects.plusEarth(list, Math.max(1, ore.dropCount) * Math.max(1, ore.smeltCount));
