@@ -2,7 +2,6 @@ package com.marrybye.retromcrenewed.modules.accessories;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -13,7 +12,10 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import org.junit.Test;
 
+/** What was worn at death knows its place, whatever way it comes back. */
 public class AccessoriesRestoreTest {
+
+    private static final String OWNER = "owner";
 
     private static final class StubArmor extends Item {
 
@@ -29,69 +31,71 @@ public class AccessoriesRestoreTest {
         }
     }
 
-    private static ItemStack named(Item item, String name) {
-        ItemStack stack = new ItemStack(item);
-        NBTTagCompound tag = new NBTTagCompound();
-        NBTTagCompound display = new NBTTagCompound();
-        display.setString("Name", name);
-        tag.setTag("display", display);
-        stack.setTagCompound(tag);
+    private static ItemStack lost(int place) {
+        ItemStack stack = new ItemStack(new StubArmor(place));
+        LostItems.mark(stack, OWNER, PlayerAccessories.getPlaceName(place));
         return stack;
     }
 
     @Test
-    public void secondEmptyDeathDoesNotEraseFirstDeathsDroppedCosmeticArmor() {
-        PlayerAccessories accessories = new PlayerAccessories();
-        Item chest = new StubArmor(1);
-        accessories.rememberDrop(BodyPart.CHEST.ordinal(), named(chest, "Tunic"));
-
-        // Simulate a second death while naked: recordRealArmor(0), no rememberDrop calls.
-        accessories.recordRealArmor(0);
-
-        assertTrue(accessories.hasDropped());
-        assertNotNull(accessories.getDropped(BodyPart.CHEST.ordinal()));
-        assertEquals(
-            chest,
-            accessories.getDropped(BodyPart.CHEST.ordinal())
-                .getItem());
+    public void everyPlaceIsFoundAgain() {
+        for (int place = 0; place < PlayerAccessories.SIZE; place++)
+            assertEquals(place, LostItems.getPlace(lost(place), OWNER));
+        assertEquals(-1, PlayerAccessories.findPlace("of another version"));
     }
 
     @Test
-    public void pickupConsumesExactDroppedCosmeticStackIntoCosmeticSlot() {
-        PlayerAccessories accessories = new PlayerAccessories();
-        Item helmet = new StubArmor(0);
-        ItemStack cosmeticHelm = named(helmet, "Crown");
-        accessories.rememberDrop(BodyPart.HEAD.ordinal(), cosmeticHelm);
-
-        // A plain helmet with different NBT must NOT match.
-        ItemStack wrongHelm = new ItemStack(helmet);
-        assertFalse(accessories.tryRestorePickup(null, wrongHelm));
-        assertNull(accessories.getCosmetic(BodyPart.HEAD));
-        assertTrue(accessories.hasDropped());
-
-        // The exact dropped stack matches and equips straight into the cosmetic head slot.
-        ItemStack recovered = cosmeticHelm.copy();
-        assertTrue(accessories.tryRestorePickup(null, recovered));
-        assertEquals(0, recovered.stackSize);
-        assertNotNull(accessories.getCosmetic(BodyPart.HEAD));
-        assertEquals(
-            helmet,
-            accessories.getCosmetic(BodyPart.HEAD)
-                .getItem());
-        assertFalse(accessories.hasDropped());
+    public void onlyTheOwnerHasAPlaceForIt() {
+        ItemStack helmet = lost(BodyPart.HEAD.ordinal());
+        assertEquals(-1, LostItems.getPlace(helmet, "somebody else"));
+        assertEquals(-1, LostItems.getPlace(new ItemStack(helmet.getItem()), OWNER));
+        assertEquals(-1, LostItems.getPlace(null, OWNER));
     }
 
     @Test
-    public void alreadyOccupiedSlotClearsPendingDropInsteadOfOverwriting() {
-        PlayerAccessories accessories = new PlayerAccessories();
-        Item helmet = new StubArmor(0);
-        ItemStack oldHelm = named(helmet, "Old Crown");
-        ItemStack manualHelm = named(helmet, "New Crown");
-        accessories.rememberDrop(BodyPart.HEAD.ordinal(), oldHelm);
-        accessories.setOwn(BodyPart.HEAD.ordinal(), manualHelm);
+    public void nothingOfTheMarkStays() {
+        ItemStack plain = lost(BodyPart.HEAD.ordinal());
+        assertTrue(LostItems.isLost(plain));
+        LostItems.clear(plain);
+        assertFalse(LostItems.isLost(plain));
+        assertNull(plain.getTagCompound());
 
-        assertFalse(accessories.tryRestorePickup(null, oldHelm.copy()));
-        assertEquals(manualHelm, accessories.getCosmetic(BodyPart.HEAD));
-        assertFalse(accessories.hasDropped());
+        ItemStack named = new ItemStack(plain.getItem());
+        named.setTagCompound(new NBTTagCompound());
+        named.getTagCompound()
+            .setInteger("Colour", 5);
+        ItemStack before = named.copy();
+        LostItems.mark(named, OWNER, "belt");
+        LostItems.clear(named);
+        assertTrue(ItemStack.areItemStacksEqual(before, named));
+        LostItems.clear(null);
+    }
+
+    @Test
+    public void graveMayWriteItToDisk() {
+        ItemStack chest = lost(BodyPart.CHEST.ordinal());
+        assertEquals(BodyPart.CHEST.ordinal(), LostItems.getPlace(chest.copy(), OWNER));
+    }
+
+    @Test
+    public void takenPlaceIsNotOverwritten() {
+        PlayerAccessories worn = new PlayerAccessories();
+        int head = BodyPart.HEAD.ordinal();
+        ItemStack helmet = lost(head);
+        assertTrue(worn.isFreeFor(null, head, helmet));
+        worn.setOwn(head, new ItemStack(helmet.getItem()));
+        assertFalse(worn.isFreeFor(null, head, helmet));
+        assertFalse(worn.isFreeFor(null, BodyPart.CHEST.ordinal(), helmet));
+    }
+
+    @Test
+    public void beltIsWaitedForButNotForever() {
+        PlayerAccessories worn = new PlayerAccessories();
+        assertTrue(worn.isMissingBelt(PlayerAccessories.FIRST_WORN + WornSlot.LANTERN.ordinal()));
+        assertFalse(worn.isMissingBelt(PlayerAccessories.FIRST_WORN + WornSlot.BELT.ordinal()));
+        assertFalse(worn.isMissingBelt(-1));
+        int ticks = 0;
+        while (worn.waitForBelt(200)) ticks++;
+        assertEquals(200, ticks);
     }
 }

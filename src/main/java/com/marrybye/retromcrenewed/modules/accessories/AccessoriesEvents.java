@@ -12,7 +12,6 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityEvent;
-import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerDropsEvent;
@@ -52,11 +51,8 @@ public class AccessoriesEvents {
         Baubles.tick(player);
         if (!(player instanceof EntityPlayerMP user)) return;
         PlayerAccessories accessories = PlayerAccessories.get(player);
-        if (player.isEntityAlive() && accessories.hasDropped()
-            && player.openContainer == player.inventoryContainer
-            && accessories.restoreFromInventory(player)) {
+        if (player.isEntityAlive() && player.openContainer == player.inventoryContainer && LostItems.putOnAll(player))
             player.inventoryContainer.detectAndSendChanges();
-        }
         accessories.sendChanges(user);
     }
 
@@ -102,17 +98,6 @@ public class AccessoriesEvents {
             .sendAll(user);
     }
 
-    @SubscribeEvent(priority = EventPriority.LOWEST)
-    public void onDeath(LivingDeathEvent event) {
-        if (event.entityLiving.worldObj.isRemote || !(event.entityLiving instanceof EntityPlayer player)) return;
-        int realArmor = 0;
-        for (BodyPart part : BodyPart.values()) {
-            if (player.inventory.armorInventory[part.getArmorIndex()] != null) realArmor |= 1 << part.ordinal();
-        }
-        PlayerAccessories.get(player)
-            .recordRealArmor(realArmor);
-    }
-
     /** The game asks only when the rule keepInventory is off. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onDrops(PlayerDropsEvent event) {
@@ -121,8 +106,8 @@ public class AccessoriesEvents {
         for (int place = 0; place < PlayerAccessories.SIZE; place++) {
             ItemStack stack = accessories.getOwn(place);
             if (stack == null) continue;
-            accessories.rememberDrop(place, stack);
             accessories.setOwn(place, null);
+            LostItems.mark(stack, player, place);
             EntityItem item = new EntityItem(
                 player.worldObj,
                 player.posX,
@@ -152,9 +137,9 @@ public class AccessoriesEvents {
         if (player.worldObj.isRemote || !player.isEntityAlive()
             || event.getResult() == Event.Result.DENY
             || !isAllowed(player, event.item)
-            || PlayerAccessories.get(player)
-                .tryRestorePickup(player, stack))
-            return;
+            || LostItems.putOn(player, stack)
+            // It waits for its belt in the inventory.
+            || LostItems.belongsTo(stack, player)) return;
         collect(player, stack);
     }
 
