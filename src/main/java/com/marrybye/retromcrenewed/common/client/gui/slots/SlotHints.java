@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
@@ -88,6 +89,11 @@ public final class SlotHints {
     /** Whether the slot belongs to an item that holds others. */
     public static boolean isInItem(Slot slot) {
         return slot instanceof HeldSlotCell.ContentSlot;
+    }
+
+    /** Whether the described item is that of the slot. An item in another one is read anew every time. */
+    public static boolean shows(Slot slot, ItemStack stack) {
+        return isInItem(slot) ? ItemStack.areItemStacksEqual(slot.getStack(), stack) : slot.getStack() == stack;
     }
 
     public static List<String> describe(GuiContainer gui, Slot slot) {

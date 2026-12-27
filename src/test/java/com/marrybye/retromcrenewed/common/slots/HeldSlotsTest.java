@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.InventoryBasic;
 import net.minecraft.inventory.Slot;
@@ -110,6 +111,20 @@ public class HeldSlotsTest {
         assertEquals(12, arrows.stackSize);
         assertFalse(HeldSlots.insertAll(bag, arrows));
         assertFalse(HeldSlots.insertAll(bag, new ItemStack(APPLE)));
+    }
+
+    @Test
+    public void takesThingsIntoTheInventoryBeforeTheHotbar() {
+        InventoryPlayer inventory = new InventoryPlayer(null);
+        assertTrue(HeldSlots.moveToInventory(inventory, new ItemStack(APPLE, 5)));
+        assertNull(inventory.mainInventory[0]);
+        assertEquals(5, inventory.mainInventory[9].stackSize);
+        // What lies in the hotbar already grows, and only a full inventory leaves the rest there.
+        inventory.mainInventory[2] = new ItemStack(ARROW, 60);
+        for (int slot = 10; slot < 36; slot++) inventory.mainInventory[slot] = new ItemStack(APPLE, 64);
+        assertTrue(HeldSlots.moveToInventory(inventory, new ItemStack(ARROW, 10)));
+        assertEquals(64, inventory.mainInventory[2].stackSize);
+        assertEquals(6, inventory.mainInventory[0].stackSize);
     }
 
     @Test

@@ -270,19 +270,25 @@ public final class HeldSlots {
         return true;
     }
 
-    /** Not with the method of the inventory, which would put arrows right back into a quiver. */
-    private static boolean moveToInventory(InventoryPlayer inventory, ItemStack stack) {
+    /**
+     * Into the inventory, and into the hotbar only if there is no other place. Not with the method of the inventory,
+     * which would put arrows right back into a quiver.
+     */
+    static boolean moveToInventory(InventoryPlayer inventory, ItemStack stack) {
         int before = stack.stackSize;
         ItemStack[] slots = inventory.mainInventory;
         int most = Math.min(stack.getMaxStackSize(), inventory.getInventoryStackLimit());
-        for (ItemStack other : slots) {
+        int hotbar = InventoryPlayer.getHotbarSize();
+        for (int i = 0; i < slots.length; i++) {
+            ItemStack other = slots[(i + hotbar) % slots.length];
             if (other == null || !stack.isStackable() || !SlotKinds.isSame(other, stack)) continue;
             int moved = Math.min(stack.stackSize, most - other.stackSize);
             if (moved <= 0) continue;
             other.stackSize += moved;
             stack.stackSize -= moved;
         }
-        for (int slot = 0; slot < slots.length && stack.stackSize > 0; slot++) {
+        for (int i = 0; i < slots.length && stack.stackSize > 0; i++) {
+            int slot = (i + hotbar) % slots.length;
             if (slots[slot] == null) slots[slot] = stack.splitStack(Math.min(stack.stackSize, most));
         }
         return stack.stackSize < before;

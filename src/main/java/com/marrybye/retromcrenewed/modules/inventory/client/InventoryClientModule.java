@@ -58,7 +58,7 @@ public class InventoryClientModule extends InventoryModule {
             || RealSlots.isCatalogue(gui)) return;
         Slot slot = SlotHints.findSlot(gui);
         // Lists of other mods beside the window have tooltips as well.
-        if (slot == null || slot.getStack() != event.itemStack) return;
+        if (slot == null || !SlotHints.shows(slot, event.itemStack)) return;
         for (String line : SlotHints.describe(gui, slot)) event.toolTip.add(EnumChatFormatting.DARK_GRAY + line);
     }
 
