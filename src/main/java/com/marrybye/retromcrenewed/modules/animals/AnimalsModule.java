@@ -82,14 +82,19 @@ public class AnimalsModule extends Module {
         if (AnimalsConfig.farmAnimalsInSnow) addFarmAnimalsToSnow();
         if (AnimalsConfig.spawnRabbits) addRabbits();
         if (AnimalsConfig.spawnArmadillos) addArmadillos();
-        if (AnimalsConfig.spawnCamels) EntityRegistry.addSpawn(
-            EntityCamel.class,
-            1,
-            1,
-            1,
-            EnumCreatureType.creature,
-            BiomeGenBase.desert,
-            BiomeGenBase.desertHills);
+        if (AnimalsConfig.spawnCamels) EntityRegistry
+            .addSpawn(EntityCamel.class, 1, 1, 1, EnumCreatureType.creature, deserts().toArray(new BiomeGenBase[0]));
+    }
+
+    /** The rare variant has an id that is 128 higher. */
+    private static List<BiomeGenBase> deserts() {
+        List<BiomeGenBase> deserts = new ArrayList<>();
+        for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
+            if (biome == null) continue;
+            if (biome == BiomeGenBase.desert || biome == BiomeGenBase.desertHills
+                || biome.biomeID == BiomeGenBase.desert.biomeID + 128) deserts.add(biome);
+        }
+        return deserts;
     }
 
     /** Savannas and badlands with all their variants, whose ids are 128 higher. */
@@ -121,13 +126,12 @@ public class AnimalsModule extends Module {
 
     /** The weights and group sizes of the biome files of 26.4. */
     private static void addRabbits() {
-        List<BiomeGenBase> desert = new ArrayList<>();
+        List<BiomeGenBase> desert = deserts();
         List<BiomeGenBase> snow = new ArrayList<>();
         List<BiomeGenBase> forest = new ArrayList<>();
         for (BiomeGenBase biome : BiomeGenBase.getBiomeGenArray()) {
             if (biome == null) continue;
-            if (biome == BiomeGenBase.desert || biome == BiomeGenBase.desertHills) desert.add(biome);
-            else if (biome instanceof BiomeGenSnow) snow.add(biome);
+            if (biome instanceof BiomeGenSnow) snow.add(biome);
             else if (biome instanceof BiomeGenTaiga || biome.biomeID == BiomeGenBase.forest.biomeID + 128)
                 forest.add(biome);
         }
