@@ -7,7 +7,7 @@ import net.minecraft.block.BlockTallGrass;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.pale.PaleBlocks;
 
 /** The features pale_moss_patch and pale_moss_patch_bonemeal: moss over the ground, with plants on it. */
@@ -58,8 +58,8 @@ public final class PaleMossPatch {
         return ground == Blocks.grass || ground == Blocks.dirt
             || ground == Blocks.stone
             || ground == Blocks.mycelium
-            || ground == CaveBlocks.mossBlock
-            || ground == CaveBlocks.rootedDirt ? y - 1 : -1;
+            || ground == ModernItems.getBlock("moss_block")
+            || ground == ModernItems.getBlock("rooted_dirt") ? y - 1 : -1;
     }
 
     private static boolean isFree(World world, int x, int y, int z) {

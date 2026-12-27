@@ -9,10 +9,10 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxExce
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.Dynamic2CommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
+import com.marrybye.retromcrenewed.common.registry.IdTable;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
 import com.marrybye.retromcrenewed.modules.commands.GameIds;
-import com.marrybye.retromcrenewed.modules.commands.IdTable;
-import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.SuggestionContext;
 

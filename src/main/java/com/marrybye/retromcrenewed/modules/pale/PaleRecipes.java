@@ -6,11 +6,11 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.recipe.Compostables;
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.pale.block.BlockEyeblossom;
-import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -52,7 +52,7 @@ final class PaleRecipes {
     }
 
     private static void compost(float chance, Block... plants) {
-        for (Block plant : plants) BlockComposter.addCompost(Item.getItemFromBlock(plant), chance);
+        for (Block plant : plants) Compostables.add(Item.getItemFromBlock(plant), chance);
     }
 
     private static ItemStack get(String name, int count) {

@@ -8,6 +8,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 
 /** BoatItem of 26.4. */

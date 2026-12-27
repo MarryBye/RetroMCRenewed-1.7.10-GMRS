@@ -11,7 +11,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 
 import com.marrybye.retromcrenewed.common.entity.Offhand;
-import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -24,7 +24,7 @@ public final class CopperEvents {
         EntityPlayer player = event.entityPlayer;
         ItemStack held = player.getHeldItem();
         if (event.isCanceled() || event.action != PlayerInteractEvent.Action.RIGHT_CLICK_BLOCK || held == null) return;
-        boolean wax = held.getItem() == AnimalItems.honeycomb;
+        boolean wax = ModernItems.is(held, "honeycomb");
         if (!wax && !(held.getItem() instanceof ItemAxe)) return;
         World world = event.world;
         Block block = world.getBlock(event.x, event.y, event.z);

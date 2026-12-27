@@ -18,9 +18,9 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.block.HorizontalFacing;
 import com.marrybye.retromcrenewed.common.block.IPlacedModel;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.block.PlacedModelRenderTypes;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

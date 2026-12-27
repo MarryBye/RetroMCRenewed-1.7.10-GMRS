@@ -19,8 +19,8 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.IShearable;
 
+import com.marrybye.retromcrenewed.common.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
 import com.marrybye.retromcrenewed.modules.nature.Soils;

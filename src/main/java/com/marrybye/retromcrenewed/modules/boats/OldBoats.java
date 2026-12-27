@@ -7,6 +7,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
 
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;

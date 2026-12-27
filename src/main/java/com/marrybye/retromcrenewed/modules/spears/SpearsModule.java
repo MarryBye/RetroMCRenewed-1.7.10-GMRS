@@ -16,10 +16,11 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.combat.CombatManager;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -124,8 +125,8 @@ public class SpearsModule extends Module {
         craft(golden, "ingotGold");
         craft(diamond, "gemDiamond");
         SmithingRecipes.add(diamond, netherite);
-        recycle(copper, MaterialItems.copperNugget);
-        recycle(iron, MaterialItems.ironNugget);
+        recycle(copper, ModernItems.getItem("copper_nugget"));
+        recycle(iron, ModernItems.getItem("iron_nugget"));
         recycle(golden, Items.gold_nugget);
         GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == wooden ? WOOD_BURN_TIME : 0);
         ChestGenHooks.addItem(ChestGenHooks.VILLAGE_BLACKSMITH, new WeightedRandomChestContent(iron, 0, 1, 1, 5));

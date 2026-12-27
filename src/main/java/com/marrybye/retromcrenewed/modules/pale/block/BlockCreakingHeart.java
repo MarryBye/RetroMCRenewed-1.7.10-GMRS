@@ -21,8 +21,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.pale.PaleBlocks;
 import com.marrybye.retromcrenewed.modules.pale.PaleModule;
 

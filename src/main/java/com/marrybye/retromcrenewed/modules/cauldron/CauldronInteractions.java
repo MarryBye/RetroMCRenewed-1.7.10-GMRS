@@ -8,8 +8,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.block.Cauldrons;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.potions.PotionItems;
-import com.marrybye.retromcrenewed.modules.weather.item.SnowItems;
 
 /**
  * {@code CauldronInteractions} of 26.4 and the potions of Bedrock Edition. Shulker boxes and banners wash themselves.
@@ -49,7 +49,8 @@ public final class CauldronInteractions {
         Item item = this.held.getItem();
         if (item == Items.water_bucket) return this.emptyBucket(Cauldrons.WATER, "empty");
         if (item == Items.lava_bucket) return this.emptyBucket(Cauldrons.LAVA, "empty_lava");
-        if (item == SnowItems.powderSnowBucket) return this.emptyBucket(Cauldrons.POWDER_SNOW, "empty_powder_snow");
+        if (ModernItems.is(this.held, "powder_snow_bucket"))
+            return this.emptyBucket(Cauldrons.POWDER_SNOW, "empty_powder_snow");
         if (item == Items.bucket) return this.fillBucket();
         if (item == Items.glass_bottle) return this.fillBottle();
         if (item == Items.potionitem && this.held.getItemDamage() == 0 && !this.held.hasTagCompound())
@@ -77,7 +78,7 @@ public final class CauldronInteractions {
                 this.playSound("item.bucket.fill_lava");
                 break;
             case Cauldrons.POWDER_SNOW:
-                this.replaceHeld(1, new ItemStack(SnowItems.powderSnowBucket));
+                this.replaceHeld(1, ModernItems.find("powder_snow_bucket", 1));
                 this.playSound("item.bucket.fill_powder_snow");
                 break;
             default:

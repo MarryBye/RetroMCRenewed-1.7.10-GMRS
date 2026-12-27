@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.commands;
+package com.marrybye.retromcrenewed.common.registry;
 
 import java.util.Collection;
 import java.util.Collections;

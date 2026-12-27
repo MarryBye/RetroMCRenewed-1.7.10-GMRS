@@ -13,10 +13,10 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxExce
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.Dynamic2CommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExceptionType;
 import com.marrybye.retromcrenewed.common.chat.Texts;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 import com.marrybye.retromcrenewed.modules.commands.CommandSource;
 import com.marrybye.retromcrenewed.modules.commands.Commands;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
-import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.arguments.NameArgument;
 import com.marrybye.retromcrenewed.modules.commands.arguments.TimeArgument;

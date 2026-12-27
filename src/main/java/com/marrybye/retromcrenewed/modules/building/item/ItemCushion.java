@@ -12,7 +12,7 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.entity.EntityCushion;
 
 import cpw.mods.fml.relauncher.Side;

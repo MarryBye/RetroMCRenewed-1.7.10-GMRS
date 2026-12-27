@@ -5,8 +5,8 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 public class ContainerSmithingTable extends AbstractContainerStation {
 

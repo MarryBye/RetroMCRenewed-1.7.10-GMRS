@@ -17,6 +17,8 @@ import net.minecraftforge.common.BiomeManager;
 
 import com.marrybye.retromcrenewed.api.village.VillageStyle;
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
+import com.marrybye.retromcrenewed.common.world.structure.GroundPad;
+import com.marrybye.retromcrenewed.common.world.structure.VillageGround;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 
 /** Village of 26.4 in the place of a village of 1.7.10. Must keep its public empty constructor for loading. */

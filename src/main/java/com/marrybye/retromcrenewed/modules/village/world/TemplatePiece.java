@@ -13,6 +13,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.mixins.early.village.AccessorEntityLiving;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityEvoker;
 import com.marrybye.retromcrenewed.modules.village.entity.EntityRaider;

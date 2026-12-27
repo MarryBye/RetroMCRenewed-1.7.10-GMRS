@@ -14,8 +14,8 @@ import net.minecraftforge.common.IShearable;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.modules.pale.PaleBlocks;
 
 /** HangingMossBlock of 26.4. */

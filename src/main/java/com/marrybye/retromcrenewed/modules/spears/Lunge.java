@@ -8,7 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.Vec3;
 
 import com.marrybye.retromcrenewed.common.enchantment.EnchantmentIds;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 
 /** The enchantment lunge of 26.4: every stab pulls the player forwards and makes hungry. */
 public final class Lunge extends Enchantment {

@@ -15,9 +15,9 @@ import net.minecraft.nbt.NBTTagString;
 
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxException;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.Dynamic2CommandExceptionType;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
 import com.marrybye.retromcrenewed.modules.commands.GameIds;
-import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.TextParser;
 import com.marrybye.retromcrenewed.modules.commands.nbt.NbtHints;
 import com.marrybye.retromcrenewed.modules.commands.nbt.NbtTools;

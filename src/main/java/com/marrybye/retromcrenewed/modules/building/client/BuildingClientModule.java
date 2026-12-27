@@ -4,6 +4,7 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.client.MinecraftForgeClient;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.client.model.ModelBlockRenderer;
 import com.marrybye.retromcrenewed.common.client.render.BedItemRenderer;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
@@ -11,7 +12,6 @@ import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.building.BuildingConfig;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernBed;
 import com.marrybye.retromcrenewed.modules.building.block.TileEntityCampfire;
 import com.marrybye.retromcrenewed.modules.building.entity.EntityCushion;

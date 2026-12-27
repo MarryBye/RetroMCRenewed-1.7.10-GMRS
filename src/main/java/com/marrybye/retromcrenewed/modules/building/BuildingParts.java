@@ -8,14 +8,15 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
+import com.marrybye.retromcrenewed.common.block.BlockPillar;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks.Variant;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFence;
 import com.marrybye.retromcrenewed.modules.building.block.BlockModernFenceGate;
-import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 

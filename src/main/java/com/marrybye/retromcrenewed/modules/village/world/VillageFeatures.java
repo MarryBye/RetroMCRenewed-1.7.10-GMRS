@@ -13,7 +13,7 @@ import net.minecraft.world.gen.feature.WorldGenTaiga2;
 import net.minecraft.world.gen.feature.WorldGenTrees;
 import net.minecraft.world.gen.feature.WorldGenerator;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 
 /** Decorations of the village pools with the numbers of the 26.4 features. */

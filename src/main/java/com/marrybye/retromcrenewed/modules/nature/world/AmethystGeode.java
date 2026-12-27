@@ -10,12 +10,12 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.world.NormalNoise;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
 import com.marrybye.retromcrenewed.modules.nature.block.BlockAmethyst;
-import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 
 /** GeodeFeature with the numbers of worldgen/feature/amethyst_geode.json. */
 public final class AmethystGeode {
@@ -105,7 +105,13 @@ public final class AmethystGeode {
                             0);
                         if (isBudding && random.nextFloat() < CRYSTAL_CHANCE) crystals.add(new int[] { px, py, pz });
                     } else {
-                        set(world, px, py, pz, value >= middle ? CaveBlocks.calcite : NetherBlocks.smoothBasalt, 0);
+                        set(
+                            world,
+                            px,
+                            py,
+                            pz,
+                            value >= middle ? CaveBlocks.calcite : ModernItems.getBlock("smooth_basalt"),
+                            0);
                     }
                 }
             }

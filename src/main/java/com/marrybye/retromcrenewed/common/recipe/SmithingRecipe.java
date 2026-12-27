@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.workstations.recipe;
+package com.marrybye.retromcrenewed.common.recipe;
 
 import net.minecraft.item.ItemStack;
 

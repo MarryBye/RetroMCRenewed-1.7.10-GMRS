@@ -25,10 +25,10 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.common.block.BrokenTiles;
 import com.marrybye.retromcrenewed.common.block.HorizontalFacing;
+import com.marrybye.retromcrenewed.common.block.IWaterloggable;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.IVariantNames;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

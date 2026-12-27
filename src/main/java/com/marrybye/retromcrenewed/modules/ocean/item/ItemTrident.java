@@ -13,7 +13,7 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
 import com.google.common.collect.Multimap;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentEnchantments;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityThrownTrident;

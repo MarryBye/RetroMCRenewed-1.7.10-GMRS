@@ -10,10 +10,10 @@ import net.minecraftforge.oredict.OreDictionary;
 
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
+import com.marrybye.retromcrenewed.common.item.ItemSmithingTemplate;
 import com.marrybye.retromcrenewed.modules.materials.item.ItemMaterialArmor;
 import com.marrybye.retromcrenewed.modules.materials.item.ItemModernDye;
 import com.marrybye.retromcrenewed.modules.materials.item.MaterialTools;
-import com.marrybye.retromcrenewed.modules.workstations.item.ItemSmithingTemplate;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 

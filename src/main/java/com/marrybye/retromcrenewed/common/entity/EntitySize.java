@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.movement;
+package com.marrybye.retromcrenewed.common.entity;
 
 public class EntitySize {
 

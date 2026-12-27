@@ -20,10 +20,10 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.animals.block.TileEntityBeehive;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 
 /** What a bee does, as in the goals of 26.4 {@code Bee}. */
 final class BeeGoals {
@@ -528,7 +528,7 @@ final class BeeGoals {
         private boolean grow(World world, int x, int y, int z) {
             Block block = world.getBlock(x, y, z);
             int age = world.getBlockMetadata(x, y, z);
-            if (block == CaveBlocks.caveVines) {
+            if (block == ModernItems.getBlock("cave_vines")) {
                 IGrowable vines = (IGrowable) block;
                 if (!vines.func_149851_a(world, x, y, z, false)) return false;
                 vines.func_149853_b(world, this.random, x, y, z);

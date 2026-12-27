@@ -27,10 +27,10 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExc
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.SimpleCommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
 import com.marrybye.retromcrenewed.common.chat.Texts;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 import com.marrybye.retromcrenewed.modules.commands.EntityTags;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
 import com.marrybye.retromcrenewed.modules.commands.GameIds;
-import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.arguments.Bounds;
 import com.marrybye.retromcrenewed.modules.commands.arguments.GameModeArgument;

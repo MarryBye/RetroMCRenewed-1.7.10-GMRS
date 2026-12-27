@@ -6,6 +6,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -75,6 +76,9 @@ public final class CaveBlocks {
         azalea = decoration(new BlockAzalea(), "azalea", ItemBlockVariants.class);
         azaleaLeaves = decoration(new BlockAzaleaLeaves(), "azalea_leaves", ItemBlockVariants.class);
         sporeBlossom = decoration(new BlockSporeBlossom(), "spore_blossom", ItemBlock.class);
+        BeeFlowers.add(sporeBlossom);
+        BeeFlowers.add(azalea, BeeFlowers.FLOWERING);
+        BeeFlowers.add(azaleaLeaves, BeeFlowers.FLOWERING);
         bigDripleaf = decoration(new BlockBigDripleaf(), "big_dripleaf", ItemBlock.class);
         smallDripleaf = decoration(new BlockSmallDripleaf(), "small_dripleaf", ItemBlock.class);
         icicle = decoration(new BlockIcicle(), "icicle", ItemBlockSpeleothem.class);

@@ -23,7 +23,7 @@ import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.end.EndBlocks;
 
 /**

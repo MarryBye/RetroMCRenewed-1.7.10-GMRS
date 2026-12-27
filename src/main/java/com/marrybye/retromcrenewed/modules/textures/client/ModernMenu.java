@@ -13,7 +13,6 @@ import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.client.gui.MenuTextures;
 import com.marrybye.retromcrenewed.common.client.gui.ModernGui;
-import com.marrybye.retromcrenewed.modules.menu.client.PanoramaRenderer;
 
 /** What is behind the menus and lists of 26.4 instead of the dirt of 1.7.10. Follows Screen and AbstractScrollArea. */
 public final class ModernMenu {
@@ -23,12 +22,18 @@ public final class ModernMenu {
     private static final ResourceLocation LIST = texture("menu_list_background");
     private static final ResourceLocation LIST_IN_WORLD = texture("inworld_menu_list_background");
 
+    private static Runnable panorama = () -> {};
     static boolean active;
 
     private ModernMenu() {}
 
     private static ResourceLocation texture(String name) {
         return new ResourceLocation("textures/gui/" + name + ".png");
+    }
+
+    /** What is behind the menus while no world is open. */
+    public static void setPanorama(Runnable renderer) {
+        panorama = renderer;
     }
 
     public static boolean isActive() {
@@ -49,7 +54,7 @@ public final class ModernMenu {
     public static void drawBackground(int width, int height) {
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_FOG);
-        if (!inWorld()) PanoramaRenderer.render();
+        if (!inWorld()) panorama.run();
         MenuBlur.apply();
         MenuTextures.tile(inWorld() ? MENU_IN_WORLD : MENU, 0, 0, width, height, 0, 32);
     }

@@ -2,7 +2,7 @@ package com.marrybye.retromcrenewed.modules.nether.world.structure;
 
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.village.world.Orientation;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.modules.village.world.StructureTemplate;
 import com.marrybye.retromcrenewed.modules.village.world.TemplateBlock;
 

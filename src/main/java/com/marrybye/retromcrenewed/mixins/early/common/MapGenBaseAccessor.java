@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.mixins.early.commands;
+package com.marrybye.retromcrenewed.mixins.early.common;
 
 import java.util.Random;
 
@@ -12,11 +12,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 public interface MapGenBaseAccessor {
 
     @Accessor("worldObj")
-    World commands$getWorld();
+    World common$getWorld();
 
     @Accessor("worldObj")
-    void commands$setWorld(World world);
+    void common$setWorld(World world);
 
     @Accessor("rand")
-    Random commands$getRandom();
+    Random common$getRandom();
 }

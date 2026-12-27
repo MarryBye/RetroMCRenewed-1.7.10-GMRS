@@ -9,8 +9,8 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.common.world.ChestLoot;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 

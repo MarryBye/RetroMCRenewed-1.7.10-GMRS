@@ -2,9 +2,9 @@ package com.marrybye.retromcrenewed.modules.end.client;
 
 import net.minecraft.entity.player.EntityPlayer;
 
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
-import com.marrybye.retromcrenewed.modules.movement.Pose;
 
 /** The wings of one player opening and closing: ElytraAnimationState of 26.4. */
 final class WingsState {

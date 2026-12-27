@@ -5,9 +5,9 @@ import java.util.function.IntFunction;
 import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopper;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopperBars;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopperBulb;

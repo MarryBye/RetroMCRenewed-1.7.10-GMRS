@@ -16,12 +16,17 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityBee;
-import com.marrybye.retromcrenewed.modules.building.block.BlockCampfire;
 
 /** BeehiveBlockEntity of 26.4: up to three bees and their honey. */
 public class TileEntityBeehive extends TileEntity {
 
     public static final int MAX_HONEY = 5;
+
+    public interface ISmoke {
+
+        boolean isAt(World world, int x, int y, int z);
+    }
+
     private static final int MAX_BEES = 3;
     private static final int STAY_WITH_NECTAR = 2400;
     private static final int STAY = 600;
@@ -32,6 +37,8 @@ public class TileEntityBeehive extends TileEntity {
     private static final String BEE = "entity_data";
     private static final String TIME = "ticks_in_hive";
     private static final String MIN_TIME = "min_ticks_in_hive";
+    /** Bees above a campfire are calm. */
+    private static ISmoke smoke = (world, x, y, z) -> false;
     private static final String[] IGNORED = { "Air", "Equipment", "DropChances", "CanPickUpLoot", "DeathTime",
         "FallDistance", "Fire", "HurtTime", "HurtByTimestamp", "Motion", "OnGround", "PortalCooldown", "Pos",
         "Rotation", "CannotEnterHiveTicks", "TicksSincePollination", "CropsGrownSincePollination", "hive_pos", "Leash",
@@ -135,6 +142,10 @@ public class TileEntityBeehive extends TileEntity {
             1);
     }
 
+    public static void setSmoke(ISmoke found) {
+        smoke = found;
+    }
+
     @Override
     public void updateEntity() {
         if (this.worldObj.isRemote || this.bees.isEmpty()) return;
@@ -157,7 +168,7 @@ public class TileEntityBeehive extends TileEntity {
 
     /** Lets all bees out. Those near the player attack, unless smoke calms them. */
     public void releaseAll(EntityPlayer player) {
-        boolean calm = BlockCampfire.isInSmoke(this.worldObj, this.xCoord, this.yCoord, this.zCoord);
+        boolean calm = smoke.isAt(this.worldObj, this.xCoord, this.yCoord, this.zCoord);
         for (NBTTagCompound occupant : this.bees) {
             EntityBee bee = this.release(occupant, Release.EMERGENCY);
             if (bee == null || player == null || player.getDistanceSqToEntity(bee) > 16) continue;
@@ -209,7 +220,7 @@ public class TileEntityBeehive extends TileEntity {
     /** Takes the honey out. Without smoke the bees do not like it. */
     void harvest(EntityPlayer player) {
         this.setHoney(0);
-        if (BlockCampfire.isInSmoke(this.worldObj, this.xCoord, this.yCoord, this.zCoord)) return;
+        if (smoke.isAt(this.worldObj, this.xCoord, this.yCoord, this.zCoord)) return;
         if (!this.isEmpty()) BlockBeehive.angerBees(this.worldObj, this.xCoord, this.yCoord, this.zCoord);
         this.releaseAll(player);
     }

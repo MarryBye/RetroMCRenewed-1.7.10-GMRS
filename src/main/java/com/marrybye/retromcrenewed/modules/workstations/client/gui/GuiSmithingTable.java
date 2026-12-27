@@ -13,9 +13,9 @@ import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.client.gui.GuiSprite;
+import com.marrybye.retromcrenewed.common.item.ItemSmithingTemplate;
 import com.marrybye.retromcrenewed.modules.armorstand.client.StandPreview;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerSmithingTable;
-import com.marrybye.retromcrenewed.modules.workstations.item.ItemSmithingTemplate;
 
 /** SmithingScreen of 26.4: pictures and hints in the empty slots, a cross if nothing comes of the three items. */
 public class GuiSmithingTable extends GuiStationContainer {

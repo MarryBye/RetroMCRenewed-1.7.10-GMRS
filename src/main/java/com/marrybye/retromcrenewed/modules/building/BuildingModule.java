@@ -18,7 +18,7 @@ public class BuildingModule extends Module {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         BuildingConfig.FILE.load(event.getModConfigurationDirectory());
-        ModernBlocks.init();
+        BuildingBlocks.init();
     }
 
     @Override

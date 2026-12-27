@@ -6,12 +6,11 @@ import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.world.NormalNoise;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks.Variant;
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.depths.DepthsConfig;
-import com.marrybye.retromcrenewed.modules.ores.world.WorldGenOres;
 
 /**
  * 26.4 {@code OreVeinRule} with the density functions {@code overworld/ore_vein}: copper in granite above the
@@ -19,6 +18,14 @@ import com.marrybye.retromcrenewed.modules.ores.world.WorldGenOres;
  * iron in tuff within it.
  */
 public final class LargeOreVeins {
+
+    public interface IOres {
+
+        /** Places the ore of this name in the rock that is there. */
+        boolean place(World world, int x, int y, int z, String name);
+    }
+
+    private static IOres ores = (world, x, y, z, name) -> false;
 
     private static final int CELL = 4;
     private static final int CELL_HEIGHT = 8;
@@ -40,6 +47,10 @@ public final class LargeOreVeins {
     private static NormalNoise[] noises;
 
     private LargeOreVeins() {}
+
+    public static void setOres(IOres placer) {
+        ores = placer;
+    }
 
     public static void generate(World world, Random random, int chunkX, int chunkZ) {
         if (!DepthsConfig.generateOreVeins) return;
@@ -74,10 +85,16 @@ public final class LargeOreVeins {
             Block block = world.getBlock(px, y, pz);
             if (random.nextFloat() > SOLIDNESS || !block.isReplaceableOreGen(world, px, y, pz, Blocks.stone)) continue;
             // The ore looks for its rock here, so the filler comes first.
-            world.setBlock(px, y, pz, isCopper ? granite.block : CaveBlocks.tuff, isCopper ? granite.meta : 0, 2);
+            world.setBlock(
+                px,
+                y,
+                pz,
+                isCopper ? granite.block : ModernItems.getBlock("tuff"),
+                isCopper ? granite.meta : 0,
+                2);
             double richness = Math.min(strength, 0.6D) - 0.3D;
             if (random.nextFloat() < richness && noises[3].get(px, y, pz) > GAP)
-                WorldGenOres.place(world, px, y, pz, isCopper ? "Copper" : "Iron");
+                ores.place(world, px, y, pz, isCopper ? "Copper" : "Iron");
         }
     }
 

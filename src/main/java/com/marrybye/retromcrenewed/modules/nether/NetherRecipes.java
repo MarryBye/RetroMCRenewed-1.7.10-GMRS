@@ -8,12 +8,12 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.Compostables;
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
-import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -28,9 +28,9 @@ final class NetherRecipes {
     private NetherRecipes() {}
 
     static void init() {
-        add("netherite_block", 1, "###", "###", "###", '#', MaterialItems.netheriteIngot);
-        GameRegistry.addShapelessRecipe(new ItemStack(MaterialItems.netheriteIngot, 9), NetherBlocks.netheriteBlock);
-        GameRegistry.addSmelting(NetherBlocks.ancientDebris, new ItemStack(MaterialItems.netheriteScrap), 2);
+        add("netherite_block", 1, "###", "###", "###", '#', ModernItems.getItem("netherite_ingot"));
+        GameRegistry.addShapelessRecipe(ModernItems.find("netherite_ingot", 9), NetherBlocks.netheriteBlock);
+        GameRegistry.addSmelting(NetherBlocks.ancientDebris, ModernItems.find("netherite_scrap", 1), 2);
         GameRegistry.addSmelting(NetherBlocks.netherGoldOre, new ItemStack(Items.gold_ingot), 1);
 
         square("blackstone", "polished_blackstone");
@@ -114,7 +114,7 @@ final class NetherRecipes {
     }
 
     private static void compost(float chance, String... names) {
-        for (String name : names) BlockComposter.addCompost(get(name).getItem(), chance);
+        for (String name : names) Compostables.add(get(name).getItem(), chance);
     }
 
     private static ItemStack get(String name) {

@@ -16,11 +16,10 @@ import net.minecraft.item.ItemArmor;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.SoulSpeed;
-import com.marrybye.retromcrenewed.modules.potions.PotionItems;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 
 /** What piglins think of items: the item tags of 26.4 and the table of what they give for gold. */
@@ -119,7 +118,7 @@ public final class PiglinItems {
         else if ((weight -= 8) < 0) items.add(new ItemStack(Items.potionitem, 1, FIRE_RESISTANCE));
         else if ((weight -= 8) < 0) items.add(new ItemStack(Items.potionitem, 1, SPLASH_FIRE_RESISTANCE));
         else if ((weight -= 10) < 0) items.add(new ItemStack(Items.potionitem));
-        else if ((weight -= 10) < 0) items.add(some(MaterialItems.ironNugget, random, 10, 36));
+        else if ((weight -= 10) < 0) items.add(some(ModernItems.getItem("iron_nugget"), random, 10, 36));
         else if ((weight -= 10) < 0) items.add(some(Items.ender_pearl, random, 2, 4));
         else if ((weight -= 10) < 0) items.add(new ItemStack(NetherBlocks.driedGhast));
         else if ((weight -= 20) < 0) items.add(some(Items.string, random, 3, 9));
@@ -130,7 +129,7 @@ public final class PiglinItems {
         else if ((weight -= 40) < 0) items.add(some(Items.leather, random, 2, 4));
         else if ((weight -= 40) < 0) items.add(some(Blocks.soul_sand, random, 2, 8));
         else if ((weight -= 40) < 0) items.add(some(Items.netherbrick, random, 2, 8));
-        else if ((weight -= 40) < 0) items.add(some(PotionItems.spectralArrow, random, 6, 12));
+        else if ((weight -= 40) < 0) items.add(some(ModernItems.getItem("spectral_arrow"), random, 6, 12));
         else if (weight < 40) items.add(some(Blocks.gravel, random, 8, 16));
         else items.add(some(NetherBlocks.blackstone, random, 8, 16));
         return items;

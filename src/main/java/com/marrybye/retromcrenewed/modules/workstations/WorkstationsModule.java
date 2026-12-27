@@ -3,13 +3,13 @@ package com.marrybye.retromcrenewed.modules.workstations;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 import com.marrybye.retromcrenewed.modules.workstations.network.WorkstationsNetwork;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;

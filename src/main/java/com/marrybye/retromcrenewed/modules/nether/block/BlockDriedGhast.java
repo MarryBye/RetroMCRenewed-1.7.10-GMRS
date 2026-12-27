@@ -15,12 +15,12 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.IWaterloggable;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityHappyGhast;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
-import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
 
 /**
  * DriedGhastBlock of 26.4: in water it recovers step by step and becomes a ghastling. The direction is in the low two

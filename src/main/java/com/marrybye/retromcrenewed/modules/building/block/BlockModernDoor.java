@@ -7,7 +7,7 @@ import net.minecraft.block.material.Material;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

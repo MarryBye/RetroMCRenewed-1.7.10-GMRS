@@ -9,6 +9,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
@@ -17,7 +18,6 @@ import com.marrybye.retromcrenewed.modules.accessories.item.ItemBundle;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemQuiver;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemSatchel;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemSatchelTemplate;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.block.BlockLantern;
 import com.marrybye.retromcrenewed.modules.nature.NatureItems;
 

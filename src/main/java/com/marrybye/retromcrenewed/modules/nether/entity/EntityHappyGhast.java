@@ -22,6 +22,7 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
@@ -34,7 +35,6 @@ import com.marrybye.retromcrenewed.common.mount.IChestMount;
 import com.marrybye.retromcrenewed.common.mount.MountChest;
 import com.marrybye.retromcrenewed.common.mount.MountGuis;
 import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingBaseAccessor;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherModule;
 

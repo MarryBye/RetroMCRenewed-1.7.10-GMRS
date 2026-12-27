@@ -9,11 +9,11 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.IWaterloggable;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.caves.block.BlockIceCrystal;
 import com.marrybye.retromcrenewed.modules.nature.NatureItems;
-import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
 
 /** The buds of amethyst and the cluster. Only the cluster drops shards. */
 public class BlockAmethystCrystal extends BlockIceCrystal implements IWaterloggable {

@@ -11,6 +11,7 @@ import java.util.function.Predicate;
 import com.google.common.base.CharMatcher;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 
 /** Filters suggestions by what is already typed, like the static methods of SuggestionContext in 26.4. */
 public final class Suggest {

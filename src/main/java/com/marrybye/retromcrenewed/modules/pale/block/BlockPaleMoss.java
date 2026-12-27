@@ -11,9 +11,9 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.IPlantable;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.pale.world.PaleMossPatch;
 
 /** Everything that grows on the green moss grows on it, too. */
@@ -30,7 +30,8 @@ public class BlockPaleMoss extends Block implements IGrowable {
     @Override
     public boolean canSustainPlant(IBlockAccess world, int x, int y, int z, ForgeDirection direction,
         IPlantable plantable) {
-        return CaveBlocks.mossBlock.canSustainPlant(world, x, y, z, direction, plantable);
+        return ModernItems.getBlock("moss_block")
+            .canSustainPlant(world, x, y, z, direction, plantable);
     }
 
     @Override

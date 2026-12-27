@@ -1,11 +1,17 @@
 package com.marrybye.retromcrenewed.core;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.function.Consumer;
 
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.bridges.AnimalsBuildingBridge;
+import com.marrybye.retromcrenewed.bridges.DepthsOresBridge;
+import com.marrybye.retromcrenewed.bridges.EndNetherBridge;
+import com.marrybye.retromcrenewed.bridges.IBridge;
+import com.marrybye.retromcrenewed.bridges.TrimsOceanBridge;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoriesModule;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
@@ -107,6 +113,21 @@ public class ModuleManager {
 
     protected final void add(Module module) {
         this.modules.add(module);
+    }
+
+    /** What connects modules that do not know each other. */
+    protected List<IBridge> createBridges() {
+        return Arrays
+            .asList(new AnimalsBuildingBridge(), new DepthsOresBridge(), endAndNether(), new TrimsOceanBridge());
+    }
+
+    protected IBridge endAndNether() {
+        return new EndNetherBridge();
+    }
+
+    /** After all modules have registered their content. */
+    public final void connect() {
+        createBridges().forEach(IBridge::connect);
     }
 
     public final void forEach(Consumer<Module> action) {

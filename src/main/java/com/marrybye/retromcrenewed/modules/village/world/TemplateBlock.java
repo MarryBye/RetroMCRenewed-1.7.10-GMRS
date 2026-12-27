@@ -16,10 +16,11 @@ import net.minecraft.tileentity.TileEntityFlowerPot;
 import net.minecraft.tileentity.TileEntityMobSpawner;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;

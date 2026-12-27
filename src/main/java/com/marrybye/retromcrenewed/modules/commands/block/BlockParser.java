@@ -16,9 +16,9 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExc
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.SimpleCommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
-import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.SuggestionContext;
 import com.marrybye.retromcrenewed.modules.commands.nbt.NbtHints;

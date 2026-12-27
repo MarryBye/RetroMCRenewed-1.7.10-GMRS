@@ -16,6 +16,8 @@ import net.minecraft.world.gen.structure.StructureComponent;
 
 import com.marrybye.retromcrenewed.api.village.VillageBuilding;
 import com.marrybye.retromcrenewed.api.village.VillageStyle;
+import com.marrybye.retromcrenewed.common.world.structure.GroundPad;
+import com.marrybye.retromcrenewed.common.world.structure.TerrainProbe;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 
 /** Plans a village by joining templates at their jigsaw blocks, a port of 26.4 JigsawPlacement. */

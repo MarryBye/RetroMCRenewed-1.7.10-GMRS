@@ -7,6 +7,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.item.ItemVariants;
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 
 /** All boats but the one of oak, which is that of 1.7.10. */
 public class ItemModernBoat extends ItemVariants {

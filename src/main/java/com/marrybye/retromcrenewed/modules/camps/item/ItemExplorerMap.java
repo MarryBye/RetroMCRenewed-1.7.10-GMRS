@@ -17,8 +17,8 @@ import net.minecraft.world.ChunkCoordIntPair;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.world.Structures;
 import com.marrybye.retromcrenewed.modules.camps.world.CampBiome;
-import com.marrybye.retromcrenewed.modules.commands.Structures;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemTreasureMap;
 
 import cpw.mods.fml.relauncher.Side;

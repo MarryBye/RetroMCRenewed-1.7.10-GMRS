@@ -14,8 +14,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.block.BlockModernPlant;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
 import com.marrybye.retromcrenewed.modules.nature.Soils;
 

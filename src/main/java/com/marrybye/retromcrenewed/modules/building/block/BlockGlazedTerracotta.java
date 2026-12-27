@@ -12,10 +12,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.IPistonBlock;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.client.model.IModelBlock;
 import com.marrybye.retromcrenewed.common.item.IVariantNames;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -24,7 +25,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * Terracotta with a pattern that is turned to the player. Metadata: south, west, north, east in the lower bits, one of
  * four colours in the upper ones.
  */
-public class BlockGlazedTerracotta extends Block implements IModelBlock, IVariantNames {
+public class BlockGlazedTerracotta extends Block implements IModelBlock, IPistonBlock, IVariantNames {
 
     /** Four in a row of {@link ModernBlocks#COLORS}. */
     private final int firstColor;
@@ -80,5 +81,10 @@ public class BlockGlazedTerracotta extends Block implements IModelBlock, IVarian
     public void registerBlockIcons(IIconRegister register) {
         super.registerBlockIcons(register);
         for (int meta = 0; meta < 16; meta += 4) BlockModels.load(register, getVariantName(meta));
+    }
+
+    @Override
+    public Kind getPistonKind() {
+        return Kind.ONLY_PUSHED;
     }
 }

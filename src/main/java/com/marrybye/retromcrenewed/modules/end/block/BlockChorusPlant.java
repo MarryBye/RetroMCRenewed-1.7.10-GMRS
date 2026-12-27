@@ -17,7 +17,7 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.common.block.IPlacedModel;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.end.EndBlocks;
 
 /** ChorusPlantBlock of 26.4. The connections are looked up, they are not saved. */

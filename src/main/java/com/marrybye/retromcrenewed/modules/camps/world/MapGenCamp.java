@@ -10,9 +10,9 @@ import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureStart;
 
+import com.marrybye.retromcrenewed.common.world.structure.TerrainProbe;
+import com.marrybye.retromcrenewed.common.world.structure.VillageGround;
 import com.marrybye.retromcrenewed.modules.village.world.JigsawLayout;
-import com.marrybye.retromcrenewed.modules.village.world.TerrainProbe;
-import com.marrybye.retromcrenewed.modules.village.world.VillageGround;
 
 /** The structures abandoned_camp_* of 26.4: a tent and what lies in front of it. */
 final class MapGenCamp extends MapGenStructure {

@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.commands;
+package com.marrybye.retromcrenewed.common.world;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
@@ -18,9 +18,12 @@ import net.minecraft.world.gen.MapGenBase;
 import net.minecraft.world.gen.structure.MapGenStructure;
 import net.minecraft.world.gen.structure.StructureStart;
 
-import com.marrybye.retromcrenewed.common.world.StructurePlaces;
-import com.marrybye.retromcrenewed.mixins.early.commands.MapGenBaseAccessor;
-import com.marrybye.retromcrenewed.mixins.early.commands.MapGenStructureAccessor;
+import org.apache.logging.log4j.LogManager;
+
+import com.marrybye.retromcrenewed.common.registry.IdTable;
+import com.marrybye.retromcrenewed.common.registry.Ids;
+import com.marrybye.retromcrenewed.mixins.early.common.MapGenBaseAccessor;
+import com.marrybye.retromcrenewed.mixins.early.common.MapGenStructureAccessor;
 
 /** Finds structures for /locate, also those of mods that use the structure classes of 1.7.10. */
 public final class Structures {
@@ -57,10 +60,11 @@ public final class Structures {
                     field.setAccessible(true);
                     if (!(field.get(provider) instanceof MapGenStructure structure)) continue;
                     MapGenBaseAccessor access = (MapGenBaseAccessor) structure;
-                    if (access.commands$getWorld() == null) access.commands$setWorld(world);
+                    if (access.common$getWorld() == null) access.common$setWorld(world);
                     remember(world, structure);
                 } catch (ReflectiveOperationException e) {
-                    CommandsModule.LOG.warn("Cannot read the structures of {}", type, e);
+                    LogManager.getLogger("RetroMC Renewed")
+                        .warn("Cannot read the structures of {}", type, e);
                 }
             }
         }
@@ -143,7 +147,7 @@ public final class Structures {
 
     /** Asks in the same way as MapGenBase does while it generates, with the same random numbers. */
     private static StructurePlaces.Place placeOf(World world, MapGenStructure structure, String id) {
-        Random random = ((MapGenBaseAccessor) structure).commands$getRandom();
+        Random random = ((MapGenBaseAccessor) structure).common$getRandom();
         MapGenStructureAccessor access = (MapGenStructureAccessor) structure;
         random.setSeed(world.getSeed());
         long factorX = random.nextLong();
@@ -154,9 +158,9 @@ public final class Structures {
         return (unused, chunkX, chunkZ) -> {
             random.setSeed(chunkX * factorX ^ chunkZ * factorZ ^ world.getSeed());
             random.nextInt();
-            if (!access.commands$isAt(chunkX, chunkZ)) return false;
+            if (!access.common$isAt(chunkX, chunkZ)) return false;
             if (!temple && !village) return true;
-            StructureStart start = access.commands$createStart(chunkX, chunkZ);
+            StructureStart start = access.common$createStart(chunkX, chunkZ);
             // Villages with too few houses are not built.
             if (village) return start.isSizeableStructure();
             if (start.getComponents()

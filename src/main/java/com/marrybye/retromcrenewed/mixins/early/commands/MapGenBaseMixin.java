@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.retromcrenewed.modules.commands.Structures;
+import com.marrybye.retromcrenewed.common.world.Structures;
 
 @Mixin(MapGenBase.class)
 public class MapGenBaseMixin {

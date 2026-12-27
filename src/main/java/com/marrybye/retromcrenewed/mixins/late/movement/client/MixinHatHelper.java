@@ -8,7 +8,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 
 /** Hides the hat of a swimming player, which the Hats mod would draw where the head is while standing. */

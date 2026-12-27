@@ -8,9 +8,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockStonecutter;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 public class ContainerStonecutter extends AbstractContainerStation implements ISelectableStation {
 

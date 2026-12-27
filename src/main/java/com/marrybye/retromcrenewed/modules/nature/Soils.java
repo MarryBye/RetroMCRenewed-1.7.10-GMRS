@@ -6,8 +6,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
-import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 /** The tags supports_* of 26.4. */
@@ -33,7 +33,7 @@ public final class Soils {
 
     public static boolean supportsWitherRose(World world, int x, int y, int z, Block ground) {
         return ground == Blocks.netherrack || ground == Blocks.soul_sand
-            || ground == NetherBlocks.soulSoil
+            || ground == ModernItems.getBlock("soul_soil")
             || supportsPlants(world, x, y, z, ground);
     }
 

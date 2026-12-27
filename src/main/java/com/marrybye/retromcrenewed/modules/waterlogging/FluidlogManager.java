@@ -63,6 +63,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraft.world.storage.MapStorage;
 
+import com.marrybye.retromcrenewed.common.block.IWaterloggable;
 import com.marrybye.retromcrenewed.mixins.early.waterlogging.ChunkCacheAccessor;
 import com.marrybye.retromcrenewed.modules.waterlogging.network.PacketFluidlog;
 import com.marrybye.retromcrenewed.modules.waterlogging.network.WaterloggingNetwork;

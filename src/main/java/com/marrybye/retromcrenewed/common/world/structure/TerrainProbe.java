@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.village.world;
+package com.marrybye.retromcrenewed.common.world.structure;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -44,7 +44,7 @@ public final class TerrainProbe {
         return y;
     }
 
-    boolean isLiquidSurface(int x, int z) {
+    public boolean isLiquidSurface(int x, int z) {
         Block block = this.getChunk(x, z)
             .getBlock(x & 15, this.getSurface(x, z), z & 15);
         return block.getMaterial()

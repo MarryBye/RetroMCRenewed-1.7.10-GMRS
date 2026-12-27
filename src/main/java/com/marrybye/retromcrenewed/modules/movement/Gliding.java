@@ -7,6 +7,8 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
+
 /** Flying with an elytra: the parts of LivingEntity and Player of 26.4 for it. */
 public final class Gliding {
 

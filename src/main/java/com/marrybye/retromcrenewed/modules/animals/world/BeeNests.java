@@ -13,9 +13,9 @@ import net.minecraft.world.biome.BiomeGenForest;
 import net.minecraft.world.biome.BiomeGenPlains;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsConfig;
-import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.animals.block.BlockBeehive;
 import com.marrybye.retromcrenewed.modules.animals.block.TileEntityBeehive;
 

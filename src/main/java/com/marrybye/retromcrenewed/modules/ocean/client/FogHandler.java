@@ -17,8 +17,8 @@ import net.minecraftforge.common.BiomeDictionary;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.client.render.WaterTints;
 import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;

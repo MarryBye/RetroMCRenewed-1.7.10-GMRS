@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
-import com.marrybye.retromcrenewed.modules.movement.Pose;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.mojang.authlib.GameProfile;
 
 @SuppressWarnings("unused")

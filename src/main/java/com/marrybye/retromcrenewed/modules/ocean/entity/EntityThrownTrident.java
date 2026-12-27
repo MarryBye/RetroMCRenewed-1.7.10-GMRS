@@ -17,7 +17,7 @@ import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
+import com.marrybye.retromcrenewed.common.entity.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.ocean.enchantment.TridentEnchantments;
 

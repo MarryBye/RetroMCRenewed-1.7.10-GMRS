@@ -9,6 +9,7 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 
 /** Template pool of 26.4: the weighted choice of templates for the jigsaw blocks that name it. */

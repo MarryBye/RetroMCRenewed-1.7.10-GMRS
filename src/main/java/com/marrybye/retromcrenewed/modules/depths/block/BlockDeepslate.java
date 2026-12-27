@@ -13,10 +13,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.BlockPillar;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.shape.IPlacedSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 
 /** Deepslate, the infested one and the pillar of calcite, which has no id of its own. */
 public class BlockDeepslate extends BlockPillar implements IPlacedSound {

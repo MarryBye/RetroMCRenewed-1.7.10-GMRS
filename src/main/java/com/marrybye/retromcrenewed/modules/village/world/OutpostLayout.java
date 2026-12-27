@@ -10,6 +10,9 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
+import com.marrybye.retromcrenewed.common.world.structure.TerrainProbe;
+
 /** Assembles a pillager outpost from the pools of 26.4: a tower on a plate and features on up to three side plates. */
 final class OutpostLayout {
 

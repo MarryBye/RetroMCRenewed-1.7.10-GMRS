@@ -6,10 +6,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
-import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.banners.Banners;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.potions.PotionItems;
 import com.marrybye.retromcrenewed.modules.potions.PotionType;
 import com.marrybye.retromcrenewed.modules.village.item.VillageItems;
@@ -38,27 +37,27 @@ public final class TradeItems {
     }
 
     public static ItemStack getRawRabbit(int count) {
-        return new ItemStack(AnimalItems.rabbit, count);
+        return ModernItems.find("rabbit", count);
     }
 
     public static ItemStack getRabbitFoot(int count) {
-        return new ItemStack(AnimalItems.rabbitFoot, count);
+        return ModernItems.find("rabbit_foot", count);
     }
 
     public static ItemStack getRabbitHide(int count) {
-        return new ItemStack(AnimalItems.rabbitHide, count);
+        return ModernItems.find("rabbit_hide", count);
     }
 
     public static ItemStack getRabbitStew(int count) {
-        return new ItemStack(AnimalItems.rabbitStew, count);
+        return ModernItems.find("rabbit_stew", count);
     }
 
     public static ItemStack getRawMutton(int count) {
-        return new ItemStack(AnimalItems.mutton, count);
+        return ModernItems.find("mutton", count);
     }
 
     public static ItemStack getCookedMutton(int count) {
-        return new ItemStack(AnimalItems.cookedMutton, count);
+        return ModernItems.find("cooked_mutton", count);
     }
 
     public static ItemStack getLantern(int count) {
@@ -82,7 +81,7 @@ public final class TradeItems {
     }
 
     public static ItemStack getShield(int count) {
-        return CombatModule.shield != null ? new ItemStack(CombatModule.shield, count)
+        return ModernItems.getItem("shield") != null ? ModernItems.find("shield", count)
             : new ItemStack(Items.iron_chestplate, count);
     }
 

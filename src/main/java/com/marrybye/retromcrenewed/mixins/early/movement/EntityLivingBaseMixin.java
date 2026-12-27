@@ -19,7 +19,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
 

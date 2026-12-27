@@ -12,8 +12,9 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.item.IVariantNames;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.modules.building.BuildingBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -67,7 +68,7 @@ public class BlockModernWall extends BlockWall implements IVariantNames {
     public void registerBlockIcons(IIconRegister register) {
         this.icons = new IIcon[this.names.length];
         for (int i = 1; i < this.names.length; ++i) {
-            this.icons[i] = register.registerIcon(RetroMCRenewed.MODID + ":" + ModernBlocks.WALLS[i]);
+            this.icons[i] = register.registerIcon(RetroMCRenewed.MODID + ":" + BuildingBlocks.WALLS[i]);
         }
     }
 }

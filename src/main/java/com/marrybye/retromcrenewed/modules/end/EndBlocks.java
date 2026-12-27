@@ -7,12 +7,12 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
+import com.marrybye.retromcrenewed.common.block.BlockPillar;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.end.block.BlockChorusFlower;
 import com.marrybye.retromcrenewed.modules.end.block.BlockChorusPlant;
 import com.marrybye.retromcrenewed.modules.end.block.BlockEndGateway;
@@ -27,7 +27,6 @@ import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityEndGateway;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityMobHead;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityShulkerBox;
-import com.marrybye.retromcrenewed.modules.nether.entity.PiglinItems;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -85,7 +84,6 @@ public final class EndBlocks {
         GameRegistry.registerTileEntity(TileEntityMobHead.class, "RMC_MobHead");
         shulkerBox = new BlockShulkerBox();
         ModernBlocks.register("shulker_box", shulkerBox, ItemShulkerBox.class);
-        PiglinItems.addGuarded(shulkerBox);
         for (int color = 0; color < DyeColors.COUNT; color++) {
             String name = DyeColors.getName(color) + "_shulker_box";
             MergedBlocks

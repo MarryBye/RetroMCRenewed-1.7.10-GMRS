@@ -15,7 +15,8 @@ import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.modules.building.BuildingBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -62,7 +63,7 @@ public class BlockModernSlab extends BlockSlab {
 
     @Override
     public String func_150002_b(int meta) {
-        return ModernBlocks.getKey(ModernBlocks.SLABS[meta & 7] + "_slab");
+        return ModernBlocks.getKey(BuildingBlocks.SLABS[meta & 7] + "_slab");
     }
 
     @Override
@@ -84,8 +85,8 @@ public class BlockModernSlab extends BlockSlab {
     @SideOnly(Side.CLIENT)
     @Override
     public void getSubBlocks(Item item, CreativeTabs tab, List<ItemStack> list) {
-        for (int i = 0; i < ModernBlocks.SLABS.length && !this.field_150004_a; ++i) {
-            if (ModernBlocks.isOwn(ModernBlocks.SLABS[i] + "_slab")) {
+        for (int i = 0; i < BuildingBlocks.SLABS.length && !this.field_150004_a; ++i) {
+            if (ModernBlocks.isOwn(BuildingBlocks.SLABS[i] + "_slab")) {
                 list.add(new ItemStack(item, 1, i));
             }
         }
@@ -101,9 +102,9 @@ public class BlockModernSlab extends BlockSlab {
     @SideOnly(Side.CLIENT)
     @Override
     public void registerBlockIcons(IIconRegister register) {
-        this.icons = new IIcon[ModernBlocks.SLABS.length];
+        this.icons = new IIcon[BuildingBlocks.SLABS.length];
         for (int i = 0; i < FIRST_HARD; ++i) {
-            this.icons[i] = register.registerIcon(RetroMCRenewed.MODID + ":" + ModernBlocks.SLABS[i]);
+            this.icons[i] = register.registerIcon(RetroMCRenewed.MODID + ":" + BuildingBlocks.SLABS[i]);
         }
         this.icons[FIRST_HARD] = register.registerIcon("sandstone_top");
     }

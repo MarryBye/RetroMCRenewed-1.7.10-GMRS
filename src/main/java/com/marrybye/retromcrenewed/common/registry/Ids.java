@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.commands;
+package com.marrybye.retromcrenewed.common.registry;
 
 import com.marrybye.retromcrenewed.common.brigadier.StringReader;
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxException;

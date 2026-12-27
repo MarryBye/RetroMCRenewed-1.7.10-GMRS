@@ -7,9 +7,9 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.world.StructurePlaces;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
-import com.marrybye.retromcrenewed.modules.village.world.Orientation;
 
 /** The skeletons in the soul sand valley: NetherFossilStructure without the dried ghasts. */
 final class NetherFossils {

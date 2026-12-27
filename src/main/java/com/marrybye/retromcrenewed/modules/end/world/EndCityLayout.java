@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 
-import com.marrybye.retromcrenewed.modules.village.world.Orientation;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 
 /** Plans an End city: EndCityPieces of 26.4. */
 final class EndCityLayout {

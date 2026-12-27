@@ -1,8 +1,8 @@
 package com.marrybye.retromcrenewed.modules.variants;
 
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;

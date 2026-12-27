@@ -13,7 +13,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.animals.block.BlockHoney;
+import com.marrybye.retromcrenewed.common.block.IPistonBlock;
 import com.marrybye.retromcrenewed.modules.redstone.RedstoneConfig;
 import com.marrybye.retromcrenewed.modules.redstone.block.BlockSlime;
 import com.marrybye.retromcrenewed.modules.redstone.piston.PistonStructure.Pos;
@@ -140,7 +140,8 @@ public final class StickyPistons {
             }
             if (!extending) push(entity, dx, dy, dz, STEP + MARGIN);
         }
-        if (!(block instanceof BlockHoney) || dy != 0) return;
+        if (dy != 0 || !(block instanceof IPistonBlock moved) || moved.getPistonKind() != IPistonBlock.Kind.CARRYING)
+            return;
         AxisAlignedBB top = AxisAlignedBB
             .getBoundingBox(box.minX, box.maxY - MARGIN, box.minZ, box.maxX, box.maxY + 0.5D, box.maxZ);
         for (Entity entity : find(world, top)) {

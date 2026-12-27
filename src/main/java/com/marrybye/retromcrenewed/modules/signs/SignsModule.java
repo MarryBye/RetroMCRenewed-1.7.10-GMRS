@@ -4,13 +4,13 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.common.sign.SignKind;
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;

@@ -9,14 +9,13 @@ import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.Compostables;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
-import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
-import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -70,9 +69,9 @@ final class NatureRecipes {
         OreDictionary
             .registerOre("treeLeaves", new ItemStack(NatureBlocks.poplarLeaves, 1, OreDictionary.WILDCARD_VALUE));
         GameRegistry.addShapelessRecipe(
-            new ItemStack(AnimalItems.rabbitStew),
+            ModernItems.find("rabbit_stew", 1),
             Items.baked_potato,
-            AnimalItems.cookedRabbit,
+            ModernItems.getItem("cooked_rabbit"),
             Items.bowl,
             Items.carrot,
             NatureBlocks.shelfMushroom);
@@ -82,8 +81,14 @@ final class NatureRecipes {
     }
 
     private static void addCandles() {
-        GameRegistry
-            .addRecipe(new ItemStack(NatureBlocks.candle), "S", "H", 'S', Items.string, 'H', AnimalItems.honeycomb);
+        GameRegistry.addRecipe(
+            new ItemStack(NatureBlocks.candle),
+            "S",
+            "H",
+            'S',
+            Items.string,
+            'H',
+            ModernItems.getItem("honeycomb"));
         for (int color = 0; color < DyeColors.COUNT; color++) GameRegistry.addRecipe(
             new ShapelessOreRecipe(
                 new ItemStack(NatureBlocks.candle, 1, color + 1),
@@ -142,7 +147,7 @@ final class NatureRecipes {
     }
 
     private static void compost(float chance, Block... plants) {
-        for (Block plant : plants) BlockComposter.addCompost(Item.getItemFromBlock(plant), chance);
+        for (Block plant : plants) Compostables.add(Item.getItemFromBlock(plant), chance);
     }
 
     /** FuelValues. */

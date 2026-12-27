@@ -5,9 +5,8 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
-import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -21,12 +20,15 @@ final class CopperRecipes {
     static void init() {
         OreDictionary.registerOre("blockCopper", CopperBlocks.full.getStack(0, 1));
         shaped(CopperBlocks.full.getStack(0, 1), "###", "###", "###", '#', INGOT);
-        for (int state : new int[] { 0, CopperFamily.WAXED }) GameRegistry
-            .addShapelessRecipe(new ItemStack(MaterialItems.copperIngot, 9), CopperBlocks.full.getStack(state, 1));
+        for (int state : new int[] { 0, CopperFamily.WAXED })
+            GameRegistry.addShapelessRecipe(ModernItems.find("copper_ingot", 9), CopperBlocks.full.getStack(state, 1));
         for (int state = 0; state < CopperFamily.STATES; state++) addParts(state);
         for (CopperFamily family : CopperBlocks.all()) for (int state = 0; state < CopperFamily.WAXED; state++) {
             ItemStack raw = family.getStack(state, 1);
-            GameRegistry.addShapelessRecipe(family.getStack(state | CopperFamily.WAXED, 1), raw, AnimalItems.honeycomb);
+            GameRegistry.addShapelessRecipe(
+                family.getStack(state | CopperFamily.WAXED, 1),
+                raw,
+                ModernItems.getItem("honeycomb"));
         }
         shaped(CopperBlocks.door.getStack(0, 3), "##", "##", "##", '#', INGOT);
         shaped(CopperBlocks.trapdoor.getStack(0, 1), "##", "##", '#', INGOT);

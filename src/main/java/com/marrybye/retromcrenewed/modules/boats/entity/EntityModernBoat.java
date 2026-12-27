@@ -28,7 +28,7 @@ import com.marrybye.retromcrenewed.common.leash.FourLeashes;
 import com.marrybye.retromcrenewed.common.leash.ILeashed;
 import com.marrybye.retromcrenewed.common.leash.Leash;
 import com.marrybye.retromcrenewed.common.leash.Leashes;
-import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.boats.network.BoatsNetwork;
 import com.marrybye.retromcrenewed.modules.boats.network.MoveBoat;

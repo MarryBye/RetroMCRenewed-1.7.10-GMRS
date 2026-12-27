@@ -9,10 +9,10 @@ import net.minecraft.init.Items;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 /** Which stairs, slabs, doors and so on exist, also those that are blocks of their own, by the names of 26.4. */
 final class KnownParts {
@@ -37,7 +37,7 @@ final class KnownParts {
         add("oak_button", Blocks.wooden_button, 0);
         add("oak_pressure_plate", Blocks.wooden_pressure_plate, 0);
         add("oak_sign", Items.sign);
-        add("mangrove_log", WetlandBlocks.mangroveLog, 0);
+        add("mangrove_log", ModernItems.getBlock("mangrove_log"), 0);
 
         add("stone_button", Blocks.stone_button, 0);
         add("stone_pressure_plate", Blocks.stone_pressure_plate, 0);

@@ -17,10 +17,14 @@ import com.marrybye.retromcrenewed.common.client.render.HeldItemTransforms;
 import com.marrybye.retromcrenewed.modules.end.block.BlockMobHead;
 import com.marrybye.retromcrenewed.modules.end.item.ItemMobHead;
 import com.marrybye.retromcrenewed.modules.end.tile.TileEntityMobHead;
-import com.marrybye.retromcrenewed.modules.nether.client.model.ModelPiglinHead;
 
 /** SkullBlockRenderer of 26.4: the new heads as a block and on a head, and all heads as items. */
-final class MobHeadRenderer extends TileEntitySpecialRenderer implements IItemRenderer {
+public final class MobHeadRenderer extends TileEntitySpecialRenderer implements IItemRenderer {
+
+    public interface IHeadModel {
+
+        void render(float animation, float pixel);
+    }
 
     private static final ResourceLocation DRAGON = new ResourceLocation("textures/entity/enderdragon/dragon.png");
     private static final ResourceLocation PIGLIN = new ResourceLocation(
@@ -30,7 +34,12 @@ final class MobHeadRenderer extends TileEntitySpecialRenderer implements IItemRe
     private static final int HELMET = 4;
 
     private final ModelDragonHead dragon = new ModelDragonHead();
-    private final ModelPiglinHead piglin = new ModelPiglinHead();
+    private static IHeadModel piglin;
+
+    /** The module of the piglins has their model. */
+    public static void setPiglin(IHeadModel model) {
+        piglin = model;
+    }
 
     @Override
     public void renderTileEntityAt(TileEntity tile, double x, double y, double z, float partialTicks) {
@@ -70,7 +79,7 @@ final class MobHeadRenderer extends TileEntitySpecialRenderer implements IItemRe
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         GL11.glDisable(GL11.GL_CULL_FACE);
         GL11.glColor4f(1, 1, 1, 1);
-        if (block.piglin) this.piglin.render(animation, PIXEL);
+        if (block.piglin) piglin.render(animation, PIXEL);
         else this.dragon.render(animation, PIXEL);
         GL11.glPopAttrib();
     }

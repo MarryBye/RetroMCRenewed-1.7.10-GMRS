@@ -8,8 +8,8 @@ import net.minecraft.util.MathHelper;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimation;
 import com.marrybye.retromcrenewed.common.client.animation.BipedPose;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.spears.ItemSpear;
 
 /** The arm with a spear: it is always held up, as ArmPose.SPEAR of 26.4. */

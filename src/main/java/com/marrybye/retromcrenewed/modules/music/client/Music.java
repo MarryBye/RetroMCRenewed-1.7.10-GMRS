@@ -18,7 +18,7 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 import net.minecraftforge.common.BiomeDictionary.Type;
 
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 
 /** Musics of 26.4 and the background_music of its biomes. */
 final class Music {
@@ -168,15 +168,18 @@ final class Music {
         lastX = x >> 2;
         lastY = y >> 2;
         lastZ = z >> 2;
+        Block moss = ModernItems.getBlock("moss_block");
+        Block dripstoneBlock = ModernItems.getBlock("dripstone_block");
+        Block sulfurBlock = ModernItems.getBlock("sulfur");
         int lush = 0;
         int dripstone = 0;
         int sulfur = 0;
         for (int dx = -CAVE_RANGE; dx <= CAVE_RANGE; dx++) for (int dz = -CAVE_RANGE; dz <= CAVE_RANGE; dz++)
             for (int dy = -CAVE_RANGE / 2; dy <= CAVE_RANGE / 2; dy++) {
                 Block block = world.getBlock(x + dx, y + dy, z + dz);
-                if (block == CaveBlocks.mossBlock) lush++;
-                else if (block == CaveBlocks.dripstoneBlock) dripstone++;
-                else if (block == CaveBlocks.sulfur || block == Blocks.packed_ice) sulfur++;
+                if (block == moss) lush++;
+                else if (block == dripstoneBlock) dripstone++;
+                else if (block == sulfurBlock || block == Blocks.packed_ice) sulfur++;
             }
         int most = Math.max(lush, Math.max(dripstone, sulfur));
         if (most < CAVE_BLOCKS) lastCave = null;

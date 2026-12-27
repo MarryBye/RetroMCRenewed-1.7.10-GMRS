@@ -15,8 +15,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.common.block.BrokenTiles;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 /** Resin on up to six sides of a place: MultifaceBlock of 26.4. */
 public class BlockResinClump extends BlockPlacedModel implements ITileEntityProvider {

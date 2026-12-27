@@ -14,9 +14,9 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.marrybye.retromcrenewed.modules.end.item.ItemElytra;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
-import com.marrybye.retromcrenewed.modules.movement.Pose;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;

@@ -4,10 +4,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.util.ChatComponentTranslation;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
 import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;

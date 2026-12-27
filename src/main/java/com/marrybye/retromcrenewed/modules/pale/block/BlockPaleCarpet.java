@@ -17,8 +17,8 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 /**
  * MossyCarpetBlock of 26.4. Metadata 0 is the carpet, whose sides climb every wall around it. Others are the part above

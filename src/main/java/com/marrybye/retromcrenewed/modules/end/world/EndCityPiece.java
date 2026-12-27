@@ -7,9 +7,9 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.modules.end.EndBlocks;
 import com.marrybye.retromcrenewed.modules.end.entity.EntityShulker;
-import com.marrybye.retromcrenewed.modules.village.world.Orientation;
 import com.marrybye.retromcrenewed.modules.village.world.TemplatePiece;
 import com.marrybye.retromcrenewed.modules.village.world.VillageLoot;
 

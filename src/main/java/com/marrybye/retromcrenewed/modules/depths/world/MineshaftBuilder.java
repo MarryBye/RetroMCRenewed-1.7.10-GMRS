@@ -14,8 +14,8 @@ import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraftforge.common.ChestGenHooks;
 import net.minecraftforge.common.util.ForgeDirection;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks.Variant;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
 
 /**
  * Builds the corridors and crossings of 26.4 {@code MineshaftPieces}, which fit into large caves: they stand on trunks

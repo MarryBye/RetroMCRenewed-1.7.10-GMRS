@@ -9,7 +9,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 
 /** Trapdoor of a wood other than oak. Like all trapdoors of 26.4 it needs no block to hold on to. */
 public class BlockModernTrapdoor extends BlockTrapDoor {

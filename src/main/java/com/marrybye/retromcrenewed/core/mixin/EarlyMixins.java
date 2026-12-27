@@ -20,7 +20,7 @@ public final class EarlyMixins {
     private static final List<MixinSet> SETS = Arrays.asList(
         new MixinSet(
             "common",
-            "TileEntityChestAccessor AnvilChunkLoaderMixin ClickActionAccessor ContainerMixin EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
+            "AnvilChunkLoaderMixin TileEntityChestAccessor MapGenBaseAccessor MapGenStructureAccessor ClickActionAccessor ContainerMixin EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
                 + "EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
                 + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet("common.client", "GuiContainerManagerMixin").with(NEI),
@@ -95,8 +95,8 @@ public final class EarlyMixins {
         new MixinSet(
             "commands",
             "C01PacketChatMessageMixin CommandHandlerAccessor CommandHandlerMixin ContainerChestMixin EntityLivingBaseMixin "
-                + "EntityPlayerMixin EntityPlayerMPMixin EntityTrackerEntryMixin GameTypeMixin MapGenBaseAccessor MapGenBaseMixin "
-                + "MapGenStructureAccessor NbtListAccessor NetHandlerPlayServerMixin S3CPacketUpdateScoreMixin WorldMixin"),
+                + "EntityPlayerMixin EntityPlayerMPMixin EntityTrackerEntryMixin GameTypeMixin MapGenBaseMixin "
+                + "NbtListAccessor NetHandlerPlayServerMixin S3CPacketUpdateScoreMixin WorldMixin"),
         new MixinSet(
             "commands.client",
             "ClientEntityPlayerMixin EntityRendererMixin GuiChatMixin GuiCommandBlockMixin MinecraftMixin PlayerControllerAccessor "

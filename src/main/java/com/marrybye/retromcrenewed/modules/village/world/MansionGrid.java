@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
+
 /** Floor plan of a woodland mansion: corridors grow from the entrance hall and the gaps between them become rooms. */
 final class MansionGrid {
 

@@ -9,7 +9,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.client.render.LeashRenderer;
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
-import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityChestBoat;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityModernBoat;
 

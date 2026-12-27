@@ -19,7 +19,7 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.block.BrokenTiles;
 import com.marrybye.retromcrenewed.common.block.IPlacedLook;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 
 import cpw.mods.fml.relauncher.Side;

@@ -3,7 +3,7 @@ package com.marrybye.retromcrenewed.modules.building.block;
 import net.minecraft.block.BlockStairs;
 import net.minecraft.creativetab.CreativeTabs;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 
 /** Stairs of a stone of a newer version. */
 public class BlockModernStairs extends BlockStairs {

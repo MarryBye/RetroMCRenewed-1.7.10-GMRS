@@ -8,7 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.feature.WorldGenAbstractTree;
 import net.minecraftforge.event.terraingen.TerrainGen;
 
-import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 
 /** Saplings of the trees of 26.4. */
 public abstract class BlockModernSapling extends BlockNaturePlant implements IGrowable {

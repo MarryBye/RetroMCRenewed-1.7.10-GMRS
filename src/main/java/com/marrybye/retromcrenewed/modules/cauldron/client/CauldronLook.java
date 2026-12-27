@@ -9,8 +9,8 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.common.block.Cauldrons;
 import com.marrybye.retromcrenewed.common.client.render.TessellatorAccess;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.cauldron.TileEntityCauldron;
-import com.marrybye.retromcrenewed.modules.weather.block.SnowBlocks;
 
 /** The surface of what a cauldron holds. */
 public final class CauldronLook {
@@ -31,7 +31,8 @@ public final class CauldronLook {
             case Cauldrons.POWDER_SNOW:
                 TessellatorAccess.current()
                     .setColorOpaque_I(0xFFFFFF);
-                return SnowBlocks.powderSnow.getIcon(1, 0);
+                return ModernItems.getBlock("powder_snow")
+                    .getIcon(1, 0);
             case Cauldrons.POTION:
                 if (world.getTileEntity(x, y, z) instanceof TileEntityCauldron tile) TessellatorAccess.current()
                     .setColorOpaque_I(tile.getColor());

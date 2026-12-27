@@ -16,6 +16,7 @@ import net.minecraft.tileentity.TileEntityDispenser;
 import net.minecraft.util.EnumFacing;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
 import com.marrybye.retromcrenewed.modules.animals.block.BlockBeehive;
@@ -24,7 +25,6 @@ import com.marrybye.retromcrenewed.modules.animals.block.TileEntityBeehive;
 import com.marrybye.retromcrenewed.modules.animals.item.ItemHoneyBottle;
 import com.marrybye.retromcrenewed.modules.animals.item.ItemSaddlebags;
 import com.marrybye.retromcrenewed.modules.animals.item.ItemWolfArmor;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 

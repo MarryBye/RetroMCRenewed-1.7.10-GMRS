@@ -19,12 +19,13 @@ import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.event.entity.player.UseHoeEvent;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.BlockPillar;
 import com.marrybye.retromcrenewed.common.block.IGrowingTip;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
-import com.marrybye.retromcrenewed.modules.building.block.BlockPillar;
 import com.marrybye.retromcrenewed.modules.building.block.BlockWoodPillar;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -162,7 +163,7 @@ public class ModernToolHandler {
         int wood;
         int axis = meta & AXIS;
         if (block == Blocks.log || block == Blocks.log2) {
-            wood = (meta & 3) + (block == Blocks.log ? 0 : ModernBlocks.FIRST_LOGS);
+            wood = (meta & 3) + (block == Blocks.log ? 0 : BuildingBlocks.FIRST_LOGS);
             // Logs of 1.7.10 with bark on all sides.
             kind = axis == AXIS ? "_wood" : "_log";
             axis = axis == AXIS ? 0 : axis;

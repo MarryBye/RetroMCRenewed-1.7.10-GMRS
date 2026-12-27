@@ -16,16 +16,17 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.IPistonBlock;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.client.model.IModelBlock;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** HoneyBlock of 26.4: slows down who walks on it, and who falls along its side slides. */
-public class BlockHoney extends Block implements IModelBlock {
+public class BlockHoney extends Block implements IModelBlock, IPistonBlock {
 
     private static final String SLIDE = "retromcrenewed:block.honey_block.slide";
     private static final double WIDTH = 0.4375D;
@@ -152,5 +153,10 @@ public class BlockHoney extends Block implements IModelBlock {
     public void registerBlockIcons(IIconRegister register) {
         this.blockIcon = register.registerIcon("retromcrenewed:honey_block_top");
         BlockModels.load(register, "honey_block");
+    }
+
+    @Override
+    public Kind getPistonKind() {
+        return Kind.CARRYING;
     }
 }

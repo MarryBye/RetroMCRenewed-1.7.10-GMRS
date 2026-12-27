@@ -2,10 +2,10 @@ package com.marrybye.retromcrenewed.modules.wetlands;
 
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityFrog;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.EntityTadpole;
 import com.marrybye.retromcrenewed.modules.wetlands.entity.FrogSpawner;

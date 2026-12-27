@@ -22,8 +22,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.HorizontalFacing;
 import com.marrybye.retromcrenewed.common.block.IPlacedModel;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.PlacedModelRenderTypes;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.redstone.block.BlockObserver;
 
 import cpw.mods.fml.relauncher.Side;

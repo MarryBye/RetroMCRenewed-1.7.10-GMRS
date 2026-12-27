@@ -4,6 +4,7 @@ import net.minecraft.block.Block;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.modules.wetlands.block.BlockFrogspawn;
 import com.marrybye.retromcrenewed.modules.wetlands.block.BlockMangroveLeaves;
@@ -83,6 +84,7 @@ public final class WetlandBlocks {
 
         mangrovePropagule = new BlockMangrovePropagule().setBlockName("mangrove_propagule")
             .setCreativeTab(CreativeTabs.tabDecorations);
+        BeeFlowers.add(mangrovePropagule);
         GameRegistry.registerBlock(mangrovePropagule, "mangrove_propagule");
     }
 }

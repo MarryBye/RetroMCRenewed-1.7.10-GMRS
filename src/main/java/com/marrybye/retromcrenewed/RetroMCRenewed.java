@@ -45,6 +45,7 @@ public class RetroMCRenewed {
     public void preInit(FMLPreInitializationEvent event) {
         modules.create();
         modules.forEach(module -> module.preInit(event));
+        modules.connect();
         LegacyIds.aliasEntities();
     }
 

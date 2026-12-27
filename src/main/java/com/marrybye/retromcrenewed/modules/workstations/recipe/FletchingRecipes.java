@@ -3,8 +3,8 @@ package com.marrybye.retromcrenewed.modules.workstations.recipe;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.item.OreNames;
-import com.marrybye.retromcrenewed.modules.potions.PotionItems;
 
 /**
  * What the fletching table makes of a tip, a stick and a feather. 26.4 has no use for it; here it makes more of the
@@ -28,7 +28,6 @@ public final class FletchingRecipes {
 
     /** For three fitting ingredients. */
     public static ItemStack getResult(ItemStack tip) {
-        return tip.getItem() == Items.flint ? new ItemStack(Items.arrow, 6)
-            : new ItemStack(PotionItems.spectralArrow, 3);
+        return tip.getItem() == Items.flint ? new ItemStack(Items.arrow, 6) : ModernItems.find("spectral_arrow", 3);
     }
 }

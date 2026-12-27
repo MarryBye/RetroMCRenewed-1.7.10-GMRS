@@ -6,11 +6,11 @@ import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.mixins.early.end.EntityListAccessor;
-import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.end.dragon.DragonFight;
 import com.marrybye.retromcrenewed.modules.end.dragon.EntityDragonFireball;
 import com.marrybye.retromcrenewed.modules.end.dragon.EntityModernDragon;

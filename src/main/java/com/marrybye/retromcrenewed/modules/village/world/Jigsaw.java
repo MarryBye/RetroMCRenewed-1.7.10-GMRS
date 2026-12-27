@@ -2,6 +2,8 @@ package com.marrybye.retromcrenewed.modules.village.world;
 
 import net.minecraft.nbt.NBTTagCompound;
 
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
+
 /** Jigsaw block of a template: the place where another template of a pool can be attached. */
 public final class Jigsaw {
 

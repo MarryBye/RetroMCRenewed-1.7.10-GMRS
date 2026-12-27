@@ -17,7 +17,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 
 /** Cushion of 26.4: a seat that lies on a block and falls when the block is gone. */
 public class EntityCushion extends Entity {

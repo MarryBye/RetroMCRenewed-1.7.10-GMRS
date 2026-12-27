@@ -15,9 +15,9 @@ import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
 import com.marrybye.retromcrenewed.modules.copper.CopperFamily;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;

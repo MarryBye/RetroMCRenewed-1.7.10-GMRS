@@ -5,8 +5,8 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.item.OreNames;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipe;
 import com.marrybye.retromcrenewed.modules.accessories.item.ItemSatchel;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipe;
 
 /** The template of a tier, a satchel of the tier below and one piece of the material. */
 final class SatchelUpgrade implements SmithingRecipe {

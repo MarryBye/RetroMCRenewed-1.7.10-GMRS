@@ -12,6 +12,8 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.potion.Potion;
 import net.minecraft.world.biome.BiomeGenBase;
 
+import com.marrybye.retromcrenewed.common.registry.IdTable;
+
 /** Modern names of the entities, effects, enchantments and biomes of 1.7.10 and of mods. */
 public final class GameIds {
 

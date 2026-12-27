@@ -16,8 +16,8 @@ import net.minecraftforge.common.BiomeDictionary.Type;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.world.StructurePlaces;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
-import com.marrybye.retromcrenewed.modules.village.world.Orientation;
 import com.marrybye.retromcrenewed.modules.village.world.TemplateBlock;
 import com.marrybye.retromcrenewed.modules.village.world.VillageLoot;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;

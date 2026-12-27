@@ -8,10 +8,8 @@ import net.minecraft.init.Blocks;
 import net.minecraft.util.Facing;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.IPistonBlock;
 import com.marrybye.retromcrenewed.mixins.early.redstone.BlockPistonBaseAccessor;
-import com.marrybye.retromcrenewed.modules.animals.block.BlockHoney;
-import com.marrybye.retromcrenewed.modules.building.block.BlockGlazedTerracotta;
-import com.marrybye.retromcrenewed.modules.redstone.block.BlockSlime;
 
 /**
  * {@code PistonStructureResolver} of 26.4: finds everything that a piston moves together with slime and honey blocks.
@@ -71,12 +69,12 @@ final class PistonStructure {
     }
 
     static boolean isSticky(Block block) {
-        return block instanceof BlockSlime || block instanceof BlockHoney;
+        return block instanceof IPistonBlock moved && moved.getPistonKind() != IPistonBlock.Kind.ONLY_PUSHED;
     }
 
     /** Pistons push them, but nothing pulls them. */
     static boolean isOnlyPushed(Block block) {
-        return block instanceof BlockGlazedTerracotta;
+        return block instanceof IPistonBlock moved && moved.getPistonKind() == IPistonBlock.Kind.ONLY_PUSHED;
     }
 
     private static boolean stick(Block one, Block other) {

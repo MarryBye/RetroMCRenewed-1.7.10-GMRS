@@ -2,7 +2,7 @@ package com.marrybye.retromcrenewed.modules.trims;
 
 import net.minecraft.item.ItemStack;
 
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipe;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipe;
 
 /** SmithingTrimRecipe of 26.4. */
 final class TrimRecipe implements SmithingRecipe {

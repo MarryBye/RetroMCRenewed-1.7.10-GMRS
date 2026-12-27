@@ -24,11 +24,11 @@ import net.minecraft.util.Vec3;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.mixins.early.common.EntityLivingAccessor;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsModule;
-import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
 import com.marrybye.retromcrenewed.modules.animals.block.TileEntityBeehive;
 
 /** Bee of 26.4. */

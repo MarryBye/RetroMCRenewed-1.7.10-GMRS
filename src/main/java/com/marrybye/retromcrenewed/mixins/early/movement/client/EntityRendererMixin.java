@@ -14,9 +14,9 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
-import com.marrybye.retromcrenewed.modules.movement.Pose;
 
 @SuppressWarnings("unused")
 @Mixin(EntityRenderer.class)

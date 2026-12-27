@@ -6,6 +6,8 @@ import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
 import net.minecraftforge.common.DimensionManager;
 
+import com.marrybye.retromcrenewed.common.registry.IdTable;
+
 /** Dimensions by names like those of 26.4. The numbers of 1.7.10 work too. */
 public final class Dimensions {
 

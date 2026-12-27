@@ -21,24 +21,24 @@ import net.minecraft.tileentity.TileEntityFurnace;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.recipe.Compostables;
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipe;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.banners.BannerData;
 import com.marrybye.retromcrenewed.modules.banners.BannerPattern;
 import com.marrybye.retromcrenewed.modules.banners.ItemLoomPattern;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.potions.Brewing;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
-import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockFurnaceMachine.FurnaceKind;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockStonecutter;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiFletchingTable;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiSmithingTable;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStonecutter;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.modules.workstations.recipe.FletchingRecipes;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipe;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 /** The stations and what they make. */
 final class Stations {
@@ -324,7 +324,7 @@ final class Stations {
     private static List<StationRecipe> compost() {
         Map<Float, List<ItemStack>> byChance = new TreeMap<>(Collections.reverseOrder());
         for (ItemStack stack : KnownItems.all()) {
-            float chance = BlockComposter.getCompostChance(stack);
+            float chance = Compostables.getChance(stack);
             if (chance > 0) byChance.computeIfAbsent(chance, key -> new ArrayList<>())
                 .add(stack);
         }

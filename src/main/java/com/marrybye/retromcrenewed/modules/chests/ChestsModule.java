@@ -11,14 +11,14 @@ import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.chests.block.BlockMetalChest;
 import com.marrybye.retromcrenewed.modules.chests.block.TileEntityMetalChest;
 import com.marrybye.retromcrenewed.modules.chests.item.ItemChestTemplate;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -57,7 +57,8 @@ public class ChestsModule extends Module {
         for (ChestTier tier : ChestTier.values()) {
             // Netherite is dear enough with the ingot that the smithing table takes.
             Object corner = tier == ChestTier.NETHERITE ? ChestTier.DIAMOND.material : tier.material;
-            Object middle = tier == ChestTier.NETHERITE ? MaterialItems.netheriteUpgrade : "plankWood";
+            Object middle = tier == ChestTier.NETHERITE ? ModernItems.getItem("netherite_upgrade_smithing_template")
+                : "plankWood";
             GameRegistry.addRecipe(
                 new ShapedOreRecipe(
                     new ItemStack(template, 1, tier.ordinal()),

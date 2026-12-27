@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.building.block;
+package com.marrybye.retromcrenewed.common.block;
 
 import java.util.List;
 
@@ -15,7 +15,6 @@ import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.item.IVariantNames;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

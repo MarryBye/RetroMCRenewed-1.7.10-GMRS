@@ -9,6 +9,7 @@ import net.minecraft.util.ChatAllowedCharacters;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.shape.IShapeTile;
 import com.marrybye.retromcrenewed.common.shape.block.BlockShapeHangingSign;
 import com.marrybye.retromcrenewed.common.shape.item.ItemShapeHangingSign;
@@ -16,8 +17,6 @@ import com.marrybye.retromcrenewed.common.sign.SignData;
 import com.marrybye.retromcrenewed.common.sign.SignKind;
 import com.marrybye.retromcrenewed.common.text.StyledText;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
-import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
-import com.marrybye.retromcrenewed.modules.copper.CopperModule;
 
 /** SignBlock, SignBlockEntity and the items of 26.4 that can be used on signs. */
 public final class SignEditing {
@@ -55,9 +54,9 @@ public final class SignEditing {
     /** SignApplicator: dyes, the ink sac and the honeycomb. */
     private static boolean apply(World world, TileEntitySign sign, int side, ItemStack held) {
         SignData data = SignData.of(sign);
-        if (held.getItem() == AnimalItems.honeycomb) {
+        if (ModernItems.is(held, "honeycomb")) {
             data.setWaxed(true);
-            play(sign, CopperModule.Change.WAX_ON.sound.substring(SOUND.length()));
+            play(sign, "item.honeycomb.wax_on");
             return true;
         }
         int color = DyeColors.ofDye(held);

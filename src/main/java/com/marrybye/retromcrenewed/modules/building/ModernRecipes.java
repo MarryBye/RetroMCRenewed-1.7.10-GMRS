@@ -12,6 +12,7 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -105,9 +106,9 @@ final class ModernRecipes {
             addWoodParts(wood, planks);
 
             ItemStack log = new ItemStack(
-                i < ModernBlocks.FIRST_LOGS ? Blocks.log : Blocks.log2,
+                i < BuildingBlocks.FIRST_LOGS ? Blocks.log : Blocks.log2,
                 1,
-                i % ModernBlocks.FIRST_LOGS);
+                i % BuildingBlocks.FIRST_LOGS);
             addSquare(log, wood + "_wood", 3);
             ItemStack stripped = ModernBlocks.getStack("stripped_" + wood + "_log", 1);
             addSquare(stripped, "stripped_" + wood + "_wood", 3);
@@ -154,14 +155,14 @@ final class ModernRecipes {
         for (String name : new String[] { "granite", "diorite", "andesite" }) {
             addSquare(ModernBlocks.getStack(name, 1), "polished_" + name, 4);
         }
-        for (String name : ModernBlocks.SLABS) {
+        for (String name : BuildingBlocks.SLABS) {
             ItemStack full = getFull(name);
             if (full != null) {
                 add(ModernBlocks.getStack(name + "_slab", 6), "###", '#', full);
                 add(ModernBlocks.getStack(name + "_stairs", 4), "#  ", "## ", "###", '#', full);
             }
         }
-        for (String name : ModernBlocks.WALLS) {
+        for (String name : BuildingBlocks.WALLS) {
             ItemStack full = getFull(name);
             if (full != null) {
                 add(ModernBlocks.getStack(name + "_wall", 6), "###", "###", '#', full);
@@ -179,7 +180,7 @@ final class ModernRecipes {
         String[] row = { "###" };
         String[] steps = { "#  ", "## ", "###" };
         // The recipe of sandstone takes red sand as well.
-        addPrecise("red_sandstone", 1, square, new ItemStack(Blocks.sand, 1, ModernBlocks.RED_SAND), null);
+        addPrecise("red_sandstone", 1, square, new ItemStack(Blocks.sand, 1, BuildingBlocks.RED_SAND), null);
         addSquare(stone, "cut_red_sandstone", 4);
         add(
             ModernBlocks.getStack("chiseled_red_sandstone", 1),
@@ -193,7 +194,7 @@ final class ModernRecipes {
         addPrecise("red_sandstone_stairs", 4, steps, chiseled, null);
         addPrecise("red_sandstone_stairs", 4, steps, cut, null);
         addPrecise("cut_red_sandstone_slab", 6, row, cut, null);
-        addPrecise("cut_sandstone_slab", 6, row, new ItemStack(Blocks.sandstone, 1, ModernBlocks.CUT), null);
+        addPrecise("cut_sandstone_slab", 6, row, new ItemStack(Blocks.sandstone, 1, BuildingBlocks.CUT), null);
         addPrecise("smooth_red_sandstone_slab", 6, row, smooth, null);
         addPrecise("smooth_red_sandstone_stairs", 4, steps, smooth, null);
         smelt(stone, "smooth_red_sandstone");

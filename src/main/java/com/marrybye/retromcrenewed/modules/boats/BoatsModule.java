@@ -7,6 +7,7 @@ import net.minecraft.item.Item;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.entity.EntitySeat;
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.boats.entity.EntityChestBoat;
@@ -41,7 +42,7 @@ public class BoatsModule extends Module {
         BoatsConfig.FILE.load(event.getModConfigurationDirectory());
         BoatsNetwork.register();
         boats = new ItemModernBoat();
-        BoatWoods.init();
+        BoatWoods.init((wood, hasChest) -> boats.add(wood, hasChest));
         ModEntityRegistry.register(EntityModernBoat.class, "boat", 160, 3, false);
         ModEntityRegistry.register(EntityChestBoat.class, "chest_boat", 160, 3, false);
         ModEntityRegistry.register(EntitySeat.class, "boat_seat", 160, 3, false);

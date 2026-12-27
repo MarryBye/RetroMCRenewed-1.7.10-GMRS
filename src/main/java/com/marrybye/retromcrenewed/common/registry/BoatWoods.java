@@ -1,7 +1,8 @@
-package com.marrybye.retromcrenewed.modules.boats;
+package com.marrybye.retromcrenewed.common.registry;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.BiFunction;
 
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -17,8 +18,8 @@ public final class BoatWoods {
         public final String name;
         /** A flat one, as of bamboo. */
         public final boolean raft;
-        final ItemStack boat;
-        final ItemStack chestBoat;
+        private final ItemStack boat;
+        private final ItemStack chestBoat;
         private final ItemStack planks;
 
         private Wood(String name, boolean raft, ItemStack planks) {
@@ -26,8 +27,8 @@ public final class BoatWoods {
             this.raft = raft;
             this.planks = planks;
             // The oak boat is the boat of 1.7.10.
-            this.boat = name.equals("oak") ? new ItemStack(Items.boat) : BoatsModule.boats.add(this, false);
-            this.chestBoat = BoatsModule.boats.add(this, true);
+            this.boat = name.equals("oak") ? new ItemStack(Items.boat) : items.apply(this, false);
+            this.chestBoat = items.apply(this, true);
         }
 
         public ItemStack getItem(boolean chest) {
@@ -36,11 +37,14 @@ public final class BoatWoods {
     }
 
     private static final List<Wood> WOODS = new ArrayList<>();
+    private static BiFunction<Wood, Boolean, ItemStack> items;
     private static final String[] VANILLA = { "oak", "spruce", "birch", "jungle", "acacia", "dark_oak" };
 
     private BoatWoods() {}
 
-    static void init() {
+    /** @param maker gives the item of a wood, with a chest or without */
+    public static void init(BiFunction<Wood, Boolean, ItemStack> maker) {
+        items = maker;
         for (int meta = 0; meta < VANILLA.length; ++meta) {
             add(VANILLA[meta], false, new ItemStack(Blocks.planks, 1, meta));
         }
@@ -63,7 +67,7 @@ public final class BoatWoods {
     }
 
     /** Planks of other mods still make the oak boat, by the recipe of 1.7.10. */
-    static void addRecipes() {
+    public static void addRecipes() {
         for (Wood wood : WOODS) {
             GameRegistry.addRecipe(wood.getItem(false), "# #", "###", '#', wood.planks);
             GameRegistry.addShapelessRecipe(wood.getItem(true), wood.boat, Blocks.chest);

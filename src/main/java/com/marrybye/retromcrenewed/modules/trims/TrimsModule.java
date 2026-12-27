@@ -1,29 +1,22 @@
 package com.marrybye.retromcrenewed.modules.trims;
 
 import net.minecraft.creativetab.CreativeTabs;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.ChestGenHooks;
-import net.minecraftforge.common.MinecraftForge;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.common.world.ChestLoot;
 import com.marrybye.retromcrenewed.core.Module;
-import com.marrybye.retromcrenewed.modules.ocean.entity.EntityGuardian;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /** Armour trims of 26.4. */
 public class TrimsModule extends Module {
-
-    private static final int ELDER_CHANCE = 5;
 
     public static Item template;
 
@@ -38,10 +31,9 @@ public class TrimsModule extends Module {
             .setCreativeTab(CreativeTabs.tabMaterials);
         GameRegistry.registerItem(template, "armor_trim_smithing_template");
         for (TrimPattern pattern : TrimPattern.values()) ModernItems.add(pattern.getItemName(), get(pattern, 1));
-        MinecraftForge.EVENT_BUS.register(this);
     }
 
-    private static ItemStack get(TrimPattern pattern, int count) {
+    public static ItemStack get(TrimPattern pattern, int count) {
         return new ItemStack(template, count, pattern.number);
     }
 
@@ -71,13 +63,4 @@ public class TrimsModule extends Module {
         ChestLoot.addToChests(ChestLoot.NETHER_FORTRESS, get(TrimPattern.RIB, 1), 1, 1 / 15.0D);
     }
 
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent event) {
-        if (!(event.entity instanceof EntityGuardian guardian) || !guardian.isElder()
-            || guardian.getRNG()
-                .nextInt(ELDER_CHANCE) != 0)
-            return;
-        event.drops.add(
-            new EntityItem(guardian.worldObj, guardian.posX, guardian.posY, guardian.posZ, get(TrimPattern.TIDE, 1)));
-    }
 }

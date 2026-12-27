@@ -20,11 +20,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.IWaterloggable;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureModule;
-import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
 
 /**
  * ScaffoldingBlock of 26.4. The metadata holds the distance to the ground, and 8 for one that hangs over the air. The

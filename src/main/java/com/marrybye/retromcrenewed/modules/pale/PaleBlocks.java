@@ -7,12 +7,12 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.animals.BeeFlowers;
-import com.marrybye.retromcrenewed.modules.boats.BoatWoods;
+import com.marrybye.retromcrenewed.common.registry.BoatWoods;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.pale.block.BlockCreakingHeart;
 import com.marrybye.retromcrenewed.modules.pale.block.BlockEyeblossom;
 import com.marrybye.retromcrenewed.modules.pale.block.BlockHangingMoss;

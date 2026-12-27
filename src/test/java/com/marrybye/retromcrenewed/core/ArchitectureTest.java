@@ -11,9 +11,11 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeSet;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -60,71 +62,52 @@ public class ArchitectureTest {
         allow("boats", "waterlogging");
         allow("potions");
         allow("movement", "waterlogging");
-        allow("ocean", "waterlogging", "movement", "potions");
-        allow("wetlands", "waterlogging", "ocean", "boats");
-        allow("caves", "waterlogging", "ocean", "wetlands");
-        allow("mobs", "ocean", "wetlands", "caves");
+        allow("ocean", "potions", "waterlogging");
+        allow("wetlands", "ocean");
+        allow("caves", "ocean", "waterlogging", "wetlands");
+        allow("mobs", "caves", "ocean", "wetlands");
         allow("banners");
         allow("discs");
         allow("armorstand");
-        allow("workstations", "banners", "armorstand", "potions");
-        allow("materials", "workstations");
-        allow("building", "ocean", "workstations");
-        allow("animals", "potions", "building", "caves", "wetlands");
+        allow("workstations", "armorstand", "banners");
+        allow("materials");
+        allow("building");
+        allow("animals", "potions");
         allow("tweaks");
-        allow("storage", "building", "waterlogging", "wetlands");
-        allow("redstone", "animals", "building", "waterlogging", "workstations");
-        allow("copper", "animals", "building", "materials", "tweaks", "workstations");
+        allow("storage");
+        allow("redstone");
+        allow("copper", "building", "tweaks");
         allow("combat", "banners");
-        allow("spears", "combat", "materials", "movement", "workstations");
+        allow("spears", "combat", "materials");
         allow("trees", "building");
-        allow("trims", "building", "materials", "ocean", "workstations");
-        allow("village", "ocean", "banners", "workstations", "building", "animals", "combat", "potions");
-        allow(
-            "nether",
-            "waterlogging",
-            "ocean",
-            "potions",
-            "materials",
-            "workstations",
-            "building",
-            "village",
-            "spears");
-        allow("nature", "waterlogging", "wetlands", "caves", "boats", "building", "workstations", "animals", "nether");
-        allow("pale", "animals", "boats", "building", "caves", "nature", "workstations");
-        allow("accessories", "building", "materials", "nature", "potions", "workstations");
-        allow(
-            "end",
-            "movement",
-            "ocean",
-            "potions",
-            "materials",
-            "workstations",
-            "building",
-            "animals",
-            "village",
-            "nether");
-        allow("chests", "boats", "copper", "end", "materials", "tweaks", "workstations");
+        allow("trims", "materials");
+        allow("village", "animals", "banners", "building", "ocean", "potions", "workstations");
+        allow("nether", "building", "ocean", "spears", "village", "waterlogging");
+        allow("nature", "animals", "building", "caves", "waterlogging", "wetlands");
+        allow("pale", "animals", "building", "nature");
+        allow("accessories", "building", "nature", "potions");
+        allow("end", "building", "movement", "potions", "village");
+        allow("chests", "copper", "end", "tweaks");
         allow("foliage");
         allow("weather", "waterlogging");
-        allow("cauldron", "potions", "weather");
+        allow("cauldron", "potions");
         allow("offhand");
         allow("inventory");
         allow("skins");
         allow("ores");
-        allow("depths", "building", "caves", "ores", "workstations");
-        allow("variants", "building", "caves", "ocean", "wetlands", "workstations");
-        allow("signs", "animals", "building", "copper");
+        allow("depths", "building", "caves");
+        allow("variants", "building");
+        allow("signs");
         allow("text");
-        allow("commands", "text");
+        allow("commands");
         allow("cursor");
         allow("menu");
         allow("hud");
-        allow("music", "caves");
-        allow("textures", "menu");
-        allow("camps", "animals", "building", "commands", "copper", "nature", "ocean", "pale", "village", "weather");
+        allow("music");
+        allow("textures");
+        allow("camps", "animals", "building", "copper", "nature", "ocean", "pale", "village");
         allow("terrain", "nature", "pale", "wetlands");
-        allow("nei", "accessories", "banners", "building", "end", "potions", "redstone", "workstations");
+        allow("nei", "accessories", "banners", "end", "potions", "redstone", "workstations");
     }
 
     private static void allow(String module, String... used) {
@@ -151,7 +134,7 @@ public class ArchitectureTest {
         TreeSet<String> mistakes = new TreeSet<>();
         for (Path file : sources()) {
             String owner = owner(file);
-            if (owner.equals("core")) continue;
+            if (owner.equals("core") || owner.equals("bridges")) continue;
             List<String> allowed = ALLOWED.getOrDefault(owner, Collections.emptyList());
             Matcher reference = MODULE_REFERENCE.matcher(read(file));
             while (reference.find()) {
@@ -159,6 +142,38 @@ public class ArchitectureTest {
                 if (!used.equals(owner) && !used.equals("common") && !allowed.contains(used)) {
                     mistakes.add(ROOT.relativize(file) + " uses " + used);
                 }
+            }
+        }
+        assertEquals(Collections.emptySet(), mistakes);
+    }
+
+    /** A module that no longer needs another one has to leave the table, or the next use goes unnoticed. */
+    @Test
+    public void theTableHasNoUnusedEntries() throws IOException {
+        Map<String, Set<String>> used = new HashMap<>();
+        for (Path file : sources()) {
+            Matcher reference = MODULE_REFERENCE.matcher(read(file));
+            while (reference.find()) used.computeIfAbsent(owner(file), key -> new TreeSet<>())
+                .add(reference.group(1));
+        }
+        TreeSet<String> unused = new TreeSet<>();
+        ALLOWED.forEach(
+            (module, others) -> others.forEach(
+                other -> {
+                    if (!used.getOrDefault(module, Collections.emptySet())
+                        .contains(other)) unused.add(module + " -> " + other);
+                }));
+        assertEquals(Collections.emptySet(), unused);
+    }
+
+    /** Bridges know the modules, never the other way round. */
+    @Test
+    public void onlyTheCoreUsesBridges() throws IOException {
+        TreeSet<String> mistakes = new TreeSet<>();
+        for (Path file : sources()) {
+            String owner = owner(file);
+            if (!owner.equals("core") && !owner.equals("bridges") && read(file).contains(PACKAGE + "bridges.")) {
+                mistakes.add(ROOT.relativize(file) + " uses a bridge");
             }
         }
         assertEquals(Collections.emptySet(), mistakes);
@@ -203,7 +218,10 @@ public class ArchitectureTest {
         assertEquals(Collections.emptySet(), mistakes);
     }
 
-    /** The module a file belongs to, "core" for the code that joins them or "common" for everything shared. */
+    /**
+     * The module a file belongs to, "core" and "bridges" for the code that joins them or "common" for everything
+     * shared.
+     */
     private static String owner(Path file) {
         Path path = ROOT.relativize(file);
         String first = path.getName(0)
@@ -212,6 +230,7 @@ public class ArchitectureTest {
             .toString();
         if (first.equals("mixins") && path.getNameCount() > 3) return path.getName(2)
             .toString();
+        if (first.equals("bridges")) return first;
         return first.equals("core") || first.endsWith(".java") ? "core" : "common";
     }
 

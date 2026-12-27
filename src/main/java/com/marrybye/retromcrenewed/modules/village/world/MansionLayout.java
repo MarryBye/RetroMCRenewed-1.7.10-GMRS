@@ -6,6 +6,8 @@ import java.util.Random;
 
 import net.minecraft.world.gen.structure.StructureComponent;
 
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
+
 /** Turns the floor plan of a woodland mansion into template pieces like 26.4 WoodlandMansionPieces. */
 final class MansionLayout {
 

@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.village.world;
+package com.marrybye.retromcrenewed.common.world.structure;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,7 +24,7 @@ public final class VillageGround {
     private final int[] heights;
     private final int sizeX;
 
-    VillageGround(World world, StructureBoundingBox area, List<GroundPad> pads) {
+    public VillageGround(World world, StructureBoundingBox area, List<GroundPad> pads) {
         this.area = area;
         this.sizeX = area.getXSize();
         this.heights = new int[this.sizeX * area.getZSize()];
@@ -48,7 +48,7 @@ public final class VillageGround {
     }
 
     /** Height of the ground, or of the water above it. */
-    int getHeight(int x, int z) {
+    public int getHeight(int x, int z) {
         return this.heights[this.getIndex(x, z)];
     }
 

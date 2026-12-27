@@ -10,6 +10,7 @@ import net.minecraft.world.gen.structure.StructureComponent;
 import net.minecraft.world.gen.structure.StructureStart;
 import net.minecraftforge.common.BiomeDictionary;
 
+import com.marrybye.retromcrenewed.common.world.structure.TerrainProbe;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 
 /** Woodland mansions in roofed forests. */

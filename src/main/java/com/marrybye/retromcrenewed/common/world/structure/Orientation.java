@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.village.world;
+package com.marrybye.retromcrenewed.common.world.structure;
 
 /** Horizontal directions and quarter turns of structure templates. Rotations count clockwise quarter turns. */
 public final class Orientation {

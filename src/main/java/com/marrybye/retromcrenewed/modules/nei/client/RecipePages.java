@@ -8,7 +8,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.modules.nei.client.original.api.API;
 import com.marrybye.retromcrenewed.modules.nei.client.original.recipe.DefaultOverlayHandler;
 import com.marrybye.retromcrenewed.modules.redstone.RedstoneBlocks;

@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.marrybye.retromcrenewed.modules.workstations.item.ItemSmithingTemplate;
+import com.marrybye.retromcrenewed.common.item.ItemSmithingTemplate;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

@@ -1,7 +1,7 @@
 package com.marrybye.retromcrenewed.modules.movement.network;
 
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;

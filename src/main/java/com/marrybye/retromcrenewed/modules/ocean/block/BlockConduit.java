@@ -7,7 +7,7 @@ import net.minecraft.tileentity.TileEntity;
 import net.minecraft.util.IIcon;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.waterlogging.IWaterloggable;
+import com.marrybye.retromcrenewed.common.block.IWaterloggable;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;

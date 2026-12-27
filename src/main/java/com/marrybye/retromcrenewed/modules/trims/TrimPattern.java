@@ -6,7 +6,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.EnumRarity;
 import net.minecraft.item.ItemStack;
 
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 
 /** The patterns of 26.4 without those of the ancient city, whose numbers 9 and 10 stay free. */
 public enum TrimPattern {

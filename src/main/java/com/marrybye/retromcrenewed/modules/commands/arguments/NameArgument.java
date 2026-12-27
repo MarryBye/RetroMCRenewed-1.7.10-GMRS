@@ -17,10 +17,10 @@ import com.marrybye.retromcrenewed.common.brigadier.exceptions.CommandSyntaxExce
 import com.marrybye.retromcrenewed.common.brigadier.exceptions.DynamicCommandExceptionType;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.SuggestionsBuilder;
+import com.marrybye.retromcrenewed.common.registry.Ids;
 import com.marrybye.retromcrenewed.modules.commands.CommandSource;
 import com.marrybye.retromcrenewed.modules.commands.Dimensions;
 import com.marrybye.retromcrenewed.modules.commands.Errors;
-import com.marrybye.retromcrenewed.modules.commands.Ids;
 import com.marrybye.retromcrenewed.modules.commands.Suggest;
 import com.marrybye.retromcrenewed.modules.commands.SuggestionContext;
 

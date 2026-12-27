@@ -14,6 +14,10 @@ import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 import net.minecraft.world.gen.structure.StructureComponent;
 
+import com.marrybye.retromcrenewed.common.world.structure.GroundPad;
+import com.marrybye.retromcrenewed.common.world.structure.Orientation;
+import com.marrybye.retromcrenewed.common.world.structure.VillageGround;
+
 /** One template or decoration of a modern village. Must keep its public empty constructor for loading. */
 public class VillagePiece extends StructureComponent {
 

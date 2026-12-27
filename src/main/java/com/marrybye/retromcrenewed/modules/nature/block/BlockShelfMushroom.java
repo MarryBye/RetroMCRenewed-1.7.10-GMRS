@@ -18,8 +18,8 @@ import net.minecraftforge.common.util.ForgeDirection;
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
 import com.marrybye.retromcrenewed.common.block.HorizontalFacing;
 import com.marrybye.retromcrenewed.common.block.IBouncyBlock;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 /** ShelfMushroomBlock of 26.4. The metadata is the front and, in the bit 4, whether it is grown. */
 public class BlockShelfMushroom extends BlockPlacedModel implements IGrowable, IBouncyBlock {

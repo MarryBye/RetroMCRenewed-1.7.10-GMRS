@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.modules.end;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.EntityCreeper;
@@ -8,8 +11,6 @@ import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
-
-import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
 
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
@@ -32,6 +33,13 @@ public final class MobHeads {
         event.entityLiving.entityDropItem(head, 0);
     }
 
+    private static final Map<Class<?>, ItemStack> MORE = new HashMap<>();
+
+    /** The head of a mob of another module. */
+    public static void add(Class<? extends EntityLivingBase> mob, ItemStack head) {
+        MORE.put(mob, head);
+    }
+
     private static ItemStack getHead(EntityLivingBase mob) {
         if (mob instanceof EntitySkeleton skeleton)
             return new ItemStack(Items.skull, 1, skeleton.getSkeletonType() == 1 ? 1 : 0);
@@ -39,6 +47,7 @@ public final class MobHeads {
         if (mob.getClass() == EntityZombie.class && !((EntityZombie) mob).isVillager())
             return new ItemStack(Items.skull, 1, 2);
         if (mob instanceof EntityCreeper) return new ItemStack(Items.skull, 1, 4);
-        return mob instanceof EntityPiglin ? new ItemStack(EndBlocks.piglinHead) : null;
+        ItemStack head = MORE.get(mob.getClass());
+        return head == null ? null : head.copy();
     }
 }

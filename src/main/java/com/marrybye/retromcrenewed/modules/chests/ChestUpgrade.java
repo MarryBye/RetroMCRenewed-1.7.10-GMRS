@@ -8,10 +8,10 @@ import net.minecraft.nbt.NBTTagCompound;
 
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.item.OreNames;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipe;
 import com.marrybye.retromcrenewed.modules.copper.block.BlockCopperChest;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
 import com.marrybye.retromcrenewed.modules.end.item.ItemShulkerBox;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipe;
 
 /** The template of a tier, a chest or shulker box of the tier below and one piece of the material. */
 final class ChestUpgrade implements SmithingRecipe {

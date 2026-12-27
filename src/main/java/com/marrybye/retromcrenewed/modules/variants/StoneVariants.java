@@ -16,16 +16,14 @@ import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.common.shape.ShapePattern;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
-import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -47,8 +45,8 @@ final class StoneVariants {
         // Their bricks are called polished in 26.4.
         add("calcite", COBBLED, SMOOTH, TILES, CHISELED, ENGRAVED);
         add("blackstone", COBBLED, SMOOTH, TILES, ENGRAVED);
-        add("dripstone", CaveBlocks.dripstoneBlock, 0, ALL);
-        add("red_dripstone", CaveBlocks.redDripstoneBlock, 0, ALL);
+        add("dripstone", ModernItems.getBlock("dripstone_block"), 0, ALL);
+        add("red_dripstone", ModernItems.getBlock("red_dripstone_block"), 0, ALL);
         add("netherrack", Blocks.netherrack, 0, ALL);
         add("end_stone", Blocks.end_stone, 0, ALL);
         add("obsidian", Blocks.obsidian, 0, ALL);
@@ -58,7 +56,7 @@ final class StoneVariants {
         add("quartz_brick", quartzBricks.block, quartzBricks.meta);
         add(
             "prismarine",
-            OceanBlocks.prismarine,
+            ModernItems.getBlock("prismarine"),
             0,
             COBBLED,
             POLISHED,
@@ -67,10 +65,10 @@ final class StoneVariants {
             TILES,
             CHISELED,
             ENGRAVED);
-        add("prismarine_brick", OceanBlocks.prismarine, 1);
-        add("dark_prismarine", OceanBlocks.prismarine, 2);
-        add("mud_brick", WetlandBlocks.mudBricks, 0);
-        add("packed_mud", WetlandBlocks.packedMud, 0, POLISHED, SMOOTH, TILES, CHISELED, ENGRAVED);
+        add("prismarine_brick", ModernItems.getBlock("prismarine"), 1);
+        add("dark_prismarine", ModernItems.getBlock("prismarine"), 2);
+        add("mud_brick", ModernItems.getBlock("mud_bricks"), 0);
+        add("packed_mud", ModernItems.getBlock("packed_mud"), 0, POLISHED, SMOOTH, TILES, CHISELED, ENGRAVED);
         addTerracotta("terracotta", Blocks.hardened_clay, 0);
         for (int color = 0; color < ModernBlocks.COLORS.length; color++) {
             addTerracotta(ModernBlocks.COLORS[color] + "_terracotta", Blocks.stained_hardened_clay, color);

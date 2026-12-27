@@ -9,10 +9,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -53,7 +53,7 @@ public final class StorageBlocks {
 
     private static ItemStack getStrippedLog(String wood) {
         return switch (wood) {
-            case "mangrove" -> new ItemStack(WetlandBlocks.strippedMangroveLog);
+            case "mangrove" -> ModernItems.find("stripped_mangrove_log", 1);
             case "bamboo" -> ModernBlocks.getStack("stripped_bamboo_block", 1);
             case "crimson", "warped" -> ModernBlocks.getStack("stripped_" + wood + "_stem", 1);
             default -> ModernBlocks.getStack("stripped_" + wood + "_log", 1);

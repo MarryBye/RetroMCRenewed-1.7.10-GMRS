@@ -28,13 +28,13 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.google.common.collect.ImmutableMap;
+import com.marrybye.retromcrenewed.common.entity.EntitySize;
+import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
+import com.marrybye.retromcrenewed.common.entity.IPlayerSPSwimming;
+import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
-import com.marrybye.retromcrenewed.modules.movement.EntitySize;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerResizeable;
-import com.marrybye.retromcrenewed.modules.movement.IPlayerSPSwimming;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
-import com.marrybye.retromcrenewed.modules.movement.Pose;
 import com.marrybye.retromcrenewed.modules.movement.compat.MorphIntegration;
 import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
 import com.marrybye.retromcrenewed.modules.movement.network.PacketSpinAttack;

@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.workstations.item;
+package com.marrybye.retromcrenewed.common.item;
 
 import java.util.List;
 

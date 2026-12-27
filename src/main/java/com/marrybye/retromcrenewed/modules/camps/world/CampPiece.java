@@ -8,6 +8,7 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.world.World;
 import net.minecraft.world.gen.structure.StructureBoundingBox;
 
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.building.entity.EntityCushion;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
@@ -19,7 +20,6 @@ import com.marrybye.retromcrenewed.modules.pale.block.BlockCreakingHeart;
 import com.marrybye.retromcrenewed.modules.village.world.JigsawLayout;
 import com.marrybye.retromcrenewed.modules.village.world.TemplateBlock;
 import com.marrybye.retromcrenewed.modules.village.world.VillagePiece;
-import com.marrybye.retromcrenewed.modules.weather.block.SnowBlocks;
 
 /** One template or tree of a camp. Must keep its public empty constructor for loading. */
 public class CampPiece extends VillagePiece {
@@ -100,7 +100,7 @@ public class CampPiece extends VillagePiece {
                 // This mod has no copper golems.
                 return true;
             case "powder_snow":
-                set(world, x, y, z, SnowBlocks.powderSnow, 0);
+                set(world, x, y, z, ModernItems.getBlock("powder_snow"), 0);
                 return true;
             case "leaf_litter":
                 return this.placeSegments(world, x, y, z, block, NatureBlocks.leafLitter, "segment_amount", rotation);

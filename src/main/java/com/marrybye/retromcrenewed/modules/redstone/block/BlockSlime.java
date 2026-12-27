@@ -9,16 +9,17 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.IBouncyBlock;
+import com.marrybye.retromcrenewed.common.block.IPistonBlock;
+import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.client.model.IModelBlock;
-import com.marrybye.retromcrenewed.modules.building.ModernBlocks;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** SlimeBlock of 26.4. {@code BouncyBeds} makes it throw back who falls on it. */
-public class BlockSlime extends Block implements IModelBlock, IBouncyBlock {
+public class BlockSlime extends Block implements IModelBlock, IPistonBlock, IBouncyBlock {
 
     /** Mined by hand. */
     private static final Material SLIME = new Material(MapColor.grassColor);
@@ -95,5 +96,10 @@ public class BlockSlime extends Block implements IModelBlock, IBouncyBlock {
     public void registerBlockIcons(IIconRegister register) {
         this.blockIcon = register.registerIcon("retromcrenewed:slime_block");
         BlockModels.load(register, "slime_block");
+    }
+
+    @Override
+    public Kind getPistonKind() {
+        return Kind.STICKY;
     }
 }

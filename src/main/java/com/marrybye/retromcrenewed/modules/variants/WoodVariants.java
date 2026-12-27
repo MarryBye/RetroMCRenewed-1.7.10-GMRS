@@ -3,12 +3,12 @@ package com.marrybye.retromcrenewed.modules.variants;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 
+import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.common.shape.ShapePattern;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.CuttingRecipes;
 
 /** The patterns of the planks of 26.4, and what the sawmill makes of trunks. */
 final class WoodVariants {

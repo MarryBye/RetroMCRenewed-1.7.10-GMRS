@@ -9,16 +9,16 @@ import net.minecraftforge.oredict.RecipeSorter;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
+import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.slots.StorageSpec;
 import com.marrybye.retromcrenewed.common.slots.StorageTrinkets;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 import com.marrybye.retromcrenewed.modules.potions.Arrows;
-import com.marrybye.retromcrenewed.modules.workstations.recipe.SmithingRecipes;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -109,7 +109,8 @@ public class AccessoriesModule extends Module {
         for (ChestTier tier : ChestTier.values()) {
             // As for chests, but of leather.
             Object corner = tier == ChestTier.NETHERITE ? ChestTier.DIAMOND.material : tier.material;
-            Object middle = tier == ChestTier.NETHERITE ? MaterialItems.netheriteUpgrade : Items.leather;
+            Object middle = tier == ChestTier.NETHERITE ? ModernItems.getItem("netherite_upgrade_smithing_template")
+                : Items.leather;
             GameRegistry.addRecipe(
                 new ShapedOreRecipe(
                     new ItemStack(AccessoryItems.satchelTemplate, 1, tier.ordinal()),
