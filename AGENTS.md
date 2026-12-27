@@ -191,6 +191,9 @@ Look here before writing something new. If two modules need the same thing, it m
 | Particles | `client.particle`; dripping liquids `DripParticle`, flames `FlameParticle` |
 | Whether a mob is jumping, and other hidden things of `EntityLivingBase` | `mixins.early.common.EntityLivingAccessor` |
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
+| A hint with the key or button that is set | `client.gui.ControlHint`, `client.gui.slots.SlotHints` |
+| Whether a key is held in a screen, names of mouse buttons | `client.input.KeyBindingExt.isHeld`, `client.input.KeyModifier.getKeyName` |
+| A button of the gamepad for slots, a slider or sections of a screen | `client.input.gamepad.GamepadGuiNavigator.setSlotAction`, `IGamepadSlider`, `IGamepadSections` |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
 | Drawing only inside of a part of the screen | `client.gui.Clip` |
@@ -220,6 +223,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Entities, GUIs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `item.SpawnEggs` |
 | Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
 | A weapon with its own left click, or one that is used without slowing down | `modules.combat.IPiercingWeapon`, `item.IFreeUse` |
+| Both hands taken by something else than items | `entity.Offhand.addTaken` |
+| What tools are made of | `item.Materials` |
 | Seats for several riders on one entity | `entity.EntitySeat`, `entity.ISeatVehicle` |
 | Items that fire does not destroy | `item.FireproofItems` |
 | Whether an item has an ore dictionary name | `item.OreNames` |
@@ -261,6 +266,18 @@ Accessories of other mods use the API of Baubles. Our own version of it is in `m
 `core/BaublesFallback` gives its classes the package `baubles` while the game loads them, and only if Baubles itself is not
 installed. Its public names and signatures must stay as they are there. A place for one more item of ours is a value at the
 end of `WornSlot`.
+
+Items that hold others can remember their kinds: `StorageSpec.chosenKinds` and `IItemWithSlots.getKept`. Worn things that drop
+at death remember their owner and place in a tag of their own (`modules.accessories.LostItems`).
+
+`modules.carry.CarryRules` decides what can be carried; other mods use `api.carry.CarriableBlocks`.
+
+The anvil keeps the container and the class of the screen of the game, because other mods look for them. Its rules are in
+`modules.workstations.anvil.AnvilWork`, the least repair kit for an item in `RepairLevels`; other mods use
+`api.repair.RepairableItems`. `bridges.mods.FilledItems` lists items whose damage is fuel, paint or ink: no kit fills them.
+
+Aspects of Thaumcraft are in `bridges.mods.thaumcraft.MaterialAspects`. Never ask Thaumcraft for aspects before all mods are
+loaded, it keeps the answer.
 
 `modules.nei` shows the recipes of our stations in Not Enough Items. `Stations` lists them; a new station needs a value
 there, a class in `RecipePages` and its icon. The pages are compiled against the signatures in `nei/client/original`, which
@@ -304,6 +321,9 @@ in `assets/retromcrenewed/creative/order.txt`, next to the things it belongs to;
 `ModEntityRegistry`. Append new messages and mobs at the end of the lists of their module: their numbers follow the
 order.
 
+**Add a key.** It belongs into a category of the game, gets a `KeyConflictContext` if it is for screens, and a
+`GamepadAction` beside it. Texts never name a key; they ask for the one that is set.
+
 **Add a command.** Write it with Brigadier in `modules/commands/command` and list it in `AllCommands`. Every root becomes
 an ordinary `ICommand` (`ModernCommand`), so events, permissions and other mods see it as usual. A command of another mod
 with the same name stays. Texts use the keys of 26.4 through `Texts.tr`, which adds `retromcrenewed.`; `LanguageTest` finds
@@ -320,6 +340,10 @@ The `terrain` module calculates its landscapes from the files of Tectonic in `wo
 not edit them, and keep `LICENSE-Tectonic.txt` beside them. The world types `TCRW` and `TCRW_LARGE`, the seeds of the noises
 and the file with the settings of a world keep the names of Tectonic Continents. `TerrainParityTest` and `TerrainWorldTest`
 check the results.
+
+Biomes of new worlds of these types are regions (`RegionBiomeLayer`, `RegionPlaces`), older worlds keep `ClimateBiomeLayer`;
+`biomes.layout` in the settings of the world tells them apart. A new biome needs a place in `RegionPlaces`. `BiomeLayoutTest`
+measures the layout and paints it into `build/biome-maps`.
 
 **Port a feature of 26.4**
 1. Read the original classes and data, and note the numbers.
@@ -372,6 +396,8 @@ copper and netherite.
 
 `tools/RawBlockPatterns.java <26.4 client.jar>` paints the patterns of raw ore blocks, `tools/SpawnEggs.java` the spawn eggs that 26.4
 does not have, `tools/CampTextures.java <26.4 client.jar>` cushions, the straw bed, the explorer maps and their marks.
+
+`tools/RepairKitTextures.java` draws the repair kits and the sheet of their model.
 
 `tools/ModernTextures.java` copies the textures of 26.4 for the content of 1.7.10 into `resources/modern_textures`, a
 resource pack that the `textures` module turns on, and the font and the spawn eggs into the assets of the mod. For

@@ -32,7 +32,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `discs` | The music discs after 1.7.10 |
 | `potions` | Glowing, levitation and slow falling, newer potions, lingering potions, tipped and spectral arrows |
 | `armorstand` | The armour stand with arms, poses and items in both hands |
-| `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table, bell and a fletching table that makes more arrows |
+| `workstations` | Working grindstone, blast furnace, smoker, barrel, stonecutter, cartography table, loom, smithing table, bell and a fletching table that makes more arrows; an anvil without the level limit, with a mode for enchantments and one for repairs with kits of six materials |
 | `materials` | Copper and netherite with tools, armour and horse armour, nuggets and dyes of modern Minecraft |
 | `nether` | Blocks, plants, ores and crimson and warped wood of the Nether, soul fire, respawn anchor and lodestone; the biomes of 1.16, piglins and bartering, hoglins, zoglins and striders; bastion remnants, ruined portals and nether fossils; happy ghasts that carry four riders |
 | `depths` | Deepslate layer, granite, diorite, andesite and tuff in the ground, large ore veins, blocks of deepslate, tuff and calcite |
@@ -41,14 +41,14 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `pale` | The pale garden: pale oak, pale moss, eyeblossoms, resin, creaking hearts and the creaking |
 | `redstone` | Observers, targets, crafters, slime blocks and the pistons that move with them |
 | `storage` | Shelves, chiseled bookshelves, decorated pots |
-| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and bundles, quiver, satchel that becomes larger at the smithing table, and everything made for Baubles |
+| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and with bundles that keep supplies and refill the hand, quiver, satchel that becomes larger at the smithing table, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `animals` | Rabbits, bees with their nests, hives and honey, camels, armadillos, armor for wolves, saddlebags for horses and camels, mutton, the leashes of 26.4 |
 | `copper` | Copper blocks that oxidize and can be waxed, copper chests, bulbs and lanterns, lightning rods |
 | `chests` | Chests that become larger at the smithing table: copper, gold, iron, diamond and netherite with 36 to 70 slots, twice as many in pairs |
 | `camps` | Abandoned camps in 17 biomes, maps to camps, End cities, bastions, fortresses and other structures |
-| `terrain` | World types "TC Realistic World" with mountain ranges, underground rivers, continents and islands |
+| `terrain` | World types "TC Realistic World" with mountain ranges, underground rivers, continents and islands; biomes of similar size that fit their neighbours |
 | `combat` | Attack cooldown, shields, Sweeping Edge, Mending, modern damage, armour, health and hunger |
 | `signs` | Signs with text on both sides that can be edited later, with styles, any colour, gradients, dyes, glow and wax; hanging signs of all woods, also of other mods |
 | `spears` | Spears of seven materials: stabs, charges with the speed of the player or the horse, the enchantment Lunge; zombies and piglins with spears |
@@ -59,7 +59,8 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
 | `cauldron` | Cauldrons with lava, powder snow and potions, filled by rain and snow; tipped arrows from a cauldron |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
-| `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; the middle button sorts |
+| `carry` | Chests, barrels and other containers are carried in both hands with what is in them |
+| `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; keys to sort and to put items into worn bags |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions and other small fixes |
@@ -95,6 +96,21 @@ Biomes O' Plenty, Thaumcraft, Xaero's Minimap, Angelica and OptiFine. There is n
 Neorism at the moment, and the game does not start together with Et Futurum Requiem. With Angelica its own font is used instead of the one of the `text` module.
 
 The package `com.marrybye.retromcrenewed.api` is for other mods, see [API.md](API.md).
+
+## Keys
+
+All keys are in the usual categories of Options → Controls, and those of a gamepad on the same screen. Hints always show the
+key that is set.
+
+| Action | Keyboard and mouse | Gamepad (Xbox names) |
+| --- | --- | --- |
+| Item into the other hand | F | X |
+| Item of a slot into the other hand | F | Left stick |
+| Item into a worn bag | Alt + click | X |
+| Item past the bags | Shift + click | LT + X |
+| Sort | Middle button | View |
+| Crawl | Z | LT + right stick |
+| Worn spyglass | V | LT + D-pad up |
 
 ## Building
 
