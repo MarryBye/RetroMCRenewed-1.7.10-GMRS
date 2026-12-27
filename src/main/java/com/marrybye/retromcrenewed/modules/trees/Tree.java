@@ -10,6 +10,7 @@ import java.util.Queue;
 import java.util.Set;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.material.Material;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 
@@ -96,8 +97,10 @@ final class Tree {
     }
 
     private boolean isLeaf(ChunkCoordinates at) {
-        return this.world.blockExists(at.posX, at.posY, at.posZ) && this.world.getBlock(at.posX, at.posY, at.posZ)
-            .isLeaves(this.world, at.posX, at.posY, at.posZ)
+        if (!this.world.blockExists(at.posX, at.posY, at.posZ)) return false;
+        Block block = this.world.getBlock(at.posX, at.posY, at.posZ);
+        // Aura nodes and nitor of Thaumcraft say that they are leaves.
+        return block.getMaterial() == Material.leaves && block.isLeaves(this.world, at.posX, at.posY, at.posZ)
             && (this.world.getBlockMetadata(at.posX, at.posY, at.posZ) & PLACED_LEAVES) == 0;
     }
 

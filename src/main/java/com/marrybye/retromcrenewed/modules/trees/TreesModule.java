@@ -30,6 +30,8 @@ public class TreesModule extends Module {
         Blocks.fire.setFireInfo(choppedLog, 5, 5);
         ModEntityRegistry.register(EntityFallingTree.class, "falling_tree", TRACKING_RANGE, 20, false);
         MinecraftForge.EVENT_BUS.register(new PlacedLogs());
-        MinecraftForge.EVENT_BUS.register(new Chopping());
+        DropCollector collector = new DropCollector();
+        MinecraftForge.EVENT_BUS.register(collector);
+        MinecraftForge.EVENT_BUS.register(new Chopping(collector));
     }
 }

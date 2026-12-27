@@ -24,6 +24,12 @@ public class Chopping {
     private static final int MOST_EFFECTS = 24;
     private static final float EXHAUSTION = 0.025F;
 
+    private final DropCollector collector;
+
+    Chopping(DropCollector collector) {
+        this.collector = collector;
+    }
+
     /** After the mods that protect land. */
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onBreak(BlockEvent.BreakEvent event) {
@@ -82,7 +88,7 @@ public class Chopping {
         return false;
     }
 
-    private static void fell(World world, Tree tree, EntityPlayer player) {
+    private void fell(World world, Tree tree, EntityPlayer player) {
         List<ItemStack> drops = new ArrayList<>();
         int wood = Tree.getWood(tree.logs.size(), TreesConfig.logShare);
         while (wood > 0) {
@@ -91,11 +97,7 @@ public class Chopping {
             wood -= stack.stackSize;
             drops.add(stack);
         }
-        for (ChunkCoordinates leaf : tree.leaves) {
-            Block block = world.getBlock(leaf.posX, leaf.posY, leaf.posZ);
-            int meta = world.getBlockMetadata(leaf.posX, leaf.posY, leaf.posZ);
-            for (ItemStack drop : block.getDrops(world, leaf.posX, leaf.posY, leaf.posZ, meta, 0)) add(drops, drop);
-        }
+        drops.addAll(this.collector.collect(world, () -> tree.leaves.forEach(leaf -> dropLeaf(world, leaf))));
         EntityFallingTree falling = TreesConfig.fallingTrees ? new EntityFallingTree(world, tree, player, drops) : null;
         if (falling == null) showBreaking(world, tree);
         for (ChunkCoordinates leaf : tree.leaves) world.setBlock(leaf.posX, leaf.posY, leaf.posZ, Blocks.air, 0, 3);
@@ -108,6 +110,14 @@ public class Chopping {
         }
         world.spawnEntityInWorld(falling);
         world.playSoundAtEntity(falling, "mob.zombie.woodbreak", 1, 0.6F);
+    }
+
+    /** As if it decayed: leaves of Thaumcraft only have saplings while they are marked for it. */
+    private static void dropLeaf(World world, ChunkCoordinates at) {
+        Block block = world.getBlock(at.posX, at.posY, at.posZ);
+        block.beginLeavesDecay(world, at.posX, at.posY, at.posZ);
+        int meta = world.getBlockMetadata(at.posX, at.posY, at.posZ);
+        block.dropBlockAsItem(world, at.posX, at.posY, at.posZ, meta, 0);
     }
 
     private static void showBreaking(World world, Tree tree) {
@@ -127,16 +137,5 @@ public class Chopping {
         EntityItem item = new EntityItem(world, at.posX + 0.5D, at.posY + 0.5D, at.posZ + 0.5D, stack);
         item.delayBeforeCanPickup = 10;
         world.spawnEntityInWorld(item);
-    }
-
-    private static void add(List<ItemStack> drops, ItemStack drop) {
-        for (ItemStack stack : drops) {
-            if (!stack.isItemEqual(drop) || !ItemStack.areItemStackTagsEqual(stack, drop)) continue;
-            int moved = Math.min(drop.stackSize, stack.getMaxStackSize() - stack.stackSize);
-            stack.stackSize += moved;
-            drop.stackSize -= moved;
-            if (drop.stackSize == 0) return;
-        }
-        drops.add(drop);
     }
 }
