@@ -5,6 +5,10 @@ import java.util.List;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityAgeable;
+import net.minecraft.entity.monster.EntityCreeper;
+import net.minecraft.entity.monster.EntityEnderman;
+import net.minecraft.entity.monster.EntitySpider;
+import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.entity.passive.EntityBat;
 import net.minecraft.entity.passive.EntityChicken;
 import net.minecraft.entity.passive.EntityCow;
@@ -46,11 +50,32 @@ public final class EntityLooks {
     public static final int SURFACE = 14;
     /** Temperate, cold and warm. */
     public static final int CLIMATES = 6;
+    /**
+     * Vanilla look (0) plus three extra Jappa-style variants (1..3) for default zombies, spiders, creepers, endermen.
+     */
+    public static final int VANILLA_VARIANTS = 4;
     private static final int PER_PLACE = 2;
     private static final int COLD = 1;
     private static final int WARM = 2;
     /** The age that {@code EntityAIMate} gives both parents right before the child joins the world. */
     private static final int AGE_AFTER_BREEDING = 6000;
+
+    /**
+     * Whether this entity is one of the four default hostile mobs with extra skin variations. Exact class checks keep
+     * biome mob subclasses, pigmen, cave spiders and villager zombies untouched.
+     */
+    public static boolean isVanillaVariant(Entity entity) {
+        if (entity == null) return false;
+        Class<?> type = entity.getClass();
+        if (type == EntityZombie.class) return !((EntityZombie) entity).isVillager();
+        return isVanillaVariantClass(type);
+    }
+
+    public static boolean isVanillaVariantClass(Class<?> type) {
+        return type == EntityZombie.class || type == EntitySpider.class
+            || type == EntityCreeper.class
+            || type == EntityEnderman.class;
+    }
 
     /** How many looks a mob has. Exact classes: animals of other mods that extend these have own textures. */
     private static int count(Entity entity) {
@@ -61,6 +86,7 @@ public final class EntityLooks {
             || type == EntityWolf.class) return CLIMATES;
         if (type == EntitySquid.class || type == EntityTurtle.class) return SURFACE;
         if (type == EntityBat.class || type == EntityFrog.class || type == EntityTadpole.class) return NAMES.length;
+        if (isVanillaVariant(entity)) return VANILLA_VARIANTS;
         return isBiomeMob(entity) ? PER_PLACE : 0;
     }
 
@@ -82,6 +108,10 @@ public final class EntityLooks {
         if (event.world.isRemote) return;
         int count = count(entity);
         if (count == 0 || EntityLook.isChosen(entity)) return;
+        if (isVanillaVariant(entity)) {
+            EntityLook.set(entity, event.world.rand.nextInt(VANILLA_VARIANTS));
+            return;
+        }
         Entity parent = findParent(entity);
         if (parent != null) {
             EntityLook.set(entity, get(parent));

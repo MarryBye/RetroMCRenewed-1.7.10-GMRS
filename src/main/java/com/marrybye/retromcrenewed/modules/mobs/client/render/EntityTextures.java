@@ -23,6 +23,7 @@ public final class EntityTextures {
      */
     private static final Map<Integer, Integer> BY_ID = new ConcurrentHashMap<>();
     private static final Map<ResourceLocation, ResourceLocation[]> TEXTURES = new HashMap<>();
+    private static final Map<ResourceLocation, ResourceLocation[]> VANILLA_MOB_TEXTURES = new HashMap<>();
 
     static {
         add("textures/entity/cow/cow.png", EntityLooks.CLIMATES, "cow/cow_", "");
@@ -38,6 +39,12 @@ public final class EntityTextures {
         add(RenderTurtle.BABY_TEXTURE, EntityLooks.SURFACE, "turtle/turtle_baby_", "");
         add(RenderFrog.TEXTURE, ALL, "frog/frog_", "");
         add(RenderTadpole.TEXTURE, ALL, "tadpole/tadpole_", "");
+
+        addVanillaMob("textures/entity/zombie/zombie.png", "zombie/zombie_variant_");
+        addVanillaMob("retromcrenewed:textures/entity/zombie/zombie_baby.png", "zombie/zombie_baby_variant_");
+        addVanillaMob("textures/entity/spider/spider.png", "spider/spider_variant_");
+        addVanillaMob("textures/entity/creeper/creeper.png", "creeper/creeper_variant_");
+        addVanillaMob("textures/entity/enderman/enderman.png", "enderman/enderman_variant_");
     }
 
     private EntityTextures() {}
@@ -49,6 +56,14 @@ public final class EntityTextures {
                 "retromcrenewed:textures/entity/" + prefix + EntityLooks.NAMES[i] + suffix + ".png");
         }
         TEXTURES.put(new ResourceLocation(vanilla), own);
+    }
+
+    private static void addVanillaMob(String vanilla, String prefix) {
+        ResourceLocation[] own = new ResourceLocation[EntityLooks.VANILLA_VARIANTS];
+        for (int i = 1; i < own.length; i++) {
+            own[i] = new ResourceLocation("retromcrenewed:textures/entity/" + prefix + i + ".png");
+        }
+        VANILLA_MOB_TEXTURES.put(new ResourceLocation(vanilla), own);
     }
 
     public static void receive(int entityId, int look) {
@@ -65,7 +80,15 @@ public final class EntityTextures {
 
     /** Animals with an own texture from another mod keep it: only the vanilla ones are in the table. */
     public static ResourceLocation replace(Entity entity, ResourceLocation vanilla) {
-        if (!MobsConfig.climateAnimals || entity == null) return vanilla;
+        if (entity == null) return vanilla;
+        if (EntityLooks.isVanillaVariant(entity)) {
+            if (!MobsConfig.vanillaMobVariants) return vanilla;
+            int look = look(entity);
+            if (look <= 0) return vanilla;
+            ResourceLocation[] own = VANILLA_MOB_TEXTURES.get(vanilla);
+            return own == null || look >= own.length ? vanilla : own[look];
+        }
+        if (!MobsConfig.climateAnimals) return vanilla;
         int look = look(entity);
         if (look == 0) return vanilla;
         ResourceLocation[] own = TEXTURES.get(vanilla);

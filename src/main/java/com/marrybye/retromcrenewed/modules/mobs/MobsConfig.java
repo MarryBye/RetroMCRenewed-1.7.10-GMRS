@@ -21,6 +21,10 @@ public final class MobsConfig {
         legacy = "caves.spawnBiomeMobs")
     public static boolean spawnBiomeMobs = true;
 
+    @Option(
+        comment = "Vanilla zombies, spiders, creepers and endermen spawn with three extra skin variations. Biome monsters keep their own looks.")
+    public static boolean vanillaMobVariants = true;
+
     @Option(comment = "Iron golems get cracks when they are hurt, and iron ingots repair them.")
     public static boolean golemCracks = true;
 
