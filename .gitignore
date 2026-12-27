@@ -107,3 +107,4 @@ layout.json
 /ref/
 /docs/legacy-mods/
 !/tools/*.ps1
+!/.agents/skills/**/*.ps1

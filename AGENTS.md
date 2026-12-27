@@ -5,10 +5,21 @@ Instructions for everyone, human or AI, who changes the code of RetroMC Renewed.
 ## What this is
 
 One modular Minecraft 1.7.10 mod, merged from nine mods. New features are ports of modern Minecraft; the reference is
-**26.4**. Keep behaviour, numbers and textures as they are there unless 1.7.10 makes it impossible, and say so in a
-comment when they differ.
+**26.4** (decompiled under `ref/src/`, `ref/assets/`, `ref/data/`). Keep behaviour, numbers and textures as they are
+there unless 1.7.10 makes it impossible, and say so in a comment when they differ.
 
-`PLAN.md` lists the ports that are planned. An item is ticked after it has been tried in the game.
+Workspace agent skills live in `.agents/skills/`:
+- `workspace-boundaries` — strict workspace isolation (never search or modify other mod folders on disk without explicit user permission; connect external dependencies strictly via JitPack/Maven; keep all test clients inside `run/`).
+- `automated-testing` — mandatory fast automated unit/regression tests for every feature, port, bug fix, and untested area touched (worldgen, biomes, spawn rates/caps, structures, blocks, bags/containers, GUIs, entities, mob AI).
+- `ingame-testing` — mandatory in-game verification (client startup, dedicated server startup, 2+ player multiplayer sync, scripted test scenarios and screenshot analysis) using `run/client` and `run/server` inside this workspace.
+- `porting-parity` — mandatory source-level parity verification against `ref/src/` (Minecraft 26.4) or original mod sources before and after implementing any port.
+- `mod-release-workflow` — release only on explicit user request; semantic version auto-bump (`MAJOR.MINOR.PATCH`), tagging, and GitHub Release artifact naming (`<MODNAME>-<MODVERSION>-1.7.10-GMRS{,-dev,-api,-source}.jar`) via GitHub Actions.
+- `gamepad-testing` — mandatory check of every new or changed screen, container and control with a gamepad (Xbox, PlayStation, Steam Deck), besides keyboard and mouse.
+
+Before a task, read the whole `SKILL.md` of every skill that applies to it, not only the line above; `workspace-boundaries`
+always applies. `.claude/skills/` only holds pointers with the same names and descriptions, so that Claude Code finds the
+skills. Change a skill only in `.agents/skills/`. Whoever adds, renames or removes one, or changes its description, updates
+its pointer and this list as well.
 
 ## Rules
 
