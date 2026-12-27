@@ -18,8 +18,8 @@ final class MapGenOutpost extends MapGenIllagerStructure {
 
     private static final int SALT = 165745296;
     private static final int SEPARATION = 8;
-    /** One of this many attempts succeeds. */
-    private static final int RARITY = 5;
+    /** One of this many attempts succeeds. In 26.4 it is one of 5, which are twice as many outposts. */
+    static final int RARITY = 10;
     private static final int VILLAGE_DISTANCE = 10;
     private static final int VILLAGE_SPACING = 32;
     private static final int VILLAGE_SEPARATION = 8;
@@ -46,12 +46,17 @@ final class MapGenOutpost extends MapGenIllagerStructure {
 
     @Override
     protected boolean isValidLocation(int chunkX, int chunkZ) {
-        Random random = new Random((long) (chunkX >> 4 ^ chunkZ >> 4 << 4) ^ this.worldObj.getSeed());
-        random.nextInt();
-        return random.nextInt(RARITY) == 0 && isOutpostBiome(
-            this.worldObj.getWorldChunkManager()
-                .getBiomeGenAt((chunkX << 4) + 8, (chunkZ << 4) + 8))
+        return isChosen(this.worldObj.getSeed(), chunkX, chunkZ, RARITY)
+            && isOutpostBiome(
+                this.worldObj.getWorldChunkManager()
+                    .getBiomeGenAt((chunkX << 4) + 8, (chunkZ << 4) + 8))
             && !this.isNearVillage(chunkX, chunkZ);
+    }
+
+    static boolean isChosen(long seed, int chunkX, int chunkZ, int rarity) {
+        Random random = new Random((long) (chunkX >> 4 ^ chunkZ >> 4 << 4) ^ seed);
+        random.nextInt();
+        return random.nextInt(rarity) == 0;
     }
 
     /** Desert, plains, savanna, snowy plains, taiga and mountains. */

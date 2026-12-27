@@ -24,6 +24,9 @@ public class PatrolSpawner {
     /** Patrols start on the sixth day. */
     private static final long FIRST_PATROL_TIME = 120000L;
 
+    /** One of this many attempts succeeds. In 26.4 it is one of 5, which are twice as many patrols. */
+    static final int RARITY = 10;
+
     private int nextTick;
 
     void tick(World world) {
@@ -39,7 +42,7 @@ public class PatrolSpawner {
         Random random = world.rand;
         this.nextTick = 12000 + random.nextInt(1200);
         if (!world.isDaytime() || world.getWorldTime() < FIRST_PATROL_TIME
-            || random.nextInt(5) != 0
+            || random.nextInt(RARITY) != 0
             || world.playerEntities.isEmpty()) {
             return;
         }
