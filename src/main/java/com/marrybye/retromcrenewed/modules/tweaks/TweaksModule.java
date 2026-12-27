@@ -13,6 +13,8 @@ import com.marrybye.retromcrenewed.modules.tweaks.network.TweaksNetwork;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.event.FMLInitializationEvent;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.event.FMLServerStartingEvent;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
@@ -38,6 +40,16 @@ public class TweaksModule extends Module {
             .bus()
             .register(new DebugEventHandler());
         if (Loader.isModLoaded("Thaumcraft")) MinecraftForge.EVENT_BUS.register(new ThaumcraftMobs());
+    }
+
+    @Override
+    public void init(FMLInitializationEvent event) {
+        if (Loader.isModLoaded("Thaumcraft")) ThaumcraftAspects.registerBase();
+    }
+
+    @Override
+    public void loadComplete(FMLLoadCompleteEvent event) {
+        if (Loader.isModLoaded("Thaumcraft")) ThaumcraftAspects.registerAll();
     }
 
     @Override

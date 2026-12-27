@@ -52,6 +52,14 @@ public class ItemVariants extends Item {
         return damage >= 0 && damage < this.names.size() ? this.names.get(damage) : this.names.get(0);
     }
 
+    public final int getVariantCount() {
+        return this.added.length;
+    }
+
+    public final boolean hasVariant(int damage) {
+        return damage >= 0 && damage < this.added.length && this.added[damage];
+    }
+
     protected String getTexture(String name) {
         return name;
     }

@@ -174,6 +174,10 @@ public class BlockCubes extends Block implements IVariantNames, IPlacedSound {
         return cube == null ? "cubes" : cube.name;
     }
 
+    public boolean hasVariant(int meta) {
+        return meta >= 0 && meta < PER_BLOCK && this.cubes[meta] != null;
+    }
+
     @Override
     public SoundType getSound(IBlockAccess world, int x, int y, int z) {
         Cube cube = this.cubes[world.getBlockMetadata(x, y, z)];
