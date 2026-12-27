@@ -36,6 +36,7 @@ import com.marrybye.retromcrenewed.common.util.MathHelperNew;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 import com.marrybye.retromcrenewed.modules.movement.MovementModule;
+import com.marrybye.retromcrenewed.modules.movement.PoseSpeed;
 import com.marrybye.retromcrenewed.modules.movement.network.MovementNetwork;
 import com.marrybye.retromcrenewed.modules.movement.network.PacketSpinAttack;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
@@ -166,6 +167,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
         if (flag && !this.canForceCrawling()) return;
         this.getDataWatcher()
             .updateObject(MovementConfig.crawlingId, flag ? 1 : 0);
+        this.aqua$updatePose();
     }
 
     @Override
@@ -659,13 +661,7 @@ public abstract class EntityPlayerMixin extends EntityLivingBase implements IPla
     private void aqua$updateSwimAnimation() {
 
         this.aqua$lastSwimAnimation = this.aqua$swimAnimation;
-        if (this.isActuallySwimming()) {
-
-            this.aqua$swimAnimation = Math.min(1.0F, this.aqua$swimAnimation + 0.09F);
-        } else {
-
-            this.aqua$swimAnimation = Math.max(0.0F, this.aqua$swimAnimation - 0.09F);
-        }
+        this.aqua$swimAnimation = PoseSpeed.turn(this.aqua$swimAnimation, this.isActuallySwimming(), this.isInWater());
     }
 
     @Inject(method = "moveEntityWithHeading", at = @At("HEAD"), cancellable = true)

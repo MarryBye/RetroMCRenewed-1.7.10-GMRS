@@ -63,23 +63,29 @@ public class MovementClientModule extends MovementModule {
             return;
         }
         if (Minecraft.getMinecraft().theWorld == null) this.wasCrawlKeyDown = false;
-        boolean isCrawlKeyDown = Keybindings.forceCrawling.getIsKeyPressed();
-        if (isCrawlKeyDown == this.wasCrawlKeyDown) return;
-        this.wasCrawlKeyDown = isCrawlKeyDown;
+        boolean wasPressed = false;
+        // Also a press that is shorter than a tick.
+        while (Keybindings.forceCrawling.isPressed()) wasPressed = true;
+        boolean wasReleased = this.wasCrawlKeyDown && !Keybindings.forceCrawling.getIsKeyPressed();
+        this.wasCrawlKeyDown = Keybindings.forceCrawling.getIsKeyPressed();
         if (!(Minecraft.getMinecraft().thePlayer instanceof IPlayerResizeable player)) return;
-        if (!isCrawlKeyDown) {
-            if (MovementConfig.holdToCrawl) send(PacketSendKey.KeybindPacket.STOP_CRAWLING);
+        if (MovementConfig.holdToCrawl && wasReleased) {
+            crawl(player, false);
+        } else if (!wasPressed || MovementConfig.holdToCrawl && !this.wasCrawlKeyDown) {
+            return;
         } else if (!player.canForceCrawling()) {
             Minecraft.getMinecraft().thePlayer
                 .addChatMessage(new ChatComponentTranslation("chat.retromcrenewed.cannot_toggle_crawling"));
         } else {
-            send(
-                MovementConfig.holdToCrawl ? PacketSendKey.KeybindPacket.START_CRAWLING
-                    : PacketSendKey.KeybindPacket.TOGGLE_CRAWLING);
+            crawl(player, MovementConfig.holdToCrawl || !player.isForcingCrawling());
         }
     }
 
-    private static void send(PacketSendKey.KeybindPacket key) {
-        MovementNetwork.INSTANCE.sendToServer(new PacketSendKey(key));
+    /** At once, without waiting for the answer of the server. */
+    private static void crawl(IPlayerResizeable player, boolean crawls) {
+        player.setForcingCrawling(crawls);
+        MovementNetwork.INSTANCE.sendToServer(
+            new PacketSendKey(
+                crawls ? PacketSendKey.KeybindPacket.START_CRAWLING : PacketSendKey.KeybindPacket.STOP_CRAWLING));
     }
 }

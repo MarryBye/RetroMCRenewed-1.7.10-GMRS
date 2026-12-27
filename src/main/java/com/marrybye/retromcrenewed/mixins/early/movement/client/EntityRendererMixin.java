@@ -17,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.common.entity.Pose;
 import com.marrybye.retromcrenewed.common.util.MathHelperNew;
+import com.marrybye.retromcrenewed.modules.movement.PoseSpeed;
 
 @SuppressWarnings("unused")
 @Mixin(EntityRenderer.class)
@@ -105,6 +106,6 @@ public abstract class EntityRendererMixin {
     private void aqua$interpolateHeight() {
 
         this.aqua$previousEyeHeight = this.aqua$eyeHeight;
-        this.aqua$eyeHeight += (this.aqua$entityEyeHeight - this.aqua$eyeHeight) * 0.5F;
+        this.aqua$eyeHeight += (this.aqua$entityEyeHeight - this.aqua$eyeHeight) * PoseSpeed.CAMERA;
     }
 }

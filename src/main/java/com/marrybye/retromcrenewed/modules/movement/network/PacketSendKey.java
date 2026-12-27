@@ -1,7 +1,10 @@
 package com.marrybye.retromcrenewed.modules.movement.network;
 
+import net.minecraft.entity.player.EntityPlayerMP;
+
 import com.marrybye.retromcrenewed.common.entity.IPlayerResizeable;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
+import com.marrybye.retromcrenewed.modules.movement.MovementConfig;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -12,7 +15,6 @@ public class PacketSendKey implements IMessage {
 
     public enum KeybindPacket {
         UNKNOWN,
-        TOGGLE_CRAWLING,
         START_CRAWLING,
         STOP_CRAWLING,
         START_GLIDING
@@ -47,14 +49,11 @@ public class PacketSendKey implements IMessage {
         public IMessage onMessage(PacketSendKey message, MessageContext ctx) {
             IPlayerResizeable player = (IPlayerResizeable) ctx.getServerHandler().playerEntity;
             switch (message.keybind) {
-                case TOGGLE_CRAWLING:
-                    player.setForcingCrawling(!player.isForcingCrawling());
-                    break;
                 case START_CRAWLING:
-                    player.setForcingCrawling(true);
+                    crawl(ctx.getServerHandler().playerEntity, true);
                     break;
                 case STOP_CRAWLING:
-                    player.setForcingCrawling(false);
+                    crawl(ctx.getServerHandler().playerEntity, false);
                     break;
                 case START_GLIDING:
                     // Told again if it does not agree with the client.
@@ -67,6 +66,14 @@ public class PacketSendKey implements IMessage {
                     break;
             }
             return null;
+        }
+
+        private static void crawl(EntityPlayerMP entity, boolean crawls) {
+            IPlayerResizeable player = (IPlayerResizeable) entity;
+            player.setForcingCrawling(crawls);
+            // The client is lying already. It is told again if it may not.
+            if (player.isForcingCrawling() != crawls) entity.getDataWatcher()
+                .setObjectWatched(MovementConfig.crawlingId);
         }
     }
 }
