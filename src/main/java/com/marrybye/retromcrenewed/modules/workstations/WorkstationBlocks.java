@@ -6,6 +6,7 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.ShapedOreRecipe;
 
+import com.marrybye.retromcrenewed.api.carry.CarriableBlocks;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.common.registry.MergedBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockBarrel;
@@ -114,6 +115,7 @@ public class WorkstationBlocks {
         if (WorkstationsConfig.enableBarrel) {
             barrel = new BlockBarrel();
             GameRegistry.registerBlock(barrel, "barrel");
+            CarriableBlocks.add(barrel);
             GameRegistry.registerTileEntity(TileEntityBarrel.class, "vtb_barrel");
             GameRegistry.addRecipe(
                 new ShapedOreRecipe(new ItemStack(barrel), "PSP", "P P", "PSP", 'P', "plankWood", 'S', "slabWood"));

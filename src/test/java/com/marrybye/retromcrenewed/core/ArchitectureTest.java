@@ -92,6 +92,7 @@ public class ArchitectureTest {
         allow("weather", "waterlogging");
         allow("cauldron", "potions");
         allow("offhand");
+        allow("carry");
         allow("inventory");
         allow("skins");
         allow("ores");

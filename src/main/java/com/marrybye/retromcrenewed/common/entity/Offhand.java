@@ -69,8 +69,8 @@ public final class Offhand {
 
     private Offhand() {}
 
-    public static void setTaken(BiPredicate<EntityPlayer, Boolean> predicate) {
-        taken = predicate;
+    public static void addTaken(BiPredicate<EntityPlayer, Boolean> predicate) {
+        taken = taken.or(predicate);
     }
 
     public static boolean isTaken(EntityPlayer player, boolean offhand) {

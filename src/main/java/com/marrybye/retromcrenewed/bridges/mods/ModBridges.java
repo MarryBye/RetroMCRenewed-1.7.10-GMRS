@@ -10,6 +10,7 @@ import com.marrybye.retromcrenewed.bridges.mods.machines.Macerator;
 import com.marrybye.retromcrenewed.bridges.mods.machines.Pulverizer;
 import com.marrybye.retromcrenewed.bridges.mods.thaumcraft.ThaumcraftBridge;
 import com.marrybye.retromcrenewed.common.compat.OtherMod;
+import com.marrybye.retromcrenewed.modules.carry.CarryRules;
 import com.marrybye.retromcrenewed.modules.ores.OreMachines;
 import com.marrybye.retromcrenewed.modules.ores.Ores;
 
@@ -20,6 +21,7 @@ public final class ModBridges {
 
     public static void add(List<IBridge> bridges) {
         add(bridges, OtherMod.APPLIED_ENERGISTICS, AppliedEnergisticsBridge::new);
+        add(bridges, OtherMod.CARRY_ON, () -> CarryRules::turnOff);
         add(bridges, OtherMod.IMMERSIVE_ENGINEERING, () -> () -> OreMachines.add(Crusher::create));
         add(bridges, OtherMod.INDUSTRIAL_CRAFT, () -> () -> OreMachines.add(Macerator::create));
         add(bridges, OtherMod.MEKANISM, () -> () -> OreMachines.add(EnrichmentChamber::create));

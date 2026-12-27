@@ -20,6 +20,7 @@ import com.marrybye.retromcrenewed.modules.banners.BannersModule;
 import com.marrybye.retromcrenewed.modules.boats.BoatsModule;
 import com.marrybye.retromcrenewed.modules.building.BuildingModule;
 import com.marrybye.retromcrenewed.modules.camps.CampsModule;
+import com.marrybye.retromcrenewed.modules.carry.CarryModule;
 import com.marrybye.retromcrenewed.modules.cauldron.CauldronModule;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 import com.marrybye.retromcrenewed.modules.chests.ChestsModule;
@@ -68,6 +69,7 @@ public class ModuleManager {
         ShapeBlocks.register();
         MinecraftForge.EVENT_BUS.register(new WorldIds.Loader());
         add(offhand());
+        add(carry());
         add(waterlogging());
         add(boats());
         add(movement());
@@ -145,6 +147,10 @@ public class ModuleManager {
 
     protected Module offhand() {
         return new OffhandModule();
+    }
+
+    protected Module carry() {
+        return new CarryModule();
     }
 
     protected Module signs() {

@@ -9,6 +9,7 @@ public enum OtherMod {
     APPLIED_ENERGISTICS("appliedenergistics2"),
     BETTER_SPRINTING("bettersprinting"),
     BOGO_SORTER("inventorybogosorter"),
+    CARRY_ON("carryon", "CarryOn"),
     IMMERSIVE_ENGINEERING("ImmersiveEngineering"),
     INDUSTRIAL_CRAFT("IC2"),
     LWJGL3IFY("lwjgl3ify"),

@@ -88,6 +88,8 @@ public class ServerSideTest {
 
     /** Whether the declaration that is found first, from the class upwards, is only there on the client. */
     private boolean isMissing(String owner, String name, String desc) throws IOException {
+        // Not marked itself, but it calls Block.getItem.
+        if (name.equals("getPickBlock") && owner.startsWith("net/minecraft/")) return true;
         for (String type = owner; isOfTheGame(type);) {
             ClassNode node = load(type);
             if (node == null) return false;

@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.common.network;
 
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.world.WorldServer;
+
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
 import cpw.mods.fml.common.network.simpleimpl.SimpleNetworkWrapper;
@@ -35,5 +38,11 @@ public final class ModuleChannel extends SimpleNetworkWrapper {
         Class<T> message) {
         registerMessage(handler, message, this.nextId++, Side.SERVER);
         return this;
+    }
+
+    /** To a player and to everybody who sees them. */
+    public void sendToWatchers(IMessage message, EntityPlayerMP player) {
+        ((WorldServer) player.worldObj).getEntityTracker()
+            .func_151248_b(player, getPacketFrom(message));
     }
 }

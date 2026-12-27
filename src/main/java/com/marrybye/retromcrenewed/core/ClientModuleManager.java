@@ -18,6 +18,7 @@ import com.marrybye.retromcrenewed.modules.banners.client.BannersClientModule;
 import com.marrybye.retromcrenewed.modules.boats.client.BoatsClientModule;
 import com.marrybye.retromcrenewed.modules.building.client.BuildingClientModule;
 import com.marrybye.retromcrenewed.modules.camps.client.CampsClientModule;
+import com.marrybye.retromcrenewed.modules.carry.client.CarryClientModule;
 import com.marrybye.retromcrenewed.modules.caves.client.CavesClientModule;
 import com.marrybye.retromcrenewed.modules.chests.client.ChestsClientModule;
 import com.marrybye.retromcrenewed.modules.combat.client.CombatClientModule;
@@ -94,6 +95,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module offhand() {
         return new OffhandClientModule();
+    }
+
+    @Override
+    protected Module carry() {
+        return new CarryClientModule();
     }
 
     @Override

@@ -103,7 +103,7 @@ public class NatureClientModule extends NatureModule {
         }
         MinecraftForge.EVENT_BUS.register(new Scope());
         BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new SpyglassAnimation());
-        Offhand.setTaken(ItemSpyglass::isWornInHand);
+        Offhand.addTaken(ItemSpyglass::isWornInHand);
         for (int i = 1; i <= 4; i++) PlacedModels.add(
             "bamboo" + i + "_age0",
             "bamboo" + i + "_age1",
