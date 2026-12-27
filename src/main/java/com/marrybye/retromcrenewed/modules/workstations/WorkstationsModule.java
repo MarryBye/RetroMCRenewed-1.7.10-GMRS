@@ -9,12 +9,10 @@ import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.workstations.anvil.ItemRepairKit;
 import com.marrybye.retromcrenewed.modules.workstations.anvil.RepairKitRecipes;
-import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 import com.marrybye.retromcrenewed.modules.workstations.network.WorkstationsNetwork;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 /** The job site blocks of villagers and their screens. */
@@ -49,11 +47,6 @@ public class WorkstationsModule extends Module {
     public void init(FMLInitializationEvent event) {
         CuttingRecipes.init();
         if (WorkstationsConfig.modernAnvil) RepairKitRecipes.init();
-    }
-
-    @Override
-    public void postInit(FMLPostInitializationEvent event) {
-        TileEntityMachineFurnace.initRecipeCache();
     }
 
     /** Client only: outlines entities, which a rung bell does with raiders. */

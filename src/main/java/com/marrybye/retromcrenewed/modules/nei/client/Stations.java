@@ -302,7 +302,7 @@ final class Stations {
         List<StationRecipe> pages = new ArrayList<>();
         getSmelting().forEach(
             (input, result) -> {
-                if (TileEntityMachineFurnace.makes(kind, result)) pages.add(StationRecipe.of(result, input));
+                if (TileEntityMachineFurnace.makes(kind, input, result)) pages.add(StationRecipe.of(result, input));
             });
         return pages;
     }

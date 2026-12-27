@@ -1,14 +1,12 @@
 package com.marrybye.retromcrenewed.modules.workstations.block;
 
-import java.util.HashSet;
-import java.util.Set;
+import java.util.List;
 
 import net.minecraft.block.Block;
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Items;
 import net.minecraft.inventory.ISidedInventory;
-import net.minecraft.item.Item;
 import net.minecraft.item.ItemFood;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
@@ -16,32 +14,10 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.nbt.NBTTagList;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.tileentity.TileEntityFurnace;
-import net.minecraftforge.oredict.OreDictionary;
 
-import com.marrybye.retromcrenewed.modules.workstations.WorkstationsModule;
+import com.marrybye.retromcrenewed.common.item.OreNames;
 
 public class TileEntityMachineFurnace extends TileEntity implements ISidedInventory {
-
-    private static Set<Item> ingotItems;
-
-    public static void initRecipeCache() {
-        ingotItems = new HashSet<Item>();
-        ingotItems.add(Items.iron_ingot);
-        ingotItems.add(Items.gold_ingot);
-        try {
-            for (String name : OreDictionary.getOreNames()) {
-                if (name != null && name.startsWith("ingot")) {
-                    for (ItemStack stack : OreDictionary.getOres(name)) {
-                        if (stack != null && stack.getItem() != null) {
-                            ingotItems.add(stack.getItem());
-                        }
-                    }
-                }
-            }
-        } catch (Throwable t) {
-            WorkstationsModule.LOG.debug("Ore dictionary ingot scan failed: {}", t.toString());
-        }
-    }
 
     public static final int COOK_TIME = 100;
     private BlockFurnaceMachine.FurnaceKind kind;
@@ -89,22 +65,35 @@ public class TileEntityMachineFurnace extends TileEntity implements ISidedInvent
         }
         return makes(
             this.kind,
+            input,
             FurnaceRecipes.smelting()
                 .getSmeltingResult(input));
     }
 
-    /** Whether a result of furnaces also comes out of a smoker or a blast furnace. */
-    public static boolean makes(BlockFurnaceMachine.FurnaceKind kind, ItemStack result) {
+    /** Whether a recipe of furnaces also works in a smoker or a blast furnace. */
+    public static boolean makes(BlockFurnaceMachine.FurnaceKind kind, ItemStack input, ItemStack result) {
         if (result == null || result.getItem() == null) {
             return false;
         }
         if (kind == BlockFurnaceMachine.FurnaceKind.SMOKER) {
             return result.getItem() instanceof ItemFood;
         }
-        if (ingotItems == null) {
-            initRecipeCache();
+        return isBlasted(OreNames.get(input), OreNames.get(result));
+    }
+
+    /**
+     * The blasting recipes of 26.4 are those of all ores, raw metals and worn things of metal. What other mods add is
+     * known by its names in the ore dictionary, where bricks are ingots as well.
+     */
+    static boolean isBlasted(List<String> input, List<String> result) {
+        for (String name : input) {
+            if (name.startsWith("ore")) return true;
         }
-        return ingotItems.contains(result.getItem());
+        for (String name : result) {
+            if (name.startsWith("ingot") && !name.startsWith("ingotBrick") || name.startsWith("nugget")
+                || name.equals("scrapNetherite")) return true;
+        }
+        return false;
     }
 
     private boolean canSmelt() {
