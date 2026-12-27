@@ -832,6 +832,7 @@ item	deepslate_tile_slab	retromcrenewed:stone_shape_slab	true	53,53,53,53,53,53,
 item	deepslate_tile_stairs	retromcrenewed:stone_shape_stairs	true	53,53,53,53,53,53,53,53,53,53,53,53,53,53,53,53
 item	deepslate_tile_wall	retromcrenewed:stone_shape_wall	true	53,53,53,53,53,53,53,53,53,53,53,53,53,53,53,53
 item	deepslate_tiles	retromcrenewed:cubes_2	true	12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12
+item	diamond_repair_kit	retromcrenewed:repair_kit	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	diorite_stairs	retromcrenewed:stone_shape_stairs	true	16,16,16,16,16,16,16,16,16,16,16,16,16,16,16,16
 item	end_stone_brick_double_slab	retromcrenewed:stone_shape_slab	true	37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37
 item	end_stone_brick_slab	retromcrenewed:stone_shape_slab	true	37,37,37,37,37,37,37,37,37,37,37,37,37,37,37,37
@@ -843,6 +844,7 @@ item	exposed_copper_door	retromcrenewed:item_copper_doors	false	1,1,1,1,1,1,1,1,
 item	field_masoned_banner_pattern	retromcrenewed:loom_pattern	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	flower_banner_pattern	retromcrenewed:loom_pattern	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	globe_banner_pattern	retromcrenewed:loom_pattern	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
+item	golden_repair_kit	retromcrenewed:repair_kit	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	granite_stairs	retromcrenewed:stone_shape_stairs	true	14,14,14,14,14,14,14,14,14,14,14,14,14,14,14,14
 item	gray_bed	retromcrenewed:item_bed	false	7,7,7,7,7,7,7,7,7,7,7,7,7,7,7,7
 item	gray_candle	retromcrenewed:candle	true	8,8,8,8,8,8,8,8,8,8,8,8,8,8,8,8
@@ -863,6 +865,7 @@ item	green_wool_double_slab	retromcrenewed:woolen_shape_slab	true	104,104,104,10
 item	green_wool_slab	retromcrenewed:woolen_shape_slab	true	104,104,104,104,104,104,104,104,104,104,104,104,104,104,104,104
 item	green_wool_stairs	retromcrenewed:woolen_shape_stairs	true	104,104,104,104,104,104,104,104,104,104,104,104,104,104,104,104
 item	infested_deepslate	retromcrenewed:deepslate	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
+item	iron_repair_kit	retromcrenewed:repair_kit	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	item_acacia_door	retromcrenewed:shape_door	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	item_acacia_sign	retromcrenewed:shape_sign	false	6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6
 item	item_bamboo_door	retromcrenewed:shape_door	false	11,11,11,11,11,11,11,11,11,11,11,11,11,11,11,11
@@ -984,6 +987,7 @@ item	mud_brick_slab	retromcrenewed:stone_shape_slab	true	69,69,69,69,69,69,69,69
 item	mud_brick_stairs	retromcrenewed:stone_shape_stairs	true	69,69,69,69,69,69,69,69,69,69,69,69,69,69,69,69
 item	mud_brick_wall	retromcrenewed:stone_shape_wall	true	69,69,69,69,69,69,69,69,69,69,69,69,69,69,69,69
 item	nether_brick_wall	retromcrenewed:stone_shape_wall	true	35,35,35,35,35,35,35,35,35,35,35,35,35,35,35,35
+item	netherite_repair_kit	retromcrenewed:repair_kit	false	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	oak_chest_boat	retromcrenewed:boats	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	oak_hanging_sign	retromcrenewed:shape_hanging_sign	false	2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2
 item	oak_shelf	retromcrenewed:shelf	true	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
@@ -1176,6 +1180,7 @@ item	spruce_sign	retromcrenewed:shape_sign	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	spruce_trapdoor	retromcrenewed:wooden_shape_trapdoor	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	spruce_wall_sign	retromcrenewed:shape_sign	false	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
 item	stone_brick_wall	retromcrenewed:stone_shape_wall	true	23,23,23,23,23,23,23,23,23,23,23,23,23,23,23,23
+item	stone_repair_kit	retromcrenewed:repair_kit	false	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	stripped_bamboo_block	retromcrenewed:bamboo_block	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	stripped_cherry_log	retromcrenewed:cherry_log	true	1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1
 item	stripped_cherry_wood	retromcrenewed:cherry_log	true	3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3
@@ -1240,6 +1245,7 @@ item	white_shulker_box	retromcrenewed:shulker_box	true	1,1,1,1,1,1,1,1,1,1,1,1,1
 item	white_wool_double_slab	retromcrenewed:woolen_shape_slab	true	91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91
 item	white_wool_slab	retromcrenewed:woolen_shape_slab	true	91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91
 item	white_wool_stairs	retromcrenewed:woolen_shape_stairs	true	91,91,91,91,91,91,91,91,91,91,91,91,91,91,91,91
+item	wooden_repair_kit	retromcrenewed:repair_kit	false	0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
 item	yellow_bed	retromcrenewed:item_bed	false	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
 item	yellow_candle	retromcrenewed:candle	true	5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5
 item	yellow_concrete	retromcrenewed:concrete	true	4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4
@@ -1859,6 +1865,7 @@ known	iretromcrenewed:raw_ores_7
 known	iretromcrenewed:red_dripstone_block
 known	iretromcrenewed:red_sandstone
 known	iretromcrenewed:red_shrub
+known	iretromcrenewed:repair_kit
 known	iretromcrenewed:resin_brick
 known	iretromcrenewed:resin_clump
 known	iretromcrenewed:respawn_anchor

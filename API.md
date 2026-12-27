@@ -85,3 +85,17 @@ block:
   `minecraft:village/plains/villagers` with the target `minecraft:bottom`.
 - Vanilla blocks are translated to 1.7.10. For blocks of mods write `mymod:name` with the block state property `meta` into
   the file.
+
+## Repair kits
+
+The anvil repairs with kits of wood, stone, iron, gold, diamond and netherite; a kit works on its own level and all below it.
+The level of an item is found by its material, by what the anvil of the game takes for it, or by its durability. Things that
+are not repairable (`Item.isRepairable()`) need no kit. If the guess is wrong, set it on both sides while the game starts:
+
+```java
+RepairableItems.set(MyItems.steelSword, RepairLevel.DIAMOND);
+RepairableItems.set(MyItems.battery, null); // no kit repairs it
+```
+
+`AnvilUpdateEvent` and `AnvilRepairEvent` of Forge work as usual and come before the rules of this mod; the base cost is
+always 0 and there is no limit of 40 levels.

@@ -7,6 +7,8 @@ import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.registry.ModGuis;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.workstations.anvil.ItemRepairKit;
+import com.marrybye.retromcrenewed.modules.workstations.anvil.RepairKitRecipes;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 import com.marrybye.retromcrenewed.modules.workstations.network.WorkstationsNetwork;
@@ -21,6 +23,7 @@ public class WorkstationsModule extends Module {
     public static final ModuleLogger LOG = new ModuleLogger("workstations", () -> WorkstationsConfig.debugLogging);
 
     private static WorkstationsModule instance;
+    public static ItemRepairKit repairKit;
 
     public WorkstationsModule() {
         super("workstations");
@@ -36,6 +39,7 @@ public class WorkstationsModule extends Module {
         WorkstationsConfig.FILE.load(event.getModConfigurationDirectory());
         WorkstationsNetwork.register();
         WorkstationBlocks.init();
+        repairKit = new ItemRepairKit();
         WorkstationGuis guis = new WorkstationGuis();
         ModGuis.register(WorkstationGuis.GUI_GRINDSTONE, WorkstationGuis.GUI_SMITHING_TABLE, guis);
         ModGuis.register(WorkstationGuis.GUI_FLETCHING_TABLE, WorkstationGuis.GUI_ENCHANTING_TABLE, guis);
@@ -44,6 +48,7 @@ public class WorkstationsModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         CuttingRecipes.init();
+        if (WorkstationsConfig.modernAnvil) RepairKitRecipes.init();
     }
 
     @Override

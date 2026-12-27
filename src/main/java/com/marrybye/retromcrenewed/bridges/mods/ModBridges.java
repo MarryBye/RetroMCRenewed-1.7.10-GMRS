@@ -20,6 +20,7 @@ public final class ModBridges {
     private ModBridges() {}
 
     public static void add(List<IBridge> bridges) {
+        bridges.add(new FilledItems());
         add(bridges, OtherMod.APPLIED_ENERGISTICS, AppliedEnergisticsBridge::new);
         add(bridges, OtherMod.CARRY_ON, () -> CarryRules::turnOff);
         add(bridges, OtherMod.IMMERSIVE_ENGINEERING, () -> () -> OreMachines.add(Crusher::create));

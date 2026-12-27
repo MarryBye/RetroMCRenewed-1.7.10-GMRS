@@ -1691,6 +1691,12 @@ item.retromcrenewed.netherite_axe
 item.retromcrenewed.netherite_hoe
 item.flintAndSteel
 item.shears
+item.retromcrenewed.wooden_repair_kit
+item.retromcrenewed.stone_repair_kit
+item.retromcrenewed.iron_repair_kit
+item.retromcrenewed.golden_repair_kit
+item.retromcrenewed.diamond_repair_kit
+item.retromcrenewed.netherite_repair_kit
 item.fishingRod
 item.leash
 item.nameTag

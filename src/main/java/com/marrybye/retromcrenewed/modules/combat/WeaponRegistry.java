@@ -19,6 +19,7 @@ import net.minecraft.item.ItemTool;
 
 import com.google.common.collect.Multimap;
 import com.marrybye.retromcrenewed.api.combat.Weapons;
+import com.marrybye.retromcrenewed.common.item.Materials;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -420,20 +421,8 @@ public class WeaponRegistry {
     }
 
     private static ToolMaterial getToolMaterial(Item item) {
-        if (item instanceof ItemSword) {
-            try {
-                return ToolMaterial.valueOf(((ItemSword) item).getToolMaterialName());
-            } catch (Exception ignored) {}
-        }
-        if (item instanceof net.minecraft.item.ItemTool) {
-            return ((net.minecraft.item.ItemTool) item).func_150913_i();
-        }
-        if (item instanceof ItemHoe) {
-            try {
-                return ToolMaterial.valueOf(((ItemHoe) item).getToolMaterialName());
-            } catch (Exception ignored) {}
-        }
-        return ToolMaterial.IRON;
+        ToolMaterial material = Materials.ofTool(item);
+        return material == null ? ToolMaterial.IRON : material;
     }
 
     public static boolean isRebalanceEligible(Item item) {

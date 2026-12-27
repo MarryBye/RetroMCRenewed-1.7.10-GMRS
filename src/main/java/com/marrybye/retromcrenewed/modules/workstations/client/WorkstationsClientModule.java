@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.modules.workstations.client;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiRepair;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.Item;
@@ -10,6 +11,8 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.world.World;
 import net.minecraftforge.client.IItemRenderer;
 import net.minecraftforge.client.MinecraftForgeClient;
+import net.minecraftforge.client.event.GuiOpenEvent;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.client.render.GlowRenderer;
@@ -21,6 +24,7 @@ import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationGuis;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationsConfig;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationsModule;
+import com.marrybye.retromcrenewed.modules.workstations.anvil.IAnvil;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockBell;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockComposter;
 import com.marrybye.retromcrenewed.modules.workstations.block.BlockStonecutter;
@@ -29,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityBell;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityLectern;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiAnvil;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiBarrel;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiEnchantingTable;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiFletchingTable;
@@ -43,6 +48,7 @@ import com.marrybye.retromcrenewed.modules.workstations.client.render.ComposterB
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderComposter;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderLectern;
+import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderRepairKit;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.ItemRenderStonecutter;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.StonecutterBlockRenderer;
 import com.marrybye.retromcrenewed.modules.workstations.client.render.TileEntityBellRenderer;
@@ -58,12 +64,14 @@ import cpw.mods.fml.client.registry.ClientRegistry;
 import cpw.mods.fml.client.registry.RenderingRegistry;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 public class WorkstationsClientModule extends WorkstationsModule {
 
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        MinecraftForge.EVENT_BUS.register(this);
         MbUiRegistry.register(OptionGroup.BLOCKS, new OptionScreen(WorkstationsConfig.FILE, UiIcons.CRAFTING_TABLE));
     }
 
@@ -71,6 +79,7 @@ public class WorkstationsClientModule extends WorkstationsModule {
     public void init(FMLInitializationEvent event) {
         super.init(event);
         GlowRenderer.INSTANCE.init();
+        MinecraftForgeClient.registerItemRenderer(repairKit, new ItemRenderRepairKit());
         if (WorkstationBlocks.lectern != null) {
             TileEntityLecternRenderer renderer = new TileEntityLecternRenderer();
             ClientRegistry.bindTileEntitySpecialRenderer(TileEntityLectern.class, renderer);
@@ -96,6 +105,14 @@ public class WorkstationsClientModule extends WorkstationsModule {
             RenderingRegistry.registerBlockHandler(new StonecutterBlockRenderer());
             registerItem(WorkstationBlocks.stonecutter, new ItemRenderStonecutter());
         }
+    }
+
+    @SubscribeEvent
+    public void onOpen(GuiOpenEvent event) {
+        if (!WorkstationsConfig.modernAnvil || event.gui == null || event.gui.getClass() != GuiRepair.class) return;
+        int[] place = ((IAnvil) ((GuiRepair) event.gui).inventorySlots).workstations$getPlace();
+        EntityPlayer player = Minecraft.getMinecraft().thePlayer;
+        event.gui = new GuiAnvil(player.inventory, player.worldObj, place[0], place[1], place[2]);
     }
 
     private static void registerItem(Block block, IItemRenderer renderer) {

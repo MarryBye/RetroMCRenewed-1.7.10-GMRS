@@ -63,5 +63,18 @@ public final class WorkstationsConfig {
     @Option(category = "enchanting", comment = "Lapis lazuli that other offers cost.", min = 0, max = 64)
     public static int refreshLapis = 1;
 
+    @Option(
+        category = "anvil",
+        comment = "The anvil has a mode for repairs with kits and one for enchantments. The price is only that of the work, and nothing is too expensive.")
+    public static boolean modernAnvil = true;
+
+    @Option(category = "anvil", comment = "Price of the work on the anvil in percent.", min = 10, max = 500)
+    public static int anvilCost = 100;
+
+    @Option(
+        category = "anvil",
+        comment = "The least repair kit for items where the usual rules fail: modid:item=wood, stone, iron, gold, diamond, netherite or none.")
+    public static String[] repairLevels = {};
+
     private WorkstationsConfig() {}
 }

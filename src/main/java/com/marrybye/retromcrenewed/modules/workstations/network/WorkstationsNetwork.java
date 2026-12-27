@@ -22,6 +22,7 @@ public final class WorkstationsNetwork {
     public static void register() {
         INSTANCE.toServer(PacketSelectStationRecipe.Handler.class, PacketSelectStationRecipe.class);
         INSTANCE.toClient(PacketGlow.Handler.class, PacketGlow.class);
+        INSTANCE.toServer(PacketRepairPoints.Handler.class, PacketRepairPoints.class);
     }
 
     /** Outlines the entities for everyone near the block. */
