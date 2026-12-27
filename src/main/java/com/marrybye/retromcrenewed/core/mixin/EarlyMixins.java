@@ -26,7 +26,7 @@ public final class EarlyMixins {
         new MixinSet("common.client", "GuiContainerManagerMixin").with(NEI),
         new MixinSet(
             "common.client",
-            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotMixin ItemShapePartMixin MinecraftAccessor ModelBipedMixin "
+            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
                 + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
@@ -174,9 +174,9 @@ public final class EarlyMixins {
             .without(FONT_OF_ANGELICA),
         new MixinSet(
             "menu.client",
-            "CategoryEntryMixin GuiControlsAccessor GuiCreateWorldAccessor GuiCreateWorldMixin GuiKeyBindingListMixin "
+            "CategoryEntryMixin GuiControlsAccessor GuiControlsMixin GuiCreateWorldAccessor GuiCreateWorldMixin GuiKeyBindingListMixin "
                 + "GuiMainMenuMixin GuiMultiplayerAccessor GuiRenameWorldAccessor GuiResourcePackListMixin GuiScreenInvoker "
-                + "GuiScreenMixin GuiScreenResourcePacksAccessor GuiSelectWorldAccessor KeyEntryMixin "
+                + "GuiScreenMixin GuiScreenResourcePacksAccessor GuiSelectWorldAccessor KeyEntryAccessor KeyEntryMixin "
                 + "MinecraftMixin PlayerCountDataMixin ResourcePackListEntryDefaultMixin ResourcePackListEntryInvoker "
                 + "ScreenTitleMixin ServerListEntryNormalMixin ServerStatusResponseMixin ThreadLanServerFindMixin")
                     .clientOnly(),

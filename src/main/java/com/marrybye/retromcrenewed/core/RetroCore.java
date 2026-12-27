@@ -27,6 +27,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
         Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
         reachDownloaders();
         HodgepodgeOverride.apply();
+        CompatOverrides.apply();
         AngelicaOverride.drawsTexts();
     }
 
@@ -43,6 +44,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     public List<String> getMixins(Set<String> loadedCoreMods) {
         // Again, in case its config was read after our constructor.
         HodgepodgeOverride.apply();
+        CompatOverrides.apply();
         Set<String> loaded = new HashSet<>(loadedCoreMods);
         if (AngelicaOverride.drawsTexts()) loaded.add(EarlyMixins.FONT_OF_ANGELICA);
         return EarlyMixins.select(

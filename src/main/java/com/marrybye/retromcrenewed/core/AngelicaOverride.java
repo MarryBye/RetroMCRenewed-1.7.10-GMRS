@@ -26,12 +26,13 @@ final class AngelicaOverride {
      */
     static boolean drawsTexts() {
         if (Launch.classLoader.findResource(CONFIG.replace('.', '/') + ".class") == null) return false;
+        File configDir = new File(Launch.minecraftHome == null ? new File(".") : Launch.minecraftHome, "config");
         try {
             Class<?> type = Class.forName(CONFIG, true, Launch.classLoader);
-            if (!type.getField("enableFontRenderer")
-                .getBoolean(null)) return false;
-            if (!has("angelica.cfg", "enableModernFont", false) || has("angelica.cfg", "enableCustomFont", true)
-                || has("retromcrenewed/text.cfg", "modernFont", false)) return true;
+            boolean enabled = type.getField("enableFontRenderer")
+                .getBoolean(null);
+            if (!enabled || has(configDir, "angelica-modules.cfg", "enableFontRenderer", false)) return false;
+            if (!shouldDisableAngelicaFont(configDir)) return true;
             type.getField("enableFontRenderer")
                 .setBoolean(null, false);
             LogManager.getLogger("RetroMC Renewed")
@@ -39,17 +40,23 @@ final class AngelicaOverride {
             return false;
         } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
             // Another version of Angelica.
-            return true;
+            return !has(configDir, "angelica-modules.cfg", "enableFontRenderer", false);
         }
     }
 
+    static boolean shouldDisableAngelicaFont(File configDir) {
+        return has(configDir, "angelica.cfg", "enableModernFont", false)
+            && !has(configDir, "angelica.cfg", "enableCustomFont", true)
+            && !has(configDir, "retromcrenewed/text.cfg", "modernFont", false);
+    }
+
     /** The configs are not loaded yet when the mixins are chosen. */
-    private static boolean has(String file, String option, boolean value) {
-        File config = new File(Launch.minecraftHome == null ? new File(".") : Launch.minecraftHome, "config/" + file);
+    static boolean has(File configDir, String file, String option, boolean value) {
+        File config = new File(configDir, file);
         if (!config.isFile()) return false;
         try {
             String text = new String(Files.readAllBytes(config.toPath()), StandardCharsets.UTF_8);
-            return Pattern.compile("B:\"?" + option + "\"?=" + value)
+            return Pattern.compile("B:\"?" + option + "\"?\\s*=\\s*" + value)
                 .matcher(text)
                 .find();
         } catch (IOException e) {

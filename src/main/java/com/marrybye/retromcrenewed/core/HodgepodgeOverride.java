@@ -19,7 +19,9 @@ final class HodgepodgeOverride {
         // The commands module asks the server first; others would disconnect the player.
         "longerSentMessages", "compactChat", "transparentChat",
         // Effects and the crafting grid of the inventory belong to "hud", "offhand" and "textures".
-        "fixPotionEffectRender", "fixPotionRenderOffset", "moveInventoryCraftingGrid",
+        "fixPotionEffectRender", "fixPotionRenderOffset", "moveInventoryCraftingGrid", "showInventoryEffectIcons",
+        // Music, main menu and water opacity belong to "music", "menu" and "ocean".
+        "configurableMusicDelay", "disableRealmsButton", "useLighterWater",
         // Signs have a format of their own.
         "signInputIgnoresFormatCodes" };
 
@@ -28,6 +30,11 @@ final class HodgepodgeOverride {
         "fixChatWrappedColors", "fixTextFieldSelectionReplaceLength", "fixFenceConnections",
         // The player is at another place in the creative inventory.
         "clipPlayerRenderInGuis" };
+
+    private static final String[] SPEEDUPS = {
+        // Deferring spawn chunk generation and returning empty air for missing chunks during entity ticks causes
+        // players to fall into the void on world join and rejoin (especially with TCRW and modded worldgen).
+        "preventEntityChunkLoading", "throttleChunkGeneration" };
 
     private static boolean isReported;
 
@@ -39,6 +46,7 @@ final class HodgepodgeOverride {
         List<String> changed = new ArrayList<>();
         turnOff("TweaksConfig", TWEAKS, changed);
         turnOff("FixesConfig", FIXES, changed);
+        turnOff("SpeedupsConfig", SPEEDUPS, changed);
         if (isReported || changed.isEmpty()) return;
         isReported = true;
         LogManager.getLogger("RetroMC Renewed")
@@ -52,6 +60,10 @@ final class HodgepodgeOverride {
         } catch (ClassNotFoundException | LinkageError e) {
             return;
         }
+        turnOff(type, options, changed);
+    }
+
+    static void turnOff(Class<?> type, String[] options, List<String> changed) {
         for (String option : options) {
             try {
                 if (!type.getField(option)
