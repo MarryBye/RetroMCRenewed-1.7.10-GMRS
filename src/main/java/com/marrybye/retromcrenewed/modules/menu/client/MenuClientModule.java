@@ -8,6 +8,7 @@ import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadConfig;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadController;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
@@ -45,7 +46,7 @@ public class MenuClientModule extends Module {
             .register(gamepad);
         MinecraftForge.EVENT_BUS.register(new NewWorldRules());
         MinecraftForge.EVENT_BUS.register(new WorldIcons());
-        MbUiRegistry.register(new OptionScreen(MenuConfig.FILE, UiIcons.HOME));
+        MbUiRegistry.register(OptionGroup.INTERFACE, new OptionScreen(MenuConfig.FILE, UiIcons.HOME));
     }
 
     /** After the other mods, whose buttons keep their places. */

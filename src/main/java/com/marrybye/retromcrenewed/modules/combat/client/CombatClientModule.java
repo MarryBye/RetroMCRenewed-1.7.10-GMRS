@@ -9,6 +9,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.combat.CombatConfig;
 import com.marrybye.retromcrenewed.modules.combat.CombatModule;
 import com.marrybye.retromcrenewed.modules.combat.ItemUseAccess;
@@ -54,7 +55,7 @@ public class CombatClientModule extends CombatModule {
         MinecraftForge.EVENT_BUS.register(TooltipHandler.INSTANCE);
         MinecraftForge.EVENT_BUS.register(ShieldCooldownOverlay.INSTANCE);
         MinecraftForge.EVENT_BUS.register(HealthHudRenderer.INSTANCE);
-        MbUiRegistry.register(new CombatConfigProvider());
+        MbUiRegistry.register(OptionGroup.EQUIPMENT, new CombatConfigProvider());
     }
 
     @Override

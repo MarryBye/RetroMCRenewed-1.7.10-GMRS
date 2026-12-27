@@ -1,12 +1,12 @@
 package com.marrybye.retromcrenewed.common.ui.widget;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 import com.marrybye.retromcrenewed.common.client.gui.ModernGui;
 
 /**
@@ -126,11 +126,7 @@ public final class UiSprites {
         }
         int borderColor = !enabled ? UiTheme.TEXT_DISABLED
             : focused ? UiTheme.FIELD_BORDER_FOCUSED : UiTheme.FIELD_BORDER;
-        Gui.drawRect(x, y, x + width, y + height, UiTheme.FIELD_BG);
-        Gui.drawRect(x, y, x + width, y + 1, borderColor);
-        Gui.drawRect(x, y + height - 1, x + width, y + height, borderColor);
-        Gui.drawRect(x, y, x + 1, y + height, borderColor);
-        Gui.drawRect(x + width - 1, y, x + width, y + height, borderColor);
+        Bevel.drawBox(x, y, width, height, UiTheme.FIELD_BG, borderColor);
     }
 
     /** Draws the vanilla slider handle, used by {@link UiSlider}. */

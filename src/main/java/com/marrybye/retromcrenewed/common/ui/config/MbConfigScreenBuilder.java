@@ -2,9 +2,12 @@ package com.marrybye.retromcrenewed.common.ui.config;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import java.util.stream.Stream;
 
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcon;
 
@@ -19,11 +22,9 @@ public final class MbConfigScreenBuilder {
     private final String titleKey;
     private final List<MbConfigCategory> categories = new ArrayList<MbConfigCategory>();
     private final List<MbConfigScreenBuilder> included = new ArrayList<MbConfigScreenBuilder>();
-    private Runnable saveAction = new Runnable() {
-
-        @Override
-        public void run() {}
-    };
+    private final Map<OptionGroup, MbConfigCategory> groups = new EnumMap<OptionGroup, MbConfigCategory>(
+        OptionGroup.class);
+    private Runnable saveAction = () -> {};
 
     public MbConfigScreenBuilder(String modId, String titleKey) {
         this.modId = modId;
@@ -66,21 +67,37 @@ public final class MbConfigScreenBuilder {
         return category;
     }
 
-    /** Adds the options of another builder below one category, which is left out where it would hold only one. */
-    void include(MbConfigScreenBuilder module, UiIcon icon) {
-        MbConfigCategory category = new MbConfigCategory(module.modId, module.titleKey, icon);
-        for (MbConfigCategory child : module.categories) {
-            if (module.categories.size() > 1) {
-                category.addChild(child);
-                continue;
-            }
-            child.entries()
-                .forEach(category::add);
-            child.children()
-                .forEach(category::addChild);
+    /**
+     * Adds the options of a module to a group. Its ids go to a group of their own, and a category is left out where it
+     * would be the only one.
+     */
+    void include(OptionGroup group, MbConfigScreenBuilder module, UiIcon icon) {
+        List<MbConfigCategory> parts = new ArrayList<MbConfigCategory>(module.categories);
+        for (MbConfigCategory part : module.categories) {
+            if (!part.id()
+                .equals(module.modId + ".ids")) continue;
+            parts.remove(part);
+            addModule(OptionGroup.IDS, part.id(), module, Collections.singletonList(part), icon);
         }
-        categories.add(category);
+        if (!parts.isEmpty()) addModule(group, module.modId, module, parts, icon);
         included.add(module);
+    }
+
+    /** After all modules have been included. */
+    MbConfigScreenBuilder skipSingleModules() {
+        categories.forEach(MbConfigCategory::skipOnlyChild);
+        return this;
+    }
+
+    private void addModule(OptionGroup group, String id, MbConfigScreenBuilder module, List<MbConfigCategory> parts,
+        UiIcon icon) {
+        MbConfigCategory category = new MbConfigCategory(id, module.titleKey, icon);
+        parts.forEach(category::addChild);
+        category.skipOnlyChild();
+        groups.computeIfAbsent(group, key -> new MbConfigCategory(key.id(), key.labelKey(), key.icon))
+            .addChild(category);
+        categories.clear();
+        categories.addAll(groups.values());
     }
 
     public MbBoolEntry bool(MbConfigCategory category, String labelKey, String commentKey, Supplier<Boolean> getter,
@@ -129,11 +146,7 @@ public final class MbConfigScreenBuilder {
     }
 
     public MbConfigScreenBuilder onSave(Runnable action) {
-        this.saveAction = action == null ? new Runnable() {
-
-            @Override
-            public void run() {}
-        } : action;
+        this.saveAction = action == null ? () -> {} : action;
         return this;
     }
 
@@ -145,75 +158,31 @@ public final class MbConfigScreenBuilder {
             }
             return;
         }
-        for (MbConfigCategory category : categories) {
-            apply(category);
-        }
+        entries().forEach(MbConfigEntry::apply);
         saveAction.run();
-    }
-
-    private void apply(MbConfigCategory category) {
-        for (MbConfigEntry entry : category.entries()) {
-            entry.apply();
-        }
-        for (MbConfigCategory child : category.children()) {
-            apply(child);
-        }
     }
 
     /** Discard staged values. */
     public void revertAll() {
-        for (MbConfigCategory category : categories) {
-            revert(category);
-        }
-    }
-
-    private void revert(MbConfigCategory category) {
-        for (MbConfigEntry entry : category.entries()) {
-            entry.revert();
-        }
-        for (MbConfigCategory child : category.children()) {
-            revert(child);
-        }
+        entries().forEach(MbConfigEntry::revert);
     }
 
     /** Stage the default value for every entry. Does not write the config. */
     public void resetAll() {
-        for (MbConfigCategory category : categories) {
-            reset(category);
-        }
-    }
-
-    private void reset(MbConfigCategory category) {
-        for (MbConfigEntry entry : category.entries()) {
-            entry.resetToDefault();
-        }
-        for (MbConfigCategory child : category.children()) {
-            reset(child);
-        }
+        entries().forEach(MbConfigEntry::resetToDefault);
     }
 
     public boolean hasChanges() {
-        return changedCount() > 0;
+        return entries().anyMatch(MbConfigEntry::isDirty);
     }
 
     public int changedCount() {
-        int count = 0;
-        for (MbConfigCategory category : categories) {
-            count += changedCount(category);
-        }
-        return count;
+        return (int) entries().filter(MbConfigEntry::isDirty)
+            .count();
     }
 
-    private int changedCount(MbConfigCategory category) {
-        int count = 0;
-        for (MbConfigEntry entry : category.entries()) {
-            if (entry.isDirty()) {
-                count++;
-            }
-        }
-        for (MbConfigCategory child : category.children()) {
-            count += changedCount(child);
-        }
-        return count;
+    private Stream<MbConfigEntry> entries() {
+        return categories.stream()
+            .flatMap(MbConfigCategory::allEntries);
     }
 }

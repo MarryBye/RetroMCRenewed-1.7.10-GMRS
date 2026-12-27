@@ -6,6 +6,8 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
+
 /**
  * Compact check box row with a leading box, a check mark and a label. The whole
  * row is clickable; the component only tracks its checked state and emits the
@@ -58,12 +60,8 @@ public final class UiCheckbox extends UiComponent {
         int boxSize = 9;
         int boxX = x + 1;
         int boxY = y + (height - boxSize) / 2;
-        Gui.drawRect(boxX - 1, boxY - 1, boxX + boxSize + 1, boxY + boxSize + 1, 0xFF000000);
-        Gui.drawRect(boxX, boxY, boxX + boxSize, boxY + boxSize, UiTheme.TRACK_BG);
-        Gui.drawRect(boxX, boxY, boxX + boxSize, boxY + 1, UiTheme.TRACK_BORDER);
-        Gui.drawRect(boxX, boxY, boxX + 1, boxY + boxSize, UiTheme.TRACK_BORDER);
-        Gui.drawRect(boxX, boxY + boxSize - 1, boxX + boxSize, boxY + boxSize, UiTheme.TRACK_BORDER);
-        Gui.drawRect(boxX + boxSize - 1, boxY, boxX + boxSize, boxY + boxSize, UiTheme.TRACK_BORDER);
+        Bevel.drawOutline(boxX - 1, boxY - 1, boxSize + 2, boxSize + 2, UiTheme.OUTLINE);
+        Bevel.drawBox(boxX, boxY, boxSize, boxSize, UiTheme.TRACK_BG, UiTheme.TRACK_BORDER);
         if (checked) {
             UiIcons.CHECK.render(boxX + 1, boxY + 1, boxSize - 2, boxSize - 2);
         }

@@ -11,6 +11,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.common.sign.SignData;
 import com.marrybye.retromcrenewed.common.sign.SignKind;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.mixins.early.signs.client.GuiEditSignAccessor;
@@ -26,7 +27,7 @@ public class SignsClientModule extends SignsModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MinecraftForge.EVENT_BUS.register(this);
-        MbUiRegistry.register(new OptionScreen(SignsConfig.FILE, UiIcons.LANGUAGE));
+        MbUiRegistry.register(OptionGroup.BLOCKS, new OptionScreen(SignsConfig.FILE, UiIcons.LANGUAGE));
     }
 
     @Override

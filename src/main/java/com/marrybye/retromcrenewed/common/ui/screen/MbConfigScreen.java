@@ -1,13 +1,12 @@
 package com.marrybye.retromcrenewed.common.ui.screen;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
 import java.util.Set;
 
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
 import org.lwjgl.input.Keyboard;
@@ -15,6 +14,7 @@ import org.lwjgl.input.Mouse;
 
 import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.IGamepadNavigable;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigCategory;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigEntry;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigScreenBuilder;
@@ -27,20 +27,17 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
 import com.marrybye.retromcrenewed.common.ui.widget.UiConfigLayout;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.common.ui.widget.UiModal;
-import com.marrybye.retromcrenewed.common.ui.widget.UiNumberField;
 import com.marrybye.retromcrenewed.common.ui.widget.UiOptionRow;
 import com.marrybye.retromcrenewed.common.ui.widget.UiPanel;
 import com.marrybye.retromcrenewed.common.ui.widget.UiScrollList;
+import com.marrybye.retromcrenewed.common.ui.widget.UiSectionRow;
 import com.marrybye.retromcrenewed.common.ui.widget.UiText;
-import com.marrybye.retromcrenewed.common.ui.widget.UiTextField;
 import com.marrybye.retromcrenewed.common.ui.widget.UiTheme;
-import com.marrybye.retromcrenewed.common.ui.widget.UiToggle;
 import com.marrybye.retromcrenewed.common.ui.widget.UiTooltip;
 
 /**
- * Composes the shared configuration screen from dumb components. The
- * category list is an accordion tree (parent text buttons expand their
- * indented children), while the right panel shows the selected leaf's options.
+ * The options of all modules. On the left is the tree of categories, on the right everything that is below the selected
+ * one, with a heading for each category.
  */
 public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
 
@@ -50,8 +47,9 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
     private UiConfigLayout layout;
 
     private MbConfigCategory selectedCategory;
+    /** Whether there is room for the hints of the gamepad at the bottom. */
+    private boolean hasPrompts;
     private final Set<String> expandedCategoryIds = new HashSet<String>();
-    private boolean categoriesBuilt;
 
     private final UiBreadcrumb breadcrumb = new UiBreadcrumb();
     private final UiPanel leftPanel = new UiPanel();
@@ -69,7 +67,7 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
     private final UiText changedText = new UiText("").setShadow(true);
     private final UiModal modal = new UiModal();
 
-    private final List<UiOptionRow> rows = new ArrayList<UiOptionRow>();
+    private final List<ConfigRow> rows = new ArrayList<ConfigRow>();
     /** Active gamepad panel: 0 = categories, 1 = options, 2 = footer buttons. */
     private int gamepadPanel = 1;
 
@@ -90,7 +88,6 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
 
         if (builder == null) {
             builder = provider == null ? MbUiRegistry.build() : MbUiRegistry.build(provider);
-            categoriesBuilt = false;
         }
         layout = UiConfigLayout.compute(width, height);
 
@@ -99,8 +96,8 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         breadcrumb.width = width - layout.margin * 2;
         breadcrumb.height = 12;
 
-        int padBottom = com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager.isGamepadMode() ? 18
-            : 0;
+        hasPrompts = InputModeManager.isGamepadMode();
+        int padBottom = hasPrompts ? 18 : 0;
         leftPanel.x = layout.leftX;
         leftPanel.y = layout.leftY;
         leftPanel.width = layout.leftWidth;
@@ -125,6 +122,7 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         optionList.width = rightPanel.contentWidth();
         optionList.height = rightPanel.contentHeight();
 
+        hint.setText(translate("gui.retromcrenewed.empty_category"));
         hint.x = rightPanel.contentX() + 2;
         hint.y = rightPanel.contentY() + 4;
         hint.width = Math.max(0, rightPanel.contentWidth() - 4);
@@ -133,36 +131,22 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         int buttonY = layout.buttonY - padBottom;
         closeButton.height = UiTheme.BUTTON_HEIGHT;
         closeButton.setLabel(translate("gui.retromcrenewed.close"));
-        closeButton.setOnPress(new Runnable() {
-
-            @Override
-            public void run() {
-                requestClose();
-            }
-        });
+        closeButton.setOnPress(() -> { requestClose(); });
 
         applyButton.height = UiTheme.BUTTON_HEIGHT;
         applyButton.setLabel(translate("gui.retromcrenewed.apply"));
-        applyButton.setOnPress(new Runnable() {
-
-            @Override
-            public void run() {
-                blurTextFields();
-                builder.apply();
-                refreshRows();
-            }
+        applyButton.setOnPress(() -> {
+            blurTextFields();
+            builder.apply();
+            refreshRows();
         });
 
         resetButton.height = UiTheme.BUTTON_HEIGHT;
         resetButton.setLabel(translate("gui.retromcrenewed.reset"));
-        resetButton.setOnPress(new Runnable() {
-
-            @Override
-            public void run() {
-                blurTextFields();
-                builder.resetAll();
-                refreshRows();
-            }
+        resetButton.setOnPress(() -> {
+            blurTextFields();
+            builder.resetAll();
+            refreshRows();
         });
 
         int gap = 4;
@@ -190,91 +174,39 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         modal.setMessage(translate("gui.retromcrenewed.unsaved.message"));
         modal.setStayLabel(translate("gui.retromcrenewed.unsaved.stay"));
         modal.setLeaveLabel(translate("gui.retromcrenewed.unsaved.leave"));
-        modal.setOnLeave(new Runnable() {
-
-            @Override
-            public void run() {
-                builder.revertAll();
-                mc.displayGuiScreen(parentScreen);
-            }
+        modal.setOnLeave(() -> {
+            builder.revertAll();
+            mc.displayGuiScreen(parentScreen);
         });
 
-        if (builder != null && selectedCategory == null && !categoriesBuilt) {
-            selectInitialCategory();
+        if (selectedCategory == null && !builder.categories()
+            .isEmpty()) {
+            selectedCategory = builder.categories()
+                .get(0);
+            expandedCategoryIds.add(selectedCategory.id());
         }
-        if (builder != null) {
-            buildCategories();
-        } else {
-            categoryAccordion.clearItems();
-            categoriesBuilt = true;
-        }
-        rebuildAll();
-    }
-
-    private void selectInitialCategory() {
-        List<MbConfigCategory> path = new ArrayList<MbConfigCategory>();
-        MbConfigCategory leaf = findFirstLeaf(builder.categories(), path);
-        if (leaf == null) {
-            return;
-        }
-        for (MbConfigCategory ancestor : path) {
-            if (ancestor != leaf && ancestor.hasChildren()) {
-                expandedCategoryIds.add(ancestor.id());
-            }
-        }
-        selectedCategory = leaf;
-    }
-
-    private MbConfigCategory findFirstLeaf(List<MbConfigCategory> categories, List<MbConfigCategory> path) {
-        for (MbConfigCategory category : categories) {
-            path.add(category);
-            if (category.hasChildren()) {
-                MbConfigCategory found = findFirstLeaf(category.children(), path);
-                if (found != null) {
-                    return found;
-                }
-            } else {
-                return category;
-            }
-            path.remove(path.size() - 1);
-        }
-        return null;
-    }
-
-    private void buildCategories() {
         categoryAccordion.clearItems();
-        if (builder != null) {
-            for (MbConfigCategory category : builder.categories()) {
-                addCategoryItem(null, category);
-            }
-            categoryAccordion.setSelected(selectedCategory == null ? "" : selectedCategory.id());
+        for (MbConfigCategory category : builder.categories()) {
+            addCategoryItem(null, category);
         }
-        categoriesBuilt = true;
+        selectCategory(selectedCategory);
     }
 
-    private UiAccordion.Item addCategoryItem(UiAccordion.Item parent, final MbConfigCategory category) {
+    private void addCategoryItem(UiAccordion.Item parent, final MbConfigCategory category) {
         final UiAccordion.Item item = parent == null
             ? categoryAccordion.addItem(category.id(), translate(category.labelKey()), category.icon())
             : categoryAccordion.addChild(parent, category.id(), translate(category.labelKey()), category.icon());
         item.setExpanded(expandedCategoryIds.contains(category.id()));
-        item.setOnPress(new Runnable() {
-
-            @Override
-            public void run() {
-                if (category.hasChildren()) {
-                    if (item.isExpanded()) {
-                        expandedCategoryIds.add(category.id());
-                    } else {
-                        expandedCategoryIds.remove(category.id());
-                    }
-                }
-                selectCategory(category);
-            }
+        item.setOnPress(() -> {
+            // The first click on an open category only selects it.
+            if (selectedCategory != category) item.setExpanded(true);
+            if (item.isExpanded()) expandedCategoryIds.add(category.id());
+            else expandedCategoryIds.remove(category.id());
+            selectCategory(category);
         });
         for (MbConfigCategory child : category.children()) {
             addCategoryItem(item, child);
         }
-        return item;
     }
 
     private void selectCategory(MbConfigCategory category) {
@@ -285,44 +217,16 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         updateStatus();
     }
 
-    private void rebuildAll() {
-        rebuildBreadcrumb();
-        if (selectedCategory != null) {
-            categoryAccordion.setSelected(selectedCategory.id());
-        }
-        rebuildRows();
-        updateStatus();
-    }
-
     private void rebuildBreadcrumb() {
         List<UiBreadcrumb.Segment> segments = new ArrayList<UiBreadcrumb.Segment>();
-        String title = translate(builder.titleKey());
-        segments.add(new UiBreadcrumb.Segment(title, new Runnable() {
-
-            @Override
-            public void run() {
-                selectCategory(null);
-            }
-        }));
-        if (selectedCategory != null) {
-            List<MbConfigCategory> path = new ArrayList<MbConfigCategory>();
-            if (findPath(
-                builder == null ? new ArrayList<MbConfigCategory>() : builder.categories(),
-                selectedCategory,
-                path)) {
-                for (int i = 0; i < path.size(); i++) {
-                    final MbConfigCategory category = path.get(i);
-                    boolean current = i == path.size() - 1;
-                    segments
-                        .add(new UiBreadcrumb.Segment(translate(category.labelKey()), current ? null : new Runnable() {
-
-                            @Override
-                            public void run() {
-                                selectCategory(category);
-                            }
-                        }));
-                }
-            }
+        segments.add(new UiBreadcrumb.Segment(translate(builder.titleKey()), () -> selectCategory(null)));
+        List<MbConfigCategory> path = new ArrayList<MbConfigCategory>();
+        findPath(builder.categories(), selectedCategory, path);
+        for (MbConfigCategory category : path) {
+            segments.add(
+                new UiBreadcrumb.Segment(
+                    translate(category.labelKey()),
+                    category == selectedCategory ? null : () -> selectCategory(category)));
         }
         breadcrumb.setSegments(segments);
     }
@@ -343,162 +247,38 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
 
     private void rebuildRows() {
         rows.clear();
-        if (builder == null) {
-            hint.setText(translate("gui.retromcrenewed.not_registered"));
-            hint.visible = true;
-            optionList.setChildren(new ArrayList<UiComponent>());
-            return;
-        }
+        List<UiComponent> list = new ArrayList<UiComponent>();
         if (selectedCategory == null) {
-            hint.setText(translate("gui.retromcrenewed.select_category"));
-            hint.visible = true;
-            optionList.setChildren(new ArrayList<UiComponent>());
-            return;
-        }
-        if (selectedCategory.entries()
-            .isEmpty()) {
-            hint.setText(translate("gui.retromcrenewed.empty_category"));
-            hint.visible = true;
-            optionList.setChildren(new ArrayList<UiComponent>());
-            return;
-        }
-        hint.visible = false;
-        for (MbConfigEntry entry : selectedCategory.entries()) {
-            rows.add(buildRow(entry));
-        }
-        optionList.setScroll(0);
-        optionList.setChildren(new ArrayList<UiComponent>(rows));
+            for (MbConfigCategory category : builder.categories())
+                addRows(list, category, translate(category.labelKey()));
+        } else addRows(list, selectedCategory, "");
+        hint.visible = list.isEmpty();
+        optionList.setItems(list);
     }
 
-    private UiOptionRow buildRow(final MbConfigEntry entry) {
-        final UiOptionRow row = new UiOptionRow(labelFor(entry));
-        row.setControlWidth(controlWidthFor(entry));
-        String comment = translate(entry.commentKey());
-        if (!comment.equals(entry.commentKey())) {
-            row.setTooltip(comment);
+    /** @param title the way from the selected category to this one, empty for the selected one itself */
+    private void addRows(List<UiComponent> list, MbConfigCategory category, String title) {
+        if (!title.isEmpty() && !category.entries()
+            .isEmpty()) list.add(new UiSectionRow(title));
+        for (MbConfigEntry entry : category.entries()) {
+            ConfigRow row = new ConfigRow(entry, this::refreshRows);
+            rows.add(row);
+            list.add(row.row);
         }
-        if (entry.isNumeric()) {
-            String range = StatCollector.translateToLocalFormatted(
-                entry.allowsDecimals() ? "gui.retromcrenewed.range.decimal" : "gui.retromcrenewed.range.integer",
-                formatNumber(entry.minValue()),
-                formatNumber(entry.maxValue()));
-            row.setTooltip(
-                row.getTooltip()
-                    .isEmpty() ? range : row.getTooltip() + "\n" + range);
+        for (MbConfigCategory child : category.children()) {
+            String name = translate(child.labelKey());
+            addRows(list, child, title.isEmpty() ? name : title + " \u203a " + name);
         }
-
-        switch (entry.kind()) {
-            case BOOLEAN: {
-                final UiToggle toggle = new UiToggle(entry.booleanValue());
-                toggle.setOnChange(value -> {
-                    if (entry.booleanValue() != value) {
-                        entry.toggle();
-                    }
-                    refreshRows();
-                });
-                row.setControl(toggle);
-                break;
-            }
-            case INTEGER:
-            case DECIMAL: {
-                final UiNumberField input = new UiNumberField().setRange(entry.minValue(), entry.maxValue())
-                    .setAllowDecimals(entry.allowsDecimals())
-                    .setValue(entry.numericValue());
-                input.setOnChange(value -> {
-                    entry.numericValue(value);
-                    refreshRows();
-                });
-                row.setControl(input);
-                break;
-            }
-            case STRING: {
-                final UiTextField field = new UiTextField();
-                field.setText(entry.textValue());
-                field.setOnChange(value -> {
-                    entry.textValue(value);
-                    refreshRows();
-                });
-                row.setControl(field);
-                break;
-            }
-            case ENUM: {
-                final UiButton button = new UiButton(entry.valueText());
-                button.setOnPress(() -> {
-                    entry.toggle();
-                    button.setLabel(entry.valueText());
-                    refreshRows();
-                });
-                row.setControl(button);
-                break;
-            }
-            default:
-                break;
-        }
-        return row;
-    }
-
-    private int controlWidthFor(MbConfigEntry entry) {
-        switch (entry.kind()) {
-            case BOOLEAN:
-                return UiTheme.TOGGLE_WIDTH;
-            case ENUM:
-                return 100;
-            case STRING:
-                return 130;
-            case INTEGER:
-            case DECIMAL:
-            default:
-                return UiTheme.NUMBER_FIELD_WIDTH;
-        }
-    }
-
-    private String labelFor(MbConfigEntry entry) {
-        String label = translate(entry.labelKey());
-        if (entry.isDirty()) {
-            return EnumChatFormatting.YELLOW + "* " + EnumChatFormatting.RESET + EnumChatFormatting.ITALIC + label;
-        }
-        return label;
     }
 
     private void refreshRows() {
-        if (builder == null) {
-            updateStatus();
-            return;
-        }
-        if (selectedCategory != null) {
-            List<MbConfigEntry> entries = selectedCategory.entries();
-            for (int i = 0; i < rows.size() && i < entries.size(); i++) {
-                MbConfigEntry entry = entries.get(i);
-                UiOptionRow row = rows.get(i);
-                row.setLabel(labelFor(entry));
-                updateControl(row, entry);
-            }
-        }
+        rows.forEach(ConfigRow::refresh);
         updateStatus();
     }
 
-    private void updateControl(UiOptionRow row, MbConfigEntry entry) {
-        if (row.getControl() instanceof UiToggle) {
-            ((UiToggle) row.getControl()).setValue(entry.booleanValue());
-        } else if (row.getControl() instanceof UiNumberField) {
-            UiNumberField input = (UiNumberField) row.getControl();
-            if (!input.isFocused()) {
-                input.setValue(entry.numericValue());
-            }
-        } else if (row.getControl() instanceof UiTextField) {
-            UiTextField field = (UiTextField) row.getControl();
-            if (!field.isFocused()) {
-                field.setText(entry.textValue());
-            }
-        } else if (row.getControl() instanceof UiButton) {
-            ((UiButton) row.getControl()).setLabel(entry.valueText());
-        }
-    }
-
     private void updateStatus() {
-        int changes = builder == null ? 0 : builder.changedCount();
-        applyButton.enabled = builder != null && changes > 0;
-        resetButton.enabled = builder != null;
+        int changes = builder.changedCount();
+        applyButton.enabled = changes > 0;
         changedText.setText(
             changes == 0 ? translate("gui.retromcrenewed.no_changes")
                 : StatCollector.translateToLocalFormatted("gui.retromcrenewed.changed", changes));
@@ -520,31 +300,39 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         changedText.render(mouseX, mouseY);
 
         UiOptionRow hovered = hoveredRow(mouseX, mouseY);
-        if (hovered != null && !hovered.getTooltip()
-            .isEmpty() && !modal.isOpen()) {
-            List<String> lines = new ArrayList<String>();
-            for (String line : hovered.getTooltip()
-                .split("\n")) {
-                if (line.isEmpty()) {
-                    continue;
-                }
-                lines.addAll(fontRendererObj.listFormattedStringToWidth(line, 200));
-            }
-            UiTooltip.draw(lines, mouseX, mouseY);
-        }
+        if (hovered != null && !modal.isOpen()) drawTooltip(hovered, mouseX, mouseY);
 
         modal.width = width;
         modal.height = height;
         modal.render(mouseX, mouseY);
     }
 
+    private void drawTooltip(UiOptionRow row, int mouseX, int mouseY) {
+        if (row.getTooltip()
+            .isEmpty()) return;
+        List<String> lines = Arrays.asList(
+            row.getTooltip()
+                .split("\n"));
+        if (hasPrompts) {
+            // The mouse stands on the control here, so the text goes above or below the row instead.
+            int count = 0;
+            for (String line : lines) count += fontRendererObj.listFormattedStringToWidth(line, 200)
+                .size();
+            int boxHeight = count * 10 + 8;
+            int below = row.y + row.height + 2;
+            mouseX = row.x - 12;
+            mouseY = 12 + (below + boxHeight <= height - 24 ? below : row.y - boxHeight - 2);
+        }
+        UiTooltip.draw(lines, mouseX, mouseY, 200);
+    }
+
     private UiOptionRow hoveredRow(int mouseX, int mouseY) {
-        if (selectedCategory == null || !optionList.visible || !optionList.contains(mouseX, mouseY)) {
+        if (!optionList.contains(mouseX, mouseY)) {
             return null;
         }
-        for (UiOptionRow row : rows) {
-            if (row.isHovered(mouseX, mouseY)) {
-                return row;
+        for (ConfigRow row : rows) {
+            if (row.row.isHovered(mouseX, mouseY)) {
+                return row.row;
             }
         }
         return null;
@@ -552,6 +340,11 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
 
     @Override
     public void updateScreen() {
+        if (hasPrompts != InputModeManager.isGamepadMode()) {
+            int scroll = optionList.getScroll();
+            initGui();
+            optionList.setScroll(scroll);
+        }
         categoryAccordion.tick();
         optionList.tick();
     }
@@ -637,7 +430,7 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
 
     private void requestClose() {
         blurTextFields();
-        if (builder != null && builder.hasChanges()) {
+        if (builder.hasChanges()) {
             modal.open();
         } else {
             mc.displayGuiScreen(parentScreen);
@@ -660,8 +453,8 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
                 raised.add(component);
             }
         }
-        for (UiOptionRow row : rows) {
-            UiComponent control = row.getControl();
+        for (ConfigRow row : rows) {
+            UiComponent control = row.row.getControl();
             // Only controls whose top border is inside of the scrolled list.
             if (control != null && control.visible
                 && control.height > 0
@@ -674,28 +467,7 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
     }
 
     private void blurTextFields() {
-        for (UiOptionRow row : rows) {
-            UiComponent control = row.getControl();
-            if (control instanceof UiNumberField) {
-                ((UiNumberField) control).setFocused(false);
-            } else if (control instanceof UiTextField) {
-                ((UiTextField) control).setFocused(false);
-            }
-        }
-    }
-
-    private static String formatNumber(double value) {
-        if (value == Math.rint(value)) {
-            return String.valueOf((long) value);
-        }
-        String text = String.format(Locale.ROOT, "%.2f", value);
-        while (text.endsWith("0")) {
-            text = text.substring(0, text.length() - 1);
-        }
-        if (text.endsWith(".")) {
-            text = text.substring(0, text.length() - 1);
-        }
-        return text;
+        rows.forEach(ConfigRow::blur);
     }
 
     private String translate(String key) {
@@ -716,10 +488,9 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
             targets.addAll(categoryAccordion.focusTargets());
         } else if (gamepadPanel == 1) {
             for (int i = 0; i < rows.size(); i++) {
-                final UiOptionRow row = rows.get(i);
-                final UiComponent control = row.getControl();
+                UiComponent control = rows.get(i).row.getControl();
                 if (control == null || !control.visible || control.height <= 0) continue;
-                if (control.y + control.height < optionList.y || control.y > optionList.y + optionList.height) continue;
+                if (control.y < optionList.y || control.y + control.height > optionList.y + optionList.height) continue;
                 targets.add(new FocusTarget("opt:" + i, control.x, control.y, control.width, control.height));
             }
         }

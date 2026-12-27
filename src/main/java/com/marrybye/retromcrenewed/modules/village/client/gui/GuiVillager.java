@@ -8,7 +8,6 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.entity.IMerchant;
@@ -22,9 +21,9 @@ import net.minecraft.village.MerchantRecipeList;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
 
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
+import com.marrybye.retromcrenewed.common.client.gui.ItemIcon;
 import com.marrybye.retromcrenewed.common.client.gui.Wheel;
 import com.marrybye.retromcrenewed.modules.village.client.ProfessionNames;
 import com.marrybye.retromcrenewed.modules.village.container.ContainerVillager;
@@ -497,29 +496,6 @@ public class GuiVillager extends GuiContainer {
         font.drawStringWithShadow(text, itemX + 19 - 2 - font.getStringWidth(text), itemY + 6 + 3, 0xFFFFFF);
     }
 
-    private void drawTradeItem(Minecraft mc, ItemStack stack, int x, int y) {
-        if (stack == null) {
-            return;
-        }
-        // Match GuiContainer's item slot setup. Depth testing masks the 1.7.10 glint quad (GL_EQUAL) to the item
-        // pixels, while lightmap, rescale-normal and GUI lighting keep 3D block icons (for example bookshelves)
-        // shaded exactly like inventory items.
-        GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
-        GL11.glDisable(GL11.GL_BLEND);
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
-        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-        OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);
-        RenderHelper.enableGUIStandardItemLighting();
-        this.itemRender.zLevel = 100.0F;
-        this.itemRender.renderItemAndEffectIntoGUI(this.fontRendererObj, mc.getTextureManager(), stack, x, y);
-        this.itemRender.zLevel = 0.0F;
-        RenderHelper.disableStandardItemLighting();
-        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GL11.glDisable(GL11.GL_BLEND);
-    }
-
     private void drawTradeContents(Minecraft mc, int rowX, int rowY, MerchantRecipe trade) {
         ItemStack costA = trade.getItemToBuy();
         ItemStack costB = trade.getSecondItemToBuy();
@@ -527,7 +503,7 @@ public class GuiVillager extends GuiContainer {
         int decorHeight = rowY + 1;
 
         if (costA != null) {
-            this.drawTradeItem(mc, costA, rowX + 5, decorHeight);
+            ItemIcon.draw(costA, rowX + 5, decorHeight);
             int adjustedCount = costA.stackSize;
             int baseCount = trade instanceof ITradeOffer ? ((ITradeOffer) trade).getBaseCostCount() : adjustedCount;
             if (baseCount == adjustedCount) {
@@ -541,7 +517,7 @@ public class GuiVillager extends GuiContainer {
             }
         }
         if (costB != null) {
-            this.drawTradeItem(mc, costB, rowX + 35, decorHeight);
+            ItemIcon.draw(costB, rowX + 35, decorHeight);
             if (costB.stackSize != 1) {
                 drawItemCountText(this.fontRendererObj, String.valueOf(costB.stackSize), rowX + 35, decorHeight);
             }
@@ -558,7 +534,7 @@ public class GuiVillager extends GuiContainer {
             10,
             9);
         if (result != null) {
-            this.drawTradeItem(mc, result, rowX + 68, decorHeight);
+            ItemIcon.draw(result, rowX + 68, decorHeight);
             if (result.stackSize != 1) {
                 drawItemCountText(this.fontRendererObj, String.valueOf(result.stackSize), rowX + 68, decorHeight);
             }

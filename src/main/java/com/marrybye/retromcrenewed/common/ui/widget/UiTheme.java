@@ -39,6 +39,8 @@ public final class UiTheme {
     public static final int KNOB_LIGHT = 0xFFC6C6C6;
     public static final int KNOB_DARK = 0xFF555555;
 
+    public static final int OUTLINE = 0xFF000000;
+
     public static final int OVERLAY = 0xB0000000;
 
     public static final int MAP_BACKGROUND = 0xFF202020;
@@ -59,7 +61,7 @@ public final class UiTheme {
     public static final int BOTTOM_BAR = 36;
     public static final int MARGIN = 10;
     public static final int PANEL_GAP = 8;
-    public static final int LEFT_PANEL_WIDTH = 132;
+    public static final int LEFT_PANEL_WIDTH = 160;
     public static final int PANEL_PADDING = 6;
     public static final int BREADCRUMB_Y = 12;
     public static final int CATEGORY_HEIGHT = 20;
@@ -67,9 +69,11 @@ public final class UiTheme {
     public static final int ROW_HEIGHT = 26;
     public static final int BUTTON_HEIGHT = 20;
     public static final int TEXT_FIELD_HEIGHT = 20;
-    public static final int TOGGLE_WIDTH = 46;
+    public static final int TOGGLE_WIDTH = 52;
     public static final int TOGGLE_HEIGHT = 20;
     public static final int SLIDER_KNOB = 8;
     public static final int NUMBER_FIELD_WIDTH = 76;
+    public static final int STRING_FIELD_WIDTH = 130;
+    public static final int CHOICE_WIDTH = 100;
     public static final int ICON_SIZE = 16;
 }

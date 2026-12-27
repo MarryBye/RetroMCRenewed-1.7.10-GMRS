@@ -10,6 +10,9 @@ public enum Bevel {
     /** The raised surface of a window. */
     RAISED(0, 0xFFFFFFFF, 0xFFC6C6C6, 0xFF555555),
     RAISED_LIGHT(0, 0xFFFFFFFF, 0xFFDADADA, 0xFF555555),
+    /** The handles of switches. */
+    KNOB(0, 0xFFC6C6C6, 0xFF8B8B8B, 0xFF555555),
+    KNOB_HOVERED(0, 0xFFE6E6E6, 0xFF8B8B8B, 0xFF555555),
     BUTTON(0xFF555555, 0xFFC8C8C8, 0xFFA0A0A0, 0xFFA0A0A0),
     BUTTON_HOVERED(0xFF555555, 0xFFE8E8E8, 0xFFB8B8B8, 0xFFB8B8B8),
     BUTTON_SELECTED(0xFF373737, 0xFFFFFFFF, 0xFFDADADA, 0xFFDADADA),
@@ -41,6 +44,12 @@ public enum Bevel {
         Gui.drawRect(x, y + 1, x + 1, bottom - 1, this.topLeft);
         Gui.drawRect(x + 1, bottom - 1, right, bottom, this.bottomRight);
         Gui.drawRect(right - 1, y + 1, right, bottom - 1, this.bottomRight);
+    }
+
+    /** An area of one colour with a line around it. */
+    public static void drawBox(int x, int y, int width, int height, int fill, int outline) {
+        Gui.drawRect(x, y, x + width, y + height, fill);
+        drawOutline(x, y, width, height, outline);
     }
 
     /** A line of one pixel around an area, inside of it. */

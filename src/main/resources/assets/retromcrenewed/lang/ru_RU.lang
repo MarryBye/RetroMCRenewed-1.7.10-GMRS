@@ -6,9 +6,7 @@ gui.retromcrenewed.apply=Применить
 gui.retromcrenewed.close=Закрыть
 gui.retromcrenewed.changed=Изменено: %d
 gui.retromcrenewed.no_changes=Без изменений
-gui.retromcrenewed.select_category=Выберите раздел слева.
 gui.retromcrenewed.empty_category=В этом разделе нет параметров.
-gui.retromcrenewed.not_registered=Для этого мода экран настроек не зарегистрирован.
 gui.retromcrenewed.unsaved.title=Несохранённые изменения
 gui.retromcrenewed.unsaved.message=Все изменения будут потеряны, если выйти сейчас.
 gui.retromcrenewed.unsaved.stay=Остаться
@@ -2379,6 +2377,14 @@ config.retromcrenewed.caves.generateSulfurSprings.tooltip=Серные озёр�
 
 # Modules
 config.retromcrenewed.title=RetroMC Renewed
+config.retromcrenewed.group.general=Общее
+config.retromcrenewed.group.interface=Интерфейс
+config.retromcrenewed.group.equipment=Бой и снаряжение
+config.retromcrenewed.group.mobs=Мобы
+config.retromcrenewed.group.blocks=Блоки
+config.retromcrenewed.group.world=Мир
+config.retromcrenewed.group.ores=Руды
+config.retromcrenewed.group.ids=Идентификаторы
 config.retromcrenewed.movement.title=Движение и позы
 config.retromcrenewed.movement.category.general=Общие
 config.retromcrenewed.movement.category.movement=Движение

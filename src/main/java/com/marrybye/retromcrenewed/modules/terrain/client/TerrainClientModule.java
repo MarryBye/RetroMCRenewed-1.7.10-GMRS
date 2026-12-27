@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.terrain.client;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.terrain.TerrainConfig;
@@ -13,6 +14,6 @@ public class TerrainClientModule extends TerrainModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(TerrainConfig.FILE, UiIcons.TERRAIN));
+        MbUiRegistry.register(OptionGroup.WORLD, new OptionScreen(TerrainConfig.FILE, UiIcons.TERRAIN));
     }
 }

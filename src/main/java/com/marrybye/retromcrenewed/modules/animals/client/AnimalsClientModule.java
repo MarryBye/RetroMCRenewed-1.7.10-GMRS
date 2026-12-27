@@ -16,6 +16,7 @@ import com.marrybye.retromcrenewed.common.client.particle.DripParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.mount.ContainerMount;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.animals.AnimalsConfig;
@@ -40,7 +41,7 @@ public class AnimalsClientModule extends AnimalsModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MinecraftForge.EVENT_BUS.register(new MountKey());
-        MbUiRegistry.register(new OptionScreen(AnimalsConfig.FILE, UiIcons.RESTAURANT));
+        MbUiRegistry.register(OptionGroup.MOBS, new OptionScreen(AnimalsConfig.FILE, UiIcons.RESTAURANT));
         RenderingRegistry.registerEntityRenderingHandler(EntityRabbit.class, new RenderRabbit());
         RenderingRegistry.registerEntityRenderingHandler(EntityBee.class, new RenderBee());
         RenderingRegistry.registerEntityRenderingHandler(EntityCamel.class, new RenderCamel());

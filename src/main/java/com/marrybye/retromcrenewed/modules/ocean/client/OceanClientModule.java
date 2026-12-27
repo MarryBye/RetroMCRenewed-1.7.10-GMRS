@@ -13,6 +13,7 @@ import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.compat.OptifineHelper;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
@@ -63,8 +64,9 @@ public class OceanClientModule extends OceanModule {
         super.preInit(event);
         BipedAnimations.register(BipedAnimations.Order.USE_ITEM, new TridentAnimation());
         OptifineHelper.init();
-        MbUiRegistry
-            .register(new OptionScreen(OceanConfig.FILE, UiIcons.WATER_DROP).onSave(OceanClientModule::applyConfig));
+        MbUiRegistry.register(
+            OptionGroup.WORLD,
+            new OptionScreen(OceanConfig.FILE, UiIcons.WATER_DROP).onSave(OceanClientModule::applyConfig));
         registerRenderers();
         for (int meta = 0; meta < 12; meta++) PlacedModels.add(BlockTurtleEgg.modelName(meta));
         MinecraftForge.EVENT_BUS.register(new AirMeterHandler());

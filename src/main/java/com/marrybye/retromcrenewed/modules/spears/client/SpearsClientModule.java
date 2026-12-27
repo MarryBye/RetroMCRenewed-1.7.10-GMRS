@@ -11,6 +11,7 @@ import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.spears.ItemSpear;
@@ -27,7 +28,7 @@ public class SpearsClientModule extends SpearsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(SpearsConfig.FILE, UiIcons.DIAMOND_SWORD));
+        MbUiRegistry.register(OptionGroup.EQUIPMENT, new OptionScreen(SpearsConfig.FILE, UiIcons.DIAMOND_SWORD));
     }
 
     @Override

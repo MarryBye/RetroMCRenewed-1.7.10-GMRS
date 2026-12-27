@@ -15,6 +15,7 @@ import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.nether.NetherConfig;
@@ -46,7 +47,7 @@ public class NetherClientModule extends NetherModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(NetherConfig.FILE, UiIcons.TERRAIN));
+        MbUiRegistry.register(OptionGroup.WORLD, new OptionScreen(NetherConfig.FILE, UiIcons.TERRAIN));
         RenderingRegistry.registerEntityRenderingHandler(EntityPiglin.class, new RenderPiglin());
         RenderingRegistry.registerEntityRenderingHandler(EntityPiglinBrute.class, new RenderPiglin());
         RenderingRegistry.registerEntityRenderingHandler(EntityPigZombie.class, new RenderPiglin());

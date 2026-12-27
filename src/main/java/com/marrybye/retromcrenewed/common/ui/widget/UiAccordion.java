@@ -7,10 +7,8 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.ScaledResolution;
 
-import org.lwjgl.opengl.GL11;
-
+import com.marrybye.retromcrenewed.common.client.gui.Clip;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 
@@ -97,11 +95,15 @@ public final class UiAccordion extends UiComponent {
     private static final class Row {
 
         private final Item item;
-        private final int depth;
+        private final int x;
+        private final int y;
+        private final int width;
 
-        private Row(Item item, int depth) {
+        private Row(Item item, int x, int y, int width) {
             this.item = item;
-            this.depth = depth;
+            this.x = x;
+            this.y = y;
+            this.width = width;
         }
     }
 
@@ -222,13 +224,18 @@ public final class UiAccordion extends UiComponent {
         }
     }
 
-    private void addRows(Item item, int depth) {
-        rows.add(new Row(item, depth));
+    private void addRows(Item item, int left) {
+        int rowY = y + padding + rows.size() * (rowHeight + gap) - scroll;
+        rows.add(new Row(item, x + padding + left, rowY, Math.max(0, width - padding * 2 - left)));
         if (item.expanded) {
             for (Item child : item.children) {
-                addRows(child, depth + 1);
+                addRows(child, left + indent);
             }
         }
+    }
+
+    private boolean isShown(Row row) {
+        return row.y + rowHeight >= y && row.y <= y + height;
     }
 
     private int contentHeight() {
@@ -257,61 +264,47 @@ public final class UiAccordion extends UiComponent {
         if (height <= 0) {
             height = contentHeight();
         }
-        scroll = Math.max(0, Math.min(scroll, maxScroll()));
-
-        Minecraft mc = Minecraft.getMinecraft();
-        ScaledResolution resolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
-        int scale = resolution.getScaleFactor();
-        GL11.glEnable(GL11.GL_SCISSOR_TEST);
-        GL11.glScissor(
-            x * scale,
-            mc.displayHeight - (y + height) * scale,
-            Math.max(0, width) * scale,
-            Math.max(0, height) * scale);
-
-        FontRenderer font = mc.fontRenderer;
-        int innerWidth = Math.max(0, width - padding * 2);
-        for (int i = 0; i < rows.size(); i++) {
-            Row row = rows.get(i);
-            int rowY = y + padding + i * (rowHeight + gap) - scroll;
-            if (rowY + rowHeight < y || rowY > y + height) {
-                continue;
-            }
-            int rowX = x + padding + row.depth * indent;
-            int rowWidth = Math.max(0, innerWidth - row.depth * indent);
-            boolean hovered = enabled && mouseX >= rowX
-                && mouseX < rowX + rowWidth
-                && mouseY >= rowY
-                && mouseY < rowY + rowHeight;
-            if (hovered) {
-                Cursors.requestClickable(true);
-                Gui.drawRect(rowX, rowY + 1, rowX + rowWidth, rowY + rowHeight - 1, UiTheme.ROW_HOVER);
-            }
-            if (row.item.selected) {
-                Gui.drawRect(rowX, rowY + 2, rowX + 2, rowY + rowHeight - 2, UiTheme.TEXT_SELECTED);
-            }
-            int cursor = rowX + 6;
-            if (row.item.icon != null) {
-                row.item.icon
-                    .render(cursor, rowY + (rowHeight - UiTheme.ICON_SIZE) / 2, UiTheme.ICON_SIZE, UiTheme.ICON_SIZE);
-                cursor += UiTheme.ICON_SIZE + 4;
-            }
-            int trailingWidth = row.item.hasChildren() ? 14 : 4;
-            int maxTextWidth = Math.max(0, rowX + rowWidth - cursor - trailingWidth - 4);
-            String display = font.trimStringToWidth(row.item.label, maxTextWidth);
-            if (!display.equals(row.item.label) && maxTextWidth > 9) {
-                display = font.trimStringToWidth(row.item.label, maxTextWidth - 6) + "...";
-            }
-            int color = !enabled ? UiTheme.TEXT_DISABLED
-                : row.item.selected || hovered ? UiTheme.TEXT_SELECTED : UiTheme.TEXT;
-            UiSprites.enableBlend();
-            font.drawStringWithShadow(display, cursor, rowY + (rowHeight - 8) / 2, color);
-            if (row.item.hasChildren()) {
-                UiIcon arrow = row.item.expanded ? UiIcons.EXPAND_MORE : UiIcons.CHEVRON_RIGHT;
-                arrow.render(rowX + rowWidth - 14, rowY + (rowHeight - 12) / 2, 10, 12);
-            }
+        int limited = Math.max(0, Math.min(scroll, maxScroll()));
+        if (limited != scroll) {
+            scroll = limited;
+            rebuildRows();
         }
-        GL11.glDisable(GL11.GL_SCISSOR_TEST);
+        Clip.draw(x, y, Math.max(0, width), Math.max(0, height), () -> {
+            for (Row row : rows) {
+                if (isShown(row)) renderRow(row, mouseX, mouseY);
+            }
+        });
+    }
+
+    private void renderRow(Row row, int mouseX, int mouseY) {
+        FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        Item item = row.item;
+        boolean hovered = enabled && contains(mouseX, mouseY)
+            && inside(mouseX, mouseY, row.x, row.y, row.width, rowHeight);
+        if (hovered) {
+            Cursors.requestClickable(true);
+            Gui.drawRect(row.x, row.y + 1, row.x + row.width, row.y + rowHeight - 1, UiTheme.ROW_HOVER);
+        }
+        if (item.selected) {
+            Gui.drawRect(row.x, row.y + 2, row.x + 2, row.y + rowHeight - 2, UiTheme.TEXT_SELECTED);
+        }
+        int cursor = row.x + 6;
+        if (item.icon != null) {
+            item.icon.render(cursor, row.y + (rowHeight - UiTheme.ICON_SIZE) / 2, UiTheme.ICON_SIZE, UiTheme.ICON_SIZE);
+            cursor += UiTheme.ICON_SIZE + 4;
+        }
+        int textWidth = Math.max(0, row.x + row.width - cursor - (item.hasChildren() ? 14 : 4) - 4);
+        String display = item.label;
+        if (font.getStringWidth(display) > textWidth) {
+            display = font.trimStringToWidth(display, Math.max(0, textWidth - 6)) + "...";
+        }
+        int color = !enabled ? UiTheme.TEXT_DISABLED : item.selected || hovered ? UiTheme.TEXT_SELECTED : UiTheme.TEXT;
+        UiSprites.enableBlend();
+        font.drawStringWithShadow(display, cursor, row.y + (rowHeight - 8) / 2, color);
+        if (item.hasChildren()) {
+            UiIcon arrow = item.expanded ? UiIcons.EXPAND_MORE : UiIcons.CHEVRON_RIGHT;
+            arrow.render(row.x + row.width - 14, row.y + (rowHeight - 12) / 2, 10, 12);
+        }
     }
 
     private Row rowAt(int mouseX, int mouseY) {
@@ -319,18 +312,8 @@ public final class UiAccordion extends UiComponent {
         if (!inside(mouseX, mouseY, x, y, width, height)) {
             return null;
         }
-        int innerWidth = Math.max(0, width - padding * 2);
-        for (int i = 0; i < rows.size(); i++) {
-            Row row = rows.get(i);
-            int rowY = y + padding + i * (rowHeight + gap) - scroll;
-            if (rowY + rowHeight < y || rowY > y + height) {
-                continue;
-            }
-            int rowX = x + padding + row.depth * indent;
-            int rowWidth = Math.max(0, innerWidth - row.depth * indent);
-            if (mouseX >= rowX && mouseX < rowX + rowWidth && mouseY >= rowY && mouseY < rowY + rowHeight) {
-                return row;
-            }
+        for (Row row : rows) {
+            if (inside(mouseX, mouseY, row.x, row.y, row.width, rowHeight)) return row;
         }
         return null;
     }
@@ -371,14 +354,9 @@ public final class UiAccordion extends UiComponent {
         List<FocusTarget> out = new ArrayList<FocusTarget>();
         if (!visible || !enabled) return out;
         rebuildRows();
-        int innerWidth = Math.max(0, width - padding * 2);
-        for (int i = 0; i < rows.size(); i++) {
-            final Row row = rows.get(i);
-            final int rowY = y + padding + i * (rowHeight + gap) - scroll;
-            if (rowY + rowHeight < y || rowY > y + height) continue;
-            final int rowX = x + padding + row.depth * indent;
-            final int rowWidth = Math.max(1, innerWidth - row.depth * indent);
-            out.add(new FocusTarget("cat:" + row.item.id, rowX, rowY, rowWidth, rowHeight));
+        for (Row row : rows) {
+            if (row.y >= y && row.y + rowHeight <= y + height)
+                out.add(new FocusTarget("cat:" + row.item.id, row.x, row.y, Math.max(1, row.width), rowHeight));
         }
         return out;
     }

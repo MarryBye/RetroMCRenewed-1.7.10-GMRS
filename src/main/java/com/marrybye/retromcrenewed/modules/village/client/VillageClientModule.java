@@ -15,6 +15,7 @@ import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
 import com.marrybye.retromcrenewed.api.village.VillagerProfession;
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.village.VillageConfig;
 import com.marrybye.retromcrenewed.modules.village.VillageModule;
 import com.marrybye.retromcrenewed.modules.village.client.gui.GuiRaidBarOverlay;
@@ -58,7 +59,7 @@ public class VillageClientModule extends VillageModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new CrossbowAnimation());
-        MbUiRegistry.register(new VillageConfigProvider());
+        MbUiRegistry.register(OptionGroup.MOBS, new VillageConfigProvider());
     }
 
     @Override

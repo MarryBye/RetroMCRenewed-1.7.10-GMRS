@@ -6,6 +6,7 @@ import net.minecraft.client.Minecraft;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -16,7 +17,7 @@ public class SkinsClientModule extends SkinsModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         BipedAnimations.register(BipedAnimations.Order.MODEL, new ModernPoseAnimation());
-        MbUiRegistry.register(new SkinsConfigProvider());
+        MbUiRegistry.register(OptionGroup.INTERFACE, new SkinsConfigProvider());
     }
 
     @Override

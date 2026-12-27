@@ -10,6 +10,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.common.client.render.RenderNothing;
 import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.boats.BoatsConfig;
@@ -29,7 +30,7 @@ public class BoatsClientModule extends BoatsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(BoatsConfig.FILE, UiIcons.TUNE));
+        MbUiRegistry.register(OptionGroup.BLOCKS, new OptionScreen(BoatsConfig.FILE, UiIcons.TUNE));
         RenderingRegistry.registerEntityRenderingHandler(EntityModernBoat.class, new RenderModernBoat(false));
         RenderingRegistry.registerEntityRenderingHandler(EntityChestBoat.class, new RenderModernBoat(true));
         RenderingRegistry.registerEntityRenderingHandler(EntitySeat.class, new RenderNothing());

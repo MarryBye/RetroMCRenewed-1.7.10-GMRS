@@ -4,6 +4,7 @@ import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
@@ -22,7 +23,7 @@ public class HudClientModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         HudConfig.FILE.load(event.getModConfigurationDirectory());
         MinecraftForge.EVENT_BUS.register(this);
-        MbUiRegistry.register(new OptionScreen(HudConfig.FILE, UiIcons.LAYERS));
+        MbUiRegistry.register(OptionGroup.INTERFACE, new OptionScreen(HudConfig.FILE, UiIcons.LAYERS));
     }
 
     @SubscribeEvent

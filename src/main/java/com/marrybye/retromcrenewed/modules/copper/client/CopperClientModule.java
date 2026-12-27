@@ -13,6 +13,7 @@ import com.marrybye.retromcrenewed.common.client.particle.FlameParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
@@ -38,7 +39,7 @@ public class CopperClientModule extends CopperModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(CopperConfig.FILE, UiIcons.OPACITY));
+        MbUiRegistry.register(OptionGroup.BLOCKS, new OptionScreen(CopperConfig.FILE, UiIcons.OPACITY));
         CopperChestRenderer chests = new CopperChestRenderer();
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityCopperChest.class, chests);
         for (Block chest : CopperBlocks.chests)

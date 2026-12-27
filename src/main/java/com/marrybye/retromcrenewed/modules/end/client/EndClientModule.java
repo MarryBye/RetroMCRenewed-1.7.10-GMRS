@@ -13,6 +13,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.end.EndBlocks;
@@ -42,7 +43,7 @@ public class EndClientModule extends EndModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(EndConfig.FILE, UiIcons.TERRAIN));
+        MbUiRegistry.register(OptionGroup.WORLD, new OptionScreen(EndConfig.FILE, UiIcons.TERRAIN));
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndGateway.class, new EndGatewayRenderer());
         ClientRegistry.bindTileEntitySpecialRenderer(TileEntityEndPortal.class, new EndPortalRenderer());
         RenderingRegistry.registerEntityRenderingHandler(EntityModernDragon.class, new RenderModernDragon());

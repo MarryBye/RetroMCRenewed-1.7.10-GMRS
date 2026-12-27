@@ -8,6 +8,7 @@ import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.nature.client.NatureClientModule;
@@ -24,7 +25,7 @@ public class PaleClientModule extends PaleModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(PaleConfig.FILE, UiIcons.ECO));
+        MbUiRegistry.register(OptionGroup.WORLD, new OptionScreen(PaleConfig.FILE, UiIcons.ECO));
         PlacedModels.add(
             "pale_oak_sapling",
             "pale_moss_carpet",

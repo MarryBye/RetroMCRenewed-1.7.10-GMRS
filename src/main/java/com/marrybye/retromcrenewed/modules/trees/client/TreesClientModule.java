@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.trees.client;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.trees.BlockChoppedLog;
@@ -19,6 +20,6 @@ public class TreesClientModule extends TreesModule {
         BlockChoppedLog.renderId = RenderingRegistry.getNextAvailableRenderId();
         RenderingRegistry.registerBlockHandler(new RenderChoppedLog());
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingTree.class, new RenderFallingTree());
-        MbUiRegistry.register(new OptionScreen(TreesConfig.FILE, UiIcons.SAPLING));
+        MbUiRegistry.register(OptionGroup.WORLD, new OptionScreen(TreesConfig.FILE, UiIcons.SAPLING));
     }
 }

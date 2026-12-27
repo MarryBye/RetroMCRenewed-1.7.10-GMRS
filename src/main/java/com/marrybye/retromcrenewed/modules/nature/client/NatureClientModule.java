@@ -25,6 +25,7 @@ import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprites;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
@@ -56,7 +57,9 @@ public class NatureClientModule extends NatureModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(NatureConfig.FILE, UiIcons.ECO).onSave(NatureBiomes::updateForgeList));
+        MbUiRegistry.register(
+            OptionGroup.WORLD,
+            new OptionScreen(NatureConfig.FILE, UiIcons.ECO).onSave(NatureBiomes::updateForgeList));
         ((IReloadableResourceManager) Minecraft.getMinecraft()
             .getResourceManager()).registerReloadListener(this.dryFoliage);
         PlacedModels.add(

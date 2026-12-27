@@ -1,17 +1,16 @@
 package com.marrybye.retromcrenewed.common.ui.widget;
 
-import java.util.ArrayList;
 import java.util.List;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
-import net.minecraft.client.gui.ScaledResolution;
 
-import org.lwjgl.opengl.GL11;
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 
-public final class UiScrollList extends UiComponent {
+/** Rows of the same height that the mouse wheel moves. */
+public final class UiScrollList extends UiContainer {
 
-    private final List<UiComponent> children = new ArrayList<UiComponent>();
+    private static final int BAR_WIDTH = 3;
+
     private int scroll;
     private int rowHeight = UiTheme.ROW_HEIGHT;
 
@@ -20,37 +19,37 @@ public final class UiScrollList extends UiComponent {
         return this;
     }
 
+    /** Stays where it is scrolled to. */
     public UiScrollList setChildren(List<UiComponent> children) {
         this.children.clear();
         if (children != null) {
             this.children.addAll(children);
         }
-        this.scroll = Math.max(0, Math.min(scroll, maxScroll()));
+        return setScroll(scroll);
+    }
+
+    /** Starts at the top again. */
+    public UiScrollList setItems(List<? extends UiComponent> items) {
+        clearChildren();
+        if (items != null) {
+            children.addAll(items);
+        }
         return this;
     }
 
+    @Override
     public List<UiComponent> getChildren() {
         return children;
     }
 
     public UiScrollList addChild(UiComponent child) {
-        if (child != null) {
-            children.add(child);
-        }
+        add(child);
         return this;
     }
 
+    @Override
     public UiScrollList clearChildren() {
-        children.clear();
-        scroll = 0;
-        return this;
-    }
-
-    public UiScrollList setItems(List<? extends UiComponent> items) {
-        children.clear();
-        if (items != null) {
-            children.addAll(items);
-        }
+        super.clearChildren();
         scroll = 0;
         return this;
     }
@@ -72,96 +71,38 @@ public final class UiScrollList extends UiComponent {
         return Math.max(0, contentHeight() - height);
     }
 
-    private void layout() {
+    @Override
+    protected void layoutChildren() {
         for (int i = 0; i < children.size(); i++) {
             UiComponent child = children.get(i);
             child.x = x;
             child.y = y + i * rowHeight - scroll;
-            child.width = width;
+            child.width = maxScroll() > 0 ? width - BAR_WIDTH : width;
         }
+    }
+
+    @Override
+    protected boolean isShown(UiComponent child) {
+        return super.isShown(child) && child.y + child.height > y && child.y < y + height;
     }
 
     @Override
     public void render(int mouseX, int mouseY) {
-        if (!visible || width <= 0 || height <= 0) {
-            return;
-        }
-        layout();
-        Minecraft mc = Minecraft.getMinecraft();
-        ScaledResolution resolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
-        int scale = resolution.getScaleFactor();
-        GL11.glEnable(GL11.GL_SCISSOR_TEST);
-        GL11.glScissor(x * scale, mc.displayHeight - (y + height) * scale, width * scale, height * scale);
+        if (!visible || width <= 0 || height <= 0) return;
         // The parts of rows that are cut off do not react to the mouse.
         boolean hovered = contains(mouseX, mouseY);
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            if (child.y + child.height > y && child.y < y + height) {
-                child.render(hovered ? mouseX : -1, hovered ? mouseY : -1);
-            }
-        }
-        GL11.glDisable(GL11.GL_SCISSOR_TEST);
-
-        if (maxScroll() > 0) {
-            int trackX = x + width - 3;
-            Gui.drawRect(trackX, y, trackX + 3, y + height, UiTheme.TRACK_BG);
-            int thumbHeight = Math.max(12, (int) (height * (height / (float) contentHeight())));
-            int thumbY = y + (int) ((height - thumbHeight) * (scroll / (float) maxScroll()));
-            Gui.drawRect(trackX, thumbY, trackX + 3, thumbY + thumbHeight, UiTheme.KNOB_BG);
-            Gui.drawRect(trackX, thumbY, trackX + 1, thumbY + thumbHeight, UiTheme.KNOB_LIGHT);
-            Gui.drawRect(trackX + 2, thumbY, trackX + 3, thumbY + thumbHeight, UiTheme.KNOB_DARK);
-        }
-    }
-
-    @Override
-    public boolean mouseClicked(int mouseX, int mouseY, int button) {
-        if (!visible || !enabled || !inside(mouseX, mouseY, x, y, width, height)) {
-            return false;
-        }
-        layout();
-        for (int i = children.size() - 1; i >= 0; i--) {
-            UiComponent child = children.get(i);
-            if (child.mouseClicked(mouseX, mouseY, button)) {
-                return true;
-            }
-        }
-        return true;
-    }
-
-    @Override
-    public void mouseReleased(int mouseX, int mouseY, int button) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.mouseReleased(mouseX, mouseY, button);
-        }
-    }
-
-    @Override
-    public void mouseDragged(int mouseX, int mouseY, int button, long timeSinceLastClick) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.mouseDragged(mouseX, mouseY, button, timeSinceLastClick);
-        }
+        super.render(hovered ? mouseX : -1, hovered ? mouseY : -1);
+        if (maxScroll() == 0) return;
+        int trackX = x + width - BAR_WIDTH;
+        Gui.drawRect(trackX, y, trackX + BAR_WIDTH, y + height, UiTheme.TRACK_BG);
+        int thumbHeight = Math.max(12, height * height / contentHeight());
+        Bevel.KNOB.draw(trackX, y + (height - thumbHeight) * scroll / maxScroll(), BAR_WIDTH, thumbHeight);
     }
 
     @Override
     public void mouseScrolled(int delta) {
-        if (!visible || delta == 0 || maxScroll() == 0) {
-            return;
-        }
-        scroll -= Integer.signum(delta) * rowHeight;
-        scroll = Math.max(0, Math.min(maxScroll(), scroll));
-        layout();
-    }
-
-    @Override
-    public void keyTyped(char typedChar, int keyCode) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.keyTyped(typedChar, keyCode);
-        }
-    }
-
-    @Override
-    public void tick() {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.tick();
-        }
+        if (!visible || delta == 0) return;
+        setScroll(scroll - Integer.signum(delta) * rowHeight);
+        layoutChildren();
     }
 }

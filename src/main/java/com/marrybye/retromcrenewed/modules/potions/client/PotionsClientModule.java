@@ -6,6 +6,7 @@ import com.marrybye.retromcrenewed.common.client.particle.ParticleSpriteBatch;
 import com.marrybye.retromcrenewed.common.client.render.GlowRenderer;
 import com.marrybye.retromcrenewed.common.client.render.RenderNothing;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.potions.PotionsConfig;
@@ -21,7 +22,7 @@ public class PotionsClientModule extends PotionsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(PotionsConfig.FILE, UiIcons.TUNE));
+        MbUiRegistry.register(OptionGroup.EQUIPMENT, new OptionScreen(PotionsConfig.FILE, UiIcons.TUNE));
         GlowRenderer.INSTANCE.init();
         RenderingRegistry.registerEntityRenderingHandler(EntityLingeringPotion.class, new RenderLingeringPotion());
         // The cloud is nothing but its particles.

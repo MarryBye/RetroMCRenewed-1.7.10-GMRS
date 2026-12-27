@@ -5,6 +5,7 @@ import java.util.List;
 
 import net.minecraft.client.gui.Gui;
 
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 
@@ -94,11 +95,7 @@ public final class UiModal extends UiComponent {
         Gui.drawRect(0, 0, width, height, UiTheme.OVERLAY);
         int panelX = (width - panelWidth) / 2;
         int panelY = (height - panelHeight) / 2;
-        Gui.drawRect(panelX, panelY, panelX + panelWidth, panelY + panelHeight, UiTheme.DIALOG_BG);
-        Gui.drawRect(panelX, panelY, panelX + panelWidth, panelY + 1, 0xFF000000);
-        Gui.drawRect(panelX, panelY + panelHeight - 1, panelX + panelWidth, panelY + panelHeight, 0xFF000000);
-        Gui.drawRect(panelX, panelY, panelX + 1, panelY + panelHeight, 0xFF000000);
-        Gui.drawRect(panelX + panelWidth - 1, panelY, panelX + panelWidth, panelY + panelHeight, 0xFF000000);
+        Bevel.drawBox(panelX, panelY, panelWidth, panelHeight, UiTheme.DIALOG_BG, UiTheme.OUTLINE);
         Gui.drawRect(panelX + 1, panelY + 1, panelX + panelWidth - 1, panelY + 2, UiTheme.PANEL_BORDER);
 
         title.x = panelX + 12;

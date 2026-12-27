@@ -8,6 +8,7 @@ import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.client.model.ModelBlockRenderer;
 import com.marrybye.retromcrenewed.common.client.render.BedItemRenderer;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.building.BuildingConfig;
@@ -26,7 +27,7 @@ public class BuildingClientModule extends BuildingModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(BuildingConfig.FILE, UiIcons.BUILD));
+        MbUiRegistry.register(OptionGroup.BLOCKS, new OptionScreen(BuildingConfig.FILE, UiIcons.BUILD));
     }
 
     @Override

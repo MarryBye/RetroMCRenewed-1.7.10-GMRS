@@ -13,6 +13,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
@@ -45,7 +46,9 @@ public class TexturesClientModule extends Module {
         ((IReloadableResourceManager) Minecraft.getMinecraft()
             .getResourceManager()).registerReloadListener(new ModernGuiSwitch());
         MinecraftForge.EVENT_BUS.register(this);
-        MbUiRegistry.register(new OptionScreen(TexturesConfig.FILE, UiIcons.LAYERS).onSave(this::reload));
+        MbUiRegistry.register(
+            OptionGroup.INTERFACE,
+            new OptionScreen(TexturesConfig.FILE, UiIcons.LAYERS).onSave(this::reload));
     }
 
     @Override

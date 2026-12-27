@@ -7,6 +7,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
@@ -35,7 +36,7 @@ public class CursorClientModule extends Module {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         CursorConfig.FILE.load(event.getModConfigurationDirectory());
-        MbUiRegistry.register(new OptionScreen(CursorConfig.FILE, UiIcons.TUNE));
+        MbUiRegistry.register(OptionGroup.INTERFACE, new OptionScreen(CursorConfig.FILE, UiIcons.TUNE));
     }
 
     @Override

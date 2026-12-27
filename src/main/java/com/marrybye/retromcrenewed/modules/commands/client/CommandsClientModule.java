@@ -6,6 +6,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.brigadier.suggestion.Suggestions;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.commands.CommandsConfig;
@@ -22,7 +23,7 @@ public class CommandsClientModule extends CommandsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(CommandsConfig.FILE, UiIcons.TUNE));
+        MbUiRegistry.register(OptionGroup.GENERAL, new OptionScreen(CommandsConfig.FILE, UiIcons.TUNE));
         // The command tells the player about the new mode itself, as in 26.4.
         if (CommandsConfig.modernCommands) S2BPacketChangeGameState.field_149142_a[3] = null;
         FMLCommonHandler.instance()

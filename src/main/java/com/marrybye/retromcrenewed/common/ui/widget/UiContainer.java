@@ -4,10 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.ScaledResolution;
-
-import org.lwjgl.opengl.GL11;
+import com.marrybye.retromcrenewed.common.client.gui.Clip;
 
 /**
  * Generic dumb container. It lays out, clips and forwards input to children;
@@ -41,31 +38,29 @@ public class UiContainer extends UiComponent {
 
     protected void layoutChildren() {}
 
+    protected boolean isShown(UiComponent child) {
+        return child.visible;
+    }
+
     @Override
     public void render(int mouseX, int mouseY) {
         if (!visible) {
             return;
         }
         layoutChildren();
-        if (clip) {
-            Minecraft mc = Minecraft.getMinecraft();
-            ScaledResolution resolution = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
-            int scale = resolution.getScaleFactor();
-            GL11.glEnable(GL11.GL_SCISSOR_TEST);
-            GL11.glScissor(
-                x * scale,
-                mc.displayHeight - (y + height) * scale,
-                Math.max(0, width) * scale,
-                Math.max(0, height) * scale);
+        if (clip) Clip.draw(x, y, Math.max(0, width), Math.max(0, height), () -> renderChildren(mouseX, mouseY));
+        else renderChildren(mouseX, mouseY);
+    }
+
+    private void renderChildren(int mouseX, int mouseY) {
+        for (UiComponent child : copy()) {
+            if (isShown(child)) child.render(mouseX, mouseY);
         }
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            if (child.visible) {
-                child.render(mouseX, mouseY);
-            }
-        }
-        if (clip) {
-            GL11.glDisable(GL11.GL_SCISSOR_TEST);
-        }
+    }
+
+    /** What a child does can change the children. */
+    private List<UiComponent> copy() {
+        return new ArrayList<UiComponent>(children);
     }
 
     @Override
@@ -85,36 +80,26 @@ public class UiContainer extends UiComponent {
 
     @Override
     public void mouseReleased(int mouseX, int mouseY, int button) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.mouseReleased(mouseX, mouseY, button);
-        }
+        copy().forEach(child -> child.mouseReleased(mouseX, mouseY, button));
     }
 
     @Override
     public void mouseDragged(int mouseX, int mouseY, int button, long timeSinceLastClick) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.mouseDragged(mouseX, mouseY, button, timeSinceLastClick);
-        }
+        copy().forEach(child -> child.mouseDragged(mouseX, mouseY, button, timeSinceLastClick));
     }
 
     @Override
     public void mouseScrolled(int delta) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.mouseScrolled(delta);
-        }
+        copy().forEach(child -> child.mouseScrolled(delta));
     }
 
     @Override
     public void keyTyped(char typedChar, int keyCode) {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.keyTyped(typedChar, keyCode);
-        }
+        copy().forEach(child -> child.keyTyped(typedChar, keyCode));
     }
 
     @Override
     public void tick() {
-        for (UiComponent child : new ArrayList<UiComponent>(children)) {
-            child.tick();
-        }
+        copy().forEach(UiComponent::tick);
     }
 }

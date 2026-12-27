@@ -14,6 +14,7 @@ import net.minecraftforge.client.MinecraftForgeClient;
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.client.render.GlowRenderer;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.workstations.WorkstationBlocks;
@@ -63,7 +64,7 @@ public class WorkstationsClientModule extends WorkstationsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(WorkstationsConfig.FILE, UiIcons.CRAFTING_TABLE));
+        MbUiRegistry.register(OptionGroup.BLOCKS, new OptionScreen(WorkstationsConfig.FILE, UiIcons.CRAFTING_TABLE));
     }
 
     @Override

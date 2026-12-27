@@ -10,8 +10,6 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.inventory.GuiInventory;
-import net.minecraft.client.renderer.RenderHelper;
-import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.inventory.Slot;
@@ -20,11 +18,11 @@ import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
 
 import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+import com.marrybye.retromcrenewed.common.client.gui.ItemIcon;
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
@@ -446,18 +444,10 @@ public final class InventoryTabs {
 
     /** Half as large as in a slot. */
     private static void drawIcon(ItemStack icon, float x, float y) {
-        Minecraft mc = Minecraft.getMinecraft();
         GL11.glPushMatrix();
-        GL11.glEnable(GL11.GL_DEPTH_TEST);
-        RenderHelper.enableGUIStandardItemLighting();
-        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
         GL11.glTranslatef(x, y, 0);
         GL11.glScalef(0.5F, 0.5F, 1);
-        RenderItem.getInstance()
-            .renderItemAndEffectIntoGUI(mc.fontRenderer, mc.getTextureManager(), icon, 0, 0);
-        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-        RenderHelper.disableStandardItemLighting();
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
+        ItemIcon.draw(icon, 0, 0);
         GL11.glPopMatrix();
     }
 

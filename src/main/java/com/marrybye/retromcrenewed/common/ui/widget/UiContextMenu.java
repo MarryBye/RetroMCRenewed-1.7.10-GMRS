@@ -8,6 +8,7 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 
@@ -136,8 +137,7 @@ public final class UiContextMenu extends UiComponent {
         if (hoveredIndex >= 0) Cursors.requestClickable(items.get(hoveredIndex).enabled);
         else Cursors.request(CursorType.ARROW);
 
-        Gui.drawRect(x - 1, y - 1, x + width + 1, y + height + 1, UiTheme.CONTEXT_MENU_BORDER);
-        Gui.drawRect(x, y, x + width, y + height, UiTheme.CONTEXT_MENU_BG);
+        Bevel.drawBox(x - 1, y - 1, width + 2, height + 2, UiTheme.CONTEXT_MENU_BG, UiTheme.CONTEXT_MENU_BORDER);
 
         for (int i = 0; i < items.size(); i++) {
             Item item = items.get(i);

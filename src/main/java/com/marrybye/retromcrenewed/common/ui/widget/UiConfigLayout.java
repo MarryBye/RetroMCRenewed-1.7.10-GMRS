@@ -28,7 +28,7 @@ public final class UiConfigLayout {
 
         leftX = margin;
         leftY = contentTop;
-        leftWidth = Math.min(UiTheme.LEFT_PANEL_WIDTH, Math.max(110, (width - margin * 2 - UiTheme.PANEL_GAP) / 3));
+        leftWidth = Math.min(UiTheme.LEFT_PANEL_WIDTH, Math.max(110, (width - margin * 2 - UiTheme.PANEL_GAP) * 2 / 5));
         leftHeight = Math.max(0, contentBottom - contentTop);
 
         rightX = leftX + leftWidth + UiTheme.PANEL_GAP;

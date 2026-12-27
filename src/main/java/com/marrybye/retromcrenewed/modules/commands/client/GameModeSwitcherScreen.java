@@ -2,7 +2,6 @@ package com.marrybye.retromcrenewed.modules.commands.client;
 
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiScreen;
-import net.minecraft.client.renderer.RenderHelper;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.init.Blocks;
 import net.minecraft.init.Items;
@@ -13,8 +12,8 @@ import net.minecraft.world.WorldSettings.GameType;
 
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.GL11;
-import org.lwjgl.opengl.GL12;
 
+import com.marrybye.retromcrenewed.common.client.gui.ItemIcon;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 
 /** The menu of F3 + F4: GameModeSwitcherScreen in 26.4. */
@@ -82,7 +81,7 @@ final class GameModeSwitcherScreen extends GuiScreen {
             int x = left + i * SLOT_DISTANCE;
             drawSprite(SLOT, x, top);
             if (i == this.selected) drawSprite(SELECTION, x, top);
-            drawIcon(this.icons[i], x + 5, top + 5);
+            ItemIcon.draw(this.icons[i], x + 5, top + 5);
             if (moved && mouseX >= x && mouseX < x + SLOT_SIZE && mouseY >= top && mouseY < top + SLOT_SIZE)
                 hovered = i;
         }
@@ -95,14 +94,6 @@ final class GameModeSwitcherScreen extends GuiScreen {
         this.mc.getTextureManager()
             .bindTexture(sprite);
         Gui.func_146110_a(x, y, 0.0F, 0.0F, SLOT_SIZE, SLOT_SIZE, SLOT_SIZE, SLOT_SIZE);
-    }
-
-    private void drawIcon(ItemStack icon, int x, int y) {
-        RenderHelper.enableGUIStandardItemLighting();
-        GL11.glEnable(GL12.GL_RESCALE_NORMAL);
-        itemRender.renderItemAndEffectIntoGUI(this.fontRendererObj, this.mc.getTextureManager(), icon, x, y);
-        GL11.glDisable(GL12.GL_RESCALE_NORMAL);
-        RenderHelper.disableStandardItemLighting();
     }
 
     @Override

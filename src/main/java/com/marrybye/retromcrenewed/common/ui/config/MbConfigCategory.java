@@ -3,12 +3,13 @@ package com.marrybye.retromcrenewed.common.ui.config;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
 
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcon;
 
 /**
- * A configuration category. A category with children acts as a submenu; a
- * category with entries is a leaf that shows options in the right panel.
+ * A configuration category with options of its own, categories below it, or both. Selecting it shows everything that
+ * is below it.
  */
 public final class MbConfigCategory {
 
@@ -40,6 +41,14 @@ public final class MbConfigCategory {
         return Collections.unmodifiableList(entries);
     }
 
+    /** Its own ones, then those of the categories below it. */
+    public Stream<MbConfigEntry> allEntries() {
+        return Stream.concat(
+            entries.stream(),
+            children.stream()
+                .flatMap(MbConfigCategory::allEntries));
+    }
+
     public List<MbConfigCategory> children() {
         return Collections.unmodifiableList(children);
     }
@@ -54,5 +63,13 @@ public final class MbConfigCategory {
 
     void addChild(MbConfigCategory child) {
         children.add(child);
+    }
+
+    /** Takes what the only category below this one has, so that there is no level with a single choice. */
+    void skipOnlyChild() {
+        if (children.size() != 1 || !entries.isEmpty()) return;
+        MbConfigCategory child = children.remove(0);
+        entries.addAll(child.entries);
+        children.addAll(child.children);
     }
 }

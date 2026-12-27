@@ -6,9 +6,7 @@ gui.retromcrenewed.apply=Apply
 gui.retromcrenewed.close=Close
 gui.retromcrenewed.changed=%d changed
 gui.retromcrenewed.no_changes=No changes
-gui.retromcrenewed.select_category=Select a category on the left.
 gui.retromcrenewed.empty_category=No options in this category.
-gui.retromcrenewed.not_registered=No configuration screen is registered for this mod.
 gui.retromcrenewed.unsaved.title=Unsaved changes
 gui.retromcrenewed.unsaved.message=Your changes will be lost if you leave now.
 gui.retromcrenewed.unsaved.stay=Stay
@@ -2379,6 +2377,14 @@ config.retromcrenewed.caves.generateSulfurSprings.tooltip=Sulfur lakes above the
 
 # Modules
 config.retromcrenewed.title=RetroMC Renewed
+config.retromcrenewed.group.general=General
+config.retromcrenewed.group.interface=Interface
+config.retromcrenewed.group.equipment=Combat and Equipment
+config.retromcrenewed.group.mobs=Mobs
+config.retromcrenewed.group.blocks=Blocks
+config.retromcrenewed.group.world=World
+config.retromcrenewed.group.ores=Ores
+config.retromcrenewed.group.ids=IDs
 config.retromcrenewed.movement.title=Movement And Poses
 config.retromcrenewed.movement.category.general=General
 config.retromcrenewed.movement.category.movement=Movement

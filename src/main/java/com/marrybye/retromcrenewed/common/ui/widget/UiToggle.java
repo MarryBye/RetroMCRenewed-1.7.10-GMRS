@@ -7,6 +7,8 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.util.StatCollector;
 
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
+
 /**
  * Minecraft-style switch. The track is a recessed slot and the raised knob
  * slides between two positions; the free half shows On or Off.
@@ -43,20 +45,15 @@ public final class UiToggle extends UiComponent {
         }
         requestCursor(mouseX, mouseY);
         boolean hovered = enabled && inside(mouseX, mouseY, x, y, width, height);
-        Gui.drawRect(x, y, x + width, y + height, 0xFF000000);
-        Gui.drawRect(x + 1, y + 1, x + width - 1, y + height - 1, UiTheme.TRACK_BG);
-        Gui.drawRect(x + 1, y + 1, x + width - 1, y + 2, 0xFF000000);
-        Gui.drawRect(x + 1, y + 1, x + 2, y + height - 1, 0xFF000000);
+        Bevel.drawBox(x, y, width, height, UiTheme.TRACK_BG, UiTheme.OUTLINE);
+        Gui.drawRect(x + 1, y + 1, x + width - 1, y + 2, UiTheme.OUTLINE);
+        Gui.drawRect(x + 1, y + 1, x + 2, y + height - 1, UiTheme.OUTLINE);
 
         int knobWidth = 20;
         int knobHeight = height - 4;
         int knobX = value ? x + width - knobWidth - 2 : x + 2;
         int knobY = y + 2;
-        Gui.drawRect(knobX, knobY, knobX + knobWidth, knobY + knobHeight, UiTheme.KNOB_BG);
-        Gui.drawRect(knobX, knobY, knobX + knobWidth, knobY + 1, hovered ? 0xFFE6E6E6 : UiTheme.KNOB_LIGHT);
-        Gui.drawRect(knobX, knobY, knobX + 1, knobY + knobHeight, hovered ? 0xFFE6E6E6 : UiTheme.KNOB_LIGHT);
-        Gui.drawRect(knobX, knobY + knobHeight - 1, knobX + knobWidth, knobY + knobHeight, UiTheme.KNOB_DARK);
-        Gui.drawRect(knobX + knobWidth - 1, knobY, knobX + knobWidth, knobY + knobHeight, UiTheme.KNOB_DARK);
+        (hovered ? Bevel.KNOB_HOVERED : Bevel.KNOB).draw(knobX, knobY, knobWidth, knobHeight);
 
         FontRenderer font = Minecraft.getMinecraft().fontRenderer;
         UiSprites.enableBlend();

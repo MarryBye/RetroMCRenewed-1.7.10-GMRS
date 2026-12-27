@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.weather.client;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
 import com.marrybye.retromcrenewed.modules.weather.client.network.SnowChunkClientHandler;
 import com.marrybye.retromcrenewed.modules.weather.client.network.SnowConfigSyncClientHandler;
@@ -23,7 +24,7 @@ public class WeatherClientModule extends WeatherModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new WeatherConfigProvider());
+        MbUiRegistry.register(OptionGroup.WORLD, new WeatherConfigProvider());
         MinecraftForge.EVENT_BUS.register(new FrostedLeafIcons());
     }
 

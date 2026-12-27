@@ -2,6 +2,8 @@ package com.marrybye.retromcrenewed.common.ui.widget;
 
 import net.minecraft.client.gui.Gui;
 
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
+
 public final class UiRect extends UiComponent {
 
     private int fill;
@@ -26,12 +28,7 @@ public final class UiRect extends UiComponent {
         if (!visible) {
             return;
         }
-        Gui.drawRect(x, y, x + width, y + height, fill);
-        if (border != -1) {
-            Gui.drawRect(x, y, x + width, y + 1, border);
-            Gui.drawRect(x, y + height - 1, x + width, y + height, border);
-            Gui.drawRect(x, y, x + 1, y + height, border);
-            Gui.drawRect(x + width - 1, y, x + width, y + height, border);
-        }
+        if (border == -1) Gui.drawRect(x, y, x + width, y + height, fill);
+        else Bevel.drawBox(x, y, width, height, fill, border);
     }
 }

@@ -7,6 +7,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.caves.CavesConfig;
@@ -30,7 +31,7 @@ public class CavesClientModule extends CavesModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(CavesConfig.FILE, UiIcons.TERRAIN));
+        MbUiRegistry.register(OptionGroup.WORLD, new OptionScreen(CavesConfig.FILE, UiIcons.TERRAIN));
         addModels();
         RenderingRegistry.registerEntityRenderingHandler(EntityFallingStalactite.class, new RenderFallingStalactite());
         RenderingRegistry.registerEntityRenderingHandler(EntityAxolotl.class, new RenderAxolotl());

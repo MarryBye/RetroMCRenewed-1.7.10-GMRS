@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.tweaks.client;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksModule;
 
@@ -13,7 +14,7 @@ public class TweaksClientModule extends TweaksModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new TweaksConfigProvider());
+        MbUiRegistry.register(OptionGroup.GENERAL, new TweaksConfigProvider());
     }
 
     @SubscribeEvent

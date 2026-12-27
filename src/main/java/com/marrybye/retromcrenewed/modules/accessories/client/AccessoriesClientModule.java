@@ -11,6 +11,7 @@ import org.lwjgl.input.Keyboard;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotOutline;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.accessories.AccessoriesConfig;
@@ -39,7 +40,7 @@ public class AccessoriesClientModule extends AccessoriesModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(AccessoriesConfig.FILE, UiIcons.STAR));
+        MbUiRegistry.register(OptionGroup.EQUIPMENT, new OptionScreen(AccessoriesConfig.FILE, UiIcons.STAR));
         ClientRegistry.registerKeyBinding(SPYGLASS);
         SlotPanels.add(new AccessoryPanel());
         ((IReloadableResourceManager) Minecraft.getMinecraft()

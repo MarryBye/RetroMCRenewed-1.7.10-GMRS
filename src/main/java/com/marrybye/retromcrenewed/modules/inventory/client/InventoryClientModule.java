@@ -15,6 +15,7 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
@@ -33,7 +34,7 @@ public class InventoryClientModule extends InventoryModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MinecraftForge.EVENT_BUS.register(this);
-        MbUiRegistry.register(new OptionScreen(InventoryConfig.FILE, UiIcons.LIST));
+        MbUiRegistry.register(OptionGroup.GENERAL, new OptionScreen(InventoryConfig.FILE, UiIcons.LIST));
         SlotHints.add(InventoryClientModule::describeMoves);
     }
 

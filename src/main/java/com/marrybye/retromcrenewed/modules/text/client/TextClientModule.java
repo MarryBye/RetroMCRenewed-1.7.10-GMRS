@@ -8,6 +8,7 @@ import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.text.ModernFont;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
@@ -30,8 +31,9 @@ public class TextClientModule extends Module {
             .getResourceManager()).registerReloadListener(ModernFont.INSTANCE);
         MinecraftForge.EVENT_BUS.register(this);
         applyOptions();
-        MbUiRegistry
-            .register(new OptionScreen(TextConfig.FILE, UiIcons.LANGUAGE).onSave(TextClientModule::applyOptions));
+        MbUiRegistry.register(
+            OptionGroup.INTERFACE,
+            new OptionScreen(TextConfig.FILE, UiIcons.LANGUAGE).onSave(TextClientModule::applyOptions));
     }
 
     /** Mods that have a screen of their own for books keep it. */

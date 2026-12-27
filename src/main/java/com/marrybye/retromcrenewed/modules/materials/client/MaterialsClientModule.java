@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.materials.client;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.modules.materials.MaterialsConfig;
@@ -13,6 +14,6 @@ public class MaterialsClientModule extends MaterialsModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
-        MbUiRegistry.register(new OptionScreen(MaterialsConfig.FILE, UiIcons.BUILD));
+        MbUiRegistry.register(OptionGroup.EQUIPMENT, new OptionScreen(MaterialsConfig.FILE, UiIcons.BUILD));
     }
 }
