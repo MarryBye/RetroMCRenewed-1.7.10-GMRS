@@ -51,6 +51,8 @@ public class PlayerAccessories implements IExtendedEntityProperties, IInventory 
     private long sentHidden;
     private boolean isScoping;
     private boolean sentScoping;
+    /** What the hand has just run out of, or null. */
+    Supplies usedUp;
     /** Ticks since something without its belt came back. */
     private int beltWait;
 

@@ -2893,6 +2893,8 @@ config.retromcrenewed.accessories.panelSide=Side of Accessories
 config.retromcrenewed.accessories.panelSide.tooltip=Where the accessories open next to an armor slot: LEFT, RIGHT or BOTH.
 config.retromcrenewed.accessories.clockCorner=Clock Position
 config.retromcrenewed.accessories.clockCorner.tooltip=Where a worn clock shows the time.
+config.retromcrenewed.accessories.bundleRefills=Bundle refills the hand
+config.retromcrenewed.accessories.bundleRefills.tooltip=A bundle on the belt puts the next stack into the hand when its last item is used up. The server decides.
 config.retromcrenewed.accessories.lanternLight=Lantern Light
 config.retromcrenewed.accessories.lanternLight.tooltip=A lantern on the belt lights the way, smoothly with the dynamic lights of Angelica.
 config.retromcrenewed.accessories.lanternStopsMonsters=Lantern stops monsters
@@ -3438,7 +3440,7 @@ item.retromcrenewed.spyglass.name=Spyglass
 
 ## Accessories
 item.retromcrenewed.belt.name=Belt
-item.retromcrenewed.belt.info=Holds a lantern and two bundles while it is worn
+item.retromcrenewed.belt.info=Holds a lantern and a bundle while it is worn
 item.retromcrenewed.quiver.name=Quiver
 key.retromcrenewed.spyglass=Look through worn spyglass
 gui.retromcrenewed.accessories.hide=Hide
@@ -3705,6 +3707,7 @@ tile.retromcrenewed.bamboo_shelf.name=Bamboo Shelf
 tile.retromcrenewed.crimson_shelf.name=Crimson Shelf
 tile.retromcrenewed.warped_shelf.name=Warped Shelf
 container.retromcrenewed.crafter=Crafter
+gui.retromcrenewed.slot.kept=Kept for %s, right click frees it
 gui.retromcrenewed.togglable_slot=Click to disable slot
 
 ## Bundles
@@ -3733,6 +3736,8 @@ item.retromcrenewed.smithing_template.netherite_satchel_upgrade.ingredients=Neth
 item.retromcrenewed.smithing_template.satchel_upgrade.base_slot_description=Add a satchel
 item.retromcrenewed.smithing_template.satchel_upgrade.additions_slot_description=Add ingot or diamond
 item.retromcrenewed.bundle.name=Bundle
+item.retromcrenewed.bundle.info=%s kinds of supplies, %s stacks of each
+item.retromcrenewed.bundle.info.belt=On a belt: collects them and refills your hand
 item.retromcrenewed.white_bundle.name=White Bundle
 item.retromcrenewed.orange_bundle.name=Orange Bundle
 item.retromcrenewed.magenta_bundle.name=Magenta Bundle

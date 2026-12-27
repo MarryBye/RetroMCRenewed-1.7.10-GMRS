@@ -17,6 +17,8 @@ import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
 public abstract class ItemPouch extends Item implements IItemWithSlots {
 
     private static final String ITEMS = "Items";
+    /** The number in the tag of items ends at 127. */
+    private static final String SIZE = "Size";
     /** So many lines of the contents, as with shulker boxes. */
     private static final int SHOWN = 5;
 
@@ -40,7 +42,7 @@ public abstract class ItemPouch extends Item implements IItemWithSlots {
             for (int i = 0; i < list.tagCount(); i++) {
                 NBTTagCompound tag = list.getCompoundTagAt(i);
                 int slot = tag.getByte("Slot");
-                if (slot >= 0 && slot < contents.length) contents[slot] = ItemStack.loadItemStackFromNBT(tag);
+                if (slot >= 0 && slot < contents.length) contents[slot] = read(tag);
             }
         }
         return Arrays.asList(contents);
@@ -54,12 +56,22 @@ public abstract class ItemPouch extends Item implements IItemWithSlots {
             if (stack == null) continue;
             NBTTagCompound tag = stack.writeToNBT(new NBTTagCompound());
             tag.setByte("Slot", (byte) slot);
+            if (stack.stackSize > Byte.MAX_VALUE) {
+                tag.setByte("Count", (byte) stack.getMaxStackSize());
+                tag.setInteger(SIZE, stack.stackSize);
+            }
             list.appendTag(tag);
         }
         NBTTagCompound tag = holder.hasTagCompound() ? holder.getTagCompound() : new NBTTagCompound();
         if (list.tagCount() > 0) tag.setTag(ITEMS, list);
         else tag.removeTag(ITEMS);
         holder.setTagCompound(tag.hasNoTags() ? null : tag);
+    }
+
+    private static ItemStack read(NBTTagCompound tag) {
+        ItemStack stack = ItemStack.loadItemStackFromNBT(tag);
+        if (stack != null && tag.hasKey(SIZE)) stack.stackSize = tag.getInteger(SIZE);
+        return stack;
     }
 
     /** No containers in containers. */

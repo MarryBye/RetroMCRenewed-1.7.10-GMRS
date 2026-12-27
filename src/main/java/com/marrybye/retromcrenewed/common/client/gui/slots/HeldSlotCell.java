@@ -8,6 +8,7 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.StatCollector;
 
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
@@ -46,11 +47,14 @@ final class HeldSlotCell extends SlotCell {
 
     private final Slot holder;
     private final ItemStack example;
+    /** What the empty place is kept for, or null. */
+    private final ItemStack kept;
 
-    private HeldSlotCell(Slot slot, Slot holder, ItemStack example) {
+    private HeldSlotCell(Slot slot, Slot holder, ItemStack example, ItemStack kept) {
         super(slot);
         this.holder = holder;
-        this.example = example;
+        this.example = kept == null ? example : kept;
+        this.kept = kept;
     }
 
     /** @param holder a slot that the server knows, with an item that holds others */
@@ -61,7 +65,8 @@ final class HeldSlotCell extends SlotCell {
         List<SlotCell> cells = new ArrayList<>();
         for (int i = 0; i < count && first + i < contents.size(); i++) {
             Slot shown = new ContentSlot(first + i, contents.get(first + i), layout.getX(i), layout.getY(i));
-            cells.add(new HeldSlotCell(shown, holder, item.getExample()));
+            ItemStack kept = item.getKept(holder.getStack(), first + i);
+            cells.add(new HeldSlotCell(shown, holder, item.getExample(), kept));
         }
         return cells;
     }
@@ -82,6 +87,12 @@ final class HeldSlotCell extends SlotCell {
     @Override
     protected ItemStack getDescribed() {
         return this.slot.getStack();
+    }
+
+    @Override
+    protected String getTooltip(int x, int y) {
+        if (this.kept == null || !isOver(x, y)) return null;
+        return StatCollector.translateToLocalFormatted("gui.retromcrenewed.slot.kept", this.kept.getDisplayName());
     }
 
     @Override

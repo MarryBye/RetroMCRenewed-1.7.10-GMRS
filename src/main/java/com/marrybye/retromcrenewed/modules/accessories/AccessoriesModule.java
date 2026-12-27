@@ -68,6 +68,7 @@ public class AccessoriesModule extends Module {
                 .priority(100));
         StorageTrinkets.register(
             new StorageSpec(AccessoryItems.bundle).priority(20)
+                .chosenKinds()
                 .collects());
         StorageTrinkets.register(
             new StorageSpec(AccessoryItems.satchel).priority(10)

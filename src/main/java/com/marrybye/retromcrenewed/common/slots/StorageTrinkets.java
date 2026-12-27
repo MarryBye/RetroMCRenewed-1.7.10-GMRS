@@ -33,7 +33,7 @@ public final class StorageTrinkets {
      * The slots with storages that accept these items, the best first: those that are made for them, then those that
      * have the same already, then the others.
      */
-    static List<Slot> rank(List<Slot> holders, ItemStack stack) {
+    public static List<Slot> rank(List<Slot> holders, ItemStack stack) {
         List<Slot> ranked = new ArrayList<>();
         for (Slot slot : holders) {
             if (((IItemWithSlots) slot.getStack()
@@ -47,9 +47,7 @@ public final class StorageTrinkets {
 
     private static int getRank(ItemStack holder, ItemStack stack) {
         StorageSpec spec = find(holder);
-        int priority = spec == null ? 0 : spec.getPriority();
-        if (spec != null && spec.isFavourite(stack)) return 2000 + priority;
-        return hasRoom(holder, stack, true) ? 1000 + priority : priority;
+        return spec == null ? 0 : spec.getRank(stack, hasRoom(holder, stack, true));
     }
 
     public static boolean hasRoom(ItemStack holder, ItemStack stack) {
@@ -63,7 +61,8 @@ public final class StorageTrinkets {
         List<ItemStack> contents = item.getContents(holder);
         for (int place = 0; place < contents.size(); place++) {
             ItemStack inside = contents.get(place);
-            if (inside == null ? isBesideSame : !SlotKinds.isSame(inside, stack)) continue;
+            if (inside == null ? isBesideSame && item.getKept(holder, place) == null : !SlotKinds.isSame(inside, stack))
+                continue;
             if (item.getRoom(holder, place, stack) > 0) return true;
         }
         return false;

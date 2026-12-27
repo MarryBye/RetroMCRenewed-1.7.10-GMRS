@@ -477,6 +477,8 @@ public final class InventoryTabs {
                 .getName(),
             screenX,
             screenY);
+        else if (cell != null && cell.getTooltip(x, y) != null)
+            draws.common$drawTextTooltip(cell.getTooltip(x, y), screenX, screenY);
         else if (cell != null && cell.getDescribed() != null)
             draws.common$drawItemTooltip(cell.getDescribed(), screenX, screenY);
     }

@@ -159,7 +159,8 @@ public final class HeldSlots {
         for (int place = 0; stack.stackSize > 0; place++) {
             List<ItemStack> contents = item.getContents(holder);
             if (place >= contents.size()) break;
-            if (isEmptyToo || contents.get(place) != null) insert(holder, place, stack, stack.stackSize);
+            if (isEmptyToo || contents.get(place) != null || item.getKept(holder, place) != null)
+                insert(holder, place, stack, stack.stackSize);
         }
         return stack.stackSize < before;
     }
@@ -169,11 +170,32 @@ public final class HeldSlots {
         List<ItemStack> contents = item.getContents(holder);
         for (int place = contents.size() - 1; place >= 0; place--) {
             if (contents.get(place) == null) continue;
-            ItemStack stack = contents.set(place, null);
-            item.setContents(holder, contents);
-            return stack;
+            return take(holder, contents, place);
         }
         return null;
+    }
+
+    /** One stack of these items out of the holder, or null. */
+    public static ItemStack take(ItemStack holder, ItemStack kind) {
+        List<ItemStack> contents = ((IItemWithSlots) holder.getItem()).getContents(holder);
+        for (int place = 0; place < contents.size(); place++) {
+            ItemStack inside = contents.get(place);
+            if (inside != null && SlotKinds.isSame(inside, kind)) return take(holder, contents, place);
+        }
+        return null;
+    }
+
+    private static ItemStack take(ItemStack holder, List<ItemStack> contents, int place) {
+        ItemStack inside = contents.get(place);
+        ItemStack taken = inside.splitStack(getStack(inside));
+        if (inside.stackSize <= 0) contents.set(place, null);
+        ((IItemWithSlots) holder.getItem()).setContents(holder, contents);
+        return taken;
+    }
+
+    /** As much of it as fits into a normal slot. */
+    private static int getStack(ItemStack inside) {
+        return Math.min(inside.stackSize, inside.getMaxStackSize());
     }
 
     private static void play(EntityPlayer player, String sound) {
@@ -196,12 +218,23 @@ public final class HeldSlots {
         ItemStack carried = player.inventory.getItemStack();
         String sound = REMOVE;
         if (isQuick) {
-            if (inside == null || !moveToInventory(player.inventory, inside)) return false;
+            if (inside == null) return false;
+            ItemStack part = inside.splitStack(getStack(inside));
+            boolean isMoved = moveToInventory(player.inventory, part);
+            inside.stackSize += part.stackSize;
+            if (!isMoved) return false;
             contents.set(place, inside.stackSize <= 0 ? null : inside);
             item.setContents(holder, contents);
         } else if (carried == null) {
-            if (inside == null) return false;
-            ItemStack taken = inside.splitStack(button == RIGHT ? (inside.stackSize + 1) / 2 : inside.stackSize);
+            if (inside == null) {
+                if (button != RIGHT || item.getKept(holder, place) == null) return false;
+                item.forget(holder, place);
+                play(player, REMOVE);
+                slot.putStack(holder);
+                return true;
+            }
+            int most = getStack(inside);
+            ItemStack taken = inside.splitStack(button == RIGHT ? (most + 1) / 2 : most);
             contents.set(place, inside.stackSize <= 0 ? null : inside);
             item.setContents(holder, contents);
             player.inventory.setItemStack(taken);
@@ -223,10 +256,11 @@ public final class HeldSlots {
         if (!item.accepts(carried)) return false;
         List<ItemStack> contents = item.getContents(holder);
         ItemStack inside = contents.get(place);
-        if (SlotKinds.isSame(inside, carried)) return false;
+        if (SlotKinds.isSame(inside, carried) || inside.stackSize > getStack(inside)) return false;
         ItemStack without = holder.copy();
         contents.set(place, null);
         item.setContents(without, contents);
+        item.forget(without, place);
         int empty = item.getContents(without)
             .indexOf(null);
         if (empty < 0 || item.getRoom(without, empty, carried) < carried.stackSize) return false;

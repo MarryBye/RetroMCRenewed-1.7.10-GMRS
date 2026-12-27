@@ -29,4 +29,12 @@ public interface IItemWithSlots extends IStorageItem {
 
     /** What an empty slot shows, or null. */
     ItemStack getExample();
+
+    /** What this slot is kept for although it is empty, or null. Nothing else gets in then. */
+    default ItemStack getKept(ItemStack holder, int slot) {
+        return null;
+    }
+
+    /** The slot is there for anything again. */
+    default void forget(ItemStack holder, int slot) {}
 }

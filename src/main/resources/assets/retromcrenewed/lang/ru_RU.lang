@@ -2893,6 +2893,8 @@ config.retromcrenewed.accessories.panelSide=Сторона аксессуаро�
 config.retromcrenewed.accessories.panelSide.tooltip=Где открываются аксессуары у слота брони: LEFT слева, RIGHT справа, BOTH с обеих сторон.
 config.retromcrenewed.accessories.clockCorner=Место часов
 config.retromcrenewed.accessories.clockCorner.tooltip=Где надетые часы показывают время.
+config.retromcrenewed.accessories.bundleRefills=Мешок пополняет руку
+config.retromcrenewed.accessories.bundleRefills.tooltip=Мешок на поясе кладёт в руку следующую стопку, когда последний предмет израсходован. Решает сервер.
 config.retromcrenewed.accessories.lanternLight=Свет фонаря
 config.retromcrenewed.accessories.lanternLight.tooltip=Фонарь на поясе освещает путь, а с динамическим светом Angelica — плавно.
 config.retromcrenewed.accessories.lanternStopsMonsters=Фонарь отпугивает монстров
@@ -3705,6 +3707,7 @@ tile.retromcrenewed.bamboo_shelf.name=Бамбуковая полка
 tile.retromcrenewed.crimson_shelf.name=Багровая полка
 tile.retromcrenewed.warped_shelf.name=Искажённая полка
 container.retromcrenewed.crafter=Сборщик
+gui.retromcrenewed.slot.kept=Место для: %s, правый клик освободит
 gui.retromcrenewed.togglable_slot=Нажмите, чтобы отключить слот
 
 ## Bundles
@@ -3733,6 +3736,8 @@ item.retromcrenewed.smithing_template.netherite_satchel_upgrade.ingredients=Не
 item.retromcrenewed.smithing_template.satchel_upgrade.base_slot_description=Положите сумку
 item.retromcrenewed.smithing_template.satchel_upgrade.additions_slot_description=Положите слиток или алмаз
 item.retromcrenewed.bundle.name=Мешок
+item.retromcrenewed.bundle.info=Припасы: %s вида, по %s стопки каждого
+item.retromcrenewed.bundle.info.belt=На поясе сам подбирает их и пополняет руку
 item.retromcrenewed.white_bundle.name=Белый мешок
 item.retromcrenewed.orange_bundle.name=Оранжевый мешок
 item.retromcrenewed.magenta_bundle.name=Пурпурный мешок

@@ -14,9 +14,12 @@ import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
+import net.minecraftforge.event.entity.player.PlayerDestroyItemEvent;
 import net.minecraftforge.event.entity.player.PlayerDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerUseItemEvent;
 
+import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 import com.marrybye.retromcrenewed.common.slots.StorageSpec;
@@ -53,7 +56,24 @@ public class AccessoriesEvents {
         PlayerAccessories accessories = PlayerAccessories.get(player);
         if (player.isEntityAlive() && player.openContainer == player.inventoryContainer && LostItems.putOnAll(player))
             player.inventoryContainer.detectAndSendChanges();
+        Supplies usedUp = accessories.usedUp;
+        accessories.usedUp = null;
+        if (usedUp != null && player.isEntityAlive() && usedUp.refill(player))
+            player.inventoryContainer.detectAndSendChanges();
         accessories.sendChanges(user);
+    }
+
+    @SubscribeEvent
+    public void onUsedUp(PlayerDestroyItemEvent event) {
+        Supplies.ask(event.entityPlayer, event.original, Offhand.isActive(event.entityPlayer));
+    }
+
+    /** Food does not tell that it was the last. */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onEaten(PlayerUseItemEvent.Finish event) {
+        EntityPlayer player = event.entityPlayer;
+        if (event.result == null || event.result.stackSize <= 0)
+            Supplies.ask(player, event.item, Offhand.isActive(player) || Offhand.isUsing(player));
     }
 
     @SubscribeEvent
@@ -155,6 +175,7 @@ public class AccessoriesEvents {
             StorageSpec spec = StorageTrinkets.find(slot.getStack());
             return spec == null || !spec.isCollecting();
         });
+        worn = StorageTrinkets.rank(worn, stack);
         for (Slot slot : worn) {
             ItemStack storage = slot.getStack();
             if (HeldSlots.insertToSame(storage, stack)) slot.putStack(storage);

@@ -17,6 +17,7 @@ public final class StorageSpec {
     private ItemStack icon;
     private Predicate<ItemStack> favourite = stack -> false;
     private boolean collects;
+    private boolean hasChosenKinds;
 
     public StorageSpec(Item item) {
         this.item = item;
@@ -40,6 +41,12 @@ public final class StorageSpec {
         return this;
     }
 
+    /** The player has chosen what it is for. Other things only get in if no other storage has room. */
+    public StorageSpec chosenKinds() {
+        this.hasChosenKinds = true;
+        return this;
+    }
+
     /** Takes what the player picks up, if it has the same already or if the inventory is full. */
     public StorageSpec collects() {
         this.collects = true;
@@ -60,12 +67,11 @@ public final class StorageSpec {
         return new ItemStack(this.item).getDisplayName();
     }
 
-    public int getPriority() {
-        return this.priority;
-    }
-
-    public boolean isFavourite(ItemStack stack) {
-        return this.favourite.test(stack);
+    /** @param hasSame whether there is more of the same in it, or a place kept for it */
+    int getRank(ItemStack stack, boolean hasSame) {
+        if (this.favourite.test(stack)) return 2000 + this.priority;
+        if (hasSame) return 1000 + this.priority;
+        return this.hasChosenKinds ? -1 : this.priority;
     }
 
     public boolean isCollecting() {

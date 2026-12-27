@@ -466,6 +466,8 @@ config.retromcrenewed.accessories.panelSide=饰品栏方向
 config.retromcrenewed.accessories.panelSide.tooltip=饰品栏在盔甲槽旁的打开方向：LEFT 左侧，RIGHT 右侧，BOTH 两侧。
 config.retromcrenewed.accessories.clockCorner=时钟位置
 config.retromcrenewed.accessories.clockCorner.tooltip=佩戴的时钟显示时间的位置。
+config.retromcrenewed.accessories.bundleRefills=收纳袋补充手持物品
+config.retromcrenewed.accessories.bundleRefills.tooltip=手中最后一个物品用完时,腰带上的收纳袋会放入下一组。由服务器决定。
 config.retromcrenewed.accessories.lanternLight=灯笼照明
 config.retromcrenewed.accessories.lanternLight.tooltip=腰带上的灯笼会照亮周围；配合 Angelica 的动态光源时更平滑。
 config.retromcrenewed.accessories.lanternStopsMonsters=灯笼阻止怪物生成
@@ -1018,7 +1020,7 @@ item.retromcrenewed.spyglass.name=望远镜
 
 ## Accessories
 item.retromcrenewed.belt.name=腰带
-item.retromcrenewed.belt.info=佩戴时可挂一盏灯笼和两个收纳袋
+item.retromcrenewed.belt.info=佩戴时可挂一盏灯笼和一个收纳袋
 item.retromcrenewed.quiver.name=箭袋
 key.retromcrenewed.spyglass=使用佩戴的望远镜
 gui.retromcrenewed.accessories.hide=隐藏
@@ -1285,6 +1287,7 @@ tile.retromcrenewed.bamboo_shelf.name=竹展示架
 tile.retromcrenewed.crimson_shelf.name=绯红木展示架
 tile.retromcrenewed.warped_shelf.name=诡异木展示架
 container.retromcrenewed.crafter=合成器
+gui.retromcrenewed.slot.kept=保留给 %s,右键清除
 gui.retromcrenewed.togglable_slot=点击以禁用槽位
 
 ## Bundles
@@ -1313,6 +1316,8 @@ item.retromcrenewed.smithing_template.netherite_satchel_upgrade.ingredients=下�
 item.retromcrenewed.smithing_template.satchel_upgrade.base_slot_description=放入挎包
 item.retromcrenewed.smithing_template.satchel_upgrade.additions_slot_description=放入锭或钻石
 item.retromcrenewed.bundle.name=收纳袋
+item.retromcrenewed.bundle.info=可装 %s 种补给,每种 %s 组
+item.retromcrenewed.bundle.info.belt=挂在腰带上时:自动收集并补充手中物品
 item.retromcrenewed.white_bundle.name=白色收纳袋
 item.retromcrenewed.orange_bundle.name=橙色收纳袋
 item.retromcrenewed.magenta_bundle.name=品红色收纳袋

@@ -34,6 +34,9 @@ public final class AccessoriesConfig {
     @Option(comment = "Where a worn clock shows the time.")
     public static Corner clockCorner = Corner.TOP_RIGHT;
 
+    @Option(comment = "A bundle on the belt fills the hand again when its last item is used up. The server decides.")
+    public static boolean bundleRefills = true;
+
     @Option(comment = "A lantern on the belt lights the way, smoothly with the dynamic lights of Angelica.")
     public static boolean lanternLight = true;
 
