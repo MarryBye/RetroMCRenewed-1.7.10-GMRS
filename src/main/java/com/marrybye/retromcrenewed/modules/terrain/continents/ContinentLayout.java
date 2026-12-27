@@ -35,6 +35,9 @@ public final class ContinentLayout extends Density {
     private static final double BEND = 260.0;
     /** Depth of the bays that make straits wider in places, in blocks at a noise value of 1. */
     private static final double BAYS = 700.0;
+    /** Capes and coves, in blocks at a noise value of 1, and how much closer together they are than the waves. */
+    private static final double ROUGHNESS = 150.0;
+    private static final double ROUGHNESS_SCALE = 5.0;
     /** The bends and flooded low coasts move the real shore, so the distance limits are stricter by this much. */
     private static final double MARGIN = 40.0;
 
@@ -62,6 +65,7 @@ public final class ContinentLayout extends Density {
     private final double coastScale;
     private final double islandScale;
     private final double islandAmount;
+    private final double roughness;
 
     public ContinentLayout(NoiseSource noises, Options options, boolean large) {
         String prefix = "tectoniccontinents:";
@@ -75,8 +79,13 @@ public final class ContinentLayout extends Density {
         double size = large ? 4.0 : 1.0;
         radius = RADIUS * size * Math.sqrt(options.continentScale);
         spawnRadius = RADIUS * size * Math.sqrt(options.spawnIslandSize);
-        minGap = 1.15 * options.minDistance + MARGIN;
-        maxGap = Math.max(minGap, options.maxDistance - 4.0 * MARGIN);
+        roughness = options.roughCoasts
+            ? ROUGHNESS * Math.max(0.0, Math.min(1.0, (options.maxDistance - options.minDistance) / 1100.0))
+            : 0.0;
+        // Two capes can stand opposite each other.
+        double capes = roughness * 0.7;
+        minGap = 1.15 * options.minDistance + MARGIN + capes;
+        maxGap = Math.max(minGap, options.maxDistance - 4.0 * MARGIN - capes);
         spacing = 2.0 * radius + minGap + 0.45 * (maxGap - minGap);
         // The second limit keeps wide seas from pushing continents so close that one of them sinks.
         jitter = Math.min(SHIFT * spacing, 0.46 * Math.min(radius, spawnRadius) + 0.3 * (maxGap - minGap));
@@ -99,6 +108,12 @@ public final class ContinentLayout extends Density {
     }
 
     public double sample(double x, double z) {
+        if (roughness > 0.0) {
+            double nx = x * ROUGHNESS_SCALE;
+            double nz = z * ROUGHNESS_SCALE;
+            x += roughness * coast.sample(nx, 512.0, nz);
+            z += roughness * coast.sample(nx, 1536.0, nz);
+        }
         double continent = continent(x, z);
         return Math.max(continent, island(x, z, continent));
     }
@@ -202,5 +217,7 @@ public final class ContinentLayout extends Density {
         public double spawnIslandSize = 1.0;
         public double islandScale = 1.0;
         public double islandAmount = 1.0;
+        /** Without it, coasts are partly straight. Worlds from before have none. */
+        public boolean roughCoasts = true;
     }
 }

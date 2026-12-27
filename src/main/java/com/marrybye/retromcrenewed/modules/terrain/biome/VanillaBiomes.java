@@ -12,14 +12,17 @@ import com.marrybye.retromcrenewed.modules.pale.world.PaleBiomes;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandsConfig;
 import com.marrybye.retromcrenewed.modules.wetlands.world.WetlandBiomes;
 
-/** For every surface kind and climate, the 1.7.10 biome closest to the one 1.21 places there. */
-final class VanillaBiomes {
+/** For every surface kind and climate, the 1.7.10 biome closest to the one 1.21 places there. Older worlds have it. */
+final class VanillaBiomes implements BiomePlaces {
+
+    static final BiomePlaces PLACES = new VanillaBiomes();
 
     private static final int MUTATION = 128;
 
     private VanillaBiomes() {}
 
-    static BiomeGenBase get(TerrainKind kind, int t, int h, boolean variant) {
+    @Override
+    public BiomeGenBase get(TerrainKind kind, int t, int h, boolean variant) {
         switch (kind) {
             case MUSHROOM_ISLAND:
                 return mushroomIsland;
@@ -123,15 +126,15 @@ final class VanillaBiomes {
             || biome == PaleBiomes.paleGarden;
     }
 
-    private static boolean hasDappledForest() {
+    static boolean hasDappledForest() {
         return NatureConfig.generateDappledForests && NatureBiomes.dappledForest != null;
     }
 
-    private static boolean hasBamboo() {
+    static boolean hasBamboo() {
         return NatureConfig.generateBamboo && NatureBiomes.bambooJungle != null;
     }
 
-    private static boolean hasCherries() {
+    static boolean hasCherries() {
         return NatureConfig.generateCherryGroves && NatureBiomes.cherryGrove != null;
     }
 
@@ -143,7 +146,8 @@ final class VanillaBiomes {
      * Biomes that share a place with the usual one. Their places of 26.4 depend on two or three noises at once, which
      * left thousands of blocks between them, or 1.7.10 has no place for them.
      */
-    static void addNeighbours(TerrainKind kind, int t, int h, ObjIntConsumer<BiomeGenBase> places) {
+    @Override
+    public void addNeighbours(TerrainKind kind, int t, int h, ObjIntConsumer<BiomeGenBase> places) {
         if (kind == TerrainKind.MIDDLE) {
             if (t == 1 && h <= 2 && hasDappledForest()) places.accept(NatureBiomes.dappledForest, 6);
             if (t == 1 && h == 3) places.accept(megaTaiga, 5);
@@ -158,7 +162,8 @@ final class VanillaBiomes {
     }
 
     /** A rarer biome that only 1.7.10 has in the same place, or null. */
-    static BiomeGenBase rare(TerrainKind kind, int t, int h, boolean variant) {
+    @Override
+    public BiomeGenBase rare(TerrainKind kind, int t, int h, boolean variant) {
         BiomeGenBase usual = get(kind, t, h, variant);
         if (usual == desert && !variant) {
             return desertHills;
@@ -171,7 +176,7 @@ final class VanillaBiomes {
         return mutation == usual ? null : mutation;
     }
 
-    private static BiomeGenBase mutated(BiomeGenBase biome) {
+    static BiomeGenBase mutated(BiomeGenBase biome) {
         int id = biome.biomeID + MUTATION;
         BiomeGenBase[] all = getBiomeGenArray();
         BiomeGenBase variant = id < all.length ? all[id] : null;

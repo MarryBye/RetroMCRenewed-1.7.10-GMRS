@@ -34,9 +34,11 @@ public final class BiomeTable {
     private static final int CLIMATES = BANDS * BANDS * 2;
 
     private final BiomeGenBase[][] biomes = new BiomeGenBase[TerrainKind.values().length * CLIMATES][];
+    private final BiomePlaces places;
     private final int[][] weights = new int[biomes.length][];
 
-    public BiomeTable(Collection<String> included, Collection<String> excluded) {
+    private BiomeTable(BiomePlaces places, Collection<String> included, Collection<String> excluded) {
+        this.places = places;
         List<List<BiomeEntry>> slots = new ArrayList<>();
         for (int i = 0; i < biomes.length; i++) {
             slots.add(new ArrayList<>());
@@ -60,14 +62,13 @@ public final class BiomeTable {
                     slots.get(index(kind, climate))
                         .add(new BiomeEntry(biome, VANILLA_WEIGHT));
                 }
-                BiomeGenBase rare = VanillaBiomes
-                    .rare(kind, climate / 2 / BANDS, climate / 2 % BANDS, (climate & 1) != 0);
+                BiomeGenBase rare = places.rare(kind, climate / 2 / BANDS, climate / 2 % BANDS, (climate & 1) != 0);
                 if (rare != null && !unwanted.contains(biome) && !matches(rare, excluded)) {
                     slots.get(index(kind, climate))
                         .add(new BiomeEntry(rare, RARE_WEIGHT));
                 }
                 List<BiomeEntry> slot = slots.get(index(kind, climate));
-                VanillaBiomes.addNeighbours(
+                places.addNeighbours(
                     kind,
                     climate / 2 / BANDS,
                     climate / 2 % BANDS,
@@ -115,6 +116,16 @@ public final class BiomeTable {
         }
     }
 
+    /** The biomes of {@link RegionBiomeLayer}. */
+    public static BiomeTable ofRegions(Collection<String> included, Collection<String> excluded) {
+        return new BiomeTable(new RegionPlaces(), included, excluded);
+    }
+
+    /** The biomes of {@link ClimateBiomeLayer}. */
+    public static BiomeTable ofColumns(Collection<String> included, Collection<String> excluded) {
+        return new BiomeTable(VanillaBiomes.PLACES, included, excluded);
+    }
+
     /** @param choice random number from 0 to 1 that is the same for a whole region */
     public BiomeGenBase pick(TerrainKind kind, int t, int h, boolean variant, double choice) {
         int index = index(kind, climate(t, h, variant));
@@ -146,12 +157,12 @@ public final class BiomeTable {
         return kind.ordinal() * CLIMATES + climate;
     }
 
-    private static BiomeGenBase vanillaFor(TerrainKind kind, int climate) {
-        return VanillaBiomes.get(kind, climate / 2 / BANDS, climate / 2 % BANDS, (climate & 1) != 0);
+    private BiomeGenBase vanillaFor(TerrainKind kind, int climate) {
+        return places.get(kind, climate / 2 / BANDS, climate / 2 % BANDS, (climate & 1) != 0);
     }
 
     /** The nearest filled climate of the same kind, or the vanilla biome when everything was excluded. */
-    private static BiomeGenBase substitute(TerrainKind kind, int climate, List<List<BiomeEntry>> slots) {
+    private BiomeGenBase substitute(TerrainKind kind, int climate, List<List<BiomeEntry>> slots) {
         BiomeGenBase best = null;
         int bestDistance = Integer.MAX_VALUE;
         TerrainKind[] kinds = { kind, TerrainKind.MIDDLE };

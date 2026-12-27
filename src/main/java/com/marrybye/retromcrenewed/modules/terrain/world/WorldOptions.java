@@ -19,6 +19,12 @@ public final class WorldOptions {
     /** The name is that of the mod before it became a part of this one. */
     private static final String FILE = "tectoniccontinents.properties";
 
+    /** The layout of biomes, which changed once: worlds from before keep {@link #COLUMNS}. */
+    private static final String LAYOUT = "biomes.layout";
+    private static final int COLUMNS = 1;
+    private static final int REGIONS = 2;
+
+    private int layout = REGIONS;
     public boolean tectonicEnabled = TerrainConfig.tectonicEnabled;
     public boolean continentsEnabled = TerrainConfig.continentsEnabled;
     public int snowStartOffset = TerrainConfig.snowStartOffset;
@@ -42,6 +48,11 @@ public final class WorldOptions {
         continents.islandAmount = (large ? TerrainConfig.largeIslandAmount : TerrainConfig.islandAmount) / 100.0;
     }
 
+    /** Whether the world has regions of biomes and rough coasts. */
+    public boolean hasBiomeRegions() {
+        return layout >= REGIONS;
+    }
+
     /** Keeps the decimal value the player sees, although sliders only have the precision of a float. */
     private static double exact(double value) {
         return Double.parseDouble(Float.toString((float) value));
@@ -58,6 +69,7 @@ public final class WorldOptions {
             Properties saved = new Properties();
             try (InputStream in = new FileInputStream(file)) {
                 saved.load(in);
+                options.layout = COLUMNS;
                 options.exchange(new Reader(saved));
             } catch (IOException | IllegalArgumentException e) {
                 // Generating with other settings would leave permanent seams in the terrain.
@@ -77,6 +89,8 @@ public final class WorldOptions {
     }
 
     private void exchange(Access a) {
+        layout = (int) a.number(LAYOUT, layout);
+        continents.roughCoasts = hasBiomeRegions();
         tectonicEnabled = a.flag("tectonic.enabled", tectonicEnabled);
         tectonic.verticalMultiplier = a.number("tectonic.vertical_multiplier", tectonic.verticalMultiplier);
         tectonic.erosionScale = a.number("tectonic.erosion_scale", tectonic.erosionScale);

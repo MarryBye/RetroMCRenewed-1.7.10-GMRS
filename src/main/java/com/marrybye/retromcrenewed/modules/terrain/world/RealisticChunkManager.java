@@ -15,8 +15,10 @@ import com.marrybye.retromcrenewed.modules.terrain.TerrainConfig;
 import com.marrybye.retromcrenewed.modules.terrain.biome.BiomeTable;
 import com.marrybye.retromcrenewed.modules.terrain.biome.ClimateBiomeLayer;
 import com.marrybye.retromcrenewed.modules.terrain.biome.ContinentBiomeLayer;
+import com.marrybye.retromcrenewed.modules.terrain.biome.RegionBiomeLayer;
 import com.marrybye.retromcrenewed.modules.terrain.continents.ContinentLayout;
 import com.marrybye.retromcrenewed.modules.terrain.density.NoiseSource;
+import com.marrybye.retromcrenewed.modules.terrain.noise.DoubleNoise;
 import com.marrybye.retromcrenewed.modules.terrain.shape.ChunkTerrain;
 import com.marrybye.retromcrenewed.modules.terrain.shape.TerrainFunctions;
 import com.marrybye.retromcrenewed.modules.terrain.shape.WorldShape;
@@ -113,14 +115,22 @@ public final class RealisticChunkManager extends WorldChunkManager {
             if (options.tectonicEnabled) {
                 TerrainFunctions functions = new TerrainFunctions(noises, options.tectonic, type.large, layout);
                 terrain = new ChunkTerrain(functions, WorldShape.classic(options.tectonic));
-                biomes = new ClimateBiomeLayer(
-                    functions,
-                    new BiomeTable(
-                        TerrainConfig.split(TerrainConfig.includedBiomes),
-                        TerrainConfig.split(TerrainConfig.excludedBiomes)),
-                    noises.create("tectoniccontinents:biome_border", -5, 1.0, 1.0),
-                    type.large,
-                    seed);
+                List<String> included = TerrainConfig.split(TerrainConfig.includedBiomes);
+                List<String> excluded = TerrainConfig.split(TerrainConfig.excludedBiomes);
+                DoubleNoise border = noises.create("tectoniccontinents:biome_border", -5, 1.0, 1.0);
+                biomes = options.hasBiomeRegions()
+                    ? new RegionBiomeLayer(
+                        functions,
+                        BiomeTable.ofRegions(included, excluded),
+                        border,
+                        type.large,
+                        seed)
+                    : new ClimateBiomeLayer(
+                        functions,
+                        BiomeTable.ofColumns(included, excluded),
+                        border,
+                        type.large,
+                        seed);
             } else {
                 terrain = null;
                 biomes = layout == null ? null : new ContinentBiomeLayer(layout, seed, type.vanilla());
