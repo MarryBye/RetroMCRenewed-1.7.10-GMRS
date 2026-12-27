@@ -1,25 +1,20 @@
 package com.marrybye.retromcrenewed.modules.menu.client.screen;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
-import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadConfig;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadState;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadStyle;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.IGamepadNavigable;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 
 /**
  * Gamepad Settings screen matching the exact layout and style of {@link MouseSettingsScreen} (settings only; gamepad
  * key bindings live inside the unified Key Binds screen).
  */
-public final class GamepadSettingsScreen extends OptionListScreen implements IGamepadNavigable {
+public final class GamepadSettingsScreen extends OptionListScreen {
 
     private static final int BTN_ENABLED = 10;
     private static final int BTN_STYLE = 11;
@@ -28,7 +23,6 @@ public final class GamepadSettingsScreen extends OptionListScreen implements IGa
     private static final int BTN_INVERT_Y = 14;
     private static final int BTN_PROMPTS = 15;
 
-    private final GuiScreen parentScreen;
     private GuiButton enabledBtn;
     private GuiButton styleBtn;
     private GuiButton sensBtn;
@@ -38,7 +32,6 @@ public final class GamepadSettingsScreen extends OptionListScreen implements IGa
 
     public GamepadSettingsScreen(GuiScreen parent) {
         super(parent, "controls.gamepad.title");
-        this.parentScreen = parent;
     }
 
     @Override
@@ -162,28 +155,4 @@ public final class GamepadSettingsScreen extends OptionListScreen implements IGa
         return ScreenAddon.text(key);
     }
 
-    @Override
-    @SuppressWarnings("unchecked")
-    public List<FocusTarget> gamepadFocusTargets() {
-        List<FocusTarget> out = new ArrayList<>();
-        for (Object obj : this.buttonList) {
-            if (obj instanceof GuiButton b && b.visible && b.enabled) {
-                out.add(
-                    new FocusTarget(
-                        "gpbtn:" + b.id,
-                        b.xPosition,
-                        b.yPosition,
-                        b.width,
-                        b.height,
-                        () -> actionPerformed(b)));
-            }
-        }
-        return out;
-    }
-
-    @Override
-    public boolean gamepadBack() {
-        this.mc.displayGuiScreen(this.parentScreen);
-        return true;
-    }
 }

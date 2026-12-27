@@ -1,11 +1,14 @@
 package com.marrybye.retromcrenewed.modules.accessories;
 
 import java.io.File;
+import java.util.List;
 
 import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityEvent;
@@ -16,7 +19,7 @@ import net.minecraftforge.event.entity.player.PlayerDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
-import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
+import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 import com.marrybye.retromcrenewed.common.slots.StorageSpec;
 import com.marrybye.retromcrenewed.common.slots.StorageTrinkets;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
@@ -34,6 +37,7 @@ public class AccessoriesEvents {
 
     private static final int PICKUP_DELAY = 40;
     private static final int MONSTER_LIGHT = 8;
+    private static final int OWNER_ENDS = 200;
 
     @SubscribeEvent
     public void onConstruct(EntityEvent.EntityConstructing event) {
@@ -137,97 +141,52 @@ public class AccessoriesEvents {
     }
 
     /**
-     * Re-equips dropped cosmetic armour and accessories, and automatically routes picked-up items into worn pouches and
-     * satchels when they already hold a matching partial stack or when the player's main inventory is full.
+     * What the player has lost goes back to where it was worn, and storages take what belongs to them. The game does
+     * the
+     * rest, also if nothing is left. Last, so that nothing is taken if another mod forbids it.
      */
-    @SubscribeEvent
+    @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onPickup(EntityItemPickupEvent event) {
         EntityPlayer player = event.entityPlayer;
-        if (player.worldObj.isRemote || !player.isEntityAlive() || event.item == null) return;
         ItemStack stack = event.item.getEntityItem();
-        if (stack == null || stack.stackSize <= 0) return;
-
-        PlayerAccessories accessories = PlayerAccessories.get(player);
-        if (accessories.hasDropped() && accessories.tryRestorePickup(player, stack)) {
-            finishPickup(player, event, stack);
+        if (player.worldObj.isRemote || !player.isEntityAlive()
+            || event.getResult() == Event.Result.DENY
+            || !isAllowed(player, event.item)
+            || PlayerAccessories.get(player)
+                .tryRestorePickup(player, stack))
             return;
-        }
+        collect(player, stack);
+    }
 
-        boolean moved = routePickupIntoWornBags(player, accessories, stack);
-        if (moved) {
-            finishPickup(player, event, stack);
+    /** As EntityItem: what was thrown to somebody belongs to them for a while. */
+    private static boolean isAllowed(EntityPlayer player, EntityItem item) {
+        String owner = item.func_145798_i();
+        return owner == null || owner.equals(player.getCommandSenderName()) || item.lifespan - item.age <= OWNER_ENDS;
+    }
+
+    private static void collect(EntityPlayer player, ItemStack stack) {
+        List<Slot> worn = HeldSlots.getWorn(player);
+        worn.removeIf(slot -> {
+            StorageSpec spec = StorageTrinkets.find(slot.getStack());
+            return spec == null || !spec.isCollecting();
+        });
+        for (Slot slot : worn) {
+            ItemStack storage = slot.getStack();
+            if (HeldSlots.insertToSame(storage, stack)) slot.putStack(storage);
+        }
+        if (stack.stackSize <= 0 || hasRoom(player.inventory, stack)) return;
+        for (Slot slot : worn) {
+            ItemStack storage = slot.getStack();
+            if (HeldSlots.insertAll(storage, stack)) slot.putStack(storage);
         }
     }
 
-    /**
-     * Pass 1: top up any matching non-full stacks already inside worn storage trinkets with {@code autoPickupPartial}.
-     * Pass 2: if the player's main inventory cannot hold the remainder, store overflow into worn storage trinkets with
-     * {@code autoPickupOverflow}.
-     */
-    static boolean routePickupIntoWornBags(EntityPlayer player, PlayerAccessories accessories, ItemStack stack) {
-        if (stack == null || stack.stackSize <= 0 || accessories == null) return false;
-        boolean moved = false;
-
-        // Pass 1: top up existing partial stacks inside eligible worn storage trinkets first.
-        for (WornSlot slot : WornSlot.values()) {
-            if (stack.stackSize <= 0) break;
-            ItemStack holder = accessories.get(slot);
-            if (holder == null || !(holder.getItem() instanceof IItemWithSlots)) continue;
-            StorageSpec spec = StorageTrinkets.findFor(holder);
-            if (spec == null || !spec.autoPickupPartial()) continue;
-            if (HeldSlots.insertPartialOnly(holder, stack)) {
-                accessories.set(slot, holder);
-                moved = true;
-            }
-        }
-        if (stack.stackSize <= 0) return moved;
-
-        // Pass 2: if main inventory is full (cannot accept this stack), route overflow into empty storage slots.
-        if (!hasInventoryRoom(player, stack)) {
-            for (WornSlot slot : WornSlot.values()) {
-                if (stack.stackSize <= 0) break;
-                ItemStack holder = accessories.get(slot);
-                if (holder == null || !(holder.getItem() instanceof IItemWithSlots)) continue;
-                StorageSpec spec = StorageTrinkets.findFor(holder);
-                if (spec == null || !spec.autoPickupOverflow()) continue;
-                if (HeldSlots.insertAll(holder, stack)) {
-                    accessories.set(slot, holder);
-                    moved = true;
-                }
-            }
-        }
-        return moved;
-    }
-
-    private static boolean hasInventoryRoom(EntityPlayer player, ItemStack stack) {
-        ItemStack[] main = player.inventory.mainInventory;
-        int limit = Math.min(stack.getMaxStackSize(), player.inventory.getInventoryStackLimit());
-        for (ItemStack slot : main) {
-            if (slot == null) return true;
-            if (stack.isStackable() && slot.isItemEqual(stack)
-                && ItemStack.areItemStackTagsEqual(slot, stack)
-                && slot.stackSize < limit) {
-                return true;
-            }
+    private static boolean hasRoom(InventoryPlayer inventory, ItemStack stack) {
+        int most = Math.min(stack.getMaxStackSize(), inventory.getInventoryStackLimit());
+        for (ItemStack other : inventory.mainInventory) {
+            if (other == null || SlotKinds.isSame(other, stack) && other.stackSize < most) return true;
         }
         return false;
-    }
-
-    private static void finishPickup(EntityPlayer player, EntityItemPickupEvent event, ItemStack stack) {
-        player.worldObj.playSoundAtEntity(
-            player,
-            "random.pop",
-            0.2F,
-            ((player.getRNG()
-                .nextFloat()
-                - player.getRNG()
-                    .nextFloat())
-                * 0.7F + 1.0F) * 2.0F);
-        if (stack.stackSize <= 0) {
-            event.item.setDead();
-            event.setCanceled(true);
-        }
-        player.inventoryContainer.detectAndSendChanges();
     }
 
     @SubscribeEvent

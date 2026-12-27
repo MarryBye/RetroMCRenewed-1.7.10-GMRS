@@ -12,6 +12,7 @@ import net.minecraft.client.gui.ScaledResolution;
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 
 /**
  * Expandable category tree: clicking a parent text button expands or collapses
@@ -366,8 +367,8 @@ public final class UiAccordion extends UiComponent {
     }
 
     /** Collects focus targets for all currently visible rows (used by gamepad navigation). */
-    public List<com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget> focusTargets() {
-        List<com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget> out = new ArrayList<com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget>();
+    public List<FocusTarget> focusTargets() {
+        List<FocusTarget> out = new ArrayList<FocusTarget>();
         if (!visible || !enabled) return out;
         rebuildRows();
         int innerWidth = Math.max(0, width - padding * 2);
@@ -377,14 +378,7 @@ public final class UiAccordion extends UiComponent {
             if (rowY + rowHeight < y || rowY > y + height) continue;
             final int rowX = x + padding + row.depth * indent;
             final int rowWidth = Math.max(1, innerWidth - row.depth * indent);
-            out.add(
-                new com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget(
-                    "cat:" + row.item.id,
-                    rowX,
-                    rowY,
-                    rowWidth,
-                    rowHeight,
-                    () -> mouseClicked(rowX + 4, rowY + 4, 0)));
+            out.add(new FocusTarget("cat:" + row.item.id, rowX, rowY, rowWidth, rowHeight));
         }
         return out;
     }

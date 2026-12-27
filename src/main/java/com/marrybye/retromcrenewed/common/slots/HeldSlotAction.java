@@ -1,0 +1,137 @@
+package com.marrybye.retromcrenewed.common.slots;
+
+import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.inventory.Container;
+import net.minecraft.inventory.Slot;
+
+import cpw.mods.fml.common.network.simpleimpl.IMessage;
+import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
+import cpw.mods.fml.common.network.simpleimpl.MessageContext;
+import io.netty.buffer.ByteBuf;
+
+/**
+ * Something that a player does with an item that holds others. The client does it at once and tells the server, which
+ * does the same with what it knows itself; the message only names slots.
+ */
+public class HeldSlotAction implements IMessage {
+
+    private enum Kind {
+
+        /** A click on a place in the item in the slot. */
+        CLICK {
+
+            @Override
+            boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
+                return HeldSlots.click(player, slot, action.place, action.button, action.isQuick);
+            }
+        },
+        /** From the slot into the worn storages. */
+        STOW {
+
+            @Override
+            boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
+                return HeldSlots.stow(player, slot);
+            }
+        },
+        /** From the slot into the item in another one. */
+        TRANSFER {
+
+            @Override
+            boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
+                Slot holder = getSlot(container, action.place);
+                return holder != null && HeldSlots.transfer(player, slot, holder);
+            }
+        },
+        /** What the player carries goes into the item in the slot. */
+        PUT {
+
+            @Override
+            boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
+                return HeldSlots.putCarried(player, slot, action.button != HeldSlots.LEFT);
+            }
+        };
+
+        abstract boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action);
+    }
+
+    private static final Kind[] KINDS = Kind.values();
+
+    private Kind kind;
+    private int slot;
+    private int place;
+    private int button;
+    private boolean isQuick;
+
+    public HeldSlotAction() {}
+
+    private HeldSlotAction(Kind kind, Slot slot, int place, int button, boolean isQuick) {
+        this.kind = kind;
+        this.slot = slot.slotNumber;
+        this.place = place;
+        this.button = button;
+        this.isQuick = isQuick;
+    }
+
+    /** @param holder the slot with the item, whose own slot is {@code place} */
+    public static HeldSlotAction click(Slot holder, int place, int button, boolean isQuick) {
+        return new HeldSlotAction(Kind.CLICK, holder, place, button, isQuick);
+    }
+
+    public static HeldSlotAction stow(Slot source) {
+        return new HeldSlotAction(Kind.STOW, source, 0, 0, false);
+    }
+
+    public static HeldSlotAction transfer(Slot source, Slot holder) {
+        return new HeldSlotAction(Kind.TRANSFER, source, holder.slotNumber, 0, false);
+    }
+
+    /** @param button the right one puts a single item there */
+    public static HeldSlotAction put(Slot holder, int button) {
+        return new HeldSlotAction(Kind.PUT, holder, 0, button, false);
+    }
+
+    private static Slot getSlot(Container container, int number) {
+        return number >= 0 && number < container.inventorySlots.size() ? container.getSlot(number) : null;
+    }
+
+    /** @return whether something has changed */
+    public boolean run(EntityPlayer player, Container container) {
+        Slot slot = getSlot(container, this.slot);
+        return this.kind != null && slot != null && this.kind.run(player, container, slot, this);
+    }
+
+    @Override
+    public void fromBytes(ByteBuf buffer) {
+        int number = buffer.readUnsignedByte();
+        this.kind = number < KINDS.length ? KINDS[number] : null;
+        this.slot = buffer.readShort();
+        this.place = buffer.readShort();
+        this.button = buffer.readUnsignedByte();
+        this.isQuick = buffer.readBoolean();
+    }
+
+    @Override
+    public void toBytes(ByteBuf buffer) {
+        buffer.writeByte(this.kind.ordinal());
+        buffer.writeShort(this.slot);
+        buffer.writeShort(this.place);
+        buffer.writeByte(this.button);
+        buffer.writeBoolean(this.isQuick);
+    }
+
+    public static class Handler implements IMessageHandler<HeldSlotAction, IMessage> {
+
+        @Override
+        public IMessage onMessage(HeldSlotAction message, MessageContext context) {
+            EntityPlayerMP player = context.getServerHandler().playerEntity;
+            Container container = player.openContainer;
+            if (!player.isEntityAlive() || !container.canInteractWith(player)) return null;
+            message.run(player, container);
+            container.detectAndSendChanges();
+            if (container != player.inventoryContainer) player.inventoryContainer.detectAndSendChanges();
+            player.updateHeldItem();
+            return null;
+        }
+    }
+}

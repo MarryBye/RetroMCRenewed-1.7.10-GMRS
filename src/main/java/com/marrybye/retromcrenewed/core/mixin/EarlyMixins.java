@@ -26,7 +26,7 @@ public final class EarlyMixins {
         new MixinSet("common.client", "GuiContainerManagerMixin").with(NEI),
         new MixinSet(
             "common.client",
-            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
+            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerInvoker GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotAccessor GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
                 + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
@@ -141,7 +141,7 @@ public final class EarlyMixins {
                 + "MixinRenderBlocksSnow MixinWorldChunkManager").clientOnly(),
         new MixinSet("cauldron", "BlockCauldronMixin WorldServerMixin"),
         new MixinSet("cauldron.client", "BlockCauldronMixin RenderBlocksMixin").clientOnly(),
-        new MixinSet("inventory.client", "GuiContainerInvoker GuiScreenMixin").clientOnly(),
+        new MixinSet("inventory.client", "GuiScreenMixin").clientOnly(),
         new MixinSet("music.client", "MusicTickerMixin").clientOnly(),
         new MixinSet("skins", "MixinS0CPacketSpawnPlayer MixinServerConfigurationManager"),
         new MixinSet("skins.client", "MixinRenderPlayer MixinSkinManager").clientOnly(),

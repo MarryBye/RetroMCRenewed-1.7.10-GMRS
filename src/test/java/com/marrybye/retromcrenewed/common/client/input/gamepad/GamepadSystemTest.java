@@ -3,9 +3,11 @@ package com.marrybye.retromcrenewed.common.client.input.gamepad;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -88,6 +90,75 @@ public class GamepadSystemTest {
     }
 
     @Test
+    public void restingStickDoesNotTakeTheControlFromTheMouse() {
+        VirtualGamepadBackend pad = InputModeManager.virtualGamepad();
+        pad.connect("Xbox Wireless Controller");
+        pad.setLeftStick(0.3F, 0);
+        InputModeManager.poll();
+        InputModeManager.onKeyboardOrMouseAction();
+        InputModeManager.poll();
+        assertFalse(InputModeManager.isGamepadMode());
+    }
+
+    /** The bumper itself can be chosen as well as a combination with it. */
+    @Test
+    public void newBindingsWaitForWhatIsPressedWithATrigger() {
+        VirtualGamepadBackend pad = InputModeManager.virtualGamepad();
+        GamepadState state = InputModeManager.state();
+        pad.connect("Xbox Wireless Controller");
+        pad.setButton(GamepadButton.LT, true);
+        InputModeManager.poll();
+        assertNull(state.findNewBinding());
+        pad.setButton(GamepadButton.EAST, true);
+        InputModeManager.poll();
+        assertEquals(GamepadBinding.chord(GamepadModifier.LT, GamepadButton.EAST), state.findNewBinding());
+        pad.setButton(GamepadButton.EAST, false);
+        InputModeManager.poll();
+        pad.setButton(GamepadButton.LT, false);
+        InputModeManager.poll();
+        assertEquals(GamepadBinding.of(GamepadButton.LT), state.findNewBinding());
+    }
+
+    /** The mouse moves by itself when a screen closes; who holds the stick has not let go of the gamepad. */
+    @Test
+    public void heldStickKeepsTheControl() {
+        VirtualGamepadBackend pad = InputModeManager.virtualGamepad();
+        pad.connect("Xbox Wireless Controller");
+        pad.setLeftStick(0, 1);
+        InputModeManager.poll();
+        InputModeManager.onKeyboardOrMouseAction();
+        InputModeManager.poll();
+        assertTrue(InputModeManager.isGamepadMode());
+    }
+
+    @Test
+    public void promptsCoverNoButtons() {
+        FocusTarget done = new FocusTarget("", 217, 214, 150, 20);
+        int[] free = GamepadPrompts.Bar.findPlace(120, 427, 240, Collections.emptyList());
+        int[] corner = GamepadPrompts.Bar.findPlace(120, 427, 240, Arrays.asList(done));
+        assertEquals(153, free[0]);
+        assertTrue(done.overlaps(free[0], free[1], 120, 13));
+        assertFalse(done.overlaps(corner[0], corner[1], 120, 13));
+    }
+
+    @Test
+    public void smallMovementsOfTheStickAimSlowly() {
+        float full = GamepadGameplayHandler.getTurn(1);
+        assertEquals(full / 4, GamepadGameplayHandler.getTurn(0.5F), 0.01F);
+        assertEquals(-full, GamepadGameplayHandler.getTurn(-1), 0.01F);
+    }
+
+    @Test
+    public void theFocusStaysWhenSomethingChanges() {
+        FocusTarget first = new FocusTarget("a", 0, 0, 10, 10);
+        FocusTarget moved = new FocusTarget("b", 0, 50, 10, 10);
+        FocusTarget old = new FocusTarget("b", 0, 20, 10, 10);
+        assertEquals(moved, FocusTarget.findSame(old, Arrays.asList(first, moved)));
+        assertEquals(first, FocusTarget.findSame(new FocusTarget("c", 0, 1, 10, 10), Arrays.asList(moved, first)));
+        assertNull(FocusTarget.findNearest(old, Collections.emptyList()));
+    }
+
+    @Test
     public void triggerChordsShadowPlainBindingsAndRoundTrip() {
         GamepadBinding chord = GamepadBinding.chord(GamepadModifier.LT, GamepadButton.BACK);
         assertEquals("LT+BACK", chord.serialize());
@@ -120,11 +191,11 @@ public class GamepadSystemTest {
 
     @Test
     public void spatialFocusNavigationReachesEveryControlInTwoColumnGrid() {
-        FocusTarget a = new FocusTarget("a", 10, 10, 100, 20, null);
-        FocusTarget b = new FocusTarget("b", 130, 10, 100, 20, null);
-        FocusTarget c = new FocusTarget("c", 10, 40, 100, 20, null);
-        FocusTarget d = new FocusTarget("d", 130, 40, 100, 20, null);
-        FocusTarget done = new FocusTarget("done", 70, 80, 100, 20, null);
+        FocusTarget a = new FocusTarget("a", 10, 10, 100, 20);
+        FocusTarget b = new FocusTarget("b", 130, 10, 100, 20);
+        FocusTarget c = new FocusTarget("c", 10, 40, 100, 20);
+        FocusTarget d = new FocusTarget("d", 130, 40, 100, 20);
+        FocusTarget done = new FocusTarget("done", 70, 80, 100, 20);
         List<FocusTarget> all = Arrays.asList(a, b, c, d, done);
 
         assertEquals(b, FocusTarget.findNext(a, 1, 0, all));

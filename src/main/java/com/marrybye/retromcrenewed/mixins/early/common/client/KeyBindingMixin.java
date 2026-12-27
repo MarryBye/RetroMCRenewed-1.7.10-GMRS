@@ -40,6 +40,11 @@ public abstract class KeyBindingMixin implements KeyBindingExt.Access {
         this.pressTime++;
     }
 
+    @Inject(method = "<init>", at = @At("TAIL"))
+    private void common$add(CallbackInfo ci) {
+        KeyBindingExt.add((KeyBinding) (Object) this);
+    }
+
     @Inject(method = "onTick", at = @At("HEAD"), cancellable = true)
     private static void common$onTick(int keyCode, CallbackInfo ci) {
         if (KeyBindingExt.dispatchTick(keyCode)) ci.cancel();

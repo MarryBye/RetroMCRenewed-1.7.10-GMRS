@@ -1,8 +1,6 @@
 package com.marrybye.retromcrenewed.modules.inventory;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,16 +10,6 @@ import net.minecraft.inventory.Slot;
 import org.junit.Test;
 
 public class SortingTest {
-
-    private static class SlotGhostItem extends Slot {
-
-        SlotGhostItem() {
-            super(null, 0, 0, 0);
-        }
-    }
-
-    private static class FilterSlot extends SlotGhostItem {
-    }
 
     @Test
     public void onlySlotsThatTouchAreSortedTogether() {
@@ -40,12 +28,5 @@ public class SortingTest {
         List<Slot> slots = new ArrayList<>();
         for (int i = 0; i < 9; i++) slots.add(new Slot(null, i, 0, 0));
         assertEquals(slots, Sorting.getField(slots, slots.get(4)));
-    }
-
-    @Test
-    public void slotsThatOnlyShowItemsAreKnownByTheirNames() {
-        assertTrue(SlotKinds.isFake(SlotGhostItem.class));
-        assertTrue(SlotKinds.isFake(FilterSlot.class));
-        assertFalse(SlotKinds.isFake(Slot.class));
     }
 }

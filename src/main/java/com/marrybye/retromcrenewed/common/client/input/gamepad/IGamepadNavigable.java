@@ -16,7 +16,12 @@ public interface IGamepadNavigable {
         return false;
     }
 
-    /** Scrolls the active list/panel ({@code delta > 0} = up, {@code delta < 0} = down). Returns true if handled. */
+    /** Whether LB and RB do something here. */
+    default boolean gamepadHasSections() {
+        return false;
+    }
+
+    /** Scrolls the list one step, up if delta is above 0. Returns false if it is at its end. */
     default boolean gamepadScroll(int delta) {
         return false;
     }

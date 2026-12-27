@@ -12,6 +12,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
 
@@ -38,8 +39,7 @@ public abstract class GuiContainerMixin {
 
     @Unique
     private boolean offhand$exchange(int key) {
-        if (key == 0 || key != OffhandClientModule.EXCHANGE.getKeyCode()
-            || this.theSlot == null
+        if (!KeyBindingExt.matches(OffhandClientModule.EXCHANGE, key) || this.theSlot == null
             || Minecraft.getMinecraft().thePlayer.inventory.getItemStack() != null) return false;
         handleMouseClick(this.theSlot, this.theSlot.slotNumber, Offhand.EXCHANGE_BUTTON, 2);
         return true;

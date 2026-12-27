@@ -22,6 +22,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
+import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
 
 /** The panels of {@link SlotPanels}. */
 @Mixin(GuiContainer.class)
@@ -133,7 +134,8 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         this.common$clicked = -1;
         int x = mouseX - this.guiLeft;
         int y = mouseY - this.guiTop;
-        if (!SlotPanels.click(common$self(), x, y, button) && !InventoryTabs.click(common$self(), x, y, button)) {
+        if (!SlotPanels.click(common$self(), x, y, button) && !InventoryTabs.click(common$self(), x, y, button)
+            && !common$moveToStorage(getSlotAtPosition(mouseX, mouseY), button)) {
             return;
         }
         this.common$clicked = button;
@@ -142,7 +144,7 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
 
     @Inject(method = "mouseClickMove", at = @At("HEAD"), cancellable = true)
     private void common$drag(int mouseX, int mouseY, int button, long time, CallbackInfo ci) {
-        if (button == 0 && InventoryTabs.drag(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop)) {
+        if (button == 0 && InventoryTabs.drag(common$self(), mouseY - this.guiTop)) {
             ci.cancel();
         }
     }
@@ -155,18 +157,17 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         ci.cancel();
     }
 
-    /** Routes Alt+LMB Smart Stow and Shift+LMB (including Mouse Tweaks) into storage accessory tabs. */
+    @Unique
+    private boolean common$moveToStorage(Slot slot, int button) {
+        if (slot == null || button != 0 || this.mc.thePlayer.inventory.getItemStack() != null) return false;
+        return KeyModifier.ALT.isActive() && InventoryTabs.stow(common$self(), slot)
+            || isShiftKeyDown() && InventoryTabs.quickMove(common$self(), slot);
+    }
+
+    /** Mouse Tweaks and other mods move items with this. */
     @Inject(method = "handleMouseClick", at = @At("HEAD"), cancellable = true)
-    private void common$quickMoveToActiveTab(Slot slot, int slotId, int button, int mode, CallbackInfo ci) {
-        if (button == 0 && mode == 0
-            && com.marrybye.retromcrenewed.common.client.input.KeyModifier.ALT.isActive()
-            && InventoryTabs.smartStowFrom(common$self(), slot)) {
-            ci.cancel();
-            return;
-        }
-        if (mode == 1 && InventoryTabs.quickMoveFrom(common$self(), slot)) {
-            ci.cancel();
-        }
+    private void common$quickMove(Slot slot, int slotId, int button, int mode, CallbackInfo ci) {
+        if (mode == 1 && InventoryTabs.quickMove(common$self(), slot)) ci.cancel();
     }
 
     /** A click beside the window throws the item away, but not one on a panel or side tab that stands out. */
@@ -189,7 +190,7 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         if (wheel != 0 && this.mc != null && this.mc.displayWidth > 0 && this.mc.displayHeight > 0) {
             int mouseX = Mouse.getEventX() * this.width / this.mc.displayWidth;
             int mouseY = this.height - Mouse.getEventY() * this.height / this.mc.displayHeight - 1;
-            InventoryTabs.scrollWheel(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop, wheel);
+            InventoryTabs.scroll(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop, wheel);
         }
     }
 }

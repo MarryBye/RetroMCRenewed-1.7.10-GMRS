@@ -63,7 +63,7 @@ public final class InputModeManager {
             if (mode == Mode.GAMEPAD) mode = Mode.KEYBOARD_MOUSE;
             return;
         }
-        if (STATE.hasAnyActivity(GamepadConfig.deadzone)) {
+        if (STATE.isUsed()) {
             mode = Mode.GAMEPAD;
         }
     }
@@ -71,6 +71,12 @@ public final class InputModeManager {
     /** Called when physical keyboard or mouse button input occurs. */
     public static void onKeyboardOrMouseAction() {
         mode = Mode.KEYBOARD_MOUSE;
+    }
+
+    /** The gamepad has moved the mouse itself. */
+    static void onOwnMouseMovement(int mouseX, int mouseY) {
+        lastMouseX = mouseX;
+        lastMouseY = mouseY;
     }
 
     /** Called with raw physical mouse coordinates to switch back to KBM when the user moves the mouse. */

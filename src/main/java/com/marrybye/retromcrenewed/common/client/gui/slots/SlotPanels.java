@@ -172,6 +172,11 @@ public final class SlotPanels {
         }
     }
 
+    /** The cells of the panel on top, none if no panel is open. */
+    public static List<SlotCell> getCells(GuiContainer gui) {
+        return isOpen(gui) ? getTop().cells : Collections.emptyList();
+    }
+
     /** Whether a panel decides about the mouse here, and not what is below it. */
     public static boolean covers(GuiContainer gui, int x, int y) {
         return isOpen(gui) && getTop().covers(x, y);
@@ -219,7 +224,7 @@ public final class SlotPanels {
         for (SlotCell cell : panel.cells) WindowPanel.drawSlot(gui, cell.getX() - 1, cell.getY() - 1);
     }
 
-    private static void drawCell(Screen gui, SlotCell cell, boolean isOnTop, int mouseX, int mouseY) {
+    static void drawCell(Screen gui, SlotCell cell, boolean isOnTop, int mouseX, int mouseY) {
         int x = cell.getX();
         int y = cell.getY();
         boolean isOver = isOnTop && cell.isOver(mouseX, mouseY);

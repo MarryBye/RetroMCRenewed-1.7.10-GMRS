@@ -2,352 +2,322 @@ package com.marrybye.retromcrenewed.common.client.input.gamepad;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Consumer;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiButton;
+import net.minecraft.client.gui.GuiListExtended;
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.GuiSlot;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Slot;
-import net.minecraft.util.StatCollector;
 
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+import com.marrybye.retromcrenewed.common.client.gui.IScreenInput;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
+import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotCell;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
+import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiScreenAccessor;
+import com.marrybye.retromcrenewed.mixins.early.common.client.GuiSlotAccessor;
 
 /**
- * Universal gamepad menu & container navigator. Supports:
- * <ul>
- * <li>Any {@link IGamepadNavigable} screen (including {@code MbConfigScreen} and {@code GamepadSettingsScreen})</li>
- * <li>Any {@link GuiContainer} (all visible slots + {@link InventoryTabs} tabs &amp; active accessory slots)</li>
- * <li>Any standard {@link GuiScreen} (all visible enabled {@link GuiButton}s)</li>
- * </ul>
+ * Lets a gamepad use any screen. The cross and the left stick jump between buttons and slots, the right stick moves the
+ * mouse freely, or scrolls a list below it. Everything is done with the mouse of the game, so screens of other mods
+ * work as well; {@link IGamepadNavigable} is for those that have no buttons and slots of the game.
  */
 public final class GamepadGuiNavigator {
 
-    private static final int NAV_REPEAT_INITIAL_TICKS = 10;
-    private static final int NAV_REPEAT_TICKS = 4;
+    private static final int REPEAT_AFTER = 10;
+    private static final int REPEAT_EVERY = 4;
+    private static final float STICK = 0.55F;
+    /** In units of the screen per second. */
+    private static final float CURSOR_SPEED = 220;
+    private static final int LIST_SPEED = 12;
+    private static final int LEFT = 0;
+    private static final int RIGHT = 1;
+    private static final int QUICK_MOVE = 1;
 
-    private static GuiScreen lastScreen;
-    private static FocusTarget currentFocus;
-    private static int navHoldTicks;
-    private static int lastNavDx;
-    private static int lastNavDy;
+    private static GuiScreen screen;
+    /** Null while the mouse is moved freely. */
+    private static FocusTarget focus;
+    private static int heldTicks;
+    /** The button of the mouse that is held, or -1. */
+    private static int pressed = -1;
+    private static long pressedAt;
+    private static float cursorX;
+    private static float cursorY;
+    private static Consumer<GamepadBinding> capture;
+    private static GuiScreen capturing;
+    /** The row of a list that was chosen last. */
+    private static int chosenRow = -1;
 
     private GamepadGuiNavigator() {}
 
     public static FocusTarget currentFocus() {
-        return currentFocus;
+        return focus;
     }
 
-    public static void reset() {
-        lastScreen = null;
-        currentFocus = null;
-        navHoldTicks = 0;
-        lastNavDx = 0;
-        lastNavDy = 0;
+    static void reset() {
+        if (screen == null) return;
+        if (pressed >= 0 && Minecraft.getMinecraft().currentScreen == screen)
+            ((GuiScreenAccessor) screen).common$release((int) cursorX, (int) cursorY, pressed);
+        screen = null;
+        focus = null;
+        heldTicks = 0;
+        pressed = -1;
+        chosenRow = -1;
     }
 
-    /** Discovers all reachable {@link FocusTarget}s on {@code screen}. */
-    @SuppressWarnings("unchecked")
-    public static List<FocusTarget> collectTargets(GuiScreen screen) {
+    /** The next button is not for the screen, but for this listener. Closing the screen ends it. */
+    public static void capture(Consumer<GamepadBinding> listener) {
+        capture = listener;
+        capturing = Minecraft.getMinecraft().currentScreen;
+    }
+
+    /** Everything on the screen that can be chosen, only what is visible. */
+    public static List<FocusTarget> collectTargets(GuiScreen gui) {
+        if (gui instanceof IGamepadNavigable own) return own.gamepadFocusTargets();
         List<FocusTarget> targets = new ArrayList<>();
-        if (screen == null) return targets;
-        if (screen instanceof IGamepadNavigable nav) {
-            List<FocusTarget> custom = nav.gamepadFocusTargets();
-            if (custom != null && !custom.isEmpty()) return custom;
+        List<GuiButton> buttons = ((GuiScreenAccessor) gui).retromc$getButtons();
+        for (int i = 0; i < buttons.size(); i++) {
+            GuiButton button = buttons.get(i);
+            if (button.visible && button.enabled) targets
+                .add(new FocusTarget("button:" + i, button.xPosition, button.yPosition, button.width, button.height));
         }
-        if (screen instanceof GuiScreenAccessor accessor) {
-            List<GuiButton> buttons = accessor.retromc$getButtons();
-            if (buttons != null) {
-                for (int i = 0; i < buttons.size(); i++) {
-                    GuiButton btn = buttons.get(i);
-                    if (btn != null && btn.visible && btn.enabled) {
-                        targets.add(
-                            new FocusTarget(
-                                "btn:" + btn.id + ":" + i,
-                                btn.xPosition,
-                                btn.yPosition,
-                                btn.width,
-                                btn.height,
-                                null));
-                    }
-                }
-            }
-        }
-        if (screen instanceof GuiContainer container && screen instanceof SlotPanels.Screen panelScreen) {
-            int guiLeft = panelScreen.common$getLeft();
-            int guiTop = panelScreen.common$getTop();
-            if (container.inventorySlots != null && container.inventorySlots.inventorySlots != null) {
-                List<Slot> slots = (List<Slot>) container.inventorySlots.inventorySlots;
-                for (Slot slot : slots) {
-                    if (slot == null || InventoryTabs.hides(container, slot)) continue;
-                    targets.add(
-                        new FocusTarget(
-                            "slot:" + slot.slotNumber,
-                            guiLeft + slot.xDisplayPosition,
-                            guiTop + slot.yDisplayPosition,
-                            16,
-                            16,
-                            null));
-                }
-            }
-            if (InventoryTabs.hasTabs(container)) {
-                for (int[] b : InventoryTabs.visibleEnabledButtonBounds(container)) {
-                    final int tabIdx = b[4];
-                    targets.add(
-                        new FocusTarget(
-                            "invtab:" + tabIdx,
-                            guiLeft + b[0],
-                            guiTop + b[1],
-                            b[2],
-                            b[3],
-                            () -> InventoryTabs.selectTab(tabIdx)));
-                }
-            }
-            if (InventoryTabs.isAccessoryActive(container)) {
-                int[][] positions = InventoryTabs.activeSlotPositions(container);
-                for (int i = 0; i < positions.length; i++) {
-                    targets.add(
-                        new FocusTarget(
-                            "acctab:" + i,
-                            guiLeft + positions[i][0],
-                            guiTop + positions[i][1],
-                            16,
-                            16,
-                            null));
-                }
-            }
-        }
+        targets.addAll(ScreenLists.getRows());
+        if (gui instanceof GuiContainer container) addSlots(container, targets);
+        targets.removeIf(
+            target -> target.centerX() < 0 || target.centerY() < 0
+                || target.centerX() >= gui.width
+                || target.centerY() >= gui.height);
         return targets;
     }
 
-    /** Updates focus navigation & executes button presses for the active {@link GuiScreen}. */
-    public static void tick(Minecraft mc, GamepadState state) {
-        GuiScreen screen = mc.currentScreen;
-        if (screen == null) {
+    private static void addSlots(GuiContainer gui, List<FocusTarget> targets) {
+        SlotPanels.Screen window = (SlotPanels.Screen) gui;
+        int left = window.common$getLeft();
+        int top = window.common$getTop();
+        List<Slot> slots = gui.inventorySlots.inventorySlots;
+        for (int i = 0; i < slots.size(); i++) {
+            Slot slot = slots.get(i);
+            if (!RealSlots.isShown(slot) || InventoryTabs.hides(gui, slot)) continue;
+            targets.add(slot("slot:" + i, left + slot.xDisplayPosition, top + slot.yDisplayPosition));
+        }
+        for (InventoryTabs.Button button : InventoryTabs.getButtons(gui)) if (button.isEnabled) targets.add(
+            new FocusTarget(
+                (button.isArrow() ? "arrow:" : "tab:") + button.target,
+                left + button.x,
+                top + button.y,
+                button.width,
+                InventoryTabs.BUTTON));
+        for (SlotCell cell : InventoryTabs.getCells(gui))
+            targets.add(slot("storage:" + cell.slot.getSlotIndex(), left + cell.getX(), top + cell.getY()));
+        // What a panel covers cannot be reached until it closes.
+        targets.removeIf(target -> SlotPanels.covers(gui, target.centerX() - left, target.centerY() - top));
+        List<SlotCell> cells = SlotPanels.getCells(gui);
+        for (int i = 0; i < cells.size(); i++) targets.add(
+            slot(
+                "panel:" + i,
+                left + cells.get(i)
+                    .getX(),
+                top + cells.get(i)
+                    .getY()));
+    }
+
+    private static FocusTarget slot(String id, int x, int y) {
+        return new FocusTarget(id, x, y, 16, 16);
+    }
+
+    static void tick(Minecraft mc, GamepadState state) {
+        if (mc.currentScreen == null) return;
+        if (mc.currentScreen != screen) {
             reset();
+            screen = mc.currentScreen;
+            cursorX = Cursors.mouseX();
+            cursorY = Cursors.mouseY();
+        }
+        if (capturing != screen) capture = null;
+        if (capture != null) {
+            GamepadBinding binding = state.findNewBinding();
+            if (binding == null) return;
+            Consumer<GamepadBinding> listener = capture;
+            capture = null;
+            listener.accept(binding);
             return;
         }
-        if (screen != lastScreen) {
-            lastScreen = screen;
-            currentFocus = null;
-            navHoldTicks = 0;
+        navigate(state);
+        if (state.justPressed(GamepadButton.LB)) switchSection(-1);
+        if (state.justPressed(GamepadButton.RB)) switchSection(1);
+        useMouse(state, GamepadButton.SOUTH, LEFT);
+        if (screen instanceof GuiContainer container) {
+            useMouse(state, GamepadButton.NORTH, RIGHT);
+            if (state.justPressed(GamepadButton.WEST)) moveAway(container);
         }
+        if (state.justPressed(GamepadButton.EAST)) goBack();
+    }
 
+    private static void goBack() {
+        if (screen instanceof IGamepadNavigable own && own.gamepadBack()) return;
+        if (!((IScreenInput) screen).common$handleKey('\0', Keyboard.KEY_ESCAPE))
+            ((GuiScreenAccessor) screen).common$type('\0', Keyboard.KEY_ESCAPE);
+    }
+
+    private static void navigate(GamepadState state) {
+        int dx = getDirection(state, GamepadButton.DPAD_LEFT, GamepadButton.DPAD_RIGHT, state.leftX);
+        int dy = getDirection(state, GamepadButton.DPAD_UP, GamepadButton.DPAD_DOWN, state.leftY);
         List<FocusTarget> targets = collectTargets(screen);
-        reconcileFocus(targets);
-
-        // Directional D-Pad or Left Stick navigation
-        int dx = 0;
-        int dy = 0;
-        if (state.isDown(GamepadButton.DPAD_LEFT) || state.leftX < -0.55F) dx = -1;
-        else if (state.isDown(GamepadButton.DPAD_RIGHT) || state.leftX > 0.55F) dx = 1;
-        if (state.isDown(GamepadButton.DPAD_UP) || state.leftY < -0.55F) dy = -1;
-        else if (state.isDown(GamepadButton.DPAD_DOWN) || state.leftY > 0.55F) dy = 1;
-
-        if (dx != 0 || dy != 0) {
-            boolean shouldStep = (dx != lastNavDx || dy != lastNavDy) || navHoldTicks == 0
-                || (navHoldTicks >= NAV_REPEAT_INITIAL_TICKS
-                    && (navHoldTicks - NAV_REPEAT_INITIAL_TICKS) % NAV_REPEAT_TICKS == 0);
-            if (shouldStep && !targets.isEmpty()) {
-                FocusTarget next = FocusTarget.findNext(currentFocus, dx, dy, targets);
-                if (next != null) {
-                    currentFocus = next;
-                    warpCursorTo(mc, screen, next);
-                }
-            }
-            navHoldTicks++;
-        } else {
-            navHoldTicks = 0;
+        if (focus != null) {
+            FocusTarget now = FocusTarget.findSame(focus, targets);
+            // The list has scrolled, or something else has moved.
+            if (now != null && (now.x != focus.x || now.y != focus.y)) pointAt(now);
+            focus = now;
         }
-        lastNavDx = dx;
-        lastNavDy = dy;
-
-        // Right stick scrolling for navigable screens and multi-row satchels
-        if (Math.abs(state.rightY) > 0.4F) {
-            if (screen instanceof IGamepadNavigable nav) {
-                nav.gamepadScroll(state.rightY < 0 ? 120 : -120);
-            } else if (screen instanceof GuiContainer c && InventoryTabs.isAccessoryActive(c)) {
-                InventoryTabs.scrollRows(c, state.rightY < 0 ? 1 : -1);
-            }
-        }
-
-        // LB / RB: switch InventoryTabs or custom screen sections (e.g. MbConfigScreen panels)
-        if (state.justPressed(GamepadButton.LB)) {
-            if (screen instanceof GuiContainer c && InventoryTabs.hasTabs(c)) {
-                InventoryTabs.selectPrevious();
-                currentFocus = null;
-            } else if (screen instanceof IGamepadNavigable nav) {
-                if (nav.gamepadSwitchSection(-1)) currentFocus = null;
-            }
-        } else if (state.justPressed(GamepadButton.RB)) {
-            if (screen instanceof GuiContainer c && InventoryTabs.hasTabs(c)) {
-                InventoryTabs.selectNext();
-                currentFocus = null;
-            } else if (screen instanceof IGamepadNavigable nav) {
-                if (nav.gamepadSwitchSection(1)) currentFocus = null;
-            }
-        }
-
-        // A / Cross: Confirm / Left-click focused target
-        if (state.justPressed(GamepadButton.SOUTH)) {
-            activateFocus(mc, screen, 0);
-        }
-        // Y / Triangle: Right-click (split stack) in containers
-        if (state.justPressed(GamepadButton.NORTH) && screen instanceof GuiContainer) {
-            activateFocus(mc, screen, 1);
-        }
-        // X / Square: Smart Stow focused player slot into highest-priority worn storage trinket
-        if (state.justPressed(GamepadButton.WEST) && screen instanceof GuiContainer container
-            && currentFocus != null
-            && currentFocus.id.startsWith("slot:")) {
-            try {
-                int slotNum = Integer.parseInt(currentFocus.id.substring(5));
-                if (slotNum >= 0 && slotNum < container.inventorySlots.inventorySlots.size()) {
-                    InventoryTabs.smartStowFrom(container, container.inventorySlots.getSlot(slotNum));
-                }
-            } catch (NumberFormatException ignored) {
-                // Non-numeric slot id.
-            }
-        }
-        // B / Circle: Back / Close screen
-        if (state.justPressed(GamepadButton.EAST)) {
-            if (!(screen instanceof IGamepadNavigable nav && nav.gamepadBack())) {
-                sendKey(screen, '\0', Keyboard.KEY_ESCAPE);
-            }
-        }
-    }
-
-    /** Renders the focus ring and context prompt bar on top of the active {@link GuiScreen}. */
-    public static void drawOverlay(GuiScreen screen) {
-        if (screen == null || !InputModeManager.isGamepadMode()) return;
-        GamepadStyle style = InputModeManager.activeStyle();
-        if (currentFocus != null) {
-            GamepadPrompts.drawFocusRing(currentFocus, style);
-        }
-        if (screen instanceof GuiContainer c && InventoryTabs.hasTabs(c)) {
-            GamepadPrompts.drawBar(
-                screen.width,
-                screen.height,
-                style,
-                new GamepadButton[] { GamepadButton.SOUTH, GamepadButton.NORTH, GamepadButton.LB, GamepadButton.RB,
-                    GamepadButton.EAST },
-                new String[] { tr("retromcrenewed.gamepad.prompt.select"), tr("retromcrenewed.gamepad.prompt.split"),
-                    tr("retromcrenewed.gamepad.prompt.prev_tab"), tr("retromcrenewed.gamepad.prompt.next_tab"),
-                    tr("retromcrenewed.gamepad.prompt.back") });
-        } else if (screen instanceof IGamepadNavigable) {
-            GamepadPrompts.drawBar(
-                screen.width,
-                screen.height,
-                style,
-                new GamepadButton[] { GamepadButton.SOUTH, GamepadButton.RB, GamepadButton.EAST },
-                new String[] { tr("retromcrenewed.gamepad.prompt.select"),
-                    tr("retromcrenewed.gamepad.prompt.switch_panel"), tr("retromcrenewed.gamepad.prompt.back") });
-        } else {
-            GamepadPrompts.drawBar(
-                screen.width,
-                screen.height,
-                style,
-                new GamepadButton[] { GamepadButton.SOUTH, GamepadButton.EAST },
-                new String[] { tr("retromcrenewed.gamepad.prompt.select"), tr("retromcrenewed.gamepad.prompt.back") });
-        }
-    }
-
-    private static void reconcileFocus(List<FocusTarget> targets) {
-        if (targets.isEmpty()) {
-            currentFocus = null;
+        if (dx == 0 && dy == 0) {
+            heldTicks = 0;
             return;
         }
-        if (currentFocus != null) {
-            for (FocusTarget t : targets) {
-                if (t.id.equals(currentFocus.id)) {
-                    currentFocus = t;
-                    return;
-                }
-            }
+        int held = heldTicks++;
+        if (targets.isEmpty() || held > 0 && (held < REPEAT_AFTER || (held - REPEAT_AFTER) % REPEAT_EVERY != 0)) return;
+        FocusTarget from = focus == null ? new FocusTarget("", (int) cursorX, (int) cursorY, 1, 1) : focus;
+        FocusTarget next = FocusTarget.findNext(from, dx, dy, targets);
+        // The rest of a list comes before what is below it.
+        boolean isEnd = next == from || from.id.startsWith(ScreenLists.ROW) && !next.id.startsWith(ScreenLists.ROW);
+        if (isEnd && dy != 0 && scroll(-dy)) return;
+        if (next == from) {
+            next = focus == null ? FocusTarget.findNearest(from, targets) : focus;
         }
-        currentFocus = targets.get(0);
+        focus = next;
+        pointAt(next);
     }
 
-    private static void activateFocus(Minecraft mc, GuiScreen screen, int mouseButton) {
-        if (currentFocus == null) return;
-        if (mouseButton == 0 && currentFocus.onActivate != null) {
-            currentFocus.onActivate.run();
+    private static int getDirection(GamepadState state, GamepadButton back, GamepadButton forward, float stick) {
+        if (state.isDown(back) || stick < -STICK) return -1;
+        return state.isDown(forward) || stick > STICK ? 1 : 0;
+    }
+
+    /** @param amount above 0 for up */
+    private static boolean scroll(int amount) {
+        if (screen instanceof IGamepadNavigable own) return own.gamepadScroll(amount);
+        if (screen instanceof GuiContainer container && InventoryTabs.isStorageOpen(container)) {
+            InventoryTabs.scrollRows(amount);
+            return false;
+        }
+        GuiSlot list = ScreenLists.find((int) cursorX, (int) cursorY);
+        if (list == null) return false;
+        int before = list.getAmountScrolled();
+        list.scrollBy(-amount * list.slotHeight);
+        return list.getAmountScrolled() != before;
+    }
+
+    private static void switchSection(int direction) {
+        if (screen instanceof IGamepadNavigable own) {
+            if (own.gamepadSwitchSection(direction)) focusFirst();
+        } else if (screen instanceof GuiContainer container && InventoryTabs.hasTabs(container))
+            InventoryTabs.openNext(direction);
+    }
+
+    private static void focusFirst() {
+        List<FocusTarget> targets = collectTargets(screen);
+        focus = targets.isEmpty() ? null : targets.get(0);
+        if (focus != null) pointAt(focus);
+    }
+
+    private static void useMouse(GamepadState state, GamepadButton button, int mouseButton) {
+        GuiScreenAccessor mouse = (GuiScreenAccessor) screen;
+        int x = (int) cursorX;
+        int y = (int) cursorY;
+        if (state.justPressed(button) && pressed < 0) {
+            pressed = mouseButton;
+            pressedAt = Minecraft.getSystemTime();
+            if (!((IScreenInput) screen).common$handleClick(x, y, mouseButton)) mouse.common$press(x, y, mouseButton);
+            if (mouseButton == LEFT && Minecraft.getMinecraft().currentScreen == screen) chooseRow(x, y);
+        } else if (pressed == mouseButton) {
+            if (state.isDown(button)) mouse.common$drag(x, y, mouseButton, Minecraft.getSystemTime() - pressedAt);
+            else {
+                pressed = -1;
+                mouse.common$release(x, y, mouseButton);
+            }
+        }
+    }
+
+    /** Simple lists look at the real mouse. The second time is like a double click. */
+    private static void chooseRow(int x, int y) {
+        GuiSlot list = ScreenLists.find((int) cursorX, (int) cursorY);
+        if (list == null || list instanceof GuiListExtended || !ScreenLists.contains(list, x, y)) return;
+        int row = list.func_148124_c(x, y);
+        if (row < 0) return;
+        ((GuiSlotAccessor) list).common$choose(row, row == chosenRow, x, y);
+        chosenRow = row;
+    }
+
+    /** As with Shift, but into the worn storages if they take it. */
+    private static void moveAway(GuiContainer gui) {
+        SlotPanels.Screen window = (SlotPanels.Screen) gui;
+        int place = InventoryTabs
+            .findPlace(gui, (int) cursorX - window.common$getLeft(), (int) cursorY - window.common$getTop());
+        if (place >= 0) {
+            InventoryTabs.clickPlace(gui, place, LEFT, true);
             return;
         }
-        warpCursorTo(mc, screen, currentFocus);
-        sendClick(screen, currentFocus.centerX(), currentFocus.centerY(), mouseButton);
+        GuiContainerInvoker slots = (GuiContainerInvoker) gui;
+        Slot slot = slots.common$findSlot((int) cursorX, (int) cursorY);
+        if (slot == null || !slot.getHasStack() || !gui.inventorySlots.inventorySlots.contains(slot)) return;
+        if (!InventoryTabs.stow(gui, slot)) slots.common$click(slot, slot.slotNumber, LEFT, QUICK_MOVE);
     }
 
-    private static void warpCursorTo(Minecraft mc, GuiScreen screen, FocusTarget target) {
-        if (mc == null || screen == null || target == null || screen.width <= 0 || screen.height <= 0) return;
-        try {
-            if (!Mouse.isCreated()) return;
-            int rawX = target.centerX() * mc.displayWidth / screen.width;
-            int rawY = mc.displayHeight - target.centerY() * mc.displayHeight / screen.height - 1;
-            Mouse.setCursorPosition(rawX, rawY);
-            // Keep InputModeManager from interpreting our own cursor warp as physical mouse movement.
-            InputModeManager.onMousePosition(rawX, rawY);
-        } catch (Throwable ignored) {
-            // Headless or test environment.
+    /** Every frame. */
+    static void moveCursor(Minecraft mc, GamepadState state, float seconds) {
+        if (mc.currentScreen != screen || screen == null || state.rightX == 0 && state.rightY == 0) return;
+        GuiSlot list = ScreenLists.find((int) cursorX, (int) cursorY);
+        if (list != null && Math.abs(state.rightY) > Math.abs(state.rightX)) {
+            list.scrollBy(Math.round(state.rightY * LIST_SPEED));
+            return;
         }
+        float distance = CURSOR_SPEED * GamepadConfig.cursorSpeed * seconds;
+        focus = null;
+        moveTo(
+            Math.max(0, Math.min(screen.width - 1, cursorX + state.rightX * distance)),
+            Math.max(0, Math.min(screen.height - 1, cursorY + state.rightY * distance)));
     }
 
-    private static void sendClick(GuiScreen screen, int x, int y, int button) {
-        try {
-            java.lang.reflect.Method m = findMethod(
-                screen.getClass(),
-                "mouseClicked",
-                "func_73864_a",
-                int.class,
-                int.class,
-                int.class);
-            if (m != null) {
-                m.setAccessible(true);
-                m.invoke(screen, x, y, button);
-            }
-        } catch (Throwable ignored) {
-            // Best-effort dispatch.
-        }
+    private static void pointAt(FocusTarget target) {
+        moveTo(target.centerX(), target.centerY());
     }
 
-    private static void sendKey(GuiScreen screen, char ch, int keyCode) {
-        try {
-            java.lang.reflect.Method m = findMethod(
-                screen.getClass(),
-                "keyTyped",
-                "func_73869_a",
-                char.class,
-                int.class);
-            if (m != null) {
-                m.setAccessible(true);
-                m.invoke(screen, ch, keyCode);
-            }
-        } catch (Throwable ignored) {
-            // Best-effort dispatch.
-        }
+    private static void moveTo(float x, float y) {
+        cursorX = x;
+        cursorY = y;
+        Minecraft mc = Minecraft.getMinecraft();
+        int realX = (int) ((x + 0.5F) * mc.displayWidth / screen.width);
+        int realY = mc.displayHeight - 1 - (int) ((y + 0.5F) * mc.displayHeight / screen.height);
+        Mouse.setCursorPosition(realX, realY);
+        InputModeManager.onOwnMouseMovement(realX, realY);
     }
 
-    private static java.lang.reflect.Method findMethod(Class<?> cls, String mcpName, String srgName,
-        Class<?>... params) {
-        for (Class<?> c = cls; c != null; c = c.getSuperclass()) {
-            try {
-                return c.getDeclaredMethod(mcpName, params);
-            } catch (NoSuchMethodException ignored) {
-                try {
-                    return c.getDeclaredMethod(srgName, params);
-                } catch (NoSuchMethodException ignored2) {
-                    // Continue up hierarchy.
-                }
-            }
-        }
-        return null;
+    private static List<FocusTarget> collectObstacles(GuiScreen gui) {
+        if (gui instanceof IGamepadNavigable own) return own.gamepadFocusTargets();
+        List<FocusTarget> obstacles = new ArrayList<>();
+        for (GuiButton button : ((GuiScreenAccessor) gui).retromc$getButtons()) if (button.visible)
+            obstacles.add(new FocusTarget("", button.xPosition, button.yPosition, button.width, button.height));
+        return obstacles;
     }
 
-    private static String tr(String key) {
-        return StatCollector.translateToLocal(key);
+    static void drawOverlay(GuiScreen gui) {
+        if (gui != screen) return;
+        if (focus != null) GamepadPrompts.drawFocusRing(focus, InputModeManager.activeStyle());
+        GamepadPrompts.Bar bar = new GamepadPrompts.Bar().add("gamepad.prompt.select", GamepadButton.SOUTH);
+        if (gui instanceof GuiContainer container) {
+            bar.add("gamepad.prompt.split", GamepadButton.NORTH)
+                .add("inventory.hint.quick", GamepadButton.WEST);
+            if (InventoryTabs.hasTabs(container)) bar.add("gamepad.prompt.tab", GamepadButton.LB, GamepadButton.RB);
+        } else if (gui instanceof IGamepadNavigable own && own.gamepadHasSections())
+            bar.add("gamepad.prompt.switch_panel", GamepadButton.LB, GamepadButton.RB);
+        bar.add("gamepad.prompt.back", GamepadButton.EAST)
+            .draw(gui.width, gui.height, collectObstacles(gui));
     }
 }

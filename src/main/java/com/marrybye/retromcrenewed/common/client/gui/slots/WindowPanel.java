@@ -20,30 +20,41 @@ public final class WindowPanel {
 
     private WindowPanel() {}
 
-    /** Its texture is bound afterwards, for {@link #drawSlot}. */
-    public static void draw(Gui gui, int left, int top, int width, int height) {
+    private static void bind() {
         Minecraft.getMinecraft()
             .getTextureManager()
             .bindTexture(WINDOW);
-        int halfWidth = width / 2;
-        int halfHeight = height / 2;
-        int farU = WINDOW_WIDTH - (width - halfWidth);
-        int farV = WINDOW_HEIGHT - (height - halfHeight);
-        // Quarters of the window, whose middle is covered below.
-        gui.drawTexturedModalRect(left, top, 0, 0, halfWidth, halfHeight);
-        gui.drawTexturedModalRect(left + halfWidth, top, farU, 0, width - halfWidth, halfHeight);
-        gui.drawTexturedModalRect(left, top + halfHeight, 0, farV, halfWidth, height - halfHeight);
-        gui.drawTexturedModalRect(
-            left + halfWidth,
-            top + halfHeight,
-            farU,
-            farV,
-            width - halfWidth,
-            height - halfHeight);
-        for (int x = left + BORDER; x < left + width - BORDER; x += BORDER / 2) {
-            for (int y = top + BORDER; y < top + height - BORDER; y += BORDER / 2)
-                gui.drawTexturedModalRect(x, y, BORDER, BORDER, BORDER / 2, BORDER / 2);
-        }
+    }
+
+    /** Its texture is bound afterwards, for {@link #drawSlot}. */
+    public static void draw(Gui gui, int left, int top, int width, int height) {
+        bind();
+        drawSide(gui, left, top, width / 2, height, 0);
+        drawSide(gui, left + width / 2, top, width - width / 2, height, WINDOW_WIDTH - (width - width / 2));
+        fill(left + BORDER, top + BORDER, width - 2 * BORDER, height - 2 * BORDER);
+    }
+
+    /** Only the right side of a window, for something that stands out of another one. */
+    public static void drawRight(Gui gui, int left, int top, int width, int height) {
+        bind();
+        drawSide(gui, left, top, width, height, WINDOW_WIDTH - width);
+        fill(left, top + BORDER, width - BORDER, height - 2 * BORDER);
+    }
+
+    private static void drawSide(Gui gui, int left, int top, int width, int height, int u) {
+        int half = height / 2;
+        gui.drawTexturedModalRect(left, top, u, 0, width, half);
+        gui.drawTexturedModalRect(left, top + half, u, WINDOW_HEIGHT - (height - half), width, height - half);
+    }
+
+    /** The surface of the window over something else. */
+    public static void drawSurface(int left, int top, int width, int height) {
+        bind();
+        fill(left, top, width, height);
+    }
+
+    private static void fill(int left, int top, int width, int height) {
+        Gui.func_152125_a(left, top, BORDER, BORDER, 1, 1, width, height, 256, 256);
     }
 
     public static void drawSlot(Gui gui, int x, int y) {

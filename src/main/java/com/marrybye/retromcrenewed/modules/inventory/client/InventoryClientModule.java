@@ -1,21 +1,19 @@
 package com.marrybye.retromcrenewed.modules.inventory.client;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.inventory.GuiInventory;
-import net.minecraft.creativetab.CreativeTabs;
+import net.minecraft.inventory.Slot;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
+import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
+import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -28,55 +26,44 @@ import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 public class InventoryClientModule extends InventoryModule {
 
+    private static final String STOW = "retromcrenewed.inventory.stow.key";
+    private static final String QUICK = "retromcrenewed.inventory.hint.shift_lmb";
+
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         MinecraftForge.EVENT_BUS.register(this);
         MbUiRegistry.register(new OptionScreen(InventoryConfig.FILE, UiIcons.LIST));
+        SlotHints.add(InventoryClientModule::describeMoves);
     }
 
-    /**
-     * Appends compact, low-contrast dark-gray control hint lines (one action per line, keeping tooltip width narrow)
-     * at the bottom of item tooltips across container GUIs. Skips Creative item catalog tabs where inventory/bag
-     * transfers do not apply.
-     */
     @SubscribeEvent(priority = EventPriority.LOWEST)
     public void onTooltip(ItemTooltipEvent event) {
-        Minecraft mc = Minecraft.getMinecraft();
-        if (mc == null || !(mc.currentScreen instanceof GuiContainer gui) || event.itemStack == null) return;
-        if (gui instanceof GuiContainerCreative creative
-            && creative.func_147056_g() != CreativeTabs.tabInventory.getTabIndex()) {
+        if (!InventoryConfig.hints || !(Minecraft.getMinecraft().currentScreen instanceof GuiContainer gui)
+            || RealSlots.isCatalogue(gui)) return;
+        Slot slot = SlotHints.findSlot(gui);
+        // Lists of other mods beside the window have tooltips as well.
+        if (slot == null || slot.getStack() != event.itemStack) return;
+        for (String line : SlotHints.describe(gui, slot)) event.toolTip.add(EnumChatFormatting.DARK_GRAY + line);
+    }
+
+    private static void describeMoves(GuiContainer gui, Slot slot, SlotHints.Lines lines) {
+        if (SlotHints.isInItem(slot)) {
+            String inventory = StatCollector.translateToLocal("container.inventory");
+            lines.mouse(QUICK, inventory);
+            lines.gamepad(GamepadButton.WEST, inventory);
             return;
         }
-
-        List<String> lines = new ArrayList<>(3);
-        boolean gamepad = InputModeManager.isGamepadMode();
-
-        // 1. Smart Stow hint (works in player inventory AND external chests/shulkers/containers)
-        if (!InventoryTabs.isAccessoryActive(gui)) {
-            String dest = InventoryTabs.smartStowDestinationLabel(gui, event.itemStack);
-            if (dest != null && !dest.isEmpty()) {
-                String key = gamepad ? InputModeManager.activeStyle()
-                    .label(GamepadButton.WEST) : StatCollector.translateToLocal("retromcrenewed.inventory.stow.key");
-                lines.add(key + " → " + dest);
-            }
-        } else {
-            String quickKey = StatCollector.translateToLocal("retromcrenewed.inventory.hint.shift_lmb");
-            lines.add(quickKey + " → " + StatCollector.translateToLocal("container.inventory"));
-        }
-
-        // 2. Quick-move hint for external containers (chests, furnaces, shulkers)
-        if (!(gui instanceof GuiInventory) && !InventoryTabs.hasTabs(gui)) {
-            lines.add(
-                StatCollector.translateToLocal("retromcrenewed.inventory.hint.shift_lmb") + " → "
-                    + StatCollector.translateToLocal("retromcrenewed.inventory.hint.quick"));
-        }
-
-        // 3. Offhand F-swap hint
-        lines.add("F → " + StatCollector.translateToLocal("retromcrenewed.inventory.hint.offhand"));
-
-        for (String line : lines) {
-            event.toolTip.add(EnumChatFormatting.DARK_GRAY + line);
-        }
+        Slot storage = HeldSlots.findDestination(Minecraft.getMinecraft().thePlayer, slot.getStack());
+        String move = StatCollector.translateToLocal("retromcrenewed.inventory.hint.quick");
+        if (storage != null) {
+            String name = storage.getStack()
+                .getDisplayName();
+            lines.mouse(STOW, name);
+            lines.gamepad(GamepadButton.WEST, name);
+        } else lines.gamepad(GamepadButton.WEST, move);
+        String open = InventoryTabs.getOpenName(gui);
+        if (open != null) lines.mouse(QUICK, open);
+        else if (!(gui instanceof GuiInventory) && !InventoryTabs.hasTabs(gui)) lines.mouse(QUICK, move);
     }
 }

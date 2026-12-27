@@ -7,7 +7,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
-import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.inventory.ContainerPlayer;
@@ -18,12 +17,13 @@ import org.lwjgl.input.Mouse;
 
 import com.marrybye.retromcrenewed.common.client.gui.Wheel;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
+import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
-import com.marrybye.retromcrenewed.mixins.early.inventory.client.GuiContainerInvoker;
+import com.marrybye.retromcrenewed.common.slots.SlotKinds;
+import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
-import com.marrybye.retromcrenewed.modules.inventory.SlotKinds;
 import com.marrybye.retromcrenewed.modules.inventory.Sorting;
 import com.marrybye.retromcrenewed.modules.inventory.network.SortSlots;
 
@@ -45,8 +45,6 @@ public final class InventoryMouse {
     private static final int MAIN = 36;
     /** A fast mouse skips slots, so the way is walked in steps of this size. */
     private static final int STEP = 6;
-    /** Panels that are closed keep their slots far outside. */
-    private static final int NOWHERE = -1000;
 
     /** Those mods do the same. */
     private static final boolean HAS_TWEAKS = Loader.isModLoaded("MouseTweaks");
@@ -80,8 +78,7 @@ public final class InventoryMouse {
         if (gui instanceof SlotPanels.Screen panel) {
             int relX = x - panel.common$getLeft();
             int relY = y - panel.common$getTop();
-            if (InventoryTabs.isDraggingScrollbar() || SlotPanels.covers(gui, relX, relY)
-                || InventoryTabs.coversControls(gui, relX, relY)) {
+            if (SlotPanels.covers(gui, relX, relY) || InventoryTabs.coversControls(gui, relX, relY)) {
                 if (Mouse.getEventButton() >= 0 && !Mouse.getEventButtonState()) stop();
                 lastX = x;
                 lastY = y;
@@ -112,14 +109,14 @@ public final class InventoryMouse {
     private static boolean press(GuiContainer gui, int x, int y, int button) {
         stop();
         // Support Mouse Tweaks dragging inside active storage accessory tabs (Satchel / Pouch / Quiver).
-        if (gui instanceof SlotPanels.Screen panel && InventoryTabs.isAccessoryActive(gui)) {
-            int place = InventoryTabs.accessorySlotAt(gui, x - panel.common$getLeft(), y - panel.common$getTop());
+        if (gui instanceof SlotPanels.Screen panel && InventoryTabs.isStorageOpen(gui)) {
+            int place = InventoryTabs.findPlace(gui, x - panel.common$getLeft(), y - panel.common$getTop());
             if (place >= 0) {
                 lastAccessoryPlace = place;
                 if (button == RIGHT && !HAS_TWEAKS && InventoryConfig.rightDrag && getCarried() != null) {
                     dragged = RIGHT;
                     isTaken = true;
-                    InventoryTabs.clickAccessorySlot(gui, place, RIGHT, false);
+                    InventoryTabs.clickPlace(gui, place, RIGHT, false);
                     lastX = x;
                     lastY = y;
                     return true;
@@ -142,16 +139,10 @@ public final class InventoryMouse {
                 dragged = button;
                 isTaken = true;
                 click(gui, slot, RIGHT, PICKUP);
-            } else if (button == LEFT && carried == null
-                && slot != null
-                && KeyModifier.ALT.isActive()
-                && InventoryTabs.smartStowFrom(gui, slot)) {
-                    dragged = LEFT;
-                    isTaken = true;
-                } else if (button == LEFT && !HAS_TWEAKS && carried == null) {
-                    // The screen itself takes the first item.
-                    dragged = button;
-                }
+            } else if (button == LEFT && carried == null && (!HAS_TWEAKS || KeyModifier.ALT.isActive())) {
+                // The screen itself takes the first item.
+                dragged = button;
+            }
         last = slot;
         return isTaken;
     }
@@ -164,13 +155,13 @@ public final class InventoryMouse {
 
     private static void walk(GuiContainer gui, int x, int y) {
         int steps = Math.max(1, Math.max(Math.abs(x - lastX), Math.abs(y - lastY)) / STEP);
-        boolean activeBag = gui instanceof SlotPanels.Screen && InventoryTabs.isAccessoryActive(gui);
+        boolean activeBag = gui instanceof SlotPanels.Screen && InventoryTabs.isStorageOpen(gui);
         for (int i = 1; i <= steps; i++) {
             int px = lastX + (x - lastX) * i / steps;
             int py = lastY + (y - lastY) * i / steps;
             if (activeBag) {
                 SlotPanels.Screen panel = (SlotPanels.Screen) gui;
-                int place = InventoryTabs.accessorySlotAt(gui, px - panel.common$getLeft(), py - panel.common$getTop());
+                int place = InventoryTabs.findPlace(gui, px - panel.common$getLeft(), py - panel.common$getTop());
                 if (place >= 0) {
                     if (place != lastAccessoryPlace) {
                         lastAccessoryPlace = place;
@@ -190,11 +181,11 @@ public final class InventoryMouse {
     private static void dragAccessory(GuiContainer gui, int place) {
         ItemStack carried = getCarried();
         if (dragged == RIGHT) {
-            if (carried != null) InventoryTabs.clickAccessorySlot(gui, place, RIGHT, false);
+            if (carried != null) InventoryTabs.clickPlace(gui, place, RIGHT, false);
             return;
         }
         if (dragged == LEFT && InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
-            InventoryTabs.clickAccessorySlot(gui, place, LEFT, true);
+            InventoryTabs.clickPlace(gui, place, LEFT, true);
         }
     }
 
@@ -206,19 +197,19 @@ public final class InventoryMouse {
         }
         if (dragged != LEFT || !slot.getHasStack() || !isUsable(slot)) return;
         if (carried == null) {
-            if (KeyModifier.ALT.isActive() && InventoryTabs.smartStowFrom(gui, slot)) return;
+            if (KeyModifier.ALT.isActive() && InventoryTabs.stow(gui, slot)) return;
             if (InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
-                if (!InventoryTabs.quickMoveFrom(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
+                if (!InventoryTabs.quickMove(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
             }
             return;
         }
-        if (!InventoryConfig.leftDrag || !isSame(slot.getStack(), carried)) return;
+        if (!InventoryConfig.leftDrag || !SlotKinds.isSame(slot.getStack(), carried)) return;
         if (GuiScreen.isShiftKeyDown()) {
-            if (!InventoryTabs.quickMoveFrom(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
+            if (!InventoryTabs.quickMove(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
         } else if (carried.stackSize + slot.getStack().stackSize <= carried.getMaxStackSize()) {
             click(gui, slot, LEFT, PICKUP);
             // The first click has put the items into the slot, unless one can only take from it.
-            if (!isResult(slot)) click(gui, slot, LEFT, PICKUP);
+            if (!SlotKinds.isResult(slot)) click(gui, slot, LEFT, PICKUP);
         }
     }
 
@@ -230,20 +221,11 @@ public final class InventoryMouse {
     private static boolean canAdd(Slot slot, ItemStack carried) {
         if (carried == null || !slot.isItemValid(carried)) return false;
         ItemStack inside = slot.getStack();
-        return inside == null || isSame(inside, carried) && inside.stackSize < getLimit(slot, inside);
+        return inside == null || SlotKinds.isSame(inside, carried) && inside.stackSize < getLimit(slot, inside);
     }
 
     private static int getLimit(Slot slot, ItemStack stack) {
         return Math.min(slot.getSlotStackLimit(), stack.getMaxStackSize());
-    }
-
-    private static boolean isSame(ItemStack first, ItemStack second) {
-        return first.isItemEqual(second) && ItemStack.areItemStackTagsEqual(first, second);
-    }
-
-    /** Results of recipes, furnaces and trades: what is there cannot be put back. */
-    private static boolean isResult(Slot slot) {
-        return slot.getHasStack() && !slot.isItemValid(slot.getStack());
     }
 
     private static EntityPlayer getPlayer() {
@@ -255,21 +237,16 @@ public final class InventoryMouse {
     }
 
     private static void click(GuiContainer gui, Slot slot, int button, int mode) {
-        ((GuiContainerInvoker) gui).inventory$click(slot, slot.slotNumber, button, mode);
+        ((GuiContainerInvoker) gui).common$click(slot, slot.slotNumber, button, mode);
     }
 
     /** A slot of the container; ignores off-screen hidden slots used by custom/modded GUIs. */
     private static Slot getSlot(GuiContainer gui, int x, int y) {
-        Slot slot = ((GuiContainerInvoker) gui).inventory$getSlot(x, y);
+        Slot slot = ((GuiContainerInvoker) gui).common$findSlot(x, y);
         if (slot == null || !gui.inventorySlots.inventorySlots.contains(slot)) return null;
-        if (slot.xDisplayPosition < -100 || slot.yDisplayPosition < -100 || InventoryTabs.hides(gui, slot)) return null;
+        if (!RealSlots.isShown(slot) || InventoryTabs.hides(gui, slot)) return null;
         // In creative mode the list with all items is made of slots as well.
-        return isList(gui) && slot.inventory != getPlayer().inventory ? null : slot;
-    }
-
-    private static boolean isList(GuiContainer gui) {
-        return gui instanceof GuiContainerCreative creative
-            && creative.func_147056_g() != CreativeTabs.tabInventory.getTabIndex();
+        return RealSlots.isCatalogue(gui) && slot.inventory != getPlayer().inventory ? null : slot;
     }
 
     /**
@@ -278,9 +255,7 @@ public final class InventoryMouse {
      * @return -1 for slots that take no part, as armour
      */
     private static int getSide(GuiContainer gui, Slot slot) {
-        if (slot.xDisplayPosition < -100 || slot.yDisplayPosition < -100
-            || InventoryTabs.hides(gui, slot)
-            || !isUsable(slot)) return -1;
+        if (!RealSlots.isShown(slot) || InventoryTabs.hides(gui, slot) || !isUsable(slot)) return -1;
         InventoryPlayer inventory = getPlayer().inventory;
         boolean isOwn = slot.inventory == inventory;
         if (!(gui.inventorySlots instanceof ContainerPlayer)) return isOwn ? slot.getSlotIndex() < MAIN ? 0 : -1 : 1;
@@ -309,7 +284,7 @@ public final class InventoryMouse {
         int count = (int) Math.abs(wheel);
         wheel %= 1.0F;
         if (getCarried() != null || count == 0) return true;
-        if (isResult(slot)) {
+        if (SlotKinds.isResult(slot)) {
             if (isAway) while (count-- > 0 && slot.getHasStack() && takeResult(gui, slot, others));
         } else if (isAway) push(gui, slot, others, count);
         else pull(gui, slot, others, count);
@@ -317,7 +292,7 @@ public final class InventoryMouse {
     }
 
     private static boolean hasSame(List<Slot> slots, ItemStack stack) {
-        for (Slot slot : slots) if (slot.getHasStack() && isSame(slot.getStack(), stack)) return true;
+        for (Slot slot : slots) if (slot.getHasStack() && SlotKinds.isSame(slot.getStack(), stack)) return true;
         return false;
     }
 
@@ -351,7 +326,7 @@ public final class InventoryMouse {
     private static boolean pickUp(GuiContainer gui, Slot slot, ItemStack stack) {
         ItemStack wanted = stack.copy();
         click(gui, slot, LEFT, PICKUP);
-        return getCarried() != null && isSame(getCarried(), wanted);
+        return getCarried() != null && SlotKinds.isSame(getCarried(), wanted);
     }
 
     private static void push(GuiContainer gui, Slot slot, List<Slot> others, int count) {
@@ -379,8 +354,8 @@ public final class InventoryMouse {
         for (int i = others.size() - 1; i >= 0 && left > 0; i--) {
             Slot from = others.get(i);
             ItemStack inside = from.getStack();
-            if (inside == null || !isSame(inside, stack) || !from.canTakeStack(getPlayer())) continue;
-            if (isResult(from) && inside.stackSize > left) continue;
+            if (inside == null || !SlotKinds.isSame(inside, stack) || !from.canTakeStack(getPlayer())) continue;
+            if (SlotKinds.isResult(from) && inside.stackSize > left) continue;
             int moved = Math.min(left, inside.stackSize);
             left -= moved;
             boolean takesAll = moved == inside.stackSize;
@@ -398,10 +373,8 @@ public final class InventoryMouse {
             return false;
         int window = gui.inventorySlots.windowId;
         if (slot.inventory == player.inventory) {
-            int index = slot.getSlotIndex();
-            if (gui instanceof GuiContainerCreative && !isList(gui))
-                index = player.inventoryContainer.getSlot(gui.inventorySlots.inventorySlots.indexOf(slot))
-                    .getSlotIndex();
+            int index = RealSlots.find(gui, slot)
+                .getSlotIndex();
             if (index >= MAIN) return false;
             InventoryModule.CHANNEL.sendToServer(new SortSlots(window, index, true));
             return true;

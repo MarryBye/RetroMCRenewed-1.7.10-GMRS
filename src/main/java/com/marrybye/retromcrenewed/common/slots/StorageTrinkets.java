@@ -2,122 +2,69 @@ package com.marrybye.retromcrenewed.common.slots;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedHashMap;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Map;
 
+import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
-/**
- * Central registry of all storage trinket types registered in the game. Mirrors the Baubles/trinket slot discovery
- * model: every registered {@link StorageSpec} automatically gets an icon button in {@code GuiInventory} (dimmed until
- * worn, active when equipped) and automatic pickup routing according to its spec.
- */
+/** All kinds of storages that can be worn, in the order of their tabs. */
 public final class StorageTrinkets {
 
-    private static final Map<String, StorageSpec> REGISTRY = new LinkedHashMap<>();
+    private static final List<StorageSpec> ALL = new ArrayList<>();
 
     private StorageTrinkets() {}
 
-    public static synchronized void register(StorageSpec spec) {
-        if (spec == null || spec.id() == null
-            || spec.id()
-                .isEmpty())
-            return;
-        REGISTRY.put(spec.id(), spec);
+    /** While the game starts. */
+    public static void register(StorageSpec spec) {
+        ALL.add(spec);
     }
 
-    public static synchronized void unregister(String id) {
-        REGISTRY.remove(id);
+    public static List<StorageSpec> all() {
+        return Collections.unmodifiableList(ALL);
     }
 
-    public static synchronized void clear() {
-        REGISTRY.clear();
-    }
-
-    public static synchronized List<StorageSpec> all() {
-        return Collections.unmodifiableList(new ArrayList<>(REGISTRY.values()));
-    }
-
-    public static synchronized StorageSpec findFor(ItemStack stack) {
-        if (stack == null) return null;
-        for (StorageSpec spec : REGISTRY.values()) {
-            if (spec.matches(stack)) return spec;
-        }
+    public static StorageSpec find(ItemStack holder) {
+        for (StorageSpec spec : ALL) if (spec.matches(holder)) return spec;
         return null;
     }
 
     /**
-     * Ranks worn storage holders for Smart Stow of {@code candidate} in priority order:
-     * <ol>
-     * <li>Specialized storages whose {@code specificFilter} matches {@code candidate} (by {@code stowPriority}
-     * desc)</li>
-     * <li>Storages that already contain a matching non-full stack (by {@code stowPriority} desc)</li>
-     * <li>General storages accepting {@code candidate} (by {@code stowPriority} desc)</li>
-     * </ol>
-     * Returns indices into {@code holders} that accept {@code candidate}.
+     * The slots with storages that accept these items, the best first: those that are made for them, then those that
+     * have the same already, then the others.
      */
-    public static List<Integer> rankDestinations(List<ItemStack> holders, ItemStack candidate) {
-        List<Integer> indices = new ArrayList<>();
-        if (holders == null || candidate == null || candidate.stackSize <= 0) return indices;
-        int[] tiers = new int[holders.size()];
-        int[] priorities = new int[holders.size()];
-        for (int i = 0; i < holders.size(); i++) {
-            ItemStack holder = holders.get(i);
-            if (holder == null || !(holder.getItem() instanceof IItemWithSlots item)) continue;
-            if (!item.accepts(candidate)) continue;
-            StorageSpec spec = findFor(holder);
-            int prio = spec != null ? spec.stowPriority() : 0;
-            int tier = 1;
-            if (spec != null && spec.isSpecificFor(candidate)) {
-                tier = 3;
-            } else if (hasPartialMatch(holder, item, candidate)) {
-                tier = 2;
-            }
-            tiers[i] = tier;
-            priorities[i] = prio;
-            indices.add(i);
+    static List<Slot> rank(List<Slot> holders, ItemStack stack) {
+        List<Slot> ranked = new ArrayList<>();
+        for (Slot slot : holders) {
+            if (((IItemWithSlots) slot.getStack()
+                .getItem()).accepts(stack)) ranked.add(slot);
         }
-        indices.sort((a, b) -> {
-            if (tiers[b] != tiers[a]) return Integer.compare(tiers[b], tiers[a]);
-            if (priorities[b] != priorities[a]) return Integer.compare(priorities[b], priorities[a]);
-            return Integer.compare(a, b);
-        });
-        return indices;
+        ranked.sort(
+            Comparator.comparingInt((Slot slot) -> getRank(slot.getStack(), stack))
+                .reversed());
+        return ranked;
     }
 
-    /** Returns the index of the first worn holder that accepts {@code candidate} and currently has room, or -1. */
-    public static int firstAvailableDestination(List<ItemStack> holders, ItemStack candidate) {
-        for (int idx : rankDestinations(holders, candidate)) {
-            if (hasRoom(holders.get(idx), candidate)) return idx;
-        }
-        return -1;
+    private static int getRank(ItemStack holder, ItemStack stack) {
+        StorageSpec spec = find(holder);
+        int priority = spec == null ? 0 : spec.getPriority();
+        if (spec != null && spec.isFavourite(stack)) return 2000 + priority;
+        return hasRoom(holder, stack, true) ? 1000 + priority : priority;
     }
 
-    /** True if {@code holder} accepts {@code candidate} and has room for at least 1 item of it. */
-    public static boolean hasRoom(ItemStack holder, ItemStack candidate) {
-        if (holder == null || candidate == null || !(holder.getItem() instanceof IItemWithSlots item)) return false;
-        if (!item.accepts(candidate)) return false;
+    public static boolean hasRoom(ItemStack holder, ItemStack stack) {
+        return hasRoom(holder, stack, false);
+    }
+
+    /** @param isBesideSame whether only places count that have the same already */
+    private static boolean hasRoom(ItemStack holder, ItemStack stack, boolean isBesideSame) {
+        IItemWithSlots item = (IItemWithSlots) holder.getItem();
+        if (!item.accepts(stack)) return false;
         List<ItemStack> contents = item.getContents(holder);
         for (int place = 0; place < contents.size(); place++) {
             ItemStack inside = contents.get(place);
-            if (inside == null
-                || (inside.isItemEqual(candidate) && ItemStack.areItemStackTagsEqual(inside, candidate))) {
-                if (item.getRoom(holder, place, candidate) > 0) return true;
-            }
-        }
-        return false;
-    }
-
-    private static boolean hasPartialMatch(ItemStack holder, IItemWithSlots item, ItemStack candidate) {
-        List<ItemStack> contents = item.getContents(holder);
-        for (int place = 0; place < contents.size(); place++) {
-            ItemStack inside = contents.get(place);
-            if (inside != null && inside.isItemEqual(candidate)
-                && ItemStack.areItemStackTagsEqual(inside, candidate)
-                && item.getRoom(holder, place, candidate) > 0) {
-                return true;
-            }
+            if (inside == null ? isBesideSame : !SlotKinds.isSame(inside, stack)) continue;
+            if (item.getRoom(holder, place, stack) > 0) return true;
         }
         return false;
     }

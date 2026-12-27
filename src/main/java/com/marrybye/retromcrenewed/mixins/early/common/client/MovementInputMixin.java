@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.common.client;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.util.MovementInput;
 import net.minecraft.util.MovementInputFromOptions;
 
@@ -17,7 +18,7 @@ public abstract class MovementInputMixin extends MovementInput {
 
     @Inject(method = "updatePlayerMoveState", at = @At("TAIL"))
     private void common$applyGamepadStick(CallbackInfo ci) {
-        if (!InputModeManager.isGamepadMode()) return;
+        if (!InputModeManager.isGamepadMode() || Minecraft.getMinecraft().currentScreen != null) return;
         GamepadState state = InputModeManager.state();
         if (state.leftX != 0.0F || state.leftY != 0.0F) {
             this.moveStrafe = -state.leftX;

@@ -22,9 +22,8 @@ import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadAction;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadBinding;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadConfig;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadModifier;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadGuiNavigator;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadPrompts;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadState;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadStyle;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 
@@ -39,7 +38,6 @@ final class GamepadBindList extends GuiListExtended {
 
     private final List<IGuiListEntry> entries = new ArrayList<>();
     private GamepadAction rebinding;
-    private boolean[] prevButtons = new boolean[GamepadButton.values().length];
     private String hoveredConflict;
 
     GamepadBindList(int width, int height, int top, int bottom) {
@@ -53,46 +51,30 @@ final class GamepadBindList extends GuiListExtended {
 
     void cancelRebind() {
         this.rebinding = null;
+        GamepadGuiNavigator.capture(null);
+    }
+
+    private void rebind(GamepadAction action) {
+        this.rebinding = action;
+        GamepadGuiNavigator.capture(this::finishRebind);
+    }
+
+    private void finishRebind(GamepadBinding binding) {
+        GamepadConfig.setBinding(this.rebinding, binding);
+        cancelRebind();
     }
 
     boolean handleKey(int key) {
         if (this.rebinding == null) return false;
         if (key == Keyboard.KEY_ESCAPE) {
-            this.rebinding = null;
+            cancelRebind();
             return true;
         }
         if (key == Keyboard.KEY_BACK || key == Keyboard.KEY_DELETE) {
-            GamepadConfig.setBinding(this.rebinding, GamepadBinding.UNBOUND);
-            this.rebinding = null;
+            finishRebind(GamepadBinding.UNBOUND);
             return true;
         }
         return false;
-    }
-
-    void tickRebind() {
-        if (this.rebinding == null) return;
-        GamepadState state = InputModeManager.state();
-        GamepadButton[] all = GamepadButton.values();
-        for (int i = 0; i < all.length; i++) {
-            GamepadButton btn = all[i];
-            boolean now = state.isDown(btn);
-            boolean was = this.prevButtons[i];
-            this.prevButtons[i] = now;
-            if (now && !was) {
-                GamepadModifier mod = detectHeldModifier(state, btn);
-                GamepadConfig.setBinding(this.rebinding, GamepadBinding.chord(mod, btn));
-                this.rebinding = null;
-                return;
-            }
-        }
-    }
-
-    private static GamepadModifier detectHeldModifier(GamepadState state, GamepadButton pressed) {
-        if (pressed != GamepadButton.LT && state.isDown(GamepadButton.LT)) return GamepadModifier.LT;
-        if (pressed != GamepadButton.RT && state.isDown(GamepadButton.RT)) return GamepadModifier.RT;
-        if (pressed != GamepadButton.LB && state.isDown(GamepadButton.LB)) return GamepadModifier.LB;
-        if (pressed != GamepadButton.RB && state.isDown(GamepadButton.RB)) return GamepadModifier.RB;
-        return GamepadModifier.NONE;
     }
 
     void beginFrame() {
@@ -156,30 +138,10 @@ final class GamepadBindList extends GuiListExtended {
 
     private static Map<String, List<GamepadAction>> groupByCategory() {
         Map<String, List<GamepadAction>> map = new LinkedHashMap<>();
-        add(map, "key.categories.movement", GamepadAction.JUMP, GamepadAction.SNEAK, GamepadAction.SPRINT);
-        add(map, "key.categories.gameplay", GamepadAction.ATTACK, GamepadAction.USE, GamepadAction.PICK_BLOCK);
-        add(
-            map,
-            "key.categories.inventory",
-            GamepadAction.INVENTORY,
-            GamepadAction.SWAP_OFFHAND,
-            GamepadAction.DROP,
-            GamepadAction.HOTBAR_PREV,
-            GamepadAction.HOTBAR_NEXT);
-        add(
-            map,
-            "key.categories.misc",
-            GamepadAction.PERSPECTIVE,
-            GamepadAction.CHAT,
-            GamepadAction.PAUSE,
-            GamepadAction.PLAYER_LIST,
-            GamepadAction.SCREENSHOT);
+        for (GamepadAction action : GamepadAction.values())
+            map.computeIfAbsent(action.category(), category -> new ArrayList<>())
+                .add(action);
         return map;
-    }
-
-    private static void add(Map<String, List<GamepadAction>> map, String cat, GamepadAction... actions) {
-        List<GamepadAction> list = map.computeIfAbsent(cat, k -> new ArrayList<>());
-        for (GamepadAction a : actions) list.add(a);
     }
 
     private static String conflictTooltip(GamepadAction target) {
@@ -305,7 +267,8 @@ final class GamepadBindList extends GuiListExtended {
 
         private void drawBindingIcons(FontRenderer font, GamepadBinding binding, int bx, int by, int bw) {
             GamepadStyle style = InputModeManager.activeStyle();
-            GamepadButton modBtn = modifierButton(binding.modifier());
+            GamepadButton modBtn = binding.modifier()
+                .button();
             int iy = by + (20 - ICON) / 2;
             if (modBtn != null) {
                 int plusW = font.getStringWidth("+");
@@ -320,32 +283,18 @@ final class GamepadBindList extends GuiListExtended {
             }
         }
 
-        private GamepadButton modifierButton(GamepadModifier mod) {
-            if (mod == GamepadModifier.LT) return GamepadButton.LT;
-            if (mod == GamepadModifier.RT) return GamepadButton.RT;
-            if (mod == GamepadModifier.LB) return GamepadButton.LB;
-            if (mod == GamepadModifier.RB) return GamepadButton.RB;
-            return null;
-        }
-
         @Override
         public boolean mousePressed(int index, int x, int y, int button, int relativeX, int relativeY) {
             Minecraft mc = Minecraft.getMinecraft();
             if (this.changeBtn.mousePressed(mc, x, y)) {
                 this.changeBtn.func_146113_a(mc.getSoundHandler());
-                GamepadBindList.this.rebinding = this.action;
-                GamepadState state = InputModeManager.state();
-                GamepadButton[] all = GamepadButton.values();
-                GamepadBindList.this.prevButtons = new boolean[all.length];
-                for (int i = 0; i < all.length; i++) {
-                    GamepadBindList.this.prevButtons[i] = state.isDown(all[i]);
-                }
+                rebind(this.action);
                 return true;
             }
             if (this.resetBtn.mousePressed(mc, x, y)) {
                 this.resetBtn.func_146113_a(mc.getSoundHandler());
                 GamepadConfig.setBinding(this.action, this.action.defaultBinding());
-                if (GamepadBindList.this.rebinding == this.action) GamepadBindList.this.rebinding = null;
+                if (GamepadBindList.this.rebinding == this.action) cancelRebind();
                 return true;
             }
             return false;

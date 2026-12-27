@@ -1,14 +1,19 @@
 package com.marrybye.retromcrenewed.common.client.input.gamepad;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StatCollector;
 
 import org.lwjgl.opengl.GL11;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 
 /**
  * Draws razor-sharp 1:1 native 12x12 pixel-art controller button sprites (Xbox / PlayStation / Steam Deck) from
@@ -56,46 +61,75 @@ public final class GamepadPrompts {
         t.draw();
     }
 
-    /** Draws crisp, separated 1:1 prompt pills neatly centered along the bottom edge of the screen. */
-    public static void drawBar(int screenWidth, int screenHeight, GamepadStyle style, GamepadButton[] buttons,
-        String[] labels) {
-        if (!GamepadConfig.showPrompts || buttons == null || labels == null) return;
-        Minecraft mc = Minecraft.getMinecraft();
-        FontRenderer font = mc.fontRenderer;
-        int count = Math.min(buttons.length, labels.length);
-        if (count == 0) return;
+    /** What the buttons do, along the bottom of a screen. */
+    static final class Bar {
 
-        int[] pillWidths = new int[count];
-        int totalW = 0;
-        for (int i = 0; i < count; i++) {
-            int labelW = font.getStringWidth(labels[i]);
-            pillWidths[i] = 3 + CELL + 4 + labelW + 5;
-            totalW += pillWidths[i] + (i < count - 1 ? PILL_GAP : 0);
+        private static final int ICON_X = 3;
+        private static final int TEXT_GAP = 4;
+        private static final int TEXT_END = 5;
+        private static final int MARGIN = 2;
+        private static final int BACKGROUND = 0xB8101218;
+        private static final int LIGHT = 0x44FFFFFF;
+        private static final int SHADOW = 0x66000000;
+        private static final int TEXT = 0xFFEAEAEA;
+
+        private final List<GamepadButton[]> buttons = new ArrayList<>();
+        private final List<String> labels = new ArrayList<>();
+
+        Bar add(String key, GamepadButton... of) {
+            this.buttons.add(of);
+            this.labels.add(StatCollector.translateToLocal(RetroMCRenewed.MODID + "." + key));
+            return this;
         }
 
-        int x = (screenWidth - totalW) / 2;
-        int y = screenHeight - PILL_H - 2;
-
-        GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
-        GL11.glDisable(GL11.GL_LIGHTING);
-        GL11.glDisable(GL11.GL_DEPTH_TEST);
-        GL11.glColor4f(1, 1, 1, 1);
-
-        for (int i = 0; i < count; i++) {
-            int pw = pillWidths[i];
-            Gui.drawRect(x + 1, y, x + pw - 1, y + PILL_H, 0xB8101218);
-            Gui.drawRect(x, y + 1, x + pw, y + PILL_H - 1, 0xB8101218);
-            Gui.drawRect(x + 1, y, x + pw - 1, y + 1, 0x44FFFFFF);
-            Gui.drawRect(x + 1, y + PILL_H - 1, x + pw - 1, y + PILL_H, 0x66000000);
-
-            drawIcon(style, buttons[i], x + 3, y + 1, CELL);
-            font.drawStringWithShadow(labels[i], x + 3 + CELL + 4, y + 3, 0xFFEAEAEA);
-
-            x += pw + PILL_GAP;
+        private int getWidth(FontRenderer font, int i) {
+            return ICON_X + this.buttons.get(i).length * CELL
+                + TEXT_GAP
+                + font.getStringWidth(this.labels.get(i))
+                + TEXT_END;
         }
 
-        GL11.glPopAttrib();
-        GL11.glColor4f(1, 1, 1, 1);
+        static int[] findPlace(int width, int screenWidth, int screenHeight, List<FocusTarget> obstacles) {
+            int right = screenWidth - width - MARGIN;
+            int bottom = screenHeight - PILL_H - MARGIN;
+            int[][] places = { { (screenWidth - width) / 2, bottom }, { MARGIN, MARGIN }, { right, MARGIN },
+                { MARGIN, bottom }, { right, bottom } };
+            for (int[] place : places) {
+                if (place[0] >= 0 && obstacles.stream()
+                    .noneMatch(other -> other.overlaps(place[0], place[1], width, PILL_H))) return place;
+            }
+            return places[0];
+        }
+
+        /** Below the window if nothing is there, or else in a corner. */
+        void draw(int screenWidth, int screenHeight, List<FocusTarget> obstacles) {
+            if (!GamepadConfig.showPrompts) return;
+            FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+            int width = -PILL_GAP;
+            for (int i = 0; i < this.labels.size(); i++) width += getWidth(font, i) + PILL_GAP;
+            GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
+            GL11.glDisable(GL11.GL_LIGHTING);
+            GL11.glDisable(GL11.GL_DEPTH_TEST);
+            int[] place = findPlace(width, screenWidth, screenHeight, obstacles);
+            int x = place[0];
+            int y = place[1];
+            for (int i = 0; i < this.labels.size(); i++) {
+                int right = x + getWidth(font, i);
+                Gui.drawRect(x + 1, y, right - 1, y + PILL_H, BACKGROUND);
+                Gui.drawRect(x, y + 1, right, y + PILL_H - 1, BACKGROUND);
+                Gui.drawRect(x + 1, y, right - 1, y + 1, LIGHT);
+                Gui.drawRect(x + 1, y + PILL_H - 1, right - 1, y + PILL_H, SHADOW);
+                int left = x + ICON_X;
+                for (GamepadButton button : this.buttons.get(i)) {
+                    drawIcon(InputModeManager.activeStyle(), button, left, y + 1, CELL);
+                    left += CELL;
+                }
+                font.drawStringWithShadow(this.labels.get(i), left + TEXT_GAP, y + 3, TEXT);
+                x = right + PILL_GAP;
+            }
+            GL11.glPopAttrib();
+            GL11.glColor4f(1, 1, 1, 1);
+        }
     }
 
     /** Draws a crisp focus highlight rectangle around the active gamepad {@link FocusTarget}. */
@@ -103,18 +137,10 @@ public final class GamepadPrompts {
         if (target == null) return;
         int color = style == GamepadStyle.PLAYSTATION ? 0xFF7AA7FF
             : (style == GamepadStyle.STEAM_DECK ? 0xFF66C0F4 : 0xFF6BD96B);
-        int x1 = target.x - 1;
-        int y1 = target.y - 1;
-        int x2 = target.x + target.width + 1;
-        int y2 = target.y + target.height + 1;
-
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT);
         GL11.glDisable(GL11.GL_LIGHTING);
         GL11.glDisable(GL11.GL_DEPTH_TEST);
-        Gui.drawRect(x1, y1, x2, y1 + 1, color);
-        Gui.drawRect(x1, y2 - 1, x2, y2, color);
-        Gui.drawRect(x1, y1, x1 + 1, y2, color);
-        Gui.drawRect(x2 - 1, y1, x2, y2, color);
+        Bevel.drawOutline(target.x - 1, target.y - 1, target.width + 2, target.height + 2, color);
         GL11.glPopAttrib();
         GL11.glColor4f(1, 1, 1, 1);
     }

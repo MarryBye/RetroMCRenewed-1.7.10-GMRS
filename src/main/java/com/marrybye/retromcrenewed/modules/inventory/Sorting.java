@@ -14,6 +14,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityDispenser;
 
 import com.marrybye.retromcrenewed.common.inventory.IFixedOrder;
+import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 
 /** Sorts slots by their items. */
 public final class Sorting {

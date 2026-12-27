@@ -708,22 +708,8 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         if (modal.isOpen()) {
             UiButton stay = modal.stayButton();
             UiButton leave = modal.leaveButton();
-            targets.add(
-                new FocusTarget(
-                    "modal:stay",
-                    stay.x,
-                    stay.y,
-                    stay.width,
-                    stay.height,
-                    () -> stay.mouseClicked(stay.x + 2, stay.y + 2, 0)));
-            targets.add(
-                new FocusTarget(
-                    "modal:leave",
-                    leave.x,
-                    leave.y,
-                    leave.width,
-                    leave.height,
-                    () -> leave.mouseClicked(leave.x + 2, leave.y + 2, 0)));
+            targets.add(new FocusTarget("modal:stay", stay.x, stay.y, stay.width, stay.height));
+            targets.add(new FocusTarget("modal:leave", leave.x, leave.y, leave.width, leave.height));
             return targets;
         }
         if (gamepadPanel == 0) {
@@ -734,47 +720,27 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
                 final UiComponent control = row.getControl();
                 if (control == null || !control.visible || control.height <= 0) continue;
                 if (control.y + control.height < optionList.y || control.y > optionList.y + optionList.height) continue;
-                targets.add(
-                    new FocusTarget(
-                        "opt:" + i,
-                        control.x,
-                        control.y,
-                        control.width,
-                        control.height,
-                        () -> rightPanel.mouseClicked(control.x + 2, control.y + 2, 0)));
+                targets.add(new FocusTarget("opt:" + i, control.x, control.y, control.width, control.height));
             }
         }
         if (gamepadPanel == 2 || targets.isEmpty()) {
             if (resetButton.enabled) {
                 targets.add(
-                    new FocusTarget(
-                        "btn:reset",
-                        resetButton.x,
-                        resetButton.y,
-                        resetButton.width,
-                        resetButton.height,
-                        () -> resetButton.mouseClicked(resetButton.x + 2, resetButton.y + 2, 0)));
+                    new FocusTarget("btn:reset", resetButton.x, resetButton.y, resetButton.width, resetButton.height));
             }
             if (applyButton.enabled) {
                 targets.add(
-                    new FocusTarget(
-                        "btn:apply",
-                        applyButton.x,
-                        applyButton.y,
-                        applyButton.width,
-                        applyButton.height,
-                        () -> applyButton.mouseClicked(applyButton.x + 2, applyButton.y + 2, 0)));
+                    new FocusTarget("btn:apply", applyButton.x, applyButton.y, applyButton.width, applyButton.height));
             }
-            targets.add(
-                new FocusTarget(
-                    "btn:close",
-                    closeButton.x,
-                    closeButton.y,
-                    closeButton.width,
-                    closeButton.height,
-                    () -> closeButton.mouseClicked(closeButton.x + 2, closeButton.y + 2, 0)));
+            targets
+                .add(new FocusTarget("btn:close", closeButton.x, closeButton.y, closeButton.width, closeButton.height));
         }
         return targets;
+    }
+
+    @Override
+    public boolean gamepadHasSections() {
+        return !modal.isOpen();
     }
 
     @Override

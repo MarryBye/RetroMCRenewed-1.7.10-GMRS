@@ -189,9 +189,6 @@ public final class KeyBindsAddon extends ScreenAddon {
     @Override
     public void tick() {
         this.search.updateCursorCounter();
-        if (this.gamepadMode) {
-            this.gamepadList.tickRebind();
-        }
     }
 
     /** While a key is chosen, Esc removes it; if search is focused and non-empty, Esc clears search first. */

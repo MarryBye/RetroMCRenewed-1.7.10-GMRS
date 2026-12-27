@@ -7,6 +7,11 @@ import java.util.Arrays;
  */
 public final class GamepadState {
 
+    /** A smaller change of a stick is no movement of the player. */
+    private static final float MOVEMENT = 0.1F;
+    /** No stick rests so far away from its middle. */
+    private static final float HELD = 0.5F;
+
     public boolean connected;
     public String deviceName = "";
     public GamepadStyle detectedStyle = GamepadStyle.XBOX;
@@ -20,10 +25,13 @@ public final class GamepadState {
 
     private final boolean[] current = new boolean[GamepadButton.COUNT];
     private final boolean[] previous = new boolean[GamepadButton.COUNT];
+    private final float[] previousSticks = new float[4];
 
     /** Copies current buttons to previous before polling a new frame. */
     public void beginFrame() {
         System.arraycopy(this.current, 0, this.previous, 0, GamepadButton.COUNT);
+        float[] sticks = getSticks();
+        System.arraycopy(sticks, 0, this.previousSticks, 0, sticks.length);
         Arrays.fill(this.current, false);
         this.leftX = 0;
         this.leftY = 0;
@@ -49,17 +57,33 @@ public final class GamepadState {
         return button != null && !this.current[button.ordinal()] && this.previous[button.ordinal()];
     }
 
-    /** True if any button, trigger or stick exceeded the active deadzone this frame. */
-    public boolean hasAnyActivity(float deadzone) {
+    private float[] getSticks() {
+        return new float[] { this.leftX, this.leftY, this.rightX, this.rightY };
+    }
+
+    /** Whether the player does something with it. A stick that rests beside its middle does not count. */
+    public boolean isUsed() {
         if (!this.connected) return false;
-        for (boolean b : this.current) {
-            if (b) return true;
+        for (GamepadButton button : GamepadButton.values()) if (justPressed(button)) return true;
+        float[] sticks = getSticks();
+        for (int i = 0; i < sticks.length; i++) {
+            if (Math.abs(sticks[i]) > HELD || Math.abs(sticks[i] - this.previousSticks[i]) > MOVEMENT) return true;
         }
-        return Math.abs(this.leftX) > deadzone || Math.abs(this.leftY) > deadzone
-            || Math.abs(this.rightX) > deadzone
-            || Math.abs(this.rightY) > deadzone
-            || this.leftTrigger > 0.25F
-            || this.rightTrigger > 0.25F;
+        return false;
+    }
+
+    /**
+     * What the player has pressed for a new binding, or null. A trigger or bumper counts once it is released, because
+     * it
+     * may be held for another button.
+     */
+    GamepadBinding findNewBinding() {
+        for (GamepadButton button : GamepadButton.values()) {
+            boolean isModifier = GamepadModifier.isModifierButton(button);
+            if (isModifier ? justReleased(button) : justPressed(button))
+                return GamepadBinding.chord(GamepadModifier.activeModifier(this), button);
+        }
+        return null;
     }
 
     /** Applies radial deadzone and rescales remaining travel smoothly to [0..1]. */

@@ -12,15 +12,13 @@ public final class FocusTarget {
     public final int y;
     public final int width;
     public final int height;
-    public final Runnable onActivate;
 
-    public FocusTarget(String id, int x, int y, int width, int height, Runnable onActivate) {
+    public FocusTarget(String id, int x, int y, int width, int height) {
         this.id = id == null ? "" : id;
         this.x = x;
         this.y = y;
         this.width = Math.max(1, width);
         this.height = Math.max(1, height);
-        this.onActivate = onActivate;
     }
 
     public int centerX() {
@@ -29,6 +27,32 @@ public final class FocusTarget {
 
     public int centerY() {
         return this.y + this.height / 2;
+    }
+
+    /** The element after something has changed: that with the same name, or else the nearest one. */
+    public static FocusTarget findSame(FocusTarget old, List<FocusTarget> targets) {
+        for (FocusTarget target : targets) if (target.id.equals(old.id)) return target;
+        return findNearest(old, targets);
+    }
+
+    /** Null if there are none. */
+    public static FocusTarget findNearest(FocusTarget from, List<FocusTarget> targets) {
+        FocusTarget nearest = null;
+        long least = Long.MAX_VALUE;
+        for (FocusTarget target : targets) {
+            long x = target.centerX() - from.centerX();
+            long y = target.centerY() - from.centerY();
+            if (x * x + y * y >= least) continue;
+            least = x * x + y * y;
+            nearest = target;
+        }
+        return nearest;
+    }
+
+    public boolean overlaps(int otherX, int otherY, int otherWidth, int otherHeight) {
+        return this.x < otherX + otherWidth && otherX < this.x + this.width
+            && this.y < otherY + otherHeight
+            && otherY < this.y + this.height;
     }
 
     public boolean contains(int px, int py) {

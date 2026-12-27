@@ -1,13 +1,17 @@
 package com.marrybye.retromcrenewed.modules.offhand.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.settings.KeyBinding;
+import net.minecraft.inventory.Slot;
 import net.minecraft.network.play.client.C07PacketPlayerDigging;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.TextureStitchEvent;
 
 import org.lwjgl.input.Keyboard;
 
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.modules.offhand.OffhandModule;
 import com.marrybye.retromcrenewed.modules.offhand.SlotOffhand;
@@ -29,9 +33,16 @@ public class OffhandClientModule extends OffhandModule {
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
         ClientRegistry.registerKeyBinding(EXCHANGE);
+        SlotHints.add(OffhandClientModule::describeExchange);
         FMLCommonHandler.instance()
             .bus()
             .register(this);
+    }
+
+    /** GuiContainerMixin exchanges the item below the mouse. */
+    private static void describeExchange(GuiContainer gui, Slot slot, SlotHints.Lines lines) {
+        if (!SlotHints.isInItem(slot))
+            lines.key(EXCHANGE, StatCollector.translateToLocal("retromcrenewed.inventory.hint.offhand"));
     }
 
     /** The server exchanges the items and sends them, as in 26.4. */

@@ -43,6 +43,7 @@ public final class KeyBindingExt {
     private static final Map<String, KeyModifier> MODIFIERS = new HashMap<>();
     private static final Map<String, KeyConflictContext> CONTEXTS = new HashMap<>();
     private static final Map<Integer, List<KeyBinding>> BY_KEY = new HashMap<>();
+    private static final Map<String, KeyBinding> BY_NAME = new HashMap<>();
     private static File configFile;
 
     private KeyBindingExt() {}
@@ -180,11 +181,33 @@ public final class KeyBindingExt {
     public static void rebuildLookup(List<KeyBinding> all) {
         BY_KEY.clear();
         if (all == null) return;
-        for (KeyBinding kb : all) {
-            if (kb == null || kb.getKeyCode() == 0) continue;
-            BY_KEY.computeIfAbsent(kb.getKeyCode(), k -> new ArrayList<>())
-                .add(kb);
-        }
+        for (KeyBinding key : all) add(key);
+    }
+
+    /** A new one, which works before the game sorts all of them again. */
+    public static void add(KeyBinding key) {
+        BY_NAME.put(key.getKeyDescription(), key);
+        if (key.getKeyCode() != 0) BY_KEY.computeIfAbsent(key.getKeyCode(), code -> new ArrayList<>())
+            .add(key);
+    }
+
+    /** The binding of this name, or null. */
+    public static KeyBinding find(String name) {
+        return BY_NAME.get(name);
+    }
+
+    /** Whether this key of a screen is meant, with what has to be held for it. */
+    public static boolean matches(KeyBinding key, int code) {
+        return code != 0 && code == key.getKeyCode() && getModifier(key).isActive();
+    }
+
+    /** Presses it once, whatever key it has. */
+    public static void click(KeyBinding key) {
+        ((Access) key).common$incrementPressTime();
+    }
+
+    public static void hold(KeyBinding key, boolean isDown) {
+        ((Access) key).common$setPressed(isDown);
     }
 
     /** Selects which bindings on {@code keyCode} should activate, prioritizing exact active modifiers. */

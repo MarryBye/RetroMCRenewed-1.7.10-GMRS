@@ -49,6 +49,11 @@ public final class Wheel {
         LISTS.add(list);
     }
 
+    /** The lists of the last frame. Those of Forge are no GuiSlot. */
+    public static List<IList> getLists() {
+        return LISTS;
+    }
+
     /** Gives the current event of the mouse to the list below it, and returns whether there is one. */
     public static boolean handle(GuiScreen screen) {
         int delta = Mouse.getEventDWheel();
