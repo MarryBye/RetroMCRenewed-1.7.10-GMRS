@@ -24,9 +24,11 @@ its pointer and this list as well.
 ## Rules
 
 1. **No dependencies** besides Minecraft 1.7.10, Forge 10.13.4.1614 and UniMixins 0.3.2. Not as an optional one either:
-   other mods are reached by reflection, `Loader.isModLoaded`, or mixins with `@Pseudo` and `targets = "..."`.
-2. **No bridges between modules.** They always exist together, so call the other module directly if the table below allows
-   it, or put the shared part into `common`. Never check whether a module "is installed".
+   other mods are reached by reflection, `compat.OtherMod`, or mixins with `@Pseudo` and `targets = "..."`.
+2. **Modules know as little of each other as possible.** What several need goes to `common`. A module calls another one
+   directly only where the table below allows it, because it really builds upon its content; a single item of it is found
+   by its name with `item.ModernItems`. All modules always exist, so never check whether one "is installed". Where two
+   modules have to work together, but neither builds upon the other, or where another mod is involved, there is a bridge.
 3. **Never rename what is saved in worlds**: block, item and entity names, tile entity ids (`vtb_*`,
    `snowfall.snow_cover`, `oceansandcaves:potent_sulfur`, ...), NBT keys, structure ids and the names of world data. Old
    prefixes in them are intended. If a rename is unavoidable, extend `core/LegacyIds`.
@@ -83,6 +85,7 @@ Everything is below `src/main/java/com/marrybye/retromcrenewed`:
 | `RetroMCRenewed` | The `@Mod` class; passes the Forge events on to the modules |
 | `core` | Module base class and order, core mod, mixin lists, names of old worlds. Knows all modules |
 | `common` | Systems that several modules share. Knows no module |
+| `bridges` | What connects two modules, or this mod with others. Only `core` knows it |
 | `modules/<module>` | One feature area. Client code is in `modules/<module>/client` |
 | `mixins/early/<module>` | Mixins into Minecraft and Forge, and into other core mods |
 | `mixins/late/<module>` | Mixins into ordinary mods |
@@ -93,44 +96,37 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 ### Which module may use which
 
+Modules that are not listed use none.
+
 | Module | May use |
 | --- | --- |
-| `offhand`, `waterlogging`, `banners`, `foliage`, `skins`, `ores`, `tweaks`, `text`, `cursor`, `menu`, `hud`, `armorstand`, `potions`, `discs`, `inventory` | - |
-| `movement` | `waterlogging` |
-| `ocean` | `waterlogging`, `movement`, `potions` |
-| `wetlands` | `waterlogging`, `ocean`, `boats` |
-| `caves` | `waterlogging`, `ocean`, `wetlands` |
-| `mobs` | `ocean`, `wetlands`, `caves` |
-| `workstations` | `banners`, `armorstand`, `potions` |
-| `materials` | `workstations` |
-| `nature` | `waterlogging`, `wetlands`, `caves`, `boats`, `building`, `workstations`, `animals`, `nether` |
-| `depths` | `building`, `caves`, `ores`, `workstations` |
-| `variants` | `building`, `caves`, `ocean`, `wetlands`, `workstations`; it comes after every module that adds stones or woods |
-| `accessories` | `building`, `materials`, `nature`, `potions`, `workstations` |
-| `pale` | `animals`, `boats`, `building`, `caves`, `nature`, `workstations` |
-| `copper` | `animals`, `building`, `materials`, `tweaks`, `workstations` |
-| `chests` | `boats`, `copper`, `end`, `materials`, `tweaks`, `workstations` |
-| `camps` | `animals`, `building`, `commands`, `copper`, `nature`, `ocean`, `pale`, `village`, `weather` |
-| `terrain` | `nature`, `pale`, `wetlands` |
-| `redstone` | `animals`, `building`, `waterlogging`, `workstations` |
-| `animals` | `potions`, `building`, `caves`, `wetlands` |
-| `storage` | `building`, `waterlogging`, `wetlands` |
-| `end` | `movement`, `ocean`, `potions`, `materials`, `workstations`, `building`, `animals`, `village`, `nether` |
 | `boats` | `waterlogging` |
-| `building` | `ocean`, `workstations` |
+| `movement` | `waterlogging` |
+| `ocean` | `potions`, `waterlogging` |
+| `wetlands` | `ocean` |
+| `caves` | `ocean`, `waterlogging`, `wetlands` |
+| `mobs` | `caves`, `ocean`, `wetlands` |
+| `workstations` | `armorstand`, `banners` |
+| `animals` | `potions` |
+| `copper` | `building`, `tweaks` |
 | `combat` | `banners` |
-| `signs` | `animals`, `building`, `copper` |
-| `spears` | `combat`, `materials`, `movement`, `workstations` |
+| `spears` | `combat`, `materials` |
 | `trees` | `building` |
-| `trims` | `building`, `materials`, `ocean`, `workstations` |
-| `village` | `ocean`, `banners`, `workstations`, `building`, `animals`, `combat`, `potions` |
-| `nether` | `waterlogging`, `ocean`, `potions`, `materials`, `workstations`, `building`, `village`, `spears` |
+| `trims` | `materials` |
+| `village` | `animals`, `banners`, `building`, `ocean`, `potions`, `workstations` |
+| `nether` | `building`, `ocean`, `spears`, `village`, `waterlogging` |
+| `nature` | `animals`, `building`, `caves`, `waterlogging`, `wetlands` |
+| `pale` | `animals`, `building`, `nature` |
+| `accessories` | `building`, `nature`, `potions` |
+| `end` | `building`, `movement`, `potions`, `village` |
+| `chests` | `copper`, `end`, `tweaks` |
 | `weather` | `waterlogging` |
-| `cauldron` | `potions`, `weather` |
-| `music` | `caves` |
-| `textures` | `menu` |
-| `commands` | `text` (only on the client) |
-| `nei` | `accessories`, `banners`, `building`, `end`, `potions`, `redstone`, `workstations` |
+| `cauldron` | `potions` |
+| `depths` | `building`, `caves` |
+| `variants` | `building`; it comes after every module that adds stones or woods |
+| `camps` | `animals`, `building`, `copper`, `nature`, `ocean`, `pale`, `village` |
+| `terrain` | `nature`, `pale`, `wetlands` |
+| `nei` | `accessories`, `banners`, `end`, `potions`, `redstone`, `workstations` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
@@ -141,6 +137,26 @@ really builds upon the content of another.
 pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
+### Bridges
+
+A bridge is one small class in `bridges` that knows both sides, so that neither of them knows the other. It implements
+`IBridge`: `connect` runs at the end of preInit, `init` after the modules, `complete` when all mods are loaded. A module
+offers something general for it (`OceanModule.setSinking`, `OreMachines.add`, `SnowGuiElements.addSource`) and works
+without it. Write one only for a use that exists.
+
+| Bridge | Where |
+| --- | --- |
+| Between two modules | `bridges`, listed in `ModuleManager.addBridges`; for the client `bridges/client` and `ClientModuleManager` |
+| To another mod | `bridges/mods` and `bridges/mods/client`, listed in `ModBridges` and `ClientModBridges`, which only load the class if the mod is there |
+| Machines of other mods that process ores | `bridges/mods/machines`, an `ores.IOreMachine` each |
+| Options of other mods that collide with ours | `bridges/mods/options`, one class for each mod, called by `ModOptions` |
+
+The classes in `options` run before the game and must not touch its classes. They change options only in memory, never
+the config of the other mod. Every mod reads its config at another time: look at the classes of the real mod (`javap`) for
+the names and the moment, and start the game with it. CoreTweaks has nothing that collides.
+
+Whether another mod is there is only asked with `compat.OtherMod`. Mixins into other mods stay in `mixins/late`.
+
 ### Shared systems in `common`
 
 Look here before writing something new. If two modules need the same thing, it moves here.
@@ -148,7 +164,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Task | Use |
 | --- | --- |
 | Stairs, slab, wall, fence, door, sign... of any material | `shape.ShapeMaterials`, `shape.ShapeMaterial.add`; in recipes and structures `ModernBlocks.find` |
-| Recipes of the stonecutter and the sawmill | `modules.workstations.recipe.CuttingRecipes`; shapes and patterns are there by themselves, see `modules.variants` |
+| Recipes of the stonecutter and the sawmill | `recipe.CuttingRecipes`; shapes and patterns are there by themselves, see `modules.variants` |
 | Bricks, tiles and other patterns of a material | `shape.ShapePattern`, painted by `client.shape.ShapeTexture` |
 | Decorative full block | `block.BlockCubes` |
 | Old name of a block that shares its id now | `registry.MergedBlocks`, used by old worlds and commands |
@@ -169,7 +185,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Second skin layer of one body part | `client.render.layer.OverlayPart` |
 | Held item placed as in 26.4 | `client.render.HeldItemTransforms` |
 | JSON model of a block | `client.model.BlockModels` with `IModelBlock`; for models that depend on the place, with tints and glowing faces, `PlacedModels` with `IPlacedModel` |
-| Plants of 26.4 on certain ground | `modules.building.block.BlockModernPlant`; the ground is in `modules.nature.Soils` |
+| Plants of 26.4 on certain ground | `block.BlockModernPlant`; the ground is in `modules.nature.Soils` |
 | Curves for animations | `client.animation.Ease` |
 | Keyframe animations of a mob | `client.model.Keyframes`, `AnimatedPart` |
 | Particles | `client.particle`; dripping liquids `DripParticle`, flames `FlameParticle` |
@@ -184,7 +200,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Sprite of 26.4 that is stretched, also from our own assets | `client.gui.GuiSprite` |
 | Colours of dyes, the colour of a dye item | `util.DyeColors` |
 | Something of 26.4 in the chests of 1.7.10, also of fortresses | `world.ChestLoot` |
-| Another kind of work for the smithing table | `modules.workstations.recipe.SmithingRecipe`, `modules.workstations.item.ItemSmithingTemplate` |
+| Another kind of work for the smithing table | `recipe.SmithingRecipe`, `item.ItemSmithingTemplate` |
 | An icon that is painted from others | `client.render.PaintedSprite` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
@@ -205,7 +221,6 @@ Look here before writing something new. If two modules need the same thing, it m
 | Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
 | A weapon with its own left click, or one that is used without slowing down | `modules.combat.IPiercingWeapon`, `item.IFreeUse` |
 | Seats for several riders on one entity | `entity.EntitySeat`, `entity.ISeatVehicle` |
-| Our item with a name of 26.4, also from a module further up (loot) | `item.ModernItems` |
 | Items that fire does not destroy | `item.FireproofItems` |
 | Whether an item has an ore dictionary name | `item.OreNames` |
 | Ids of new effects | `registry.PotionIds` |
@@ -222,14 +237,24 @@ Look here before writing something new. If two modules need the same thing, it m
 | Chest with another texture, as block and item | `client.render.ChestSkinRenderer` |
 | Messages | `network.ModuleChannel` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
-| Widgets for screens | `ui.widget` |
+| Widgets for screens | `ui.widget`; those that hold others extend `UiContainer`, colours and sizes are in `UiTheme` |
+| Items in screens and on the HUD | `client.gui.ItemIcon` |
+| Boxes, outlines and surfaces in screens | `client.gui.Bevel` |
+| Our items and blocks by their name of 26.4, also from a module further up (loot) | `item.ModernItems` |
+| Names like `minecraft:stone` in texts; names of 26.4 for things that have none in 1.7.10 | `registry.Ids`, `registry.IdTable` |
+| What the composter accepts | `recipe.Compostables` |
+| Flowers that attract bees | `block.BeeFlowers.add` |
+| What pistons do with a block | `block.IPistonBlock` |
+| Directions and ground of structures | `world.structure` |
+| Whether another mod is there | `compat.OtherMod` |
+| Shaders of other mods | `client.render.ShaderHooks` |
 | Another place where bows find arrows | `modules.potions.Arrows.setStore` |
 | Maps that the cartography table accepts | `item.ICartographyMap` |
 
 What animals follow is `modules.animals.Temptation`. Chests that form pairs only with some neighbours are a
 `modules.tweaks.chest.IPairedChest`.
 
-Flowers that attract bees are added with `modules.animals.BeeFlowers.add`, doors get their sounds from
+Doors get their sounds from
 `modules.building.DoorSounds`, falling leaves with pictures of their own from `NatureClientModule.addLeaf`, copper of all ages is a `modules.copper.CopperFamily`.
 
 Accessories of other mods use the API of Baubles. Our own version of it is in `modules.accessories.baubles.original`;
@@ -240,10 +265,6 @@ end of `WornSlot`.
 `modules.nei` shows the recipes of our stations in Not Enough Items. `Stations` lists them; a new station needs a value
 there, a class in `RecipePages` and its icon. The pages are compiled against the signatures in `nei/client/original`, which
 `core/NeiPackage` replaces with those of the real mod while the game loads them.
-
-`core/HodgepodgeOverride` turns off the parts of Hodgepodge that do the same as this mod, without changing its config.
-
-`core/AngelicaOverride` turns off the texts of Angelica while its own modern font is off, so that those of `text` are drawn.
 
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 on every item that shows one.
@@ -267,6 +288,9 @@ the item of the mod. `ShapeMaterial.has` is false for such a shape, but parts of
 `config.retromcrenewed.<module>.<field>` and its `.tooltip` in every language file. File and screen follow by themselves.
 Modules with an older config class (`synchronizeConfiguration`) have a `...ConfigProvider` for the screen; use `Option` in
 new code.
+
+The screen is a tree: `OptionGroup`, module, category; every level shows all options below it. The group is given to
+`MbUiRegistry.register`; options with `category = "ids"` go to the group of ids by themselves.
 
 **Add a mixin.** Put it below `mixins/early/<module>` or `mixins/late/<module>`, client ones in `client`, and list it in
 `EarlyMixins` or `LateMixins`. Prefix added members with the module (`weather$melt`). Prefer MixinExtras
