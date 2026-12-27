@@ -5,7 +5,9 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Arrays;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.TreeSet;
 import java.util.function.IntFunction;
@@ -48,15 +50,21 @@ final class MigrationTable {
         Path file = new File(Launch.minecraftHome, "../../" + FILE).toPath();
         if (!Files.isDirectory(file.getParent())) return;
         try {
-            byte[] table = create().getBytes(StandardCharsets.UTF_8);
-            if (!Files.exists(file) || !Arrays.equals(Files.readAllBytes(file), table)) Files.write(file, table);
+            List<String> before = Files.exists(file) ? Files.readAllLines(file, StandardCharsets.UTF_8)
+                : Collections.emptyList();
+            List<String> table = create(before);
+            if (!before.equals(table)) Files.write(
+                file,
+                String.join("\n", table)
+                    .concat("\n")
+                    .getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
             FMLLog.log(Level.WARN, e, "Cannot write the table of the world migrator");
         }
     }
 
-    private static String create() {
-        TreeSet<String> lines = new TreeSet<>();
+    private static List<String> create(List<String> before) {
+        TreeSet<String> lines = new TreeSet<>(getKnown(before));
         for (Map.Entry<String, String> entry : LegacyIds.RENAMED.entrySet())
             lines.add(line("renamed", entry.getKey(), entry.getValue()));
         for (String name : MergedBlocks.getNames(true)) {
@@ -74,15 +82,28 @@ final class MigrationTable {
         String entities = ModEntityRegistry.fullName("");
         for (Object name : EntityList.stringToClassMapping.keySet()) if (((String) name).startsWith(entities))
             lines.add(line("entity", ((String) name).substring(entities.length())));
-        StringBuilder text = new StringBuilder();
-        text.append(line("own", RetroMCRenewed.MODID))
-            .append('\n');
+        List<String> table = new ArrayList<>();
+        table.add(line("own", RetroMCRenewed.MODID));
         // Their order matters.
-        for (String mod : LegacyNames.MOD_IDS) text.append(line("mod", mod))
-            .append('\n');
-        for (String line : lines) text.append(line)
-            .append('\n');
-        return text.toString();
+        for (String mod : LegacyNames.MOD_IDS) table.add(line("mod", mod));
+        table.addAll(lines);
+        return table;
+    }
+
+    /**
+     * Blocks that only exist together with other mods, such as ores, are not there every time. Names that share an id
+     * now
+     * are no longer known.
+     */
+    private static List<String> getKnown(List<String> before) {
+        List<String> merged = MergedBlocks.getNames(true);
+        merged.addAll(MergedBlocks.getNames(false));
+        List<String> known = new ArrayList<>();
+        for (String line : before) {
+            if (line.startsWith(line("known", "")) && !merged.contains(line.substring(line.indexOf(PREFIX))))
+                known.add(line);
+        }
+        return known;
     }
 
     private static String describeBlock(String old, Target target) {
