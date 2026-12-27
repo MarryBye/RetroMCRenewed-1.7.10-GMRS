@@ -13,6 +13,7 @@ import net.minecraft.util.StatCollector;
 import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
+import com.marrybye.retromcrenewed.common.slots.ClickGoal;
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
 
@@ -78,8 +79,8 @@ final class HeldSlotCell extends SlotCell {
         return this.slot.getSlotIndex();
     }
 
-    void click(GuiContainer gui, int button, boolean isQuick) {
-        RealSlots.run(gui, HeldSlotAction.click(this.holder, getPlace(), button, isQuick));
+    void click(GuiContainer gui, int button, ClickGoal goal) {
+        RealSlots.run(gui, HeldSlotAction.click(this.holder, getPlace(), button, goal));
     }
 
     @Override
@@ -105,7 +106,10 @@ final class HeldSlotCell extends SlotCell {
     @Override
     protected boolean click(GuiContainer gui, int x, int y, int button) {
         if (!isOver(x, y)) return false;
-        if (button <= 1) click(gui, button, GuiScreen.isShiftKeyDown() || StowKey.isHeld());
+        if (button <= 1) click(
+            gui,
+            button,
+            StowKey.isHeld() ? ClickGoal.INVENTORY : GuiScreen.isShiftKeyDown() ? ClickGoal.HOTBAR : ClickGoal.MOUSE);
         return true;
     }
 }

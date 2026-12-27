@@ -23,6 +23,7 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.client.gui.slots.StowKey;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.compat.OtherMod;
+import com.marrybye.retromcrenewed.common.slots.ClickGoal;
 import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
@@ -57,7 +58,7 @@ public final class InventoryMouse {
     private static boolean isTaken;
     private static Slot last;
     private static int lastAccessoryPlace = -1;
-    /** Whether the drag began in the open storage; the key moves items only one way until the button is released. */
+    /** Whether the drag began in the open storage; keys move items only one way until the button is released. */
     private static boolean isFromStorage;
     private static int lastX;
     private static int lastY;
@@ -119,7 +120,7 @@ public final class InventoryMouse {
                 if (button == RIGHT && !HAS_TWEAKS && InventoryConfig.rightDrag && getCarried() != null) {
                     dragged = RIGHT;
                     isTaken = true;
-                    InventoryTabs.clickPlace(gui, place, RIGHT, false);
+                    InventoryTabs.clickPlace(gui, place, RIGHT, ClickGoal.MOUSE);
                     lastX = x;
                     lastY = y;
                     return true;
@@ -193,13 +194,13 @@ public final class InventoryMouse {
     private static void dragAccessory(GuiContainer gui, int place) {
         ItemStack carried = getCarried();
         if (dragged == RIGHT) {
-            if (carried != null) InventoryTabs.clickPlace(gui, place, RIGHT, false);
+            if (carried != null) InventoryTabs.clickPlace(gui, place, RIGHT, ClickGoal.MOUSE);
             return;
         }
-        if (dragged != LEFT) return;
-        if (StowKey.isHeld() ? isFromStorage : InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
-            InventoryTabs.clickPlace(gui, place, LEFT, true);
-        }
+        if (dragged != LEFT || !isFromStorage) return;
+        if (StowKey.isHeld()) InventoryTabs.clickPlace(gui, place, LEFT, ClickGoal.INVENTORY);
+        else if (InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown())
+            InventoryTabs.clickPlace(gui, place, LEFT, ClickGoal.HOTBAR);
     }
 
     private static void drag(GuiContainer gui, Slot slot) {
@@ -210,7 +211,7 @@ public final class InventoryMouse {
         }
         if (dragged != LEFT || !slot.getHasStack() || !isUsable(slot)) return;
         if (carried == null) {
-            if (StowKey.isHeld() && (isFromStorage || InventoryTabs.stow(gui, slot))) return;
+            if (isFromStorage || StowKey.isHeld() && InventoryTabs.stow(gui, slot)) return;
             if (InventoryConfig.shiftDrag && GuiScreen.isShiftKeyDown()) {
                 if (!InventoryTabs.quickMove(gui, slot)) click(gui, slot, LEFT, QUICK_MOVE);
             }

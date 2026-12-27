@@ -25,6 +25,7 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotCell;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
+import com.marrybye.retromcrenewed.common.slots.ClickGoal;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiScreenAccessor;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiSlotAccessor;
@@ -307,7 +308,7 @@ public final class GamepadGuiNavigator {
         int place = InventoryTabs
             .findPlace(gui, (int) cursorX - window.common$getLeft(), (int) cursorY - window.common$getTop());
         if (place >= 0) {
-            InventoryTabs.clickPlace(gui, place, LEFT, true);
+            InventoryTabs.clickPlace(gui, place, LEFT, isIntoBags ? ClickGoal.INVENTORY : ClickGoal.HOTBAR);
             return;
         }
         GuiContainerInvoker slots = (GuiContainerInvoker) gui;

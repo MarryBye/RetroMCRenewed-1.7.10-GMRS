@@ -4386,6 +4386,7 @@ retromcrenewed.gamepad.prompt.tab=Switch Tab
 retromcrenewed.gamepad.prompt.switch_panel=Switch Panel
 retromcrenewed.inventory.tab.not_equipped=Not equipped
 retromcrenewed.inventory.hint.quick=Move
+retromcrenewed.inventory.hint.hotbar=Hotbar
 retromcrenewed.inventory.hint.offhand=Offhand
 
 config.retromcrenewed.carry.title=Carrying Chests

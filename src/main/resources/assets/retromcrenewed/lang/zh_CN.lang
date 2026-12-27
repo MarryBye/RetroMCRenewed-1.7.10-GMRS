@@ -2019,6 +2019,7 @@ retromcrenewed.gamepad.prompt.tab=切换标签页
 retromcrenewed.gamepad.prompt.switch_panel=切换面板
 retromcrenewed.inventory.tab.not_equipped=未装备
 retromcrenewed.inventory.hint.quick=移动
+retromcrenewed.inventory.hint.hotbar=快捷栏
 retromcrenewed.inventory.hint.offhand=副手
 config.retromcrenewed.group.general=常规
 config.retromcrenewed.group.interface=界面

@@ -208,7 +208,7 @@ public final class HeldSlots {
      * @param slot  that with the item
      * @param place the number of the slot in the item
      */
-    static boolean click(EntityPlayer player, Slot slot, int place, int button, boolean isQuick) {
+    static boolean click(EntityPlayer player, Slot slot, int place, int button, ClickGoal goal) {
         ItemStack holder = getHolder(slot);
         if (holder == null || !SlotKinds.isReal(slot, player)) return false;
         IItemWithSlots item = (IItemWithSlots) holder.getItem();
@@ -217,10 +217,10 @@ public final class HeldSlots {
         ItemStack inside = contents.get(place);
         ItemStack carried = player.inventory.getItemStack();
         String sound = REMOVE;
-        if (isQuick) {
+        if (goal != ClickGoal.MOUSE) {
             if (inside == null) return false;
             ItemStack part = inside.splitStack(getStack(inside));
-            boolean isMoved = moveToInventory(player.inventory, part);
+            boolean isMoved = moveToInventory(player.inventory, part, goal);
             inside.stackSize += part.stackSize;
             if (!isMoved) return false;
             contents.set(place, inside.stackSize <= 0 ? null : inside);
@@ -271,24 +271,24 @@ public final class HeldSlots {
     }
 
     /**
-     * Into the inventory, and into the hotbar only if there is no other place. Not with the method of the inventory,
-     * which would put arrows right back into a quiver.
+     * Only into the part that was asked for. Not with the method of the inventory, which would put arrows right back
+     * into a quiver.
      */
-    static boolean moveToInventory(InventoryPlayer inventory, ItemStack stack) {
+    static boolean moveToInventory(InventoryPlayer inventory, ItemStack stack, ClickGoal goal) {
         int before = stack.stackSize;
         ItemStack[] slots = inventory.mainInventory;
         int most = Math.min(stack.getMaxStackSize(), inventory.getInventoryStackLimit());
-        int hotbar = InventoryPlayer.getHotbarSize();
-        for (int i = 0; i < slots.length; i++) {
-            ItemStack other = slots[(i + hotbar) % slots.length];
+        int first = goal == ClickGoal.HOTBAR ? 0 : InventoryPlayer.getHotbarSize();
+        int end = goal == ClickGoal.HOTBAR ? InventoryPlayer.getHotbarSize() : slots.length;
+        for (int slot = first; slot < end; slot++) {
+            ItemStack other = slots[slot];
             if (other == null || !stack.isStackable() || !SlotKinds.isSame(other, stack)) continue;
             int moved = Math.min(stack.stackSize, most - other.stackSize);
             if (moved <= 0) continue;
             other.stackSize += moved;
             stack.stackSize -= moved;
         }
-        for (int i = 0; i < slots.length && stack.stackSize > 0; i++) {
-            int slot = (i + hotbar) % slots.length;
+        for (int slot = first; slot < end && stack.stackSize > 0; slot++) {
             if (slots[slot] == null) slots[slot] = stack.splitStack(Math.min(stack.stackSize, most));
         }
         return stack.stackSize < before;

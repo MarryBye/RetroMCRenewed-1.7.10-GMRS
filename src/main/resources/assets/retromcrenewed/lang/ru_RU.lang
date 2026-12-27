@@ -4386,6 +4386,7 @@ retromcrenewed.gamepad.prompt.tab=Вкладка
 retromcrenewed.gamepad.prompt.switch_panel=Сменить панель
 retromcrenewed.inventory.tab.not_equipped=Не надето
 retromcrenewed.inventory.hint.quick=Перенести
+retromcrenewed.inventory.hint.hotbar=Хотбар
 retromcrenewed.inventory.hint.offhand=Вторая рука
 
 config.retromcrenewed.carry.title=Переноска сундуков

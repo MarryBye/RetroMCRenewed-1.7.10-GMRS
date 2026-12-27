@@ -23,7 +23,7 @@ public class HeldSlotAction implements IMessage {
 
             @Override
             boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
-                return HeldSlots.click(player, slot, action.place, action.button, action.isQuick);
+                return HeldSlots.click(player, slot, action.place, action.button, action.goal);
             }
         },
         /** From the slot into the worn storages. */
@@ -56,6 +56,7 @@ public class HeldSlotAction implements IMessage {
     }
 
     private static final Kind[] KINDS = Kind.values();
+    private static final ClickGoal[] GOALS = ClickGoal.values();
 
     private Kind kind;
     /** The server may have opened another one in the meantime, in which the slot is something else. */
@@ -63,34 +64,34 @@ public class HeldSlotAction implements IMessage {
     private int slot;
     private int place;
     private int button;
-    private boolean isQuick;
+    private ClickGoal goal = ClickGoal.MOUSE;
 
     public HeldSlotAction() {}
 
-    private HeldSlotAction(Kind kind, Slot slot, int place, int button, boolean isQuick) {
+    private HeldSlotAction(Kind kind, Slot slot, int place, int button, ClickGoal goal) {
         this.kind = kind;
         this.slot = slot.slotNumber;
         this.place = place;
         this.button = button;
-        this.isQuick = isQuick;
+        this.goal = goal;
     }
 
     /** @param holder the slot with the item, whose own slot is {@code place} */
-    public static HeldSlotAction click(Slot holder, int place, int button, boolean isQuick) {
-        return new HeldSlotAction(Kind.CLICK, holder, place, button, isQuick);
+    public static HeldSlotAction click(Slot holder, int place, int button, ClickGoal goal) {
+        return new HeldSlotAction(Kind.CLICK, holder, place, button, goal);
     }
 
     public static HeldSlotAction stow(Slot source) {
-        return new HeldSlotAction(Kind.STOW, source, 0, 0, false);
+        return new HeldSlotAction(Kind.STOW, source, 0, 0, ClickGoal.MOUSE);
     }
 
     public static HeldSlotAction transfer(Slot source, Slot holder) {
-        return new HeldSlotAction(Kind.TRANSFER, source, holder.slotNumber, 0, false);
+        return new HeldSlotAction(Kind.TRANSFER, source, holder.slotNumber, 0, ClickGoal.MOUSE);
     }
 
     /** @param button the right one puts a single item there */
     public static HeldSlotAction put(Slot holder, int button) {
-        return new HeldSlotAction(Kind.PUT, holder, 0, button, false);
+        return new HeldSlotAction(Kind.PUT, holder, 0, button, ClickGoal.MOUSE);
     }
 
     private static Slot getSlot(Container container, int number) {
@@ -120,7 +121,8 @@ public class HeldSlotAction implements IMessage {
         this.slot = buffer.readShort();
         this.place = buffer.readShort();
         this.button = buffer.readUnsignedByte();
-        this.isQuick = buffer.readBoolean();
+        int target = buffer.readUnsignedByte();
+        this.goal = target < GOALS.length ? GOALS[target] : ClickGoal.MOUSE;
     }
 
     @Override
@@ -130,7 +132,7 @@ public class HeldSlotAction implements IMessage {
         buffer.writeShort(this.slot);
         buffer.writeShort(this.place);
         buffer.writeByte(this.button);
-        buffer.writeBoolean(this.isQuick);
+        buffer.writeByte(this.goal.ordinal());
     }
 
     public static class Handler implements IMessageHandler<HeldSlotAction, IMessage> {

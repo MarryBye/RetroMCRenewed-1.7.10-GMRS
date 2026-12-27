@@ -114,17 +114,27 @@ public class HeldSlotsTest {
     }
 
     @Test
-    public void takesThingsIntoTheInventoryBeforeTheHotbar() {
+    public void takesThingsOnlyIntoThePartThatWasAskedFor() {
         InventoryPlayer inventory = new InventoryPlayer(null);
-        assertTrue(HeldSlots.moveToInventory(inventory, new ItemStack(APPLE, 5)));
-        assertNull(inventory.mainInventory[0]);
-        assertEquals(5, inventory.mainInventory[9].stackSize);
-        // What lies in the hotbar already grows, and only a full inventory leaves the rest there.
         inventory.mainInventory[2] = new ItemStack(ARROW, 60);
-        for (int slot = 10; slot < 36; slot++) inventory.mainInventory[slot] = new ItemStack(APPLE, 64);
-        assertTrue(HeldSlots.moveToInventory(inventory, new ItemStack(ARROW, 10)));
+        assertTrue(HeldSlots.moveToInventory(inventory, new ItemStack(ARROW, 5), ClickGoal.INVENTORY));
+        assertEquals(60, inventory.mainInventory[2].stackSize);
+        assertEquals(5, inventory.mainInventory[9].stackSize);
+        // First to others of the kind.
+        assertTrue(HeldSlots.moveToInventory(inventory, new ItemStack(ARROW, 10), ClickGoal.HOTBAR));
         assertEquals(64, inventory.mainInventory[2].stackSize);
         assertEquals(6, inventory.mainInventory[0].stackSize);
+        assertEquals(5, inventory.mainInventory[9].stackSize);
+    }
+
+    @Test
+    public void leavesThingsInTheBagIfThePartIsFull() {
+        InventoryPlayer inventory = new InventoryPlayer(null);
+        for (int slot = 0; slot < 9; slot++) inventory.mainInventory[slot] = new ItemStack(APPLE, 64);
+        ItemStack arrows = new ItemStack(ARROW, 10);
+        assertFalse(HeldSlots.moveToInventory(inventory, arrows, ClickGoal.HOTBAR));
+        assertEquals(10, arrows.stackSize);
+        assertNull(inventory.mainInventory[9]);
     }
 
     @Test

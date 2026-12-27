@@ -23,6 +23,7 @@ import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.gui.ItemIcon;
+import com.marrybye.retromcrenewed.common.slots.ClickGoal;
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
@@ -287,9 +288,9 @@ public final class InventoryTabs {
         return findCell(gui, x, y) instanceof HeldSlotCell cell ? cell.getPlace() : -1;
     }
 
-    public static void clickPlace(GuiContainer gui, int place, int button, boolean isQuick) {
+    public static void clickPlace(GuiContainer gui, int place, int button, ClickGoal goal) {
         Slot holder = getOpen(gui);
-        if (holder != null) RealSlots.run(gui, HeldSlotAction.click(holder, place, button, isQuick));
+        if (holder != null) RealSlots.run(gui, HeldSlotAction.click(holder, place, button, goal));
     }
 
     /** Puts what is in the slot of any screen into the best of the worn storages. */

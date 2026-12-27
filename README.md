@@ -108,6 +108,7 @@ key that is set.
 | Item of a slot into the other hand | F | Left stick |
 | Item into a worn bag, or out of it | Alt + click | X |
 | Item past the bags | Shift + click | LT + X |
+| Item out of an open bag into the hotbar, or back | Shift + click | LT + X |
 | Sort | Middle button | View |
 | Crawl | Z | LT + right stick |
 | Worn spyglass | V | LT + D-pad up |

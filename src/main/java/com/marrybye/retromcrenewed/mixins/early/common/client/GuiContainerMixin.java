@@ -159,9 +159,9 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
 
     @Unique
     private boolean common$moveToStorage(Slot slot, int button) {
-        if (slot == null || button != 0 || this.mc.thePlayer.inventory.getItemStack() != null) return false;
+        if (slot == null || button > 1 || this.mc.thePlayer.inventory.getItemStack() != null) return false;
         return StowKey.isHeld() && InventoryTabs.stow(common$self(), slot)
-            || isShiftKeyDown() && InventoryTabs.quickMove(common$self(), slot);
+            || button == 0 && isShiftKeyDown() && InventoryTabs.quickMove(common$self(), slot);
     }
 
     /** Mouse Tweaks and other mods move items with this. */

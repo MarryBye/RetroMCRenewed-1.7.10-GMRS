@@ -65,9 +65,11 @@ public class InventoryClientModule extends InventoryModule {
     private static void describeMoves(GuiContainer gui, Slot slot, SlotHints.Lines lines) {
         if (SlotHints.isInItem(slot)) {
             String inventory = StatCollector.translateToLocal("container.inventory");
+            String hotbar = StatCollector.translateToLocal("retromcrenewed.inventory.hint.hotbar");
             lines.click(StowKey.KEY, inventory);
-            lines.shiftClick(inventory);
+            lines.shiftClick(hotbar);
             lines.gamepad(GamepadAction.QUICK_MOVE, inventory);
+            lines.gamepad(GamepadAction.MOVE_PAST_BAGS, hotbar);
             return;
         }
         Slot storage = HeldSlots.findDestination(Minecraft.getMinecraft().thePlayer, slot.getStack());
