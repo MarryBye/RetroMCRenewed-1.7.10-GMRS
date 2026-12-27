@@ -13,6 +13,8 @@ import net.minecraft.util.StatCollector;
 import org.lwjgl.input.Keyboard;
 import org.lwjgl.input.Mouse;
 
+import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.IGamepadNavigable;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigCategory;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigEntry;
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigScreenBuilder;
@@ -40,7 +42,7 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiTooltip;
  * category list is an accordion tree (parent text buttons expand their
  * indented children), while the right panel shows the selected leaf's options.
  */
-public class MbConfigScreen extends GuiScreen {
+public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
 
     private final GuiScreen parentScreen;
     private final MbConfigScreenProvider provider;
@@ -68,6 +70,8 @@ public class MbConfigScreen extends GuiScreen {
     private final UiModal modal = new UiModal();
 
     private final List<UiOptionRow> rows = new ArrayList<UiOptionRow>();
+    /** Active gamepad panel: 0 = categories, 1 = options, 2 = footer buttons. */
+    private int gamepadPanel = 1;
 
     public MbConfigScreen(GuiScreen parentScreen) {
         this(parentScreen, null);
@@ -95,17 +99,19 @@ public class MbConfigScreen extends GuiScreen {
         breadcrumb.width = width - layout.margin * 2;
         breadcrumb.height = 12;
 
+        int padBottom = com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager.isGamepadMode() ? 18
+            : 0;
         leftPanel.x = layout.leftX;
         leftPanel.y = layout.leftY;
         leftPanel.width = layout.leftWidth;
-        leftPanel.height = layout.leftHeight;
+        leftPanel.height = Math.max(40, layout.leftHeight - padBottom);
         leftPanel.clearChildren()
             .add(categoryAccordion);
 
         rightPanel.x = layout.rightX;
         rightPanel.y = layout.rightY;
         rightPanel.width = layout.rightWidth;
-        rightPanel.height = layout.rightHeight;
+        rightPanel.height = Math.max(40, layout.rightHeight - padBottom);
         rightPanel.clearChildren()
             .add(optionList);
 
@@ -124,7 +130,7 @@ public class MbConfigScreen extends GuiScreen {
         hint.width = Math.max(0, rightPanel.contentWidth() - 4);
         hint.setWrapWidth(hint.width);
 
-        int buttonY = layout.buttonY;
+        int buttonY = layout.buttonY - padBottom;
         closeButton.height = UiTheme.BUTTON_HEIGHT;
         closeButton.setLabel(translate("gui.retromcrenewed.close"));
         closeButton.setOnPress(new Runnable() {
@@ -694,5 +700,105 @@ public class MbConfigScreen extends GuiScreen {
 
     private String translate(String key) {
         return StatCollector.translateToLocal(key);
+    }
+
+    @Override
+    public List<FocusTarget> gamepadFocusTargets() {
+        List<FocusTarget> targets = new ArrayList<FocusTarget>();
+        if (modal.isOpen()) {
+            UiButton stay = modal.stayButton();
+            UiButton leave = modal.leaveButton();
+            targets.add(
+                new FocusTarget(
+                    "modal:stay",
+                    stay.x,
+                    stay.y,
+                    stay.width,
+                    stay.height,
+                    () -> stay.mouseClicked(stay.x + 2, stay.y + 2, 0)));
+            targets.add(
+                new FocusTarget(
+                    "modal:leave",
+                    leave.x,
+                    leave.y,
+                    leave.width,
+                    leave.height,
+                    () -> leave.mouseClicked(leave.x + 2, leave.y + 2, 0)));
+            return targets;
+        }
+        if (gamepadPanel == 0) {
+            targets.addAll(categoryAccordion.focusTargets());
+        } else if (gamepadPanel == 1) {
+            for (int i = 0; i < rows.size(); i++) {
+                final UiOptionRow row = rows.get(i);
+                final UiComponent control = row.getControl();
+                if (control == null || !control.visible || control.height <= 0) continue;
+                if (control.y + control.height < optionList.y || control.y > optionList.y + optionList.height) continue;
+                targets.add(
+                    new FocusTarget(
+                        "opt:" + i,
+                        control.x,
+                        control.y,
+                        control.width,
+                        control.height,
+                        () -> rightPanel.mouseClicked(control.x + 2, control.y + 2, 0)));
+            }
+        }
+        if (gamepadPanel == 2 || targets.isEmpty()) {
+            if (resetButton.enabled) {
+                targets.add(
+                    new FocusTarget(
+                        "btn:reset",
+                        resetButton.x,
+                        resetButton.y,
+                        resetButton.width,
+                        resetButton.height,
+                        () -> resetButton.mouseClicked(resetButton.x + 2, resetButton.y + 2, 0)));
+            }
+            if (applyButton.enabled) {
+                targets.add(
+                    new FocusTarget(
+                        "btn:apply",
+                        applyButton.x,
+                        applyButton.y,
+                        applyButton.width,
+                        applyButton.height,
+                        () -> applyButton.mouseClicked(applyButton.x + 2, applyButton.y + 2, 0)));
+            }
+            targets.add(
+                new FocusTarget(
+                    "btn:close",
+                    closeButton.x,
+                    closeButton.y,
+                    closeButton.width,
+                    closeButton.height,
+                    () -> closeButton.mouseClicked(closeButton.x + 2, closeButton.y + 2, 0)));
+        }
+        return targets;
+    }
+
+    @Override
+    public boolean gamepadSwitchSection(int direction) {
+        if (modal.isOpen()) return false;
+        gamepadPanel = (gamepadPanel + (direction >= 0 ? 1 : 2)) % 3;
+        return true;
+    }
+
+    @Override
+    public boolean gamepadScroll(int delta) {
+        if (modal.isOpen()) return false;
+        if (gamepadPanel == 0) categoryAccordion.mouseScrolled(delta);
+        else optionList.mouseScrolled(delta);
+        return true;
+    }
+
+    @Override
+    public boolean gamepadBack() {
+        if (modal.isOpen()) {
+            modal.close();
+            return true;
+        }
+        requestClose();
+        return true;
     }
 }

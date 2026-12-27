@@ -8,7 +8,6 @@ import net.minecraftforge.common.MinecraftForge;
 
 import org.lwjgl.input.Keyboard;
 
-import com.marrybye.retromcrenewed.common.client.gui.slots.HeldSlotsPanel;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotOutline;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
@@ -43,7 +42,6 @@ public class AccessoriesClientModule extends AccessoriesModule {
         MbUiRegistry.register(new OptionScreen(AccessoriesConfig.FILE, UiIcons.STAR));
         ClientRegistry.registerKeyBinding(SPYGLASS);
         SlotPanels.add(new AccessoryPanel());
-        SlotPanels.add(new HeldSlotsPanel());
         ((IReloadableResourceManager) Minecraft.getMinecraft()
             .getResourceManager()).registerReloadListener(manager -> SlotOutline.clear());
         MinecraftForge.EVENT_BUS.register(new WornLayers());

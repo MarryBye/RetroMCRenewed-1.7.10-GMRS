@@ -5,18 +5,29 @@ import net.minecraft.client.gui.FontRenderer;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.GuiControls;
-import net.minecraft.client.settings.GameSettings;
 import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.util.EnumChatFormatting;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
+import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+
 /** The rows of KeyBindsList of 26.4. */
 public final class KeyRows {
 
     public static final int WIDTH = 340;
+    private static String hoveredConflict;
 
     private KeyRows() {}
+
+    static void beginFrame() {
+        hoveredConflict = null;
+    }
+
+    static String hoveredConflict() {
+        return hoveredConflict;
+    }
 
     public static int drawCategory(FontRenderer font, String title, int y) {
         String text = EnumChatFormatting.BOLD.toString() + EnumChatFormatting.UNDERLINE + title;
@@ -28,12 +39,13 @@ public final class KeyRows {
         int mouseY) {
         Minecraft minecraft = Minecraft.getMinecraft();
         place(reset, x - 2 + WIDTH + 8 - 10 - 50, y - 2);
-        reset.enabled = key.getKeyCode() != key.getKeyCodeDefault();
+        reset.enabled = key.getKeyCode() != key.getKeyCodeDefault()
+            || KeyBindingExt.getModifier(key) != KeyModifier.NONE;
         reset.drawButton(minecraft, mouseX, mouseY);
 
         boolean collision = collides(key, minecraft.gameSettings.keyBindings);
         boolean chosen = minecraft.currentScreen instanceof GuiControls controls && controls.buttonId == key;
-        String text = GameSettings.getKeyDisplayString(key.getKeyCode());
+        String text = KeyBindingExt.displayName(key);
         if (chosen) {
             text = EnumChatFormatting.YELLOW + "> "
                 + EnumChatFormatting.WHITE
@@ -53,6 +65,10 @@ public final class KeyRows {
         change.displayString = text;
         change.drawButton(minecraft, mouseX, mouseY);
 
+        if (collision && ScreenAddon.isOver(change, mouseX, mouseY)) {
+            hoveredConflict = KeyBindFilter.conflictTooltip(key, minecraft.gameSettings.keyBindings);
+        }
+
         FontRenderer font = minecraft.fontRenderer;
         int space = change.xPosition - 8 - x;
         if (font.getStringWidth(name) > space) {
@@ -69,13 +85,16 @@ public final class KeyRows {
         button.height = 20;
     }
 
-    /** Two keys that are the same without any change by the player do not count. */
+    /** Two keys conflict only when they share key + modifier + overlapping context (NonConflictKeys). */
     private static boolean collides(KeyBinding key, KeyBinding[] others) {
         if (key.getKeyCode() == 0) return false;
-        boolean changed = key.getKeyCode() != key.getKeyCodeDefault();
+        boolean changed = key.getKeyCode() != key.getKeyCodeDefault()
+            || KeyBindingExt.getModifier(key) != KeyModifier.NONE;
         for (KeyBinding other : others) {
-            if (other != key && other.getKeyCode() == key.getKeyCode()
-                && (changed || other.getKeyCode() != other.getKeyCodeDefault())) return true;
+            if (KeyBindingExt.conflicts(key, other) && (changed || other.getKeyCode() != other.getKeyCodeDefault()
+                || KeyBindingExt.getModifier(other) != KeyModifier.NONE)) {
+                return true;
+            }
         }
         return false;
     }

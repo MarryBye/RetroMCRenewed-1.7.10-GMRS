@@ -4,6 +4,9 @@ import net.minecraft.client.gui.GuiMainMenu;
 import net.minecraftforge.client.event.GuiScreenEvent;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadConfig;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadController;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
@@ -27,12 +30,19 @@ public class MenuClientModule extends Module {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         MenuConfig.FILE.load(event.getModConfigurationDirectory());
+        KeyBindingExt.load(event.getModConfigurationDirectory());
+        GamepadConfig.load(event.getModConfigurationDirectory());
         MinecraftForge.EVENT_BUS.register(this);
         ModernScreens screens = new ModernScreens();
         MinecraftForge.EVENT_BUS.register(screens);
         FMLCommonHandler.instance()
             .bus()
             .register(screens);
+        GamepadController gamepad = new GamepadController();
+        MinecraftForge.EVENT_BUS.register(gamepad);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(gamepad);
         MinecraftForge.EVENT_BUS.register(new NewWorldRules());
         MinecraftForge.EVENT_BUS.register(new WorldIcons());
         MbUiRegistry.register(new OptionScreen(MenuConfig.FILE, UiIcons.HOME));

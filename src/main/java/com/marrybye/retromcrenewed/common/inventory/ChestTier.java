@@ -11,8 +11,8 @@ import net.minecraft.nbt.NBTTagCompound;
 public enum ChestTier {
 
     COPPER(36, "ingotCopper"),
-    GOLD(45, "ingotGold"),
-    IRON(54, "ingotIron"),
+    IRON(45, "ingotIron"),
+    GOLD(54, "ingotGold"),
     DIAMOND(63, "gemDiamond"),
     NETHERITE(70, "ingotNetherite");
 

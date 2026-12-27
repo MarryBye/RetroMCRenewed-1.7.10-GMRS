@@ -9,10 +9,16 @@ import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.event.entity.EntityEvent;
+import net.minecraftforge.event.entity.living.LivingDeathEvent;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
+import net.minecraftforge.event.entity.player.EntityItemPickupEvent;
 import net.minecraftforge.event.entity.player.PlayerDropsEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 
+import com.marrybye.retromcrenewed.common.slots.HeldSlots;
+import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
+import com.marrybye.retromcrenewed.common.slots.StorageSpec;
+import com.marrybye.retromcrenewed.common.slots.StorageTrinkets;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
 
 import cpw.mods.fml.common.eventhandler.Event;
@@ -41,8 +47,13 @@ public class AccessoriesEvents {
         EntityPlayer player = event.player;
         Baubles.tick(player);
         if (!(player instanceof EntityPlayerMP user)) return;
-        PlayerAccessories.get(player)
-            .sendChanges(user);
+        PlayerAccessories accessories = PlayerAccessories.get(player);
+        if (player.isEntityAlive() && accessories.hasDropped()
+            && player.openContainer == player.inventoryContainer
+            && accessories.restoreFromInventory(player)) {
+            player.inventoryContainer.detectAndSendChanges();
+        }
+        accessories.sendChanges(user);
     }
 
     @SubscribeEvent
@@ -87,6 +98,17 @@ public class AccessoriesEvents {
             .sendAll(user);
     }
 
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onDeath(LivingDeathEvent event) {
+        if (event.entityLiving.worldObj.isRemote || !(event.entityLiving instanceof EntityPlayer player)) return;
+        int realArmor = 0;
+        for (BodyPart part : BodyPart.values()) {
+            if (player.inventory.armorInventory[part.getArmorIndex()] != null) realArmor |= 1 << part.ordinal();
+        }
+        PlayerAccessories.get(player)
+            .recordRealArmor(realArmor);
+    }
+
     /** The game asks only when the rule keepInventory is off. */
     @SubscribeEvent(priority = EventPriority.HIGH)
     public void onDrops(PlayerDropsEvent event) {
@@ -95,6 +117,7 @@ public class AccessoriesEvents {
         for (int place = 0; place < PlayerAccessories.SIZE; place++) {
             ItemStack stack = accessories.getOwn(place);
             if (stack == null) continue;
+            accessories.rememberDrop(place, stack);
             accessories.setOwn(place, null);
             EntityItem item = new EntityItem(
                 player.worldObj,
@@ -111,6 +134,100 @@ public class AccessoriesEvents {
             item.motionY = 0.2D;
             event.drops.add(item);
         }
+    }
+
+    /**
+     * Re-equips dropped cosmetic armour and accessories, and automatically routes picked-up items into worn pouches and
+     * satchels when they already hold a matching partial stack or when the player's main inventory is full.
+     */
+    @SubscribeEvent
+    public void onPickup(EntityItemPickupEvent event) {
+        EntityPlayer player = event.entityPlayer;
+        if (player.worldObj.isRemote || !player.isEntityAlive() || event.item == null) return;
+        ItemStack stack = event.item.getEntityItem();
+        if (stack == null || stack.stackSize <= 0) return;
+
+        PlayerAccessories accessories = PlayerAccessories.get(player);
+        if (accessories.hasDropped() && accessories.tryRestorePickup(player, stack)) {
+            finishPickup(player, event, stack);
+            return;
+        }
+
+        boolean moved = routePickupIntoWornBags(player, accessories, stack);
+        if (moved) {
+            finishPickup(player, event, stack);
+        }
+    }
+
+    /**
+     * Pass 1: top up any matching non-full stacks already inside worn storage trinkets with {@code autoPickupPartial}.
+     * Pass 2: if the player's main inventory cannot hold the remainder, store overflow into worn storage trinkets with
+     * {@code autoPickupOverflow}.
+     */
+    static boolean routePickupIntoWornBags(EntityPlayer player, PlayerAccessories accessories, ItemStack stack) {
+        if (stack == null || stack.stackSize <= 0 || accessories == null) return false;
+        boolean moved = false;
+
+        // Pass 1: top up existing partial stacks inside eligible worn storage trinkets first.
+        for (WornSlot slot : WornSlot.values()) {
+            if (stack.stackSize <= 0) break;
+            ItemStack holder = accessories.get(slot);
+            if (holder == null || !(holder.getItem() instanceof IItemWithSlots)) continue;
+            StorageSpec spec = StorageTrinkets.findFor(holder);
+            if (spec == null || !spec.autoPickupPartial()) continue;
+            if (HeldSlots.insertPartialOnly(holder, stack)) {
+                accessories.set(slot, holder);
+                moved = true;
+            }
+        }
+        if (stack.stackSize <= 0) return moved;
+
+        // Pass 2: if main inventory is full (cannot accept this stack), route overflow into empty storage slots.
+        if (!hasInventoryRoom(player, stack)) {
+            for (WornSlot slot : WornSlot.values()) {
+                if (stack.stackSize <= 0) break;
+                ItemStack holder = accessories.get(slot);
+                if (holder == null || !(holder.getItem() instanceof IItemWithSlots)) continue;
+                StorageSpec spec = StorageTrinkets.findFor(holder);
+                if (spec == null || !spec.autoPickupOverflow()) continue;
+                if (HeldSlots.insertAll(holder, stack)) {
+                    accessories.set(slot, holder);
+                    moved = true;
+                }
+            }
+        }
+        return moved;
+    }
+
+    private static boolean hasInventoryRoom(EntityPlayer player, ItemStack stack) {
+        ItemStack[] main = player.inventory.mainInventory;
+        int limit = Math.min(stack.getMaxStackSize(), player.inventory.getInventoryStackLimit());
+        for (ItemStack slot : main) {
+            if (slot == null) return true;
+            if (stack.isStackable() && slot.isItemEqual(stack)
+                && ItemStack.areItemStackTagsEqual(slot, stack)
+                && slot.stackSize < limit) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static void finishPickup(EntityPlayer player, EntityItemPickupEvent event, ItemStack stack) {
+        player.worldObj.playSoundAtEntity(
+            player,
+            "random.pop",
+            0.2F,
+            ((player.getRNG()
+                .nextFloat()
+                - player.getRNG()
+                    .nextFloat())
+                * 0.7F + 1.0F) * 2.0F);
+        if (stack.stackSize <= 0) {
+            event.item.setDead();
+            event.setCanceled(true);
+        }
+        player.inventoryContainer.detectAndSendChanges();
     }
 
     @SubscribeEvent

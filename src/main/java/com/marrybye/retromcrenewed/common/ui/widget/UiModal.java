@@ -145,4 +145,12 @@ public final class UiModal extends UiComponent {
         stayButton.mouseReleased(mouseX, mouseY, button);
         leaveButton.mouseReleased(mouseX, mouseY, button);
     }
+
+    public UiButton stayButton() {
+        return stayButton;
+    }
+
+    public UiButton leaveButton() {
+        return leaveButton;
+    }
 }

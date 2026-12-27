@@ -14,10 +14,7 @@ public class Keybindings {
     public static KeyBinding forceCrawling = null;
 
     public static void register() {
-        forceCrawling = new KeyBinding(
-            "key.retromcrenewed.toggle_crawling",
-            Keyboard.KEY_C,
-            "key.retromcrenewed.category");
+        forceCrawling = new KeyBinding("key.retromcrenewed.toggle_crawling", Keyboard.KEY_C, "key.categories.movement");
         ClientRegistry.registerKeyBinding(forceCrawling);
     }
 }

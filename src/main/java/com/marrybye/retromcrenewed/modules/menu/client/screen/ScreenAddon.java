@@ -39,6 +39,9 @@ public abstract class ScreenAddon {
         return false;
     }
 
+    /** Called after the screen has finished drawing itself (for search fields and tooltips on top). */
+    public void drawAfter(int mouseX, int mouseY) {}
+
     /** Returns true if the screen must not know about it, as in the next two methods. */
     public boolean click(int mouseX, int mouseY, int button) {
         return false;

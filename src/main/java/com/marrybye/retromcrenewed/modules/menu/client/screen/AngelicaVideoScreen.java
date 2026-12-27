@@ -14,12 +14,14 @@ import net.minecraft.client.resources.I18n;
 final class AngelicaVideoScreen extends GuiScreen {
 
     private static final int DONE = 200;
-    private static final int HEADER = 33;
+    private static final int HEADER = 56;
+    private static final int FOOTER = 33;
 
     private final Angelica angelica;
     private final GuiScreen original;
     private final List<Runnable> refresh = new ArrayList<>();
     private OptionRows rows;
+    private SearchField search;
     /** Something that reloads all textures. As in 26.4, that happens when the screen is closed. */
     private boolean waiting;
     private boolean restart;
@@ -33,39 +35,59 @@ final class AngelicaVideoScreen extends GuiScreen {
     @SuppressWarnings("unchecked")
     public void initGui() {
         this.original.setWorldAndResolution(this.mc, this.width, this.height);
-        int scrolled = this.rows == null ? 0 : this.rows.getAmountScrolled();
-        this.refresh.clear();
-        this.rows = new OptionRows(this, HEADER, this.height - HEADER);
+        String query = this.search == null ? "" : this.search.getText();
+        this.search = new SearchField(
+            this.width / 2 - 155,
+            28,
+            310,
+            20,
+            ScreenAddon.text("options.video.search"),
+            query,
+            this::rebuildRows);
         this.buttonList
             .add(new GuiButton(DONE, this.width / 2 - 100, this.height - 26, 200, 20, I18n.format("gui.done")));
+        rebuildRows();
+    }
+
+    private void rebuildRows() {
+        int scrolled = this.rows == null ? 0 : this.rows.getAmountScrolled();
+        this.refresh.clear();
+        this.rows = new OptionRows(this, HEADER, this.height - FOOTER);
+        boolean filtering = this.search != null && !this.search.getText()
+            .trim()
+            .isEmpty();
 
         if ((Boolean) Angelica.get(this.angelica.shadersPossible, null)) {
-            this.rows.addBig(
-                link(
-                    I18n.format("options.iris.shaderPackSelection"),
-                    () -> this.mc.displayGuiScreen(new ShaderPacksScreen(this.angelica, this))));
+            String label = I18n.format("options.iris.shaderPackSelection");
+            if (!filtering || this.search.matches(label)) {
+                this.rows
+                    .addBig(link(label, () -> this.mc.displayGuiScreen(new ShaderPacksScreen(this.angelica, this))));
+            }
         }
         if ((Boolean) Angelica.get(this.angelica.fontRenderer, null)) {
-            this.rows.addBig(
-                link(
-                    I18n.format("options.angelica.fontconfig"),
-                    () -> this.mc.displayGuiScreen(Angelica.fontScreen(this))));
+            String label = I18n.format("options.angelica.fontconfig");
+            if (!filtering || this.search.matches(label)) {
+                this.rows.addBig(link(label, () -> this.mc.displayGuiScreen(Angelica.fontScreen(this))));
+            }
         }
         for (Object page : (Collection<?>) Angelica.get(this.angelica.pages, this.original)) {
+            String pageTitle = (String) Angelica.call(this.angelica.pageName, page);
             List<OptionCell> cells = new ArrayList<>();
             for (Object option : (Collection<?>) Angelica.call(this.angelica.pageOptions, page)) {
                 // It turns to another page, and here all of them are one below the other.
+                String optName = (String) Angelica.call(this.angelica.name, option);
                 if (I18n.format("options.angelica.renderer.link")
-                    .equals(Angelica.call(this.angelica.name, option))) continue;
+                    .equals(optName)) continue;
+                if (filtering && !this.search.matches(pageTitle, optName)) continue;
                 OptionCell cell = cell(option);
                 if (cell != null) cells.add(cell);
             }
             if (cells.isEmpty()) continue;
-            this.rows.addHeader((String) Angelica.call(this.angelica.pageName, page));
+            this.rows.addHeader(pageTitle);
             this.rows.addSmall(cells);
         }
         this.refresh.forEach(Runnable::run);
-        this.rows.scrollBy(scrolled);
+        if (!filtering) this.rows.scrollBy(scrolled);
     }
 
     private static OptionCell link(String text, Runnable action) {
@@ -190,11 +212,26 @@ final class AngelicaVideoScreen extends GuiScreen {
 
     @Override
     protected void keyTyped(char character, int key) {
+        if (this.search != null && this.search.isFocused()) {
+            if (key == 1 && !this.search.getText()
+                .isEmpty()) {
+                this.search.setText("");
+                rebuildRows();
+                return;
+            }
+            if (this.search.type(character, key)) return;
+        }
         if (key == 1) close();
     }
 
     @Override
+    public void updateScreen() {
+        if (this.search != null) this.search.updateCursorCounter();
+    }
+
+    @Override
     protected void mouseClicked(int mouseX, int mouseY, int button) {
+        if (this.search != null) this.search.mouseClicked(mouseX, mouseY, button);
         if (button != 0 || !this.rows.func_148179_a(mouseX, mouseY, button)) super.mouseClicked(mouseX, mouseY, button);
     }
 
@@ -215,6 +252,7 @@ final class AngelicaVideoScreen extends GuiScreen {
                 String text = ScreenAddon.text("options.restartRequired");
                 drawCenteredString(this.fontRendererObj, text, this.width / 2, 17, 0xDF5050);
             }
+            if (this.search != null) this.search.draw();
             super.drawScreen(mouseX, mouseY, partialTicks);
         });
     }

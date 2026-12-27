@@ -38,8 +38,15 @@ class SearchField extends GuiTextField {
     static void drawHint(GuiTextField field, String hint) {
         if (!field.getText()
             .isEmpty() || field.isFocused()) return;
-        Minecraft.getMinecraft().fontRenderer.drawStringWithShadow(
-            EnumChatFormatting.GRAY.toString() + EnumChatFormatting.ITALIC + hint,
+        net.minecraft.client.gui.FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        int maxW = Math.max(0, field.width - 8);
+        String shown = hint;
+        if (font.getStringWidth(shown) > maxW) {
+            int dots = font.getStringWidth("...");
+            shown = font.trimStringToWidth(shown, Math.max(0, maxW - dots)) + "...";
+        }
+        font.drawStringWithShadow(
+            EnumChatFormatting.GRAY.toString() + EnumChatFormatting.ITALIC + shown,
             field.xPosition + 4,
             field.yPosition + (field.height - 8) / 2,
             0xFFFFFF);

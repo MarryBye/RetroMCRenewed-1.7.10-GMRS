@@ -8,6 +8,7 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
+import org.lwjgl.input.Mouse;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 
 /** The panels of {@link SlotPanels}. */
@@ -74,6 +76,7 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
 
     @Inject(method = "drawScreen", at = @At("HEAD"))
     private void common$updatePanels(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+        InventoryTabs.update(common$self());
         SlotPanels.update(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop);
     }
 
@@ -81,12 +84,16 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
     private void common$isOver(Slot slot, int mouseX, int mouseY, CallbackInfoReturnable<Boolean> cir) {
         int x = mouseX - this.guiLeft;
         int y = mouseY - this.guiTop;
+        if (InventoryTabs.hides(common$self(), slot)) {
+            cir.setReturnValue(false);
+            return;
+        }
         if (SlotPanels.covers(common$self(), x, y)) cir.setReturnValue(SlotPanels.isOver(slot, x, y));
     }
 
     @Inject(method = "func_146977_a", at = @At("HEAD"), cancellable = true)
     private void common$delay(Slot slot, CallbackInfo ci) {
-        if (SlotPanels.delays(common$self(), slot)) ci.cancel();
+        if (InventoryTabs.hides(common$self(), slot) || SlotPanels.delays(common$self(), slot)) ci.cancel();
     }
 
     /** After the lists of Not Enough Items, which it draws right behind the foreground. */
@@ -97,7 +104,10 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
             target = "Lnet/minecraft/client/Minecraft;thePlayer:Lnet/minecraft/client/entity/EntityClientPlayerMP;",
             ordinal = 0))
     private void common$drawPanels(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        SlotPanels.draw(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop);
+        int x = mouseX - this.guiLeft;
+        int y = mouseY - this.guiTop;
+        InventoryTabs.draw(common$self(), x, y);
+        SlotPanels.draw(common$self(), x, y);
     }
 
     @ModifyArg(
@@ -112,32 +122,74 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
 
     @Inject(method = "drawScreen", at = @At("RETURN"))
     private void common$drawPanelTooltip(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
-        SlotPanels.drawTooltip(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop);
+        int x = mouseX - this.guiLeft;
+        int y = mouseY - this.guiTop;
+        SlotPanels.drawTooltip(common$self(), x, y);
+        InventoryTabs.drawTooltip(common$self(), x, y);
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)
     private void common$click(int mouseX, int mouseY, int button, CallbackInfo ci) {
         this.common$clicked = -1;
-        if (!SlotPanels.click(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop, button)) return;
+        int x = mouseX - this.guiLeft;
+        int y = mouseY - this.guiTop;
+        if (!SlotPanels.click(common$self(), x, y, button) && !InventoryTabs.click(common$self(), x, y, button)) {
+            return;
+        }
         this.common$clicked = button;
         ci.cancel();
     }
 
+    @Inject(method = "mouseClickMove", at = @At("HEAD"), cancellable = true)
+    private void common$drag(int mouseX, int mouseY, int button, long time, CallbackInfo ci) {
+        if (button == 0 && InventoryTabs.drag(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop)) {
+            ci.cancel();
+        }
+    }
+
     @Inject(method = "mouseMovedOrUp", at = @At("HEAD"), cancellable = true)
     private void common$release(int mouseX, int mouseY, int button, CallbackInfo ci) {
+        if (button == 0) InventoryTabs.release();
         if (button < 0 || button != this.common$clicked) return;
         this.common$clicked = -1;
         ci.cancel();
     }
 
-    /** A click beside the window throws the item away, but not one on a panel that stands out. */
+    /** Routes Alt+LMB Smart Stow and Shift+LMB (including Mouse Tweaks) into storage accessory tabs. */
+    @Inject(method = "handleMouseClick", at = @At("HEAD"), cancellable = true)
+    private void common$quickMoveToActiveTab(Slot slot, int slotId, int button, int mode, CallbackInfo ci) {
+        if (button == 0 && mode == 0
+            && com.marrybye.retromcrenewed.common.client.input.KeyModifier.ALT.isActive()
+            && InventoryTabs.smartStowFrom(common$self(), slot)) {
+            ci.cancel();
+            return;
+        }
+        if (mode == 1 && InventoryTabs.quickMoveFrom(common$self(), slot)) {
+            ci.cancel();
+        }
+    }
+
+    /** A click beside the window throws the item away, but not one on a panel or side tab that stands out. */
     @ModifyExpressionValue(
         method = { "mouseClicked", "mouseMovedOrUp" },
         at = @At(value = "CONSTANT", args = "intValue=-999", ordinal = 0))
     private int common$keep(int outside, @Local(argsOnly = true, ordinal = 0) int mouseX,
         @Local(argsOnly = true, ordinal = 1) int mouseY) {
-        if (!SlotPanels.covers(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop)) return outside;
+        int x = mouseX - this.guiLeft;
+        int y = mouseY - this.guiTop;
+        if (!SlotPanels.covers(common$self(), x, y) && !InventoryTabs.covers(common$self(), x, y)) return outside;
         Slot slot = getSlotAtPosition(mouseX, mouseY);
         return slot == null ? -1 : slot.slotNumber;
+    }
+
+    @Override
+    public void handleMouseInput() {
+        super.handleMouseInput();
+        int wheel = Mouse.getEventDWheel();
+        if (wheel != 0 && this.mc != null && this.mc.displayWidth > 0 && this.mc.displayHeight > 0) {
+            int mouseX = Mouse.getEventX() * this.width / this.mc.displayWidth;
+            int mouseY = this.height - Mouse.getEventY() * this.height / this.mc.displayHeight - 1;
+            InventoryTabs.scrollWheel(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop, wheel);
+        }
     }
 }

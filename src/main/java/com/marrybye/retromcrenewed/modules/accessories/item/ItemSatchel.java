@@ -15,13 +15,14 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /**
- * A bag with a strap over the shoulder. The damage value is its tier, 0 for plain leather. It starts with one row of a
- * chest and never holds more than a chest of wood.
+ * A bag with a strap over the shoulder. The damage value is its tier, 0 for plain leather. Starts at full chest
+ * capacity (27 slots = 3x9), and each upgrade tier adds one full row (+9 slots) accessed via the vertical scrollbar in
+ * the inventory switcher.
  */
 public class ItemSatchel extends ItemPouch {
 
-    private static final int[] SLOTS = { 9, 12, 15, 18, 24, ChestTier.WOOD_SLOTS };
-    private static final int ROWS = 3;
+    private static final int COLUMNS = 9;
+    private static final int[] SLOTS = { 27, 36, 45, 54, 63, 72 };
 
     @SideOnly(Side.CLIENT)
     private IIcon[] icons;
@@ -49,7 +50,7 @@ public class ItemSatchel extends ItemPouch {
 
     @Override
     public int getColumns(ItemStack holder) {
-        return this.getSlots(holder) / ROWS;
+        return COLUMNS;
     }
 
     private static String getName(ChestTier tier) {

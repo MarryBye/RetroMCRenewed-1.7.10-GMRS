@@ -47,8 +47,8 @@ public final class ModernScreens {
             return new ResourcePacksAddon((GuiScreenResourcePacks) screen, buttons, old);
         }
         if (type == GuiOptions.class) return new OptionsAddon(screen, buttons);
-        if (type == GuiVideoSettings.class) return VideoSettingsAddon.create((GuiVideoSettings) screen, buttons);
-        if (type == GuiControls.class) return new KeyBindsAddon((GuiControls) screen, buttons);
+        if (type == GuiVideoSettings.class) return VideoSettingsAddon.create((GuiVideoSettings) screen, buttons, old);
+        if (type == GuiControls.class) return new KeyBindsAddon((GuiControls) screen, buttons, old);
         if (type == GuiLanguage.class) return new LanguageAddon((GuiLanguage) screen, buttons, old);
         return null;
     }
@@ -61,6 +61,12 @@ public final class ModernScreens {
     public void onDraw(GuiScreenEvent.DrawScreenEvent.Pre event) {
         ScreenAddon addon = of(event.gui);
         if (addon != null && addon.draw(event.mouseX, event.mouseY)) event.setCanceled(true);
+    }
+
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onDrawPost(GuiScreenEvent.DrawScreenEvent.Post event) {
+        ScreenAddon addon = of(event.gui);
+        if (addon != null) addon.drawAfter(event.mouseX, event.mouseY);
     }
 
     @SubscribeEvent

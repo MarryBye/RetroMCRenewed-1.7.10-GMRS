@@ -10,8 +10,11 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.common.inventory.ChestTier;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
+import com.marrybye.retromcrenewed.common.slots.StorageSpec;
+import com.marrybye.retromcrenewed.common.slots.StorageTrinkets;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.accessories.baubles.Baubles;
+import com.marrybye.retromcrenewed.modules.accessories.item.ItemSatchel;
 import com.marrybye.retromcrenewed.modules.accessories.network.AccessoriesNetwork;
 import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
@@ -46,6 +49,7 @@ public class AccessoriesModule extends Module {
         CarriedLight.init();
         AccessoriesNetwork.init();
         HeldSlots.init();
+        registerStorageTrinkets();
         Baubles.init();
         Arrows.setStore(new Quiver());
         ItemSpyglass.setWorn(
@@ -56,6 +60,44 @@ public class AccessoriesModule extends Module {
         FMLCommonHandler.instance()
             .bus()
             .register(events);
+    }
+
+    private static void registerStorageTrinkets() {
+        StorageTrinkets.register(
+            StorageSpec.builder("quiver")
+                .labelKey("item.retromcrenewed.quiver.name")
+                .defaultIcon(() -> new ItemStack(Items.arrow))
+                .useDefaultIconWhenEquipped(true)
+                .matcher(stack -> stack.getItem() == AccessoryItems.quiver)
+                .itemFilter(Arrows::isArrow)
+                .specificFilter(Arrows::isArrow)
+                .stowPriority(100)
+                .slotLimit(Quiver.MAX_SLOTS)
+                .itemLimit(Quiver.CAPACITY)
+                .columns(6)
+                .progressiveSlots(true)
+                .autoPickup(false, false)
+                .build());
+        StorageTrinkets.register(
+            StorageSpec.builder("bundle")
+                .labelKey("item.retromcrenewed.bundle.name")
+                .defaultIcon(() -> new ItemStack(AccessoryItems.bundle, 1, 0))
+                .matcher(stack -> stack.getItem() == AccessoryItems.bundle)
+                .stowPriority(20)
+                .slotLimit(3)
+                .columns(3)
+                .autoPickup(true, true)
+                .build());
+        StorageTrinkets.register(
+            StorageSpec.builder("satchel")
+                .labelKey("item.retromcrenewed.satchel.name")
+                .defaultIcon(() -> new ItemStack(AccessoryItems.satchel, 1, 0))
+                .matcher(stack -> stack.getItem() == AccessoryItems.satchel)
+                .stowPriority(10)
+                .slotLimit(stack -> ItemSatchel.getSlotCount(ItemSatchel.getTier(stack)))
+                .columns(9)
+                .autoPickup(true, true)
+                .build());
     }
 
     @Override

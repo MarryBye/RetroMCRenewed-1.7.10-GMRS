@@ -12,6 +12,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
+import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
 import com.marrybye.retromcrenewed.modules.menu.client.MenuConfig;
 import com.marrybye.retromcrenewed.modules.menu.client.screen.KeyRows;
 
@@ -45,5 +47,13 @@ public abstract class KeyEntryMixin {
             mouseX,
             mouseY);
         ci.cancel();
+    }
+
+    @Inject(method = "mousePressed", at = @At("HEAD"))
+    private void menu$resetModifier(int slotIndex, int x, int y, int mouseEvent, int relativeX, int relativeY,
+        org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> cir) {
+        if (this.btnReset != null && this.btnReset.mousePressed(net.minecraft.client.Minecraft.getMinecraft(), x, y)) {
+            KeyBindingExt.setModifier(this.field_148282_b, KeyModifier.NONE);
+        }
     }
 }

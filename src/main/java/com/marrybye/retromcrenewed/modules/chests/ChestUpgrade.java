@@ -27,7 +27,7 @@ final class ChestUpgrade implements SmithingRecipe {
             return ChestTier.COPPER;
         if (BlockShulkerBox.isBox(stack)) return ChestTier.getNext(BlockShulkerBox.getTier(stack));
         Block block = Block.getBlockFromItem(stack.getItem());
-        if (block instanceof BlockCopperChest) return ChestTier.GOLD;
+        if (block instanceof BlockCopperChest) return ChestTier.IRON;
         if (block != ChestsModule.chest) return null;
         return ChestTier.getNext(ChestTier.get(stack.getItemDamage()));
     }

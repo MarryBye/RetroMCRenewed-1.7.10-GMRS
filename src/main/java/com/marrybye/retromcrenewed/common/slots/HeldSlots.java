@@ -1,9 +1,11 @@
 package com.marrybye.retromcrenewed.common.slots;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
@@ -24,11 +26,145 @@ public final class HeldSlots {
 
     public static void init() {
         CHANNEL.toServer(ClickHeldSlot.Handler.class, ClickHeldSlot.class);
+        CHANNEL.toServer(TransferToHeldSlot.Handler.class, TransferToHeldSlot.class);
+        CHANNEL.toServer(SmartStowSlot.Handler.class, SmartStowSlot.class);
+        CHANNEL.toServer(DropCarriedToHeldSlot.Handler.class, DropCarriedToHeldSlot.class);
     }
 
     /** @param slot the number of the slot with the holder in the open container */
     public static void send(int slot, int place, int button, boolean isQuick) {
         CHANNEL.sendToServer(new ClickHeldSlot(slot, place, button, isQuick));
+    }
+
+    /** Sends a Shift-LMB quick-transfer from {@code sourceSlot} into {@code holderSlot} to the server. */
+    public static void sendTransfer(int sourceSlot, int holderSlot) {
+        CHANNEL.sendToServer(new TransferToHeldSlot(sourceSlot, holderSlot));
+    }
+
+    /** Sends a Smart Stow request for {@code sourceSlot} to the server. */
+    public static void sendSmartStow(int sourceSlot) {
+        CHANNEL.sendToServer(new SmartStowSlot(sourceSlot));
+    }
+
+    /** Sends a Drop-on-Tab-Icon request to the server. */
+    public static void sendDropCarried(int holderSlot, boolean singleItem) {
+        CHANNEL.sendToServer(new DropCarriedToHeldSlot(holderSlot, singleItem));
+    }
+
+    /**
+     * Smart-stows {@code sourceSlot} (from player inventory OR any open container such as a chest/shulker) into worn
+     * storage trinkets in {@link StorageTrinkets#rankDestinations} priority order, spilling across lower-priority
+     * storages when higher-priority ones fill up. Returns the first destination {@link Slot} that accepted items.
+     */
+    @SuppressWarnings("unchecked")
+    public static Slot smartStow(EntityPlayer player, Container container, Slot sourceSlot) {
+        if (player == null || container == null || sourceSlot == null) return null;
+        ItemStack source = sourceSlot.getStack();
+        if (source == null || source.stackSize <= 0 || !sourceSlot.canTakeStack(player)) return null;
+
+        List<Slot> holderSlots = new ArrayList<>();
+        List<ItemStack> holders = new ArrayList<>();
+        // Search open container first; if it has no worn accessory slots (e.g. Chest GUI), search inventoryContainer!
+        collectWornHolders(player, container, sourceSlot, holderSlots, holders);
+        if (holders.isEmpty() && container != player.inventoryContainer) {
+            collectWornHolders(player, player.inventoryContainer, sourceSlot, holderSlots, holders);
+        }
+        if (holders.isEmpty()) return null;
+
+        Slot firstTarget = null;
+        for (int idx : StorageTrinkets.rankDestinations(holders, source)) {
+            if (source.stackSize <= 0) break;
+            Slot targetSlot = holderSlots.get(idx);
+            ItemStack holder = holders.get(idx);
+            if (insertAll(holder, source)) {
+                targetSlot.putStack(holder);
+                targetSlot.onSlotChanged();
+                if (firstTarget == null) firstTarget = targetSlot;
+            }
+        }
+        if (firstTarget != null) {
+            sourceSlot.putStack(source.stackSize <= 0 ? null : source);
+            sourceSlot.onSlotChanged();
+            if (container != player.inventoryContainer) {
+                player.inventoryContainer.detectAndSendChanges();
+            }
+            play(player, INSERT);
+        } else {
+            play(player, INSERT_FAIL);
+        }
+        return firstTarget;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void collectWornHolders(EntityPlayer player, Container container, Slot sourceSlot,
+        List<Slot> holderSlots, List<ItemStack> holders) {
+        if (container == null) return;
+        for (Slot slot : (List<Slot>) container.inventorySlots) {
+            if (slot == sourceSlot || slot.inventory == player.inventory) continue;
+            // Only collect worn accessory/trinket storage holders (not random chests' contents!)
+            if (container != player.inventoryContainer) continue;
+            ItemStack holder = getHolder(slot);
+            if (holder != null) {
+                holderSlots.add(slot);
+                holders.add(holder);
+            }
+        }
+    }
+
+    /** Drops the player's carried cursor stack (whole stack or 1 item) directly into {@code holderSlot}. */
+    public static boolean dropCarriedIntoHolder(EntityPlayer player, Slot holderSlot, boolean singleItem) {
+        if (player == null || holderSlot == null) return false;
+        ItemStack carried = player.inventory.getItemStack();
+        ItemStack holder = getHolder(holderSlot);
+        if (carried == null || carried.stackSize <= 0 || holder == null) return false;
+        IItemWithSlots item = (IItemWithSlots) holder.getItem();
+        if (!item.accepts(carried)) {
+            play(player, INSERT_FAIL);
+            return false;
+        }
+        boolean moved;
+        if (singleItem) {
+            ItemStack one = withSize(carried, 1);
+            moved = insertAll(holder, one);
+            if (moved) {
+                carried.stackSize -= 1;
+                if (carried.stackSize <= 0) player.inventory.setItemStack(null);
+            }
+        } else {
+            moved = insertAll(holder, carried);
+            if (carried.stackSize <= 0) player.inventory.setItemStack(null);
+        }
+        if (moved) {
+            holderSlot.putStack(holder);
+            holderSlot.onSlotChanged();
+            play(player, INSERT);
+        } else {
+            play(player, INSERT_FAIL);
+        }
+        return moved;
+    }
+
+    /**
+     * Transfers as much of {@code sourceSlot}'s stack as possible into {@code holderSlot}'s storage item (respecting
+     * its item filter and capacity). Works identically on client and server.
+     */
+    public static boolean transferToHolder(EntityPlayer player, Slot sourceSlot, Slot holderSlot) {
+        if (sourceSlot == null || holderSlot == null || sourceSlot == holderSlot) return false;
+        ItemStack source = sourceSlot.getStack();
+        ItemStack holder = getHolder(holderSlot);
+        if (source == null || source.stackSize <= 0 || holder == null) return false;
+        IItemWithSlots item = (IItemWithSlots) holder.getItem();
+        if (!item.accepts(source)) {
+            if (player != null) play(player, INSERT_FAIL);
+            return false;
+        }
+        boolean moved = insertAll(holder, source);
+        sourceSlot.putStack(source.stackSize <= 0 ? null : source);
+        sourceSlot.onSlotChanged();
+        holderSlot.putStack(holder);
+        holderSlot.onSlotChanged();
+        if (player != null) play(player, moved ? INSERT : INSERT_FAIL);
+        return moved;
     }
 
     /** The item in this slot whose own slots can be used there, or null. */
@@ -65,6 +201,21 @@ public final class HeldSlots {
         item.setContents(holder, contents);
         stack.stackSize -= moved;
         return moved;
+    }
+
+    /** Moves as many as fit from the stack into existing matching non-full stacks inside {@code holder} only. */
+    public static boolean insertPartialOnly(ItemStack holder, ItemStack stack) {
+        if (!isHolder(holder) || stack == null || stack.stackSize <= 0) return false;
+        IItemWithSlots item = (IItemWithSlots) holder.getItem();
+        if (!item.accepts(stack)) return false;
+        int before = stack.stackSize;
+        List<ItemStack> contents = item.getContents(holder);
+        for (int place = 0; place < contents.size() && stack.stackSize > 0; place++) {
+            if (contents.get(place) != null) {
+                insert(holder, place, stack, stack.stackSize);
+            }
+        }
+        return stack.stackSize < before;
     }
 
     /** Moves as many as fit from the stack into the holder, first to others of the same kind. */

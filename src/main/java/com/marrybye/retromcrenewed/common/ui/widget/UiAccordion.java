@@ -364,4 +364,28 @@ public final class UiAccordion extends UiComponent {
         scroll -= Integer.signum(delta) * (rowHeight + gap);
         scroll = Math.max(0, Math.min(maxScroll(), scroll));
     }
+
+    /** Collects focus targets for all currently visible rows (used by gamepad navigation). */
+    public List<com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget> focusTargets() {
+        List<com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget> out = new ArrayList<com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget>();
+        if (!visible || !enabled) return out;
+        rebuildRows();
+        int innerWidth = Math.max(0, width - padding * 2);
+        for (int i = 0; i < rows.size(); i++) {
+            final Row row = rows.get(i);
+            final int rowY = y + padding + i * (rowHeight + gap) - scroll;
+            if (rowY + rowHeight < y || rowY > y + height) continue;
+            final int rowX = x + padding + row.depth * indent;
+            final int rowWidth = Math.max(1, innerWidth - row.depth * indent);
+            out.add(
+                new com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget(
+                    "cat:" + row.item.id,
+                    rowX,
+                    rowY,
+                    rowWidth,
+                    rowHeight,
+                    () -> mouseClicked(rowX + 4, rowY + 4, 0)));
+        }
+        return out;
+    }
 }
