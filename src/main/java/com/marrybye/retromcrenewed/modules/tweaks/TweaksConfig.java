@@ -31,7 +31,7 @@ public final class TweaksConfig {
     private static final String SUGAR_CANE_COMMENT = "Sugar cane may be placed on mycelium and on OreDictionary dirt and sand soils.";
     private static final String VEGETATION_COMMENT = "Flowers, saplings and tall grass may be placed on mycelium and OreDictionary dirt soils.";
     private static final String CACTUS_COMMENT = "Cactus no longer breaks when a solid block is placed next to it.";
-    private static final String LEAVES_COMMENT = "Biomes O' Plenty leaves survive up to six blocks from a log, like modern leaves, so wide crowns do not fall apart.";
+    private static final String LEAVES_COMMENT = "Leaves of the game and of all mods survive up to six blocks from a log, as in modern Minecraft, so wide crowns do not fall apart.";
     private static final String TRAPDOOR_COMMENT = "Trapdoors stay in place when the block they are attached to is removed.";
     private static final String DOORS_COMMENT = "Doors may be placed by clicking a side face instead of only the top face.";
     private static final String BEDS_COMMENT = "Beds may be placed by clicking a side face instead of only the top face.";

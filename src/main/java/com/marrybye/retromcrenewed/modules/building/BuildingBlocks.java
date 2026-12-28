@@ -22,6 +22,7 @@ import com.marrybye.retromcrenewed.common.block.BlockPillar;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.common.block.ToolWork;
 import com.marrybye.retromcrenewed.common.item.ItemBlockVariants;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.recipe.Compostables;
@@ -106,6 +107,7 @@ public final class BuildingBlocks {
         setFireInfo();
         ModernRecipes.init();
         MinecraftForge.EVENT_BUS.register(new ModernToolHandler());
+        ToolWork.addStripped(ModernToolHandler::strip);
         MinecraftForge.EVENT_BUS.register(new BouncyBeds());
         BuildingModule.LOG.debug(
             "Registered {} blocks of newer versions",

@@ -17,7 +17,6 @@ public final class LateMixins implements ILateMixinLoader {
         new MixinSet("movement.client", "MixinHatHelper").clientOnly()
             .with("Hats"),
         new MixinSet("combat", "MixinAbilityHelper MixinCleaver MixinWeapon").with("TConstruct"),
-        new MixinSet("tweaks", "MixinBopLeavesDecay").with("BiomesOPlenty"),
         new MixinSet("weather", "MixinThaumcraftBiomes MixinThaumcraftHilltop").with("Thaumcraft"),
         new MixinSet("weather.client", "MixinBopPlantColor").clientOnly()
             .with("BiomesOPlenty"),

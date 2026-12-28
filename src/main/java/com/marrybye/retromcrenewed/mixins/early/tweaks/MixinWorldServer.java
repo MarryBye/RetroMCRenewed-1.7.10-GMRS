@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.mixins.early.tweaks;
 
+import java.util.Random;
+
+import net.minecraft.block.Block;
 import net.minecraft.world.SpawnerAnimals;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
@@ -13,6 +16,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.marrybye.retromcrenewed.modules.tweaks.LeafDecay;
 import com.marrybye.retromcrenewed.modules.tweaks.SleepPercentage;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 import com.marrybye.retromcrenewed.modules.tweaks.debug.DebugSpeed;
@@ -46,6 +50,17 @@ public abstract class MixinWorldServer {
                 .repeat(factor - 1, () -> original.call(spawner, world, hostile, peaceful, DebugSpeed.isAnimalTurn()));
         }
         return result;
+    }
+
+    /** Mods copy the search for logs into their leaves, so it is easier to change what comes before it. */
+    @WrapOperation(
+        method = { "func_147456_g", "tickUpdates", "scheduleBlockUpdateWithPriority" },
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/block/Block;updateTick(Lnet/minecraft/world/World;IIILjava/util/Random;)V"))
+    private void tweaks$keepLeaves(Block block, World world, int x, int y, int z, Random random,
+        Operation<Void> original) {
+        if (!LeafDecay.keep(world, block, x, y, z)) original.call(block, world, x, y, z, random);
     }
 
     @Inject(method = "updateAllPlayersSleepingFlag", at = @At("RETURN"))

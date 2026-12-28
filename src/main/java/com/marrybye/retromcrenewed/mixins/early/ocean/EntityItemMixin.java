@@ -16,7 +16,6 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
-import com.marrybye.retromcrenewed.modules.ocean.OceanModule;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 import com.marrybye.retromcrenewed.modules.waterlogging.IWaterCellBlock;
 
@@ -41,9 +40,9 @@ public abstract class EntityItemMixin extends Entity {
 
     @Unique
     private boolean aqua$shouldBeBuoyant() {
-        if (!OceanConfig.floatingItems) return false;
-        if (OceanModule.isSinking((EntityItem) (Object) this)) return false;
-        return true;
+        // Mods have classes of their own for items that do something in water, like the crystals of AE2, which grow
+        // there.
+        return OceanConfig.floatingItems && ((Object) this).getClass() == EntityItem.class;
     }
 
     /**

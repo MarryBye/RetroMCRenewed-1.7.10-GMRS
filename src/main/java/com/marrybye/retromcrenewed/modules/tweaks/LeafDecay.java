@@ -6,6 +6,7 @@ import java.util.Queue;
 import java.util.Set;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockLeavesBase;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
@@ -16,10 +17,32 @@ public final class LeafDecay {
     /** Blocks from the log to the last living leaf. 1.7.10 has 4. */
     private static final int MAX_DISTANCE = 6;
 
+    /** Bit of leaves placed by a player, which never decay. */
+    private static final int PERSISTENT = 4;
+    /** Bit of leaves that wait for a check. */
+    private static final int CHECK_DECAY = 8;
+
     private LeafDecay() {}
 
+    /**
+     * Whether the block is a leaf that waits for the check of the game, which only knows four blocks, but is close
+     * enough to a log. It stops waiting then.
+     */
+    public static boolean keep(World world, Block block, int x, int y, int z) {
+        if (!(block instanceof BlockLeavesBase) || !TweaksConfig.isEnabled() || !TweaksConfig.isLeavesModernDecay())
+            return false;
+        int meta = world.getBlockMetadata(x, y, z);
+        if ((meta & CHECK_DECAY) == 0 || (meta & PERSISTENT) != 0) return false;
+        // Some mods have other leaves behind this bit.
+        if (block.damageDropped(meta) != block.damageDropped(meta & ~CHECK_DECAY)) return false;
+        if (!isAreaLoaded(world, x, y, z)) return true;
+        if (!isConnectedToLog(world, x, y, z)) return false;
+        world.setBlockMetadataWithNotify(x, y, z, meta & ~CHECK_DECAY, 4);
+        return true;
+    }
+
     /** Whether every block that can decide about the leaf is loaded. */
-    public static boolean isAreaLoaded(World world, int x, int y, int z) {
+    private static boolean isAreaLoaded(World world, int x, int y, int z) {
         return world.checkChunksExist(
             x - MAX_DISTANCE - 1,
             y,
@@ -29,7 +52,7 @@ public final class LeafDecay {
             z + MAX_DISTANCE + 1);
     }
 
-    public static boolean isConnectedToLog(World world, int x, int y, int z) {
+    private static boolean isConnectedToLog(World world, int x, int y, int z) {
         Queue<ChunkCoordinates> border = new ArrayDeque<>();
         Set<ChunkCoordinates> seen = new HashSet<>();
         ChunkCoordinates start = new ChunkCoordinates(x, y, z);

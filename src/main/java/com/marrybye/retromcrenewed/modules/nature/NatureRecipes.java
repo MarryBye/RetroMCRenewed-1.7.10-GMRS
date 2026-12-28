@@ -10,10 +10,10 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 import net.minecraftforge.oredict.ShapelessOreRecipe;
 
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ToolWork;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.recipe.Compostables;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
-import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.wetlands.WetlandBlocks;
 
@@ -40,7 +40,7 @@ final class NatureRecipes {
         GameRegistry.addRecipe(get("bamboo_mosaic_slab", 6), "###", '#', mosaic);
         GameRegistry.addRecipe(get("bamboo_mosaic_stairs", 4), "#  ", "## ", "###", '#', mosaic);
 
-        ModernToolHandler.addStripped(WetlandBlocks.mangroveLog, WetlandBlocks.strippedMangroveLog);
+        ToolWork.addStripped(WetlandBlocks.mangroveLog, WetlandBlocks.strippedMangroveLog);
         for (String prefix : new String[] { "", "stripped_" }) {
             Block log = prefix.isEmpty() ? WetlandBlocks.mangroveLog : WetlandBlocks.strippedMangroveLog;
             ItemStack wood = get(prefix + "mangrove_wood", 1);
@@ -51,7 +51,7 @@ final class NatureRecipes {
                 "poplar_wood" })
                 GameRegistry.addSmelting(get(prefix + burnt, 1), new ItemStack(Items.coal, 1, CHARCOAL), 0.15F);
         }
-        ModernToolHandler.addEarth(CaveBlocks.rootedDirt);
+        ToolWork.addEarth(CaveBlocks.rootedDirt);
 
         for (Block leaves : new Block[] { Blocks.leaves, Blocks.leaves2, NatureBlocks.cherryLeaves,
             NatureBlocks.poplarLeaves, WetlandBlocks.mangroveLeaves })

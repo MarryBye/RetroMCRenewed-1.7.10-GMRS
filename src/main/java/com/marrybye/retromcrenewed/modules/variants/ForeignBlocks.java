@@ -21,13 +21,13 @@ import net.minecraft.util.StatCollector;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ToolWork;
 import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeKind;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterial;
 import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
-import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 
 import cpw.mods.fml.common.registry.LanguageRegistry;
 
@@ -134,7 +134,7 @@ final class ForeignBlocks {
                 if (hasOwn) continue;
                 ItemStack stripped = wood.getStack(Shape.STRIPPED_LOG, 1);
                 ShapeMaterials.follow(stripped, wood);
-                ModernToolHandler.addStripped(log, meta, wood);
+                ToolWork.addStripped(log, meta, wood);
                 CuttingRecipes.SAWMILL.add(stack, stripped);
                 CuttingRecipes.SAWMILL.add(stack, planks);
                 CuttingRecipes.SAWMILL.add(stripped, planks);

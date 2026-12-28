@@ -96,7 +96,7 @@ Mixin packages contain only mixins and accessors; the logic belongs to the modul
 
 ### Which module may use which
 
-Modules that are not listed use none.
+Modules that are not listed use none. `variants` comes after every module that adds stones or woods.
 
 | Module | May use |
 | --- | --- |
@@ -111,7 +111,6 @@ Modules that are not listed use none.
 | `copper` | `building`, `tweaks` |
 | `combat` | `banners` |
 | `spears` | `combat`, `materials` |
-| `trees` | `building` |
 | `trims` | `materials` |
 | `village` | `animals`, `banners`, `building`, `ocean`, `potions`, `workstations` |
 | `nether` | `building`, `ocean`, `spears`, `village`, `waterlogging` |
@@ -123,11 +122,10 @@ Modules that are not listed use none.
 | `weather` | `waterlogging` |
 | `cauldron` | `potions` |
 | `depths` | `building`, `caves` |
-| `variants` | `building`; it comes after every module that adds stones or woods |
 | `camps` | `animals`, `building`, `copper`, `nature`, `ocean`, `pale`, `village` |
 | `terrain` | `nature`, `pale`, `wetlands` |
 | `neiplugins` | `emi` |
-| `emisupport` | `accessories`, `animals`, `banners`, `building`, `copper`, `emi`, `end`, `hud`, `potions`, `redstone`, `survey`, `village`, `workstations` |
+| `emisupport` | `accessories`, `animals`, `banners`, `copper`, `emi`, `end`, `hud`, `potions`, `redstone`, `survey`, `village`, `workstations` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
@@ -168,6 +166,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Recipes of the stonecutter and the sawmill | `recipe.CuttingRecipes`; shapes and patterns are there by themselves, see `modules.variants` |
 | Bricks, tiles and other patterns of a material | `shape.ShapePattern`, painted by `client.shape.ShapeTexture` |
 | Decorative full block | `block.BlockCubes` |
+| What an axe makes of a log and a shovel of soil | `block.ToolWork` |
 | Old name of a block that shares its id now | `registry.MergedBlocks`, used by old worlds and commands |
 | Sound that depends on the place, or splinters | `shape.IPlacedSound`, `block.IPlacedLook` |
 | Tile entity of a block that is already gone, for its drops | `block.BrokenTiles` |

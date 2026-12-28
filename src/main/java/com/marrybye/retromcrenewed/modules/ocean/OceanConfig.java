@@ -151,12 +151,6 @@ public final class OceanConfig {
     public static boolean enableMagmaBlock = true;
 
     @Option(
-        category = "gameplay",
-        comment = "Enable Applied Energistics 2 compatibility.",
-        legacy = "integration.ae2Integration")
-    public static boolean ae2Integration = true;
-
-    @Option(
         category = "ids",
         comment = "DataWatcher id used for boat state.",
         min = 0,

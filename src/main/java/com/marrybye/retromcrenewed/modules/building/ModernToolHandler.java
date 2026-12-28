@@ -1,11 +1,5 @@
 package com.marrybye.retromcrenewed.modules.building;
 
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.Map;
-import java.util.Set;
-
 import net.minecraft.block.Block;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -22,6 +16,7 @@ import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.BlockPillar;
 import com.marrybye.retromcrenewed.common.block.IGrowingTip;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ToolWork;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
@@ -44,45 +39,6 @@ public class ModernToolHandler {
     private static final int COARSE_DIRT = 1;
     private static final int PODZOL = 2;
 
-    private static final Map<Block, Block> STRIPPED = new HashMap<>();
-    private static final Map<Block, Map<Integer, ShapeMaterial>> FOREIGN = new HashMap<>();
-    private static final Set<Block> EARTH = new HashSet<>();
-
-    static {
-        EARTH.add(Blocks.grass);
-        EARTH.add(Blocks.dirt);
-        EARTH.add(Blocks.mycelium);
-    }
-
-    /** A log of its own block, and what an axe makes of it. The bits of the axis are the same. */
-    public static void addStripped(Block log, Block stripped) {
-        STRIPPED.put(log, stripped);
-    }
-
-    /** A log of another mod. The metadata is its kind, without the axis. */
-    public static void addStripped(Block log, int meta, ShapeMaterial wood) {
-        FOREIGN.computeIfAbsent(log, key -> new HashMap<>())
-            .put(meta, wood);
-    }
-
-    /** A block that a shovel turns into a path. */
-    public static void addEarth(Block block) {
-        EARTH.add(block);
-    }
-
-    public static Set<Block> getEarth() {
-        return Collections.unmodifiableSet(EARTH);
-    }
-
-    /** What an axe makes of a log as an item, also of those of other mods. Null if it does nothing. */
-    public static ItemStack getStrippedStack(Block log, int meta) {
-        ShapeMaterial foreign = FOREIGN.getOrDefault(log, Collections.emptyMap())
-            .get(meta);
-        if (foreign != null) return foreign.getStack(Shape.STRIPPED_LOG, 1);
-        ModernBlocks.Variant stripped = getStripped(log, meta);
-        return stripped == null ? null : stripped.toStack(1);
-    }
-
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onInteract(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;
@@ -103,16 +59,16 @@ public class ModernToolHandler {
         Item tool = held.getItem();
         if (tool instanceof ItemAxe) {
             int meta = world.getBlockMetadata(event.x, event.y, event.z);
-            result = getStripped(block, meta);
-            foreign = FOREIGN.getOrDefault(block, Collections.emptyMap())
-                .get(meta & ~AXIS);
+            result = ToolWork.getStripped(block, meta);
+            foreign = ToolWork.getForeign(block, meta & ~AXIS);
             if (foreign != null) {
                 // Those with bark on all sides have no axis.
                 int axis = (meta & AXIS) == AXIS ? 0 : meta & AXIS;
                 result = new ModernBlocks.Variant(ShapeBlocks.getBlock(foreign.kind, Shape.STRIPPED_LOG), axis);
             }
         } else if (tool instanceof ItemSpade && event.face != 0
-            && EARTH.contains(block)
+            && ToolWork.getEarth()
+                .contains(block)
             && world.isAirBlock(event.x, event.y + 1, event.z)
             && ModernBlocks.isOwn("dirt_path")) {
                 result = ModernBlocks.find("dirt_path");
@@ -165,9 +121,8 @@ public class ModernToolHandler {
         world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, sound, 1, 1);
     }
 
-    /** The block without its bark, or null for one that has none. */
-    public static ModernBlocks.Variant getStripped(Block block, int meta) {
-        if (STRIPPED.containsKey(block)) return new ModernBlocks.Variant(STRIPPED.get(block), meta);
+    /** The logs of the game and ours that have several kinds of wood. */
+    static ModernBlocks.Variant strip(Block block, int meta) {
         if (block instanceof BlockPillar pillar) {
             int stripped = pillar.getStripped(meta);
             return stripped < 0 ? null : new ModernBlocks.Variant(block, stripped);

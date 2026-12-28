@@ -81,7 +81,6 @@ public class ArchitectureTest {
         allow("copper", "building", "tweaks");
         allow("combat", "banners");
         allow("spears", "combat", "materials");
-        allow("trees", "building");
         allow("trims", "materials");
         allow("village", "animals", "banners", "building", "ocean", "potions", "workstations");
         allow("nether", "building", "ocean", "spears", "village", "waterlogging");
@@ -91,6 +90,7 @@ public class ArchitectureTest {
         allow("end", "building", "movement", "potions", "village");
         allow("chests", "copper", "end", "tweaks");
         allow("foliage");
+        allow("trees");
         allow("weather", "waterlogging");
         allow("cauldron", "potions");
         allow("offhand");
@@ -99,7 +99,6 @@ public class ArchitectureTest {
         allow("skins");
         allow("ores");
         allow("depths", "building", "caves");
-        allow("variants", "building");
         allow("signs");
         allow("text");
         allow("commands");
@@ -111,6 +110,7 @@ public class ArchitectureTest {
         allow("textures");
         allow("camps", "animals", "building", "copper", "nature", "ocean", "pale", "village");
         allow("terrain", "nature", "pale", "wetlands");
+        allow("variants");
         allow("survey");
         allow("emi");
         allow("neiplugins", "emi");
@@ -119,7 +119,6 @@ public class ArchitectureTest {
             "accessories",
             "animals",
             "banners",
-            "building",
             "copper",
             "emi",
             "end",

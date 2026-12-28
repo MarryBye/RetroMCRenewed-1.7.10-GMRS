@@ -1,9 +1,6 @@
 package com.marrybye.retromcrenewed.modules.ocean;
 
-import java.util.function.Predicate;
-
 import net.minecraft.entity.item.EntityBoat;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
@@ -50,8 +47,6 @@ import cpw.mods.fml.common.registry.GameRegistry;
 
 /** Oceans, rivers, their plants, structures, mobs and items. */
 public class OceanModule extends Module {
-
-    private static Predicate<EntityItem> sinking = item -> false;
 
     public static final ModuleLogger LOG = new ModuleLogger("ocean", () -> OceanConfig.debugLogging);
 
@@ -134,12 +129,4 @@ public class OceanModule extends Module {
     /** Client only: position of a swimming mob. */
     public void onSwimSync(PacketSwimSync message) {}
 
-    /** Items of another mod that do something at the bottom, so they never float. */
-    public static void setSinking(Predicate<EntityItem> isSinking) {
-        sinking = isSinking;
-    }
-
-    public static boolean isSinking(EntityItem item) {
-        return sinking.test(item);
-    }
 }

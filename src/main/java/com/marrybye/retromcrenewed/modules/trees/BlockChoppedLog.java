@@ -20,7 +20,7 @@ import net.minecraft.world.World;
 import com.marrybye.retromcrenewed.common.block.BrokenTiles;
 import com.marrybye.retromcrenewed.common.block.IPlacedLook;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
-import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
+import com.marrybye.retromcrenewed.common.block.ToolWork;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -179,7 +179,7 @@ public class BlockChoppedLog extends Block implements ITileEntityProvider, IPlac
     public IIcon getIcon(IBlockAccess world, int x, int y, int z, int side) {
         Block log = getLog(world, x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
-        ModernBlocks.Variant stripped = ModernToolHandler.getStripped(log, meta);
+        ModernBlocks.Variant stripped = ToolWork.getStripped(log, meta);
         if (stripped != null) return stripped.block.getIcon(side, stripped.meta);
         int end = switch (meta & AXIS) {
             case AXIS_X -> 5;

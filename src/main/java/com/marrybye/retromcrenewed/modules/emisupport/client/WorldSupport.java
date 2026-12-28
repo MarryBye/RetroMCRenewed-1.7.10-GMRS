@@ -23,10 +23,10 @@ import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
+import com.marrybye.retromcrenewed.common.block.ToolWork;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
 import com.marrybye.retromcrenewed.modules.animals.AnimalItems;
-import com.marrybye.retromcrenewed.modules.building.ModernToolHandler;
 import com.marrybye.retromcrenewed.modules.copper.CopperFamily;
 import com.marrybye.retromcrenewed.modules.emi.client.config.FluidUnit;
 import com.marrybye.retromcrenewed.modules.end.block.BlockShulkerBox;
@@ -83,8 +83,7 @@ final class WorldSupport {
 
     private void addStripping() {
         for (ItemStack log : KnownItems.find(stack -> stack.getItem() instanceof ItemBlock)) {
-            ItemStack stripped = ModernToolHandler
-                .getStrippedStack(Block.getBlockFromItem(log.getItem()), log.getItemDamage());
+            ItemStack stripped = ToolWork.getStrippedStack(Block.getBlockFromItem(log.getItem()), log.getItemDamage());
             if (stripped != null && stripped.getItem() != null)
                 add(Emi.id("world/stripping", log), EmiStack.of(log), this.axes, true, stripped);
         }
@@ -93,7 +92,7 @@ final class WorldSupport {
     private void addPaths() {
         if (!ModernBlocks.isOwn("dirt_path")) return;
         ItemStack path = ModernBlocks.getStack("dirt_path", 1);
-        for (Block earth : ModernToolHandler.getEarth()) {
+        for (Block earth : ToolWork.getEarth()) {
             ItemStack stack = new ItemStack(earth);
             if (stack.getItem() != null) add(Emi.id("world/path", stack), EmiStack.of(stack), this.shovels, true, path);
         }
