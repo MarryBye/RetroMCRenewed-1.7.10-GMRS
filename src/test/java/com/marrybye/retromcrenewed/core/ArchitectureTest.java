@@ -110,6 +110,7 @@ public class ArchitectureTest {
         allow("textures");
         allow("camps", "animals", "building", "copper", "nature", "ocean", "pale", "village");
         allow("terrain", "nature", "pale", "wetlands");
+        allow("survey");
         allow("emi");
         allow(
             "emisupport",
@@ -123,6 +124,7 @@ public class ArchitectureTest {
             "hud",
             "potions",
             "redstone",
+            "survey",
             "village",
             "workstations");
     }

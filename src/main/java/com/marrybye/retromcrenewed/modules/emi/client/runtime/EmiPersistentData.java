@@ -8,14 +8,18 @@ import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.google.gson.JsonObject;
 import com.marrybye.retromcrenewed.api.emi.shim.util.JsonHelper;
+import com.marrybye.retromcrenewed.common.config.CacheFiles;
 import com.marrybye.retromcrenewed.modules.emi.client.bom.BoM;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 
 public class EmiPersistentData {
 
-    public static final File FILE = EmiAgnos.getConfigDirectory()
-        .resolve("emi_data.json")
-        .toFile();
+    /** It changes with every recipe that is looked up, so it is not in the folder of the options. */
+    public static final File FILE = CacheFiles.get(
+        "emi_data.json",
+        EmiAgnos.getConfigDirectory()
+            .resolve("emi_data.json")
+            .toFile());
     public static final Gson GSON = new GsonBuilder().setPrettyPrinting()
         .create();
 

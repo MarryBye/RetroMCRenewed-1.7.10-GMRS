@@ -1,10 +1,10 @@
 package com.marrybye.retromcrenewed.modules.skins;
 
-import java.io.File;
 import java.net.Proxy;
 
 import net.minecraft.server.MinecraftServer;
 
+import com.marrybye.retromcrenewed.common.config.CacheFiles;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 
@@ -31,9 +31,7 @@ public class SkinsModule extends Module {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         SkinsConfig.synchronizeConfiguration(configFile(event, "skinrestorerretro"));
-        File gameDir = event.getModConfigurationDirectory()
-            .getParentFile();
-        SkinLookup.init(new File(gameDir, "cache/retromcrenewed/profiles.json"));
+        SkinLookup.init(CacheFiles.get("profiles.json"));
         FMLCommonHandler.instance()
             .bus()
             .register(new ServerSkins());

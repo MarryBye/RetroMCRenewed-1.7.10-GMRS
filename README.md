@@ -64,6 +64,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions, faster chunks, no falling while a world loads and other small fixes |
+| `survey` | The server counts the ores of all mods in the chunks it makes, so that players see the best heights in EMI |
 | `emi` | EMI: all items and recipes beside every inventory, with favourites, search, filling in recipes and trees of whole crafting chains |
 | `emisupport` | What EMI knows about this mod: recipes of all stations, heights and biomes of ores, loot and homes of mobs, trades of villagers, chests of structures, what blocks drop, hints for things without a recipe; panels of EMI make room for open bags. Every part can be turned off |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |

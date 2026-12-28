@@ -126,7 +126,7 @@ Modules that are not listed use none.
 | `variants` | `building`; it comes after every module that adds stones or woods |
 | `camps` | `animals`, `building`, `copper`, `nature`, `ocean`, `pale`, `village` |
 | `terrain` | `nature`, `pale`, `wetlands` |
-| `emisupport` | `accessories`, `animals`, `banners`, `building`, `copper`, `emi`, `end`, `hud`, `potions`, `redstone`, `village`, `workstations` |
+| `emisupport` | `accessories`, `animals`, `banners`, `building`, `copper`, `emi`, `end`, `hud`, `potions`, `redstone`, `survey`, `village`, `workstations` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
@@ -243,6 +243,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Chest of any size and its screen, the tiers of larger chests | `inventory.ContainerWideChest.open`, `inventory.ChestTier` |
 | Chest with another texture, as block and item | `client.render.ChestSkinRenderer` |
 | Messages | `network.ModuleChannel` |
+| Files that are made again or change while playing, never below `config` | `config.CacheFiles` |
 | Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
 | Widgets for screens | `ui.widget`; those that hold others extend `UiContainer`, colours and sizes are in `UiTheme` |
 | Items in screens and on the HUD | `client.gui.ItemIcon` |
@@ -291,7 +292,9 @@ appear by themselves. EMI for other mods goes there as well, never into the modu
 
 Modules declare what cannot be read from the game in `api.info`, which knows nothing of EMI either: `OreDeposits`,
 `MobDrops` (which also drops the items), `MobKinds`, `MobSpawns` and `LootSources`. The generator should read its numbers from
-the same place as the declaration, as `NetherFeatures.Vein` does. What mobs drop by `dropFewItems` and `dropRareDrop`, wear,
+the same place as the declaration, as `NetherFeatures.Vein` does. Ores need no declaration to be found: `modules.survey`
+counts them in the chunks of the server, whatever mod they are from, and `OreDeposits` is only shown until it has counted
+enough and for the size of veins. What mobs drop by `dropFewItems` and `dropRareDrop`, wear,
 and the spawn lists of biomes are found without it, so prefer these.
 
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and

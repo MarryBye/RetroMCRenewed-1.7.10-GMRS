@@ -50,6 +50,7 @@ import com.marrybye.retromcrenewed.modules.signs.client.SignsClientModule;
 import com.marrybye.retromcrenewed.modules.skins.client.SkinsClientModule;
 import com.marrybye.retromcrenewed.modules.spears.client.SpearsClientModule;
 import com.marrybye.retromcrenewed.modules.storage.client.StorageClientModule;
+import com.marrybye.retromcrenewed.modules.survey.client.SurveyClientModule;
 import com.marrybye.retromcrenewed.modules.terrain.client.TerrainClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
@@ -293,6 +294,11 @@ public class ClientModuleManager extends ModuleManager {
     @Override
     protected Module camps() {
         return new CampsClientModule();
+    }
+
+    @Override
+    protected Module survey() {
+        return new SurveyClientModule();
     }
 
     @Override

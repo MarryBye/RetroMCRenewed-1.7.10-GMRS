@@ -48,6 +48,7 @@ import com.marrybye.retromcrenewed.modules.signs.SignsModule;
 import com.marrybye.retromcrenewed.modules.skins.SkinsModule;
 import com.marrybye.retromcrenewed.modules.spears.SpearsModule;
 import com.marrybye.retromcrenewed.modules.storage.StorageModule;
+import com.marrybye.retromcrenewed.modules.survey.SurveyModule;
 import com.marrybye.retromcrenewed.modules.terrain.TerrainModule;
 import com.marrybye.retromcrenewed.modules.trees.TreesModule;
 import com.marrybye.retromcrenewed.modules.trims.TrimsModule;
@@ -113,6 +114,7 @@ public class ModuleManager {
         add(chests());
         add(camps());
         add(terrain());
+        add(survey());
         add(emi());
     }
 
@@ -145,6 +147,10 @@ public class ModuleManager {
 
     public final void forEach(Consumer<Module> action) {
         this.modules.forEach(action);
+    }
+
+    protected Module survey() {
+        return new SurveyModule();
     }
 
     protected Module emi() {
