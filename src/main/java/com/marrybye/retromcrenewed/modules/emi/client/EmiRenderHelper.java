@@ -7,6 +7,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.ResourceLocation;
 import net.minecraftforge.fluids.Fluid;
@@ -17,13 +18,8 @@ import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiCraftContext;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiRecipeHandler;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.StandardRecipeHandler;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.DrawContext;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.HoveredTooltipPositioner;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TextTooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipPositioner;
 import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.MatrixStack;
-import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.Vec2i;
 import com.marrybye.retromcrenewed.api.emi.shim.render.RenderSystem;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Style;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
@@ -31,6 +27,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.widget.Widget;
 import com.marrybye.retromcrenewed.api.emi.widget.WidgetHolder;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeFiller;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
@@ -147,69 +144,22 @@ public class EmiRenderHelper {
         return text;
     }
 
-    public static void drawLeftTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components,
-        int x, int y) {
-        drawTooltip(
-            screen,
-            context,
-            components,
-            x,
-            y,
-            screen.width / 2 - 16,
-            (screenWidth, screenHeight, mouseX, mouseY, tooltipWidth, tooltipHeight) -> {
-                Vec2i pos = new Vec2i(mouseX, mouseY).add(12, -12);
-                pos.x = Math.max(pos.x - 24 - tooltipWidth, 4);
-                if (pos.y + tooltipHeight + 3 > screenHeight) {
-                    pos.y = screenHeight - tooltipHeight - 3;
-                }
-                return pos;
-            });
-    }
-
     public static void drawTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components, int x,
         int y) {
-        drawTooltip(screen, context, components, x, y, screen.width / 2 - 16);
+        drawTooltip(context, components, x, y, false, EmiStack.EMPTY, new ControlHints());
     }
 
-    public static void drawTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components, int x,
-        int y, int maxWidth) {
-        drawTooltip(screen, context, components, x, y, maxWidth, HoveredTooltipPositioner.INSTANCE);
-    }
-
-    public static void drawTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components, int x,
-        int y, int maxWidth, TooltipPositioner positioner) {
-        if (components.isEmpty()) {
-            return;
-        }
-        y = Math.max(16, y);
-        // Some mods assume this list will be mutable, oblige them
-        List<TooltipComponent> mutable = Lists.newArrayList();
-        int wrapWidth = Math.max(
-            components.stream()
-                .map(c -> c instanceof TextTooltipComponent ? 0 : c.getWidth(CLIENT.fontRenderer))
-                .max(Integer::compare)
-                .orElse(0),
-            maxWidth);
-        for (TooltipComponent comp : components) {
-            if (comp instanceof TextTooltipComponent ottc && ottc.getWidth(CLIENT.fontRenderer) > wrapWidth) {
-                try {
-                    for (String line : (List<String>) CLIENT.fontRenderer
-                        .listFormattedStringToWidth(ottc.getText(), wrapWidth)) {
-                        mutable.add(TooltipComponent.of(Text.literal(line)));
-                    }
-                } catch (Exception e) {
-                    EmiLog.error("Error converting text", e);
-                    mutable.add(comp);
-                }
-            } else {
-                mutable.add(comp);
-            }
-        }
-        context.enableDepthTest();
+    public static void drawTooltip(EmiDrawContext context, List<TooltipComponent> components, int x, int y,
+        boolean prefersLeft, EmiIngredient subject, ControlHints hints) {
+        if (components.isEmpty()) return;
         RenderSystem.disableLighting();
-        EmiPort.setPositionTexShader();
         context.resetColor();
-        DrawContext.INSTANCE.drawTooltip(CLIENT.fontRenderer, mutable, x, y, positioner);
+        ItemStack stack = subject.isEmpty() ? null
+            : subject.getEmiStacks()
+                .get(0)
+                .getItemStack();
+        context.raw()
+            .drawTooltip(CLIENT.fontRenderer, components, x, y, prefersLeft, stack, hints);
     }
 
     public static void drawSlotHightlight(EmiDrawContext context, int x, int y, int w, int h, int z) {

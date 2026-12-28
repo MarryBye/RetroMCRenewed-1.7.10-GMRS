@@ -20,10 +20,8 @@ import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiRenderHelper;
 import com.marrybye.retromcrenewed.modules.emi.client.bom.BoM;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
-import com.marrybye.retromcrenewed.modules.emi.client.config.HelpLevel;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiBind;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
-import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiFavorites;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiHistory;
 import com.marrybye.retromcrenewed.modules.emi.client.screen.EmiScreenManager;
 import com.marrybye.retromcrenewed.modules.emi.client.screen.RecipeScreen;
@@ -254,26 +252,6 @@ public class SlotWidget extends Widget {
                                     .toString(),
                                 Formatting.GRAY))));
             }
-            if (canResolve() && EmiConfig.helpLevel.has(HelpLevel.NORMAL)) {
-                if (EmiConfig.viewRecipes.isBound()) {
-                    list.add(
-                        TooltipComponent.of(
-                            EmiPort.ordered(
-                                EmiPort.translatable("emi.resolve.resolve", EmiConfig.viewRecipes.getBindText()))));
-                }
-                if (EmiConfig.defaultStack.isBound()) {
-                    list.add(
-                        TooltipComponent.of(
-                            EmiPort.ordered(
-                                EmiPort.translatable("emi.resolve.default", EmiConfig.defaultStack.getBindText()))));
-                }
-            } else if (EmiConfig.favorite.isBound() && EmiConfig.helpLevel.has(HelpLevel.NORMAL)
-                && EmiFavorites.canFavorite(getStack(), getRecipe())) {
-                    list.add(
-                        TooltipComponent.of(
-                            EmiPort.ordered(
-                                EmiPort.translatable("emi.favorite_recipe", EmiConfig.favorite.getBindText()))));
-                }
             if (EmiConfig.showCostPerBatch && recipe.supportsRecipeTree() && !(recipe instanceof EmiResolutionRecipe)) {
                 RecipeCostTooltipComponent rctc = new RecipeCostTooltipComponent(recipe);
                 if (rctc.shouldDisplay()) {

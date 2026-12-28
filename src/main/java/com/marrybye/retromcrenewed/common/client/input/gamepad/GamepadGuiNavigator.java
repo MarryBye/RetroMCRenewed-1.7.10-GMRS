@@ -24,6 +24,7 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotCell;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.slots.ClickGoal;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
@@ -43,6 +44,8 @@ public final class GamepadGuiNavigator {
     /** In units of the screen per second. */
     private static final float CURSOR_SPEED = 220;
     private static final int LIST_SPEED = 12;
+    /** Steps of the wheel in a second. */
+    private static final float TOOLTIP_SPEED = 10;
     private static final int LEFT = 0;
     private static final int RIGHT = 1;
     private static final int QUICK_MOVE = 1;
@@ -354,6 +357,8 @@ public final class GamepadGuiNavigator {
     /** Every frame. */
     static void moveCursor(Minecraft mc, GamepadState state, float seconds) {
         if (mc.currentScreen != screen || screen == null || state.rightX == 0 && state.rightY == 0) return;
+        if (Math.abs(state.rightY) > Math.abs(state.rightX) && Tooltips.scroll(-state.rightY * TOOLTIP_SPEED * seconds))
+            return;
         GuiSlot list = ScreenLists.find((int) cursorX, (int) cursorY);
         if (list != null && Math.abs(state.rightY) > Math.abs(state.rightX)) {
             list.scrollBy(Math.round(state.rightY * LIST_SPEED));

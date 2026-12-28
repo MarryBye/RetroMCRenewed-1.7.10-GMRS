@@ -11,9 +11,7 @@ import net.minecraft.util.ResourceLocation;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.DrawContext;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.Drawable;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.Element;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.HoveredTooltipPositioner;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipPositioner;
 import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.MatrixStack;
 import com.marrybye.retromcrenewed.api.emi.shim.render.RenderSystem;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
@@ -99,19 +97,8 @@ public abstract class ClickableWidget extends Gui implements Drawable, Element {
         }
         if (bl && Minecraft.getSystemTime() - this.lastHoveredTime > this.tooltipDelay
             && (screen = Minecraft.getMinecraft().currentScreen) != null) {
-            EmiRenderHelper.drawTooltip(
-                screen,
-                EmiDrawContext.instance(),
-                tooltip,
-                mouseX,
-                mouseY,
-                screen.width,
-                getTooltipPositioner());
+            EmiRenderHelper.drawTooltip(screen, EmiDrawContext.instance(), tooltip, mouseX, mouseY);
         }
-    }
-
-    protected TooltipPositioner getTooltipPositioner() {
-        return HoveredTooltipPositioner.INSTANCE;
     }
 
     public void setTooltip(List<TooltipComponent> tooltip) {

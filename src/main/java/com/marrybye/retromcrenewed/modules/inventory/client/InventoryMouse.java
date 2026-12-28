@@ -21,6 +21,7 @@ import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.client.gui.slots.StowKey;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.compat.OtherMod;
 import com.marrybye.retromcrenewed.common.slots.ClickGoal;
@@ -70,6 +71,7 @@ public final class InventoryMouse {
     public static boolean handle(GuiContainer gui) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.gameSettings.touchscreen || mc.thePlayer == null) return false;
+        if (Tooltips.handleWheel()) return true;
         if (screen != gui) {
             screen = gui;
             stop();

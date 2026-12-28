@@ -8,7 +8,8 @@ import net.minecraft.item.ItemStack;
 import com.marrybye.retromcrenewed.common.slots.SlotKinds;
 
 /**
- * Lights the tab of a page of slots for a moment when something came into the page while it was closed. It only compares
+ * Lights the tab of a page of slots for a moment when something came into the page while it was closed. It only
+ * compares
  * what is in the page, so it does not matter which page it is and how the items got there.
  */
 final class PageLight {

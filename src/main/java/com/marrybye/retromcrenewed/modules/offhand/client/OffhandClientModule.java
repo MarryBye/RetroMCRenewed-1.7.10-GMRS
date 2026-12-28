@@ -11,7 +11,9 @@ import net.minecraftforge.client.event.TextureStitchEvent;
 
 import org.lwjgl.input.Keyboard;
 
+import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.client.input.KeyConflictContext;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadAction;
@@ -44,12 +46,11 @@ public class OffhandClientModule extends OffhandModule {
     }
 
     /** GuiContainerMixin exchanges the item below the mouse. */
-    private static void describeExchange(GuiContainer gui, Slot slot, SlotHints.Lines lines) {
-        if (!SlotHints.isInItem(slot))
-            lines.key(EXCHANGE, StatCollector.translateToLocal("retromcrenewed.inventory.hint.offhand"));
-        if (!SlotHints.isInItem(slot)) lines.gamepad(
-            GamepadAction.SLOT_OFFHAND,
-            StatCollector.translateToLocal("retromcrenewed.inventory.hint.offhand"));
+    private static void describeExchange(GuiContainer gui, Slot slot, ControlHints hints) {
+        if (SlotHints.isInItem(slot) || RealSlots.isCatalogue(gui)) return;
+        String exchange = StatCollector.translateToLocal("retromcrenewed.inventory.hint.offhand");
+        hints.key(EXCHANGE, exchange);
+        hints.gamepad(GamepadAction.SLOT_OFFHAND, exchange);
     }
 
     /** The server exchanges the items and sends them, as in 26.4. */

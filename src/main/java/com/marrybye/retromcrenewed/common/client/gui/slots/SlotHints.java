@@ -4,68 +4,22 @@ import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.gui.inventory.GuiContainer;
-import net.minecraft.client.settings.KeyBinding;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
-import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
-import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadAction;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadBinding;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadConfig;
-import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiContainerInvoker;
 
 /** What can be done with the item below the mouse. Every module says what it adds to it. */
 public final class SlotHints {
 
-    /** The lines for one item, in the words of the device that the player uses. */
-    public static final class Lines {
-
-        private final List<String> lines = new ArrayList<>();
-
-        private void add(String control, String action) {
-            this.lines.add(control + " → " + action);
-        }
-
-        /** A click with Shift, which the game itself does not let change. */
-        public void shiftClick(String action) {
-            if (!InputModeManager.isGamepadMode())
-                add(KeyModifier.SHIFT.formatWithLabel(KeyModifier.getKeyName(LEFT)), action);
-        }
-
-        /** A click while the key is held; nothing if it has none. */
-        public void click(KeyBinding key, String action) {
-            if (!InputModeManager.isGamepadMode() && key.getKeyCode() != 0)
-                add(KeyBindingExt.displayName(key) + " + " + KeyModifier.getKeyName(LEFT), action);
-        }
-
-        /** As the player has set it; nothing if it has no button. */
-        public void gamepad(GamepadAction button, String action) {
-            GamepadBinding binding = GamepadConfig.binding(button);
-            if (InputModeManager.isGamepadMode() && !binding.isUnbound())
-                add(binding.format(InputModeManager.activeStyle()), action);
-        }
-
-        /** As the player has set it; nothing if it has no key. */
-        public void key(KeyBinding key, String action) {
-            if (!InputModeManager.isGamepadMode() && key.getKeyCode() != 0) add(KeyBindingExt.displayName(key), action);
-        }
-
-        public List<String> get() {
-            return this.lines;
-        }
-    }
-
     public interface Source {
 
         /** @param slot with an item in it */
-        void describe(GuiContainer gui, Slot slot, Lines lines);
+        void describe(GuiContainer gui, Slot slot, ControlHints hints);
     }
 
-    /** The number that keys give to the left button of the mouse. */
-    private static final int LEFT = -100;
     private static final List<Source> SOURCES = new ArrayList<>();
 
     private SlotHints() {}
@@ -96,9 +50,7 @@ public final class SlotHints {
         return isInItem(slot) ? ItemStack.areItemStacksEqual(slot.getStack(), stack) : slot.getStack() == stack;
     }
 
-    public static List<String> describe(GuiContainer gui, Slot slot) {
-        Lines lines = new Lines();
-        for (Source source : SOURCES) source.describe(gui, slot, lines);
-        return lines.get();
+    public static void describe(GuiContainer gui, Slot slot, ControlHints hints) {
+        for (Source source : SOURCES) source.describe(gui, slot, hints);
     }
 }

@@ -104,6 +104,7 @@ public class ArchitectureTest {
         allow("text");
         allow("commands");
         allow("cursor");
+        allow("tooltips");
         allow("menu");
         allow("hud");
         allow("music");

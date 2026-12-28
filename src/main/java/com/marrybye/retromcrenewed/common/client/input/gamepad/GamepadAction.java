@@ -70,7 +70,9 @@ public enum GamepadAction {
     SLOT_OFFHAND("inventory", "retromcrenewed.gamepad.slot_offhand", Use.SLOT, GamepadBinding.of(GamepadButton.LS)),
     RECIPES("inventory", "retromcrenewed.gamepad.recipes", Use.SLOT, GamepadBinding.of(GamepadButton.RT)),
     USES("inventory", "retromcrenewed.gamepad.uses", Use.SLOT,
-        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.RT));
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.RT)),
+    /** As long as it is held. */
+    COMPARE("inventory", "key.retromcrenewed.compare", Use.SLOT, GamepadBinding.of(GamepadButton.LT));
 
     enum Use {
         /** Holds the key of this name as long as the button. */

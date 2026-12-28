@@ -253,23 +253,11 @@ public class EmiFavorite implements EmiIngredient, Batchable {
                     TooltipComponent.of(
                         EmiPort.translatable("tooltip.emi.synfav.partially_craftable")
                             .asOrderedText()));
-                if (craftKey != null) {
-                    list.add(
-                        TooltipComponent.of(
-                            EmiPort.translatable("tooltip.emi.synfav.craft_some", craftKey)
-                                .asOrderedText()));
-                }
             } else if (state == 2) {
                 list.add(
                     TooltipComponent.of(
                         EmiPort.translatable("tooltip.emi.synfav.fully_craftable", batches)
                             .asOrderedText()));
-                if (craftKey != null) {
-                    list.add(
-                        TooltipComponent.of(
-                            EmiPort.translatable("tooltip.emi.synfav.craft_all", craftKey, batches)
-                                .asOrderedText()));
-                }
             }
             return list;
         }

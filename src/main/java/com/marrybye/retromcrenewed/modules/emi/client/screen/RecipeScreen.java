@@ -33,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.EmiRenderHelper;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
 import com.marrybye.retromcrenewed.modules.emi.client.config.SidebarSide;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiGamepad;
+import com.marrybye.retromcrenewed.modules.emi.client.input.EmiHints;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiInput;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeFiller;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
@@ -374,7 +375,16 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                         .contains(mx, my)) {
                         List<TooltipComponent> tooltip = widget.getTooltip(mx, my);
                         if (!tooltip.isEmpty()) {
-                            EmiRenderHelper.drawTooltip(this, context, tooltip, mouseX, mouseY);
+                            EmiIngredient shown = widget instanceof SlotWidget slot ? slot.getStack() : EmiStack.EMPTY;
+                            EmiRecipe made = widget instanceof SlotWidget slot ? slot.getRecipe() : null;
+                            EmiRenderHelper.drawTooltip(
+                                context,
+                                tooltip,
+                                mouseX,
+                                mouseY,
+                                false,
+                                shown,
+                                EmiHints.ofRecipe(shown, made, resolve != null));
                             hoveredWidget = widget;
                             break outer;
                         }

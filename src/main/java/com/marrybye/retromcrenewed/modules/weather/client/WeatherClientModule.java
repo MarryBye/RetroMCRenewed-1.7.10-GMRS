@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.weather.client;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
@@ -29,6 +30,7 @@ public class WeatherClientModule extends WeatherModule {
         super.preInit(event);
         MbUiRegistry.register(OptionGroup.WORLD, new WeatherConfigProvider());
         MinecraftForge.EVENT_BUS.register(new FrostedLeafIcons());
+        Tooltips.addListener(place -> SnowGuiElements.addOccludingRect(place.x, place.y, place.width, place.height));
     }
 
     @Override

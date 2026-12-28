@@ -26,8 +26,5 @@ public final class InventoryConfig {
     @Option(comment = "The middle button sorts the inventory below the mouse.")
     public static boolean sort = true;
 
-    @Option(comment = "Item tooltips tell what the mouse and the keys do with the item.")
-    public static boolean hints = true;
-
     private InventoryConfig() {}
 }

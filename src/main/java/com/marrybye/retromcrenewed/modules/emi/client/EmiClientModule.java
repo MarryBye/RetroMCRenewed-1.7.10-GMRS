@@ -8,10 +8,12 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.api.emi.EmiApi;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
 import com.marrybye.retromcrenewed.modules.emi.EmiModule;
 import com.marrybye.retromcrenewed.modules.emi.client.bom.BoM;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiGamepad;
+import com.marrybye.retromcrenewed.modules.emi.client.input.EmiHints;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiClient;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiEvents;
@@ -36,6 +38,7 @@ public class EmiClientModule extends EmiModule {
         super.init(event);
         EmiConfig.loadConfig();
         EmiGamepad.register();
+        SlotHints.add(EmiHints::describeSlot);
         ((IReloadableResourceManager) Minecraft.getMinecraft()
             .getResourceManager()).registerReloadListener(EmiResourceManager.instance);
         EmiEvents events = new EmiEvents();

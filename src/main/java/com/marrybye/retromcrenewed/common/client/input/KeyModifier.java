@@ -71,9 +71,11 @@ public enum KeyModifier {
         return formatWithLabel(getKeyName(keyCode));
     }
 
-    /** The game only knows "Button 1" for the mouse and "LMENU" for Alt. */
+    /** The game only knows "Button 1" for the mouse, and "LMENU" for Alt. */
     public static String getKeyName(int keyCode) {
         if (keyCode == Keyboard.KEY_LMENU) return ALT.prefix;
+        if (keyCode == Keyboard.KEY_LSHIFT) return SHIFT.prefix;
+        if (keyCode == Keyboard.KEY_LCONTROL) return CONTROL.prefix;
         int button = keyCode + 100;
         return button >= 0 && button < MOUSE_BUTTONS.length
             ? StatCollector.translateToLocal("retromcrenewed.key.mouse." + MOUSE_BUTTONS[button])

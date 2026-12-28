@@ -54,6 +54,7 @@ import com.marrybye.retromcrenewed.modules.survey.client.SurveyClientModule;
 import com.marrybye.retromcrenewed.modules.terrain.client.TerrainClientModule;
 import com.marrybye.retromcrenewed.modules.text.client.TextClientModule;
 import com.marrybye.retromcrenewed.modules.textures.client.TexturesClientModule;
+import com.marrybye.retromcrenewed.modules.tooltips.client.TooltipsClientModule;
 import com.marrybye.retromcrenewed.modules.trees.client.TreesClientModule;
 import com.marrybye.retromcrenewed.modules.trims.client.TrimsClientModule;
 import com.marrybye.retromcrenewed.modules.tweaks.client.TweaksClientModule;
@@ -76,6 +77,7 @@ public class ClientModuleManager extends ModuleManager {
         // These have nothing to do on a server.
         add(new TextClientModule());
         add(new CursorClientModule());
+        add(new TooltipsClientModule());
         add(new MenuClientModule());
         add(new HudClientModule());
         add(new MusicClientModule());

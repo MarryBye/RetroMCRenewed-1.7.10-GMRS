@@ -46,6 +46,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStackInteraction;
 import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadPrompts;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.GuiContainerAccessor;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.PlayerControllerMPAccessor;
@@ -65,6 +66,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.config.SidebarSubpanels;
 import com.marrybye.retromcrenewed.modules.emi.client.config.SidebarTheme;
 import com.marrybye.retromcrenewed.modules.emi.client.config.SidebarType;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiBind;
+import com.marrybye.retromcrenewed.modules.emi.client.input.EmiHints;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiInput;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiClient;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiDragDropHandlers;
@@ -889,11 +891,8 @@ public class EmiScreenManager {
                 List<TooltipComponent> list = Immutable.listOf(
                     TooltipComponent.of(EmiPort.ordered(EmiPort.translatable("emi.delete_stack"))),
                     TooltipComponent.of(EmiPort.ordered(EmiConfig.deleteCursorStack.getBindText())));
-                if (space.rtl) {
-                    EmiRenderHelper.drawLeftTooltip(base.screen(), context, list, mouseX, mouseY);
-                } else {
-                    EmiRenderHelper.drawTooltip(base.screen(), context, list, mouseX, mouseY);
-                }
+                EmiRenderHelper
+                    .drawTooltip(context, list, mouseX, mouseY, space.rtl, EmiStack.EMPTY, new ControlHints());
             }
             if ((cursor == null || ItemStacks.isEmpty(cursor)) && draggedStack.isEmpty()) {
                 EmiProfiler.swap("hover");
@@ -912,21 +911,14 @@ public class EmiScreenManager {
                             list.add(new RecipeTooltipComponent(recipe, true));
                         }
                     }
-                    if (EmiConfig.editMode && sidebar == SidebarType.INDEX) {
-                        list.add(
-                            TooltipComponent.of(
-                                EmiPort.translatable("emi.edit_mode.hide_one", EmiConfig.hideStack.getBindText())
-                                    .asOrderedText()));
-                        list.add(
-                            TooltipComponent.of(
-                                EmiPort.translatable("emi.edit_mode.hide_all", EmiConfig.hideStackById.getBindText())
-                                    .asOrderedText()));
-                    }
-                    if (space != null && space.rtl) {
-                        EmiRenderHelper.drawLeftTooltip(base.screen(), context, list, mouseX, mouseY);
-                    } else {
-                        EmiRenderHelper.drawTooltip(base.screen(), context, list, mouseX, mouseY);
-                    }
+                    EmiRenderHelper.drawTooltip(
+                        context,
+                        list,
+                        mouseX,
+                        mouseY,
+                        space != null && space.rtl,
+                        hov,
+                        EmiHints.ofSidebar(hov, sidebar, EmiApi.getRecipeContext(hov)));
                 } finally {
                     EmiProfiler.pop();
                 }

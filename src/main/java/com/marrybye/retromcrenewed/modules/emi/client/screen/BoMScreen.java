@@ -320,7 +320,7 @@ public class BoMScreen extends REMIScreen implements IGamepadSections {
             EmiRenderHelper.drawTooltip(this, context, list, mouseX, mouseY);
         } else if (help.contains(mouseX, mouseY)) {
             List<TooltipComponent> list = EmiTooltip.splitTranslate("tooltip.emi.bom.help");
-            EmiRenderHelper.drawTooltip(this, context, list, width - 18, height - 18, width);
+            EmiRenderHelper.drawTooltip(this, context, list, width - 18, height - 18);
         }
     }
 

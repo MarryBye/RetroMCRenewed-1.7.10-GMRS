@@ -133,7 +133,7 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu`, `hud`, `music`, `textures` and `emisupport` exist only on the client. They have no common class (the limit of book
+`text`, `cursor`, `tooltips`, `menu`, `hud`, `music`, `textures` and `emisupport` exist only on the client. They have no common class (the limit of book
 pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
@@ -191,7 +191,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Particles | `client.particle`; dripping liquids `DripParticle`, flames `FlameParticle` |
 | Whether a mob is jumping, and other hidden things of `EntityLivingBase` | `mixins.early.common.EntityLivingAccessor` |
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
-| A hint with the key or button that is set | `client.gui.ControlHint`, `client.gui.slots.SlotHints` |
+| A hint with the key or button that is set | `client.gui.ControlHint`; beside the tooltip of an item `client.gui.slots.SlotHints` |
+| Tooltips, also with pictures; the pictures of keys | `client.gui.tooltip.Tooltips` with `ITooltipPart`; `ControlIcon` |
 | Whether a key is held in a screen, names of mouse buttons | `client.input.KeyBindingExt.isHeld`, `client.input.KeyModifier.getKeyName` |
 | A button of the gamepad for slots, a slider or sections of a screen | `client.input.gamepad.GamepadGuiNavigator.setSlotAction`, `IGamepadSlider`, `IGamepadSections` |
 | Things in a screen that are no buttons, for the gamepad; a part beside every screen | `client.input.gamepad.IGamepadTargets`; `IGamepadArea`, added with `GamepadGuiNavigator.addArea` |

@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.api.emi.shim.client.gui;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
@@ -16,23 +17,25 @@ import org.lwjgl.opengl.GL11;
 
 import com.google.common.collect.Lists;
 import com.marrybye.retromcrenewed.api.emi.shim.Immutable;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.HoveredTooltipPositioner;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipBackgroundRenderer;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TextTooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
-import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipPositioner;
 import com.marrybye.retromcrenewed.api.emi.shim.client.renderer.GlStateManager;
 import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.MatrixStack;
-import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.Vec2i;
 import com.marrybye.retromcrenewed.api.emi.shim.item.ItemStacks;
 import com.marrybye.retromcrenewed.api.emi.shim.render.RenderSystem;
 import com.marrybye.retromcrenewed.api.emi.shim.text.OrderedText;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.shim.util.math.ColorHelper;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.ITooltipPart;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.TextPart;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
 import com.marrybye.retromcrenewed.modules.emi.client.RetroEMI;
-import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
 
 public class DrawContext extends Gui {
+
+    private static final float ITEM_DEPTH = 100;
 
     private final Minecraft client;
     private final MatrixStack matrices;
@@ -377,75 +380,48 @@ public class DrawContext extends Gui {
                 .collect(Collectors.toList()),
             x,
             y,
-            HoveredTooltipPositioner.INSTANCE);
+            false,
+            null,
+            new ControlHints());
     }
 
-    public void drawTooltip(FontRenderer textRenderer, List<OrderedText> text, TooltipPositioner positioner, int x,
-        int y) {
-        this.drawTooltip(
-            textRenderer,
-            text.stream()
-                .map(TooltipComponent::of)
-                .collect(Collectors.toList()),
-            x,
-            y,
-            positioner);
-    }
-
+    /**
+     * @param prefersLeft where there is room on both sides of the mouse
+     * @param stack       what the tooltip is about, or null
+     */
     public void drawTooltip(FontRenderer textRenderer, List<TooltipComponent> components, int x, int y,
-        TooltipPositioner positioner) {
-        TooltipComponent tooltipComponent2;
-        int r;
-        if (components.isEmpty()) {
-            return;
-        }
-        int i = 0;
-        int j = components.size() == 1 ? -2 : 0;
-        for (TooltipComponent tooltipComponent : components) {
-            int k = tooltipComponent.getWidth(textRenderer);
-            if (k > i) {
-                i = k;
+        boolean prefersLeft, ItemStack stack, ControlHints hints) {
+        List<ITooltipPart> parts = new ArrayList<>();
+        for (TooltipComponent component : components) parts.add(toPart(component, textRenderer));
+        Tooltips.draw(parts, x, y, prefersLeft, stack, hints);
+    }
+
+    private static ITooltipPart toPart(TooltipComponent component, FontRenderer font) {
+        if (component instanceof TextTooltipComponent text) return new TextPart(text.getText(), font);
+        return new ITooltipPart() {
+
+            @Override
+            public int getWidth() {
+                return component.getWidth(font);
             }
-            j += tooltipComponent.getHeight();
-        }
-        int l = i;
-        int m = j;
-        Vec2i vector2ic = positioner.getPosition(this.getScaledWindowWidth(), this.getScaledWindowHeight(), x, y, l, m);
-        int n = vector2ic.x();
-        int o = vector2ic.y();
-        this.matrices.push();
-        int p = 400;
-        Tessellator tess = Tessellator.instance;
-        GlStateManager.disableTexture2D();
-        RenderSystem.enableDepthTest();
-        RenderSystem.enableBlend();
-        RenderSystem.defaultBlendFunc();
-        TooltipBackgroundRenderer.render(
-            (builder, startX, startY, endX, endY, z, colorStart, colorEnd) -> EmiDrawContext.instance()
-                .raw()
-                .fillGradient(startX, startY, endX, endY, 300, colorStart, colorEnd),
-            tess,
-            n,
-            o,
-            l,
-            m,
-            400,
-            TooltipBackgroundRenderer.BACKGROUND_COLOR,
-            TooltipBackgroundRenderer.START_Y_BORDER_COLOR,
-            TooltipBackgroundRenderer.END_Y_BORDER_COLOR);
-        this.matrices.translate(0.0f, 0.0f, p);
-        int q = o;
-        for (r = 0; r < components.size(); ++r) {
-            tooltipComponent2 = components.get(r);
-            tooltipComponent2.drawText(textRenderer, n, q);
-            q += tooltipComponent2.getHeight() + (r == 0 ? 2 : 0);
-        }
-        q = o;
-        for (r = 0; r < components.size(); ++r) {
-            tooltipComponent2 = components.get(r);
-            tooltipComponent2.drawItems(textRenderer, n, q);
-            q += tooltipComponent2.getHeight() + (r == 0 ? 2 : 0);
-        }
-        this.matrices.pop();
+
+            @Override
+            public int getHeight() {
+                return component.getHeight();
+            }
+
+            @Override
+            public void draw(int x, int y) {
+                component.drawText(font, x, y);
+                // Blocks are drawn with their sides, in front of what is below the tooltip.
+                GL11.glPushMatrix();
+                GL11.glTranslatef(0, 0, ITEM_DEPTH);
+                GL11.glEnable(GL11.GL_DEPTH_TEST);
+                component.drawItems(font, x, y);
+                GL11.glDisable(GL11.GL_DEPTH_TEST);
+                GL11.glDisable(GL11.GL_LIGHTING);
+                GL11.glPopMatrix();
+            }
+        };
     }
 }

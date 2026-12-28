@@ -7,6 +7,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.marrybye.retromcrenewed.common.client.gui.Wheel;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 
 @Mixin(GuiScreen.class)
 public abstract class GuiScreenMixin {
@@ -15,6 +16,6 @@ public abstract class GuiScreenMixin {
         method = "handleInput",
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiScreen;handleMouseInput()V"))
     private boolean retromc$scroll(GuiScreen screen) {
-        return !Wheel.handle(screen);
+        return !Tooltips.handleWheel() && !Wheel.handle(screen);
     }
 }

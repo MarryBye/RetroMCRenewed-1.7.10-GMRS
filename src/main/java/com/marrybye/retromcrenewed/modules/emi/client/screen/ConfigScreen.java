@@ -465,8 +465,7 @@ public class ConfigScreen extends REMIScreen {
                 list.getHoveredEntry()
                     .getTooltip(mouseX, mouseY),
                 mouseX,
-                mouseY,
-                Math.min(width / 2 - 16, maxWidth));
+                mouseY);
         }
     }
 

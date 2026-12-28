@@ -71,6 +71,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode with its menu and the view of mobs, and the menu of F3 + F4 |
 | `text` | The font of 26.4 for all languages, also in books of other mods; text in input fields is selected with the mouse |
 | `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
+| `tooltips` | Tooltips of all mods stay on the screen, break long lines and can be scrolled; beside them are the keys for the item, and with Shift what is worn instead |
 | `menu` | Backgrounds of the main menu from different versions, the screens for worlds, servers, resource packs and options as in 26.4, also for the settings of Angelica, menus without the limit of 30 frames that react at once, a server list that does not wait for dead servers |
 | `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory |
 | `music` | All music of 26.4 with that of 1.7.10: for the menu, the biomes, caves, under water, the Nether and the End; it gets dull and quieter while the player is under water |
