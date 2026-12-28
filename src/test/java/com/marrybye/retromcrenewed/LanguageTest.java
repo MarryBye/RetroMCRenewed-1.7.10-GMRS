@@ -61,6 +61,25 @@ public class LanguageTest {
     }
 
     @Test
+    public void optionsOfEmiAreExplained() throws IOException {
+        String source = new String(
+            Files.readAllBytes(MODULES.resolve("emi/client/config/EmiConfig.java")),
+            StandardCharsets.UTF_8);
+        Matcher matcher = Pattern.compile("@ConfigValue\\(\"([^\"]+)\"\\)")
+            .matcher(source);
+        Set<String> used = new TreeSet<>();
+        while (matcher.find()) used.add(
+            "config.emi.tooltip." + matcher.group(1)
+                .replace('-', '_')
+                .replaceAll("ui\\.(left|right|top|bottom)_", "ui."));
+        for (String language : new String[] { "en_US", "ru_RU", "zh_CN" }) {
+            Set<String> missing = new TreeSet<>(used);
+            missing.removeAll(keys(language));
+            assertEquals(language, Collections.emptySet(), missing);
+        }
+    }
+
+    @Test
     public void optionsHaveAScreen() throws IOException {
         String source = readSources();
         Matcher matcher = Pattern.compile("new OptionFile\\(\\s*\"\\w+\",\\s*(\\w+)\\.class")

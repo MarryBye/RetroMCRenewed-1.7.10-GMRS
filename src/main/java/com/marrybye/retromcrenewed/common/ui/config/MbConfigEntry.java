@@ -12,7 +12,8 @@ public abstract class MbConfigEntry {
         INTEGER,
         DECIMAL,
         STRING,
-        ENUM
+        ENUM,
+        KEY
     }
 
     private final String labelKey;

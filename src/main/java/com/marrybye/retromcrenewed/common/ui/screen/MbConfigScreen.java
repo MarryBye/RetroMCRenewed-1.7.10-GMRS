@@ -26,6 +26,7 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiButton;
 import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
 import com.marrybye.retromcrenewed.common.ui.widget.UiConfigLayout;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.common.ui.widget.UiKeyField;
 import com.marrybye.retromcrenewed.common.ui.widget.UiModal;
 import com.marrybye.retromcrenewed.common.ui.widget.UiOptionRow;
 import com.marrybye.retromcrenewed.common.ui.widget.UiPanel;
@@ -75,8 +76,8 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         this(parentScreen, null);
     }
 
-    /** The options of another mod, which are not among ours. */
-    protected MbConfigScreen(GuiScreen parentScreen, MbConfigScreenProvider provider) {
+    /** Only the options of one provider, which can also be another mod. */
+    public MbConfigScreen(GuiScreen parentScreen, MbConfigScreenProvider provider) {
         this.parentScreen = parentScreen;
         this.provider = provider;
     }
@@ -138,7 +139,7 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
         applyButton.setOnPress(() -> {
             blurTextFields();
             builder.apply();
-            refreshRows();
+            reload();
         });
 
         resetButton.height = UiTheme.BUTTON_HEIGHT;
@@ -190,6 +191,34 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
             addCategoryItem(null, category);
         }
         selectCategory(selectedCategory);
+    }
+
+    /** Some options change others, or limit what they get. */
+    private void reload() {
+        int scroll = optionList.getScroll();
+        String selected = selectedCategory == null ? null : selectedCategory.id();
+        builder = null;
+        selectedCategory = null;
+        initGui();
+        MbConfigCategory category = find(builder.categories(), selected);
+        if (category != null || selected == null) selectCategory(category);
+        optionList.setScroll(scroll);
+    }
+
+    private static MbConfigCategory find(List<MbConfigCategory> categories, String id) {
+        for (MbConfigCategory category : categories) {
+            if (category.id()
+                .equals(id)) return category;
+            MbConfigCategory below = find(category.children(), id);
+            if (below != null) return below;
+        }
+        return null;
+    }
+
+    /** The field that waits for a key, or null. */
+    private UiKeyField getWaiting() {
+        for (ConfigRow row : rows) if (row.getWaiting() != null) return row.getWaiting();
+        return null;
     }
 
     private void addCategoryItem(UiAccordion.Item parent, final MbConfigCategory category) {
@@ -355,6 +384,13 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
             modal.mouseClicked(mouseX, mouseY, button);
             return;
         }
+        UiKeyField waiting = getWaiting();
+        if (waiting != null) {
+            // The button of the gamepad that clicks is no mouse button.
+            if (hasPrompts) waiting.stop();
+            else waiting.readMouse(button);
+            return;
+        }
         blurTextFields();
         if (breadcrumb.mouseClicked(mouseX, mouseY, button)) {
             return;
@@ -419,6 +455,11 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
             if (keyCode == Keyboard.KEY_ESCAPE) {
                 modal.close();
             }
+            return;
+        }
+        UiKeyField waiting = getWaiting();
+        if (waiting != null) {
+            waiting.readKey(keyCode);
             return;
         }
         if (keyCode == Keyboard.KEY_ESCAPE) {
@@ -533,6 +574,11 @@ public class MbConfigScreen extends GuiScreen implements IGamepadNavigable {
     public boolean gamepadBack() {
         if (modal.isOpen()) {
             modal.close();
+            return true;
+        }
+        UiKeyField waiting = getWaiting();
+        if (waiting != null) {
+            waiting.stop();
             return true;
         }
         requestClose();

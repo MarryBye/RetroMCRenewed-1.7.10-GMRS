@@ -46,6 +46,12 @@ public class SlotWidget extends Widget {
         this.y = y;
     }
 
+    @Override
+    public boolean isClickable() {
+        return !this.getStack()
+            .isEmpty();
+    }
+
     public EmiIngredient getStack() {
         return stack;
     }

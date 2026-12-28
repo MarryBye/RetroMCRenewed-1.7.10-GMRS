@@ -35,6 +35,11 @@ public class ButtonWidget extends Widget {
     }
 
     @Override
+    public boolean isClickable() {
+        return this.isActive.getAsBoolean();
+    }
+
+    @Override
     public Bounds getBounds() {
         return new Bounds(x, y, width, height);
     }

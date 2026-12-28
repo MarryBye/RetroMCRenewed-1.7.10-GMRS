@@ -34,8 +34,10 @@ public final class UiOptionRow extends UiComponent {
         return this;
     }
 
+    /** Begins with the label if there is no room for all of it. */
     public String getTooltip() {
-        return tooltip;
+        if (!label.isTrimmed()) return tooltip;
+        return tooltip.isEmpty() ? label.getText() : label.getText() + "\n" + tooltip;
     }
 
     public UiComponent getControl() {

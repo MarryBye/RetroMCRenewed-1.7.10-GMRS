@@ -15,6 +15,7 @@ import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipCompon
 import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.MatrixStack;
 import com.marrybye.retromcrenewed.api.emi.shim.render.RenderSystem;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiRenderHelper;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
@@ -78,8 +79,13 @@ public abstract class ClickableWidget extends Gui implements Drawable, Element {
         this.hovered = mouseX >= this.getX() && mouseY >= this.getY()
             && mouseX < this.getX() + this.width
             && mouseY < this.getY() + this.height;
+        if (this.hovered) this.requestCursor();
         this.renderWidget(draw, mouseX, mouseY, delta);
         this.applyTooltip();
+    }
+
+    protected void requestCursor() {
+        Cursors.requestClickable(this.active);
     }
 
     private void applyTooltip() {

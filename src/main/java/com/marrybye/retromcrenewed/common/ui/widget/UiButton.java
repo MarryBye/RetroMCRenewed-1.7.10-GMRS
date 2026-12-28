@@ -3,6 +3,8 @@ package com.marrybye.retromcrenewed.common.ui.widget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 
+import com.marrybye.retromcrenewed.common.client.text.ScrollingText;
+
 /**
  * A vanilla-style button. It can show a label, an icon, both, or neither. With
  * neither it renders as an empty vanilla button.
@@ -77,7 +79,9 @@ public final class UiButton extends UiComponent {
             icon.render(x + (width - iconSize) / 2, y + (height - iconSize) / 2, iconSize, iconSize);
         } else if (!label.isEmpty()) {
             UiSprites.enableBlend();
-            font.drawStringWithShadow(label, x + (width - font.getStringWidth(label)) / 2, textY, color);
+            int free = width - font.getStringWidth(label);
+            if (free < 4) ScrollingText.draw(font, label, x, y, textY, width, height, color);
+            else font.drawStringWithShadow(label, x + free / 2, textY, color);
         }
     }
 

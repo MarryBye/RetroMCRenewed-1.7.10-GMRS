@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.emi.client.config;
 
+import java.lang.reflect.Field;
+import java.util.ArrayList;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -9,7 +11,6 @@ import com.marrybye.retromcrenewed.api.emi.shim.client.gui.DrawContext;
 import com.marrybye.retromcrenewed.api.emi.shim.client.util.InputUtil;
 import com.marrybye.retromcrenewed.api.emi.shim.input.GLFW;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig.Comment;
-import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig.ConfigGroup;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig.ConfigValue;
 import com.marrybye.retromcrenewed.modules.emi.client.config.qdcss.QDCSS;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiBind;
@@ -19,7 +20,6 @@ public class ConfigPresets {
 
     // Sidebars
 
-    @ConfigGroup("presets.sidebars")
     @Comment("Index on the right, a smaller set of craftables on the left, and favorites in the top left."
         + " Ideal for getting the most out of EMI's features")
     @ConfigValue("presets.productive")
@@ -130,7 +130,6 @@ public class ConfigPresets {
 
     // Binds
 
-    @ConfigGroup("presets.binds")
     @Comment("Use some of the binds EMI's author uses, do they know best?")
     @ConfigValue("presets.author-binds")
     public static Runnable authorBinds = () -> {
@@ -158,14 +157,31 @@ public class ConfigPresets {
 
     // Resets
 
-    @ConfigGroup("presets.restore")
     @Comment("Restore all settings to backup from most recently launch")
     @ConfigValue("presets.backup")
     public static Runnable backup = () -> { EmiConfig.loadConfig(QDCSS.load("backup", EmiConfig.startupConfig)); };
 
-    @Comment("Restore all default settings")
-    @ConfigValue("presets.defaults")
-    public static Runnable defaults = () -> { EmiConfig.loadConfig(QDCSS.load("defaults", EmiConfig.DEFAULT_CONFIG)); };
+    static List<String> getIds() {
+        List<String> ids = new ArrayList<>();
+        for (Field field : ConfigPresets.class.getFields()) ids.add(
+            field.getAnnotation(ConfigValue.class)
+                .value());
+        return ids;
+    }
+
+    /** Does nothing if there is no preset with this name. */
+    static void run(String id) {
+        for (Field field : ConfigPresets.class.getFields()) {
+            ConfigValue value = field.getAnnotation(ConfigValue.class);
+            if (value == null || !value.value()
+                .equals(id)) continue;
+            try {
+                ((Runnable) field.get(null)).run();
+            } catch (IllegalAccessException e) {
+                throw new IllegalStateException(e);
+            }
+        }
+    }
 
     private static void setPages(SidebarPages pages, List<SidebarPages.SidebarPage> list) {
         pages.pages.clear();

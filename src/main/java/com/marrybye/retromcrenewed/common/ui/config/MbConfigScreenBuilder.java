@@ -6,6 +6,7 @@ import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Function;
 import java.util.function.Supplier;
 import java.util.stream.Stream;
 
@@ -141,6 +142,28 @@ public final class MbConfigScreenBuilder {
     public <E extends Enum<E>> MbEnumEntry<E> enumCycle(MbConfigCategory category, String labelKey, String commentKey,
         Supplier<E> getter, Consumer<E> setter, E defaultValue, E[] values) {
         MbEnumEntry<E> entry = new MbEnumEntry<E>(labelKey, commentKey, getter, setter, defaultValue, values);
+        category.add(entry);
+        return entry;
+    }
+
+    /** For things that are no enum, or have names of their own. */
+    public <T> MbChoiceEntry<T> choice(MbConfigCategory category, String labelKey, String commentKey,
+        Supplier<T> getter, Consumer<T> setter, T defaultValue, List<T> values, Function<T, String> label) {
+        MbChoiceEntry<T> entry = new MbChoiceEntry<T>(
+            labelKey,
+            commentKey,
+            getter,
+            setter,
+            defaultValue,
+            values,
+            label);
+        category.add(entry);
+        return entry;
+    }
+
+    public <T> MbKeyEntry<T> key(MbConfigCategory category, String labelKey, String commentKey, Supplier<T> getter,
+        Consumer<T> setter, T defaultValue, IKeyReader<T> reader, Function<T, String> label) {
+        MbKeyEntry<T> entry = new MbKeyEntry<T>(labelKey, commentKey, getter, setter, defaultValue, reader, label);
         category.add(entry);
         return entry;
     }

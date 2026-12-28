@@ -30,6 +30,7 @@ import com.marrybye.retromcrenewed.api.emi.shim.util.Formatting;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.IGamepadSections;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
@@ -211,7 +212,6 @@ public class BoMScreen extends REMIScreen implements IGamepadSections {
     @Override
     public void render(DrawContext raw, int mouseX, int mouseY, float delta) {
         EmiDrawContext context = EmiDrawContext.wrap(raw);
-        context.fill(0, 0, width, height, 0xDD000000);
         this.renderBackgroundTexture(context.raw());
         boolean skipTree = false;
         if (frame < 2 && BoM.tree != null) {
@@ -305,6 +305,9 @@ public class BoMScreen extends REMIScreen implements IGamepadSections {
         context.drawTexture(EmiRenderHelper.WIDGETS, help.x(), help.y(), 0, 200, help.width(), help.height());
 
         Hover hover = getHoveredStack(mouseX, mouseY);
+        if (hover != null || BoM.tree != null && (batches.contains(mx, my) || mode.contains(mx, my))) {
+            Cursors.requestClickable(true);
+        }
         if (hover != null) {
             hover.drawTooltip(this, context, mouseX, mouseY);
         } else if (BoM.tree != null && batches.contains(mx, my)) {

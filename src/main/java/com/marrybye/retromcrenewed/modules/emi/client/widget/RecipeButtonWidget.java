@@ -34,6 +34,11 @@ public class RecipeButtonWidget extends Widget {
     }
 
     @Override
+    public boolean isClickable() {
+        return true;
+    }
+
+    @Override
     public Bounds getBounds() {
         return new Bounds(x, y, 12, 12);
     }

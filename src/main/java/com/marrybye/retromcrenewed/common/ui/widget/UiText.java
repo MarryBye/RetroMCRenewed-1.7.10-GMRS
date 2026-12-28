@@ -53,6 +53,11 @@ public final class UiText extends UiComponent {
         return this;
     }
 
+    /** Whether there is no room for all of it. */
+    public boolean isTrimmed() {
+        return trimWidth > 0 && Minecraft.getMinecraft().fontRenderer.getStringWidth(text) > trimWidth;
+    }
+
     public int wrappedHeight() {
         if (wrapWidth <= 0) {
             return 10;

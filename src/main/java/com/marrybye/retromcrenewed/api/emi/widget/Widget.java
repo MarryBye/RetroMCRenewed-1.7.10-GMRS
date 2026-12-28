@@ -17,6 +17,11 @@ public abstract class Widget implements Drawable {
         return Collections.emptyList();
     }
 
+    /** Whether the mouse gets the cursor of something that can be clicked over it. */
+    public boolean isClickable() {
+        return false;
+    }
+
     public boolean mouseClicked(int mouseX, int mouseY, int button) {
         return false;
     }

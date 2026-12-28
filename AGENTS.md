@@ -246,7 +246,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Chest with another texture, as block and item | `client.render.ChestSkinRenderer` |
 | Messages | `network.ModuleChannel` |
 | Files that are made again or change while playing, never below `config` | `config.CacheFiles` |
-| Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen` |
+| Options and their screen | `config.Option`, `config.OptionFile`, `ui.config.OptionScreen`; options that are kept elsewhere, choices and keys: `ui.config.MbConfigScreenProvider`, as `EmiOptions` |
 | Widgets for screens | `ui.widget`; those that hold others extend `UiContainer`, colours and sizes are in `UiTheme` |
 | Items in screens and on the HUD | `client.gui.ItemIcon` |
 | Boxes, outlines and surfaces in screens | `client.gui.Bevel` |

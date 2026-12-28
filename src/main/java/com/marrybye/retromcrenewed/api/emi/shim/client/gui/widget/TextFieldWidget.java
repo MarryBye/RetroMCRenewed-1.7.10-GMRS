@@ -19,6 +19,8 @@ import com.marrybye.retromcrenewed.api.emi.shim.client.renderer.GlStateManager;
 import com.marrybye.retromcrenewed.api.emi.shim.input.GLFW;
 import com.marrybye.retromcrenewed.api.emi.shim.text.OrderedText;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
+import com.marrybye.retromcrenewed.common.client.gui.CursorType;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiInput;
 
 import cpw.mods.fml.relauncher.Side;
@@ -387,6 +389,11 @@ public class TextFieldWidget extends ClickableWidget implements Drawable {
             return true;
         }
         return false;
+    }
+
+    @Override
+    protected void requestCursor() {
+        Cursors.request(this.active ? CursorType.IBEAM : CursorType.NOT_ALLOWED);
     }
 
     @Override

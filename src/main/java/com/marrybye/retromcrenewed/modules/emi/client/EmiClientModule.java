@@ -9,9 +9,12 @@ import com.marrybye.retromcrenewed.api.emi.EmiApi;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.modules.emi.EmiModule;
 import com.marrybye.retromcrenewed.modules.emi.client.bom.BoM;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
+import com.marrybye.retromcrenewed.modules.emi.client.config.EmiOptions;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiGamepad;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiHints;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
@@ -37,6 +40,7 @@ public class EmiClientModule extends EmiModule {
     public void init(FMLInitializationEvent event) {
         super.init(event);
         EmiConfig.loadConfig();
+        MbUiRegistry.register(OptionGroup.INTERFACE, new EmiOptions());
         EmiGamepad.register();
         SlotHints.add(EmiHints::describeSlot);
         ((IReloadableResourceManager) Minecraft.getMinecraft()

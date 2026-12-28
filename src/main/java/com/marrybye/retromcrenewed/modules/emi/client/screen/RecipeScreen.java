@@ -26,6 +26,7 @@ import com.marrybye.retromcrenewed.api.emi.widget.ButtonWidget;
 import com.marrybye.retromcrenewed.api.emi.widget.RecipeFillButtonWidget;
 import com.marrybye.retromcrenewed.api.emi.widget.SlotWidget;
 import com.marrybye.retromcrenewed.api.emi.widget.Widget;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.IGamepadSections;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
@@ -355,9 +356,10 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
         }
         EmiScreenManager.drawBackground(context, mouseX, mouseY, delta);
         EmiScreenManager.render(context, mouseX, mouseY, delta);
-        EmiScreenManager.drawForeground(context, mouseX, mouseY, delta);
         super.render(context.raw(), mouseX, mouseY, delta);
+        EmiScreenManager.drawForeground(context, mouseX, mouseY, delta);
         if (categoryHovered) {
+            Cursors.requestClickable(true);
             context.raw()
                 .drawTooltip(
                     client.fontRenderer,
@@ -373,6 +375,7 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                 for (Widget widget : group.widgets) {
                     if (widget.getBounds()
                         .contains(mx, my)) {
+                        if (widget.isClickable()) Cursors.requestClickable(true);
                         List<TooltipComponent> tooltip = widget.getTooltip(mx, my);
                         if (!tooltip.isEmpty()) {
                             EmiIngredient shown = widget instanceof SlotWidget slot ? slot.getStack() : EmiStack.EMPTY;
@@ -398,6 +401,7 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
 
         RecipeTab rTab = getTabAt(mouseX, mouseY);
         if (rTab != null) {
+            Cursors.requestClickable(true);
             EmiRenderHelper.drawTooltip(this, context, rTab.category.getTooltip(), mouseX, mouseY);
         }
     }

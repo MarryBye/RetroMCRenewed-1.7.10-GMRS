@@ -23,11 +23,9 @@ import com.marrybye.retromcrenewed.modules.emi.client.input.EmiGamepad;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiInput;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
-import com.marrybye.retromcrenewed.modules.emi.client.screen.widget.config.ListWidget;
 
 public class REMIScreen extends GuiScreen implements ParentElement, IGamepadTargets {
 
-    private static final int LIST_STEP = 24;
     protected final Minecraft client = Minecraft.getMinecraft();
     private int mouseDown = -1;
     private int lastMouseX, lastMouseY;
@@ -133,21 +131,9 @@ public class REMIScreen extends GuiScreen implements ParentElement, IGamepadTarg
     private static void addWidgets(String id, List<? extends Element> elements, List<FocusTarget> targets) {
         for (int i = 0; i < elements.size(); i++) {
             Element element = elements.get(i);
-            if (element instanceof ListWidget list) list.addGamepadTargets(targets);
-            else if (element instanceof ClickableWidget widget) EmiGamepad.add(id + ":" + i, widget, targets);
+            if (element instanceof ClickableWidget widget) EmiGamepad.add(id + ":" + i, widget, targets);
             else if (element instanceof ParentElement parent) addWidgets(id + ":" + i, parent.children(), targets);
         }
-    }
-
-    @Override
-    public boolean gamepadMove(int dx, int dy) {
-        if (dy == 0) return false;
-        for (Element element : this.children()) if (element instanceof ListWidget list) {
-            double before = list.getScrollAmount();
-            list.setScrollAmount(before + dy * LIST_STEP);
-            return list.getScrollAmount() != before;
-        }
-        return false;
     }
 
     protected boolean shouldCloseOnEsc() {

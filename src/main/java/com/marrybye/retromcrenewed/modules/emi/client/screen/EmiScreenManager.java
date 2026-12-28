@@ -50,6 +50,7 @@ import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadPrompts;
+import com.marrybye.retromcrenewed.common.ui.screen.MbConfigScreen;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.GuiContainerAccessor;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.PlayerControllerMPAccessor;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
@@ -57,6 +58,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.EmiRenderHelper;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiUtil;
 import com.marrybye.retromcrenewed.modules.emi.client.bom.BoM;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
+import com.marrybye.retromcrenewed.modules.emi.client.config.EmiOptions;
 import com.marrybye.retromcrenewed.modules.emi.client.config.HeaderType;
 import com.marrybye.retromcrenewed.modules.emi.client.config.Margins;
 import com.marrybye.retromcrenewed.modules.emi.client.config.ScreenAlign;
@@ -138,7 +140,7 @@ public class EmiScreenManager {
         204,
         0,
         () -> true,
-        (w) -> client.displayGuiScreen(new ConfigScreen(client.currentScreen)),
+        (w) -> client.displayGuiScreen(new MbConfigScreen(client.currentScreen, new EmiOptions())),
         Immutable.listOf(EmiPort.translatable("tooltip.emi.config", EmiRenderHelper.getEmiText())));
     public static SizedButtonWidget tree = new SizedButtonWidget(
         0,
@@ -905,6 +907,7 @@ public class EmiScreenManager {
                     if (getHoveredStack(mouseX, mouseY, false) instanceof SidebarEmiStackInteraction sesi) {
                         hov = sesi.getStack();
                         sidebar = sesi.getType();
+                        if (!hov.isEmpty()) Cursors.requestClickable(true);
                     }
                     List<TooltipComponent> list = Lists.newArrayList();
                     list.addAll(hov.getTooltip());

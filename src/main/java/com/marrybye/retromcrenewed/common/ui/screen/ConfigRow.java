@@ -6,8 +6,10 @@ import net.minecraft.util.EnumChatFormatting;
 import net.minecraft.util.StatCollector;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbConfigEntry;
+import com.marrybye.retromcrenewed.common.ui.config.MbKeyEntry;
 import com.marrybye.retromcrenewed.common.ui.widget.UiButton;
 import com.marrybye.retromcrenewed.common.ui.widget.UiComponent;
+import com.marrybye.retromcrenewed.common.ui.widget.UiKeyField;
 import com.marrybye.retromcrenewed.common.ui.widget.UiNumberField;
 import com.marrybye.retromcrenewed.common.ui.widget.UiOptionRow;
 import com.marrybye.retromcrenewed.common.ui.widget.UiTextField;
@@ -22,6 +24,8 @@ final class ConfigRow {
     /** Shows the value of the option in the control. */
     private Runnable update = () -> {};
     private Runnable blur = () -> {};
+    /** Null if the entry is no key. */
+    private UiKeyField key;
 
     ConfigRow(MbConfigEntry entry, Runnable onChange) {
         this.entry = entry;
@@ -68,8 +72,19 @@ final class ConfigRow {
                 this.update = () -> button.setLabel(entry.valueText());
                 control(button, UiTheme.CHOICE_WIDTH);
             }
+            case KEY -> {
+                this.key = new UiKeyField((MbKeyEntry<?>) entry, onChange);
+                this.update = this.key::refresh;
+                this.blur = this.key::stop;
+                control(this.key, UiTheme.CHOICE_WIDTH);
+            }
         }
         refresh();
+    }
+
+    /** The field that waits for a key, or null. */
+    UiKeyField getWaiting() {
+        return this.key != null && this.key.isWaiting() ? this.key : null;
     }
 
     private void control(UiComponent control, int width) {
