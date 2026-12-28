@@ -10,6 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.marrybye.retromcrenewed.api.info.Multiblock;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 
 /**
  * What a wand makes out of blocks. The pages of the Thaumonomicon have a list for each: the vis, the size and the

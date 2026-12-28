@@ -20,11 +20,13 @@ public final class LootSource {
     private final Supplier<ItemStack> icon;
     private final Function<Random, List<ItemStack>> roll;
     private Supplier<ItemStack> price = () -> null;
+    private String name;
 
     private LootSource(String id, Supplier<ItemStack> icon, Function<Random, List<ItemStack>> roll) {
         this.id = id;
         this.icon = icon;
         this.roll = roll;
+        this.name = "loot." + id;
     }
 
     /**
@@ -54,6 +56,12 @@ public final class LootSource {
         return content;
     }
 
+    /** The key of its name, if several sources have the same. */
+    public LootSource name(String key) {
+        this.name = key;
+        return this;
+    }
+
     /** What has to be given for it. */
     public LootSource price(Supplier<ItemStack> price) {
         this.price = price;
@@ -62,6 +70,10 @@ public final class LootSource {
 
     public String getId() {
         return this.id;
+    }
+
+    public String getName() {
+        return this.name;
     }
 
     public ItemStack getIcon() {

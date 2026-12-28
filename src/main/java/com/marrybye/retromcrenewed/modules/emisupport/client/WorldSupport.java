@@ -14,6 +14,7 @@ import net.minecraft.item.ItemShears;
 import net.minecraft.item.ItemSpade;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidRegistry;
 
 import com.marrybye.retromcrenewed.api.emi.EmiRegistry;
@@ -58,6 +59,32 @@ final class WorldSupport {
         support.addHoney();
         support.addCauldron();
         support.addBuckets();
+        support.addContainers();
+        // The liquid itself is in the list; nobody can hold its block.
+        registry.removeEmiStacks(stack -> isLiquidBlock(stack.getItemStack()));
+    }
+
+    private static boolean isLiquidBlock(ItemStack stack) {
+        return stack != null && stack.getItem() instanceof ItemBlock
+            && FluidRegistry.lookupFluidForBlock(Block.getBlockFromItem(stack.getItem())) != null;
+    }
+
+    /** Everything that can be filled, besides the buckets for liquids that lie in the world, which EMI has itself. */
+    private void addContainers() {
+        int number = 0;
+        for (FluidContainerRegistry.FluidContainerData data : FluidContainerRegistry
+            .getRegisteredFluidContainerData()) {
+            if (data.emptyContainer == null || data.filledContainer == null || data.fluid == null) continue;
+            boolean isKnown = data.emptyContainer.getItem() == Items.bucket && data.fluid.getFluid()
+                .canBePlacedInWorld() || data.emptyContainer.getItem() == Items.glass_bottle;
+            if (isKnown) continue;
+            add(
+                Emi.id("world/filling", data.filledContainer, number++),
+                EmiStack.of(data.emptyContainer),
+                EmiStack.of(data.fluid.getFluid(), data.fluid.amount),
+                false,
+                data.filledContainer);
+        }
     }
 
     private static EmiIngredient tools(Predicate<Item> kind) {

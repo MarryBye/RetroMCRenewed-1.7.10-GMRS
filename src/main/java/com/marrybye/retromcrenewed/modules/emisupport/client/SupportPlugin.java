@@ -27,6 +27,8 @@ final class SupportPlugin implements EmiPlugin {
         run(EmiSupportConfig.trades, registry, TradeSupport::register);
         run(EmiSupportConfig.loot, registry, LootSupport::register);
         run(EmiSupportConfig.hints, registry, InfoSupport::register);
+        run(EmiSupportConfig.modPages, registry, WaySupport::register);
+        run(EmiSupportConfig.hints, registry, UnknownSupport::register);
         KnownItems.forget();
     }
 

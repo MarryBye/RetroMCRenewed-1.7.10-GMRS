@@ -27,6 +27,7 @@ public final class ClientModBridges {
                     .invoke(plugin);
             }));
         ModBridges.add(bridges, OtherMod.THAUMCRAFT, ThaumcraftPages::new);
+        ModBridges.add(bridges, OtherMod.TINKERS_CONSTRUCT, TinkersPages::new);
         ModBridges
             .add(bridges, OtherMod.XAEROS_MINIMAP, () -> () -> SnowGuiElements.addHudSource(XaeroSnow::collectHud));
     }

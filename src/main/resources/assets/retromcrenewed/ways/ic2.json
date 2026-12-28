@@ -1,0 +1,18 @@
+{
+  "latex": { "with": ["IC2:blockRubWood", "IC2:itemTreetap"], "out": "IC2:itemHarz" },
+  "scrap": { "in": "minecraft:cobblestone", "with": "IC2:blockMachine@11", "out": "IC2:itemScrap" },
+  "uranium": { "in": "IC2:reactorUraniumSimple", "with": "IC2:blockGenerator@5", "out": "IC2:reactorUraniumSimpledepleted" },
+  "uranium_dual": { "in": "IC2:reactorUraniumDual", "with": "IC2:blockGenerator@5", "out": "IC2:reactorUraniumDualdepleted" },
+  "uranium_quad": { "in": "IC2:reactorUraniumQuad", "with": "IC2:blockGenerator@5", "out": "IC2:reactorUraniumQuaddepleted" },
+  "mox": { "in": "IC2:reactorMOXSimple", "with": "IC2:blockGenerator@5", "out": "IC2:reactorMOXSimpledepleted" },
+  "mox_dual": { "in": "IC2:reactorMOXDual", "with": "IC2:blockGenerator@5", "out": "IC2:reactorMOXDualdepleted" },
+  "mox_quad": { "in": "IC2:reactorMOXQuad", "with": "IC2:blockGenerator@5", "out": "IC2:reactorMOXQuaddepleted" },
+  "foam": { "in": "fluid:ic2constructionfoam", "with": "IC2:itemFoamSprayer", "out": "IC2:blockFoam" },
+  "reinforced_foam": { "in": "IC2:blockIronScaffold", "with": "IC2:itemFoamSprayer", "out": "IC2:blockReinforcedFoam" },
+  "reinforced_stone": { "in": "minecraft:sand", "with": "IC2:blockReinforcedFoam", "out": "IC2:blockAlloy" },
+  "hot_coolant": { "in": "fluid:ic2coolant", "with": "IC2:blockreactorvessel", "out": "fluid:ic2hotcoolant" },
+  "electrolyzed_water": { "in": "IC2:itemCellEmpty@1", "with": "IC2:blockMachine@10", "out": "IC2:itemCellEmpty@8" },
+  "tritium": { "in": "IC2:reactorLithiumCell", "with": "IC2:blockGenerator@5", "out": "IC2:itemTritiumCell" },
+  "crops": { "out": ["IC2:itemWeed", "IC2:itemTerraWart", "IC2:itemCofeeBeans", "IC2:itemHops"] },
+  "boat": { "out": "IC2:itemBoat@2" }
+}

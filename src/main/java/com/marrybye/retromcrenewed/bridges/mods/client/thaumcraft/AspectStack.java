@@ -18,6 +18,7 @@ import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipCompon
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.stack.serializer.EmiStackSerializer;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiRenderHelper;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
 

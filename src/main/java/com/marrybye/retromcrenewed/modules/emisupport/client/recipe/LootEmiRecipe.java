@@ -49,7 +49,7 @@ public final class LootEmiRecipe extends InfoEmiRecipe {
     public void addWidgets(WidgetHolder widgets) {
         widgets.addSlot(this.inputs.isEmpty() ? EmiStack.of(this.source.getIcon()) : this.inputs.get(0), 0, 0)
             .drawBack(!this.inputs.isEmpty());
-        addLine(widgets, StatCollector.translateToLocal("loot." + this.source.getId()), SLOT + 4, 5, COLOR);
+        addLine(widgets, StatCollector.translateToLocal(this.source.getName()), SLOT + 4, 5, COLOR);
         for (int i = 0; i < this.lines.size(); i++) {
             LootTally.Line line = this.lines.get(i);
             widgets.addSlot(this.outputs.get(i), i % COLUMNS * COLUMN, TOP + i / COLUMNS * SLOT)

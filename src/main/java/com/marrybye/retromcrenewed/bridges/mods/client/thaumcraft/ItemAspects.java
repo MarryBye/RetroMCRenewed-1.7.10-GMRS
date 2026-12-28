@@ -23,6 +23,7 @@ import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeCategory;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 
 /** Which aspects things and mobs have. */
 final class ItemAspects {

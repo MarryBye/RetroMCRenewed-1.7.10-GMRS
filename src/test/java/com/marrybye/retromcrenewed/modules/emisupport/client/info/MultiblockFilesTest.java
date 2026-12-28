@@ -25,10 +25,10 @@ public class MultiblockFilesTest {
 
     @Test
     public void readsNames() {
-        assertEquals("IC2:blockGenerator", MultiblockFiles.getName("IC2:blockGenerator@5"));
-        assertEquals(5, MultiblockFiles.getNumber("IC2:blockGenerator@5"));
-        assertEquals("IC2:blockReactorChamber", MultiblockFiles.getName("IC2:blockReactorChamber"));
-        assertEquals(0, MultiblockFiles.getNumber("IC2:blockReactorChamber"));
+        assertEquals("IC2:blockGenerator", ModFiles.getName("IC2:blockGenerator@5"));
+        assertEquals(5, ModFiles.getNumber("IC2:blockGenerator@5"));
+        assertEquals("IC2:blockReactorChamber", ModFiles.getName("IC2:blockReactorChamber"));
+        assertEquals(0, ModFiles.getNumber("IC2:blockReactorChamber"));
     }
 
     /** Every letter means something, all layers have the same size, and the name exists in every language. */

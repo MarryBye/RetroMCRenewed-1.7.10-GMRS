@@ -39,6 +39,7 @@ import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 
 /** Tells EMI everything about Thaumcraft: recipes, aspects and researches, also those of its addons. */
 final class Magic implements EmiPlugin {
@@ -59,6 +60,9 @@ final class Magic implements EmiPlugin {
     private static final int INFUSION_WIDTH = RING + 4 + BESIDE;
     private static final int CRUCIBLE_WIDTH = 108;
 
+    private static final String UTILS = "thaumcraft.common.lib.utils.Utils";
+    private static final float MINING_CHANCE = 0.2F;
+    private static final int PHIAL = 8;
     /** Between the grid and the result. */
     private static final Bounds TABLE_AREA = new Bounds(112, 58, 40, 28);
 
@@ -125,6 +129,8 @@ final class Magic implements EmiPlugin {
         this.run("the crucible", this::addCrucible);
         this.run("infusions", this::addInfusion);
         this.run("the infernal furnace", this::addBonus);
+        this.run("clusters", this::addClusters);
+        this.run("phials", () -> this.addPhials(aspects));
         this.run("aspects", () -> this.addCombinations(aspects));
         this.run("things with aspects", () -> this.addSources(aspects));
         this.run("researches", this::addResearch);
@@ -406,6 +412,45 @@ final class Magic implements EmiPlugin {
 
     /** TileArcaneFurnace without bellows. */
     private static final float BONUS_CHANCE = 0.25F;
+
+    /** What drops in place of an ore with the right tool: EventHandlerWorld.harvestEvent without Fortune. */
+    private void addClusters() {
+        EmiRecipeCategory category = this.add("special_mining", new ItemStack(getItem("ItemPickaxeElemental")));
+        Map<Object, ItemStack> results = Reading.getStatic(UTILS, "specialMiningResult");
+        Map<Object, Float> chances = Reading.getStatic(UTILS, "specialMiningChance");
+        for (Map.Entry<Object, ItemStack> entry : results.entrySet()) {
+            List<?> ore = (List<?>) entry.getKey();
+            ItemStack item = new ItemStack((Item) ore.get(0), 1, (Integer) ore.get(1));
+            this.registry.addRecipe(
+                new MagicEmiRecipe(category, this.id("mining", "", item), CRUCIBLE_WIDTH)
+                    .input(EmiStack.of(item), 14, 4)
+                    .arrow(39, 5)
+                    .output(
+                        EmiStack.of(entry.getValue())
+                            .setChance(MINING_CHANCE * chances.getOrDefault(ore, 1F)),
+                        70,
+                        0)
+                    .line(Text.translatable("emi.retromcrenewed.special_mining")));
+        }
+    }
+
+    /** From a jar into an empty phial. */
+    private void addPhials(Collection<Object> aspects) {
+        EmiRecipeCategory category = this.add("phials", new ItemStack(getItem("ItemEssence")));
+        for (Object aspect : aspects) {
+            ItemStack filled = new ItemStack(getItem("ItemEssence"), 1, 1);
+            Object content = Reading.create("thaumcraft.api.aspects.AspectList");
+            Reading.call(content, "add", aspect, PHIAL);
+            Reading.call(filled.getItem(), "setAspects", filled, content);
+            AspectStack essence = new AspectStack(aspect, PHIAL);
+            this.registry.addRecipe(
+                new MagicEmiRecipe(category, this.id("phial", essence.getTag(), null), CRUCIBLE_WIDTH)
+                    .input(EmiStack.of(new ItemStack(getItem("ItemEssence"))), 2, 4)
+                    .input(essence, 22, 4)
+                    .arrow(47, 5)
+                    .output(EmiStack.of(filled), 78, 0));
+        }
+    }
 
     private void addCombinations(Collection<Object> aspects) {
         EmiRecipeCategory category = this.add("aspects", new ItemStack(getItem("ItemThaumonomicon")));

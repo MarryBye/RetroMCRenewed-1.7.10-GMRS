@@ -12,6 +12,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.StatCollector;
 
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 
 /** The researches of Thaumcraft and of its addons. */
 final class Research {

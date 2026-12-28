@@ -1,19 +1,19 @@
-package com.marrybye.retromcrenewed.bridges.mods.client.thaumcraft;
+package com.marrybye.retromcrenewed.common.compat;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
-/** Reads the classes of Thaumcraft, against which this mod is not compiled. Everything is looked up once. */
-final class Reading {
+/** Reads classes of other mods, against which this mod is not compiled. Everything is looked up once. */
+public final class Reading {
 
     private static final Map<String, Field> FIELDS = new HashMap<>();
     private static final Map<String, Method> METHODS = new HashMap<>();
 
     private Reading() {}
 
-    static Class<?> find(String name) {
+    public static Class<?> find(String name) {
         try {
             return Class.forName(name);
         } catch (ClassNotFoundException e) {
@@ -22,12 +22,12 @@ final class Reading {
     }
 
     @SuppressWarnings("unchecked")
-    static <T> T get(Object owner, String name) {
+    public static <T> T get(Object owner, String name) {
         return (T) read(owner.getClass(), owner, name);
     }
 
     @SuppressWarnings("unchecked")
-    static <T> T getStatic(String type, String name) {
+    public static <T> T getStatic(String type, String name) {
         return (T) read(find(type), null, name);
     }
 
@@ -55,12 +55,12 @@ final class Reading {
 
     /** The first public method with this name that takes these arguments. */
     @SuppressWarnings("unchecked")
-    static <T> T call(Object owner, String name, Object... arguments) {
+    public static <T> T call(Object owner, String name, Object... arguments) {
         return (T) run(owner.getClass(), owner, name, arguments);
     }
 
     @SuppressWarnings("unchecked")
-    static <T> T callStatic(String type, String name, Object... arguments) {
+    public static <T> T callStatic(String type, String name, Object... arguments) {
         return (T) run(find(type), null, name, arguments);
     }
 
@@ -91,6 +91,15 @@ final class Reading {
             return method;
         }
         throw new NoSuchMethodException(key.toString());
+    }
+
+    /** With the constructor that takes nothing. */
+    public static Object create(String type) {
+        try {
+            return find(type).newInstance();
+        } catch (ReflectiveOperationException e) {
+            throw new IllegalStateException(e);
+        }
     }
 
     static boolean fits(Class<?>[] types, Object... arguments) {

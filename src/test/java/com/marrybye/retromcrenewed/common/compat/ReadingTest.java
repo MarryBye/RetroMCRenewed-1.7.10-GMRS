@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.bridges.mods.client.thaumcraft;
+package com.marrybye.retromcrenewed.common.compat;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

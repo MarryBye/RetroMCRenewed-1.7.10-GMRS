@@ -256,6 +256,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | What pistons do with a block | `block.IPistonBlock` |
 | Directions and ground of structures | `world.structure` |
 | Whether another mod is there | `compat.OtherMod` |
+| Fields and methods of classes of other mods | `compat.Reading` |
 | Shaders of other mods | `client.render.ShaderHooks` |
 | Another place where bows find arrows | `modules.potions.Arrows.setStore` |
 | Maps that the cartography table accepts | `item.ICartographyMap` |
@@ -295,7 +296,15 @@ recipes in EMI. `core/ApiFallback` gives our own version of its API, `modules.ne
 `codechicken`; only names and signatures come from there. So look at what such a plugin already shows before writing anything
 for a mod. A class that is missing in the API is added there. Recipes of a class that nobody knows are read by
 `EmiReadRecipe`, which checks its guess with `matches`. A place of a screen that opens recipes is
-`EmiRegistry.addRecipeArea`.
+`EmiRegistry.addRecipeArea`. A plugin that a better page of ours replaces is turned off with `NeiPluginsClientModule.skip`.
+
+What EMI cannot read from another mod and what needs no code is a file for this mod (`<mod>` in lower case), read by `ModFiles`;
+resource packs can add more. `multiblocks/<mod>.json` has its structures, `ways/<mod>.json` the ways to get something that are no
+recipe: `in` is used up, `with` is only needed, `out` is the result, and `way.<mod>.<name>` in the language files says more.
+Look into the classes of the mod for every way, never guess. What still has no page gets one from `UnknownSupport` that says so.
+Pages that need code are bridges: `bridges.mods.client.thaumcraft`, `TinkersPages`. They read the classes of the mod with
+`compat.Reading`. Text below the name of any item in EMI comes from `EmiRegistry.addStackTooltip`. Recipes that are higher than
+the window are scrolled by themselves.
 
 Modules declare what cannot be read from the game in `api.info`, which knows nothing of EMI either: `OreDeposits`,
 `MobDrops` (which also drops the items), `MobKinds`, `MobSpawns`, `LootSources` and `Multiblocks`: whatever is built out of

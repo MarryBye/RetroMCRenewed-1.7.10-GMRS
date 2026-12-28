@@ -1,0 +1,11 @@
+{
+  "matter_ball": { "in": "minecraft:cobblestone", "with": "appliedenergistics2:tile.BlockCondenser", "out": "appliedenergistics2:item.ItemMultiMaterial@6" },
+  "singularity": { "in": "minecraft:cobblestone", "with": "appliedenergistics2:tile.BlockCondenser", "out": "appliedenergistics2:item.ItemMultiMaterial@47" },
+  "encoded_pattern": { "in": "appliedenergistics2:item.ItemMultiMaterial@52", "with": "appliedenergistics2:item.ItemMultiPart@340", "out": "appliedenergistics2:item.ItemEncodedPattern" },
+  "tunnel_redstone": { "in": "appliedenergistics2:item.ItemMultiPart@460", "with": "minecraft:redstone", "out": "appliedenergistics2:item.ItemMultiPart@461" },
+  "tunnel_item": { "in": "appliedenergistics2:item.ItemMultiPart@460", "with": "minecraft:chest", "out": "appliedenergistics2:item.ItemMultiPart@462" },
+  "tunnel_fluid": { "in": "appliedenergistics2:item.ItemMultiPart@460", "with": "minecraft:bucket", "out": "appliedenergistics2:item.ItemMultiPart@463" },
+  "tunnel_light": { "in": "appliedenergistics2:item.ItemMultiPart@460", "with": "minecraft:torch", "out": "appliedenergistics2:item.ItemMultiPart@467" },
+  "tunnel_sound": { "in": "appliedenergistics2:item.ItemMultiPart@460", "with": "minecraft:noteblock", "out": "appliedenergistics2:item.ItemMultiPart@472" },
+  "sky_stone": { "out": "appliedenergistics2:tile.BlockSkyStone" }
+}

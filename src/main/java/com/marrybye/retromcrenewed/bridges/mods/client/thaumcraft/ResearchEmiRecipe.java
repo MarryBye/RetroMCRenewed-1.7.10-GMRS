@@ -18,6 +18,7 @@ import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.widget.WidgetHolder;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 
 /** What a research is about, what it needs and what it teaches. */
 final class ResearchEmiRecipe extends BasicEmiRecipe {

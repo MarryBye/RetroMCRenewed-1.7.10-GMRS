@@ -13,6 +13,7 @@ import com.marrybye.retromcrenewed.api.info.MobDrop;
 import com.marrybye.retromcrenewed.api.info.MobDrops;
 import com.marrybye.retromcrenewed.api.info.Multiblocks;
 import com.marrybye.retromcrenewed.bridges.IBridge;
+import com.marrybye.retromcrenewed.common.compat.Reading;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emisupport.client.EmiSupportConfig;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.NeiPluginsClientModule;
@@ -37,7 +38,7 @@ public final class ThaumcraftPages implements IBridge {
                 LootSource.of(
                     "thaumcraft." + BAGS[bag],
                     () -> new ItemStack(Magic.getItem("ItemLootBag"), 1, bag),
-                    random -> open(bag, random)));
+                    random -> roll(bag, LEAST_ITEMS + random.nextInt(MORE_ITEMS), random)));
         }
     }
 
@@ -48,14 +49,14 @@ public final class ThaumcraftPages implements IBridge {
             Reading.find("thaumcraft.common.entities.monster.EntityWisp")
                 .asSubclass(EntityLivingBase.class),
             MobDrop.of(() -> new ItemStack(Magic.getItem("ItemWispEssence"))));
+        PechTrades.add();
     }
 
     /** ItemLootBag.onItemRightClick */
-    private static List<ItemStack> open(int bag, Random random) {
+    private static List<ItemStack> roll(int kind, int count, Random random) {
         List<ItemStack> items = new ArrayList<>();
-        int count = LEAST_ITEMS + random.nextInt(MORE_ITEMS);
         for (int i = 0; i < count; i++) {
-            ItemStack stack = Reading.callStatic("thaumcraft.common.lib.utils.Utils", "generateLoot", bag, random);
+            ItemStack stack = Reading.callStatic("thaumcraft.common.lib.utils.Utils", "generateLoot", kind, random);
             if (stack != null) items.add(stack);
         }
         return items;
