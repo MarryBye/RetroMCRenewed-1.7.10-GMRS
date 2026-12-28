@@ -1,0 +1,44 @@
+{
+  "controller": {
+    "icon": "appliedenergistics2:tile.BlockController",
+    "blocks": { "c": "appliedenergistics2:tile.BlockController" },
+    "layers": [
+      ["ccc", "c c", "ccc"],
+      ["c c", "   ", "c c"],
+      ["ccc", "c c", "ccc"]
+    ]
+  },
+  "crafting_cpu": {
+    "icon": "appliedenergistics2:tile.BlockCraftingUnit@0",
+    "blocks": {
+      "s": ["appliedenergistics2:tile.BlockCraftingStorage@0", "appliedenergistics2:tile.BlockCraftingStorage@1", "appliedenergistics2:tile.BlockCraftingStorage@2", "appliedenergistics2:tile.BlockCraftingStorage@3"],
+      "u": ["appliedenergistics2:tile.BlockCraftingUnit@0", "appliedenergistics2:tile.BlockCraftingUnit@1"],
+      "m": ["appliedenergistics2:tile.BlockCraftingMonitor", "appliedenergistics2:tile.BlockCraftingUnit@0"]
+    },
+    "layers": [
+      ["su", "su"],
+      ["su", "um"]
+    ]
+  },
+  "quantum_bridge": {
+    "icon": "appliedenergistics2:tile.BlockQuantumLinkChamber",
+    "blocks": {
+      "r": "appliedenergistics2:tile.BlockQuantumRing",
+      "l": "appliedenergistics2:tile.BlockQuantumLinkChamber"
+    },
+    "layers": [["rrr"], ["rlr"], ["rrr"]]
+  },
+  "spatial_pylons": {
+    "icon": "appliedenergistics2:tile.BlockSpatialPylon",
+    "blocks": {
+      "p": "appliedenergistics2:tile.BlockSpatialPylon",
+      "i": "appliedenergistics2:tile.BlockSpatialIOPort"
+    },
+    "layers": [
+      [" pppi", "p    ", "p    ", "p    "],
+      ["p    ", "     ", "     ", "     "],
+      ["p    ", "     ", "     ", "     "],
+      ["p    ", "     ", "     ", "     "]
+    ]
+  }
+}

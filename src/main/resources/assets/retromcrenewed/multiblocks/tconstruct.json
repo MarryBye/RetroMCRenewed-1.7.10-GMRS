@@ -1,0 +1,18 @@
+{
+  "smeltery": {
+    "icon": "TConstruct:Smeltery@0",
+    "blocks": {
+      "b": ["TConstruct:Smeltery@2", "TConstruct:Smeltery@4", "TConstruct:Smeltery@5", "TConstruct:Smeltery@9"],
+      "w": ["TConstruct:Smeltery@2", "TConstruct:LavaTank@1", "TConstruct:LavaTank@2"],
+      "c": "TConstruct:Smeltery@0",
+      "d": "TConstruct:Smeltery@1",
+      "t": "TConstruct:LavaTank@0"
+    },
+    "nbt": { "c": "{Direction:2b}", "d": "{Direction:5b}" },
+    "layers": [
+      ["     ", " bbb ", " bbb ", " bbb ", "     "],
+      [" wcw ", "w   w", "w   d", "w   w", " wtw "],
+      [" www ", "w   w", "w   w", "w   w", " www "]
+    ]
+  }
+}

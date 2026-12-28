@@ -4,6 +4,7 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
+import com.marrybye.retromcrenewed.api.info.Multiblocks;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
@@ -12,6 +13,7 @@ import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiReloadManager;
 import com.marrybye.retromcrenewed.modules.emisupport.client.info.BlockPlace;
+import com.marrybye.retromcrenewed.modules.emisupport.client.info.MultiblockFiles;
 import com.marrybye.retromcrenewed.modules.emisupport.client.info.OrePlace;
 import com.marrybye.retromcrenewed.modules.emisupport.client.info.VanillaInfo;
 import com.marrybye.retromcrenewed.modules.survey.KnownOres;
@@ -40,6 +42,7 @@ public class EmiSupportClientModule extends Module {
                 .onSave(() -> { if (EmiReloadManager.isLoaded()) EmiReloadManager.reload(); }));
         KnownOres.addListener(this::onOresCounted);
         VanillaInfo.describe();
+        Multiblocks.add(MultiblockFiles::read);
         EmiAgnos.addPlugin(new SupportPlugin(), "retromcrenewed");
     }
 

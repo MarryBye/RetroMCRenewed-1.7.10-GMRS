@@ -1,0 +1,29 @@
+{
+  "reactor": {
+    "icon": "IC2:blockGenerator@5",
+    "blocks": { "r": "IC2:blockGenerator@5", "c": "IC2:blockReactorChamber" },
+    "layers": [
+      ["   ", " c ", "   "],
+      [" c ", "crc", " c "],
+      ["   ", " c ", "   "]
+    ]
+  },
+  "fluid_reactor": {
+    "icon": "IC2:blockreactorvessel",
+    "blocks": {
+      "r": "IC2:blockGenerator@5",
+      "c": "IC2:blockReactorChamber",
+      "v": "IC2:blockreactorvessel",
+      "f": "IC2:blockReactorFluidPort",
+      "h": "IC2:blockReactorAccessHatch",
+      "s": "IC2:blockReactorRedstonePort"
+    },
+    "layers": [
+      ["vvvvv", "vvvvv", "vvvvv", "vvvvv", "vvvvv"],
+      ["vvvvv", "v   v", "v c v", "v   v", "vvvvv"],
+      ["vvfvv", "v c v", "scrcf", "v c v", "vvhvv"],
+      ["vvvvv", "v   v", "v c v", "v   v", "vvvvv"],
+      ["vvvvv", "vvvvv", "vvvvv", "vvvvv", "vvvvv"]
+    ]
+  }
+}
