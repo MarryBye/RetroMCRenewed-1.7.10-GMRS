@@ -416,7 +416,8 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
             for (int w = 0; w < group.widgets.size(); w++) {
                 Widget widget = group.widgets.get(w);
                 boolean isUsed = widget instanceof SlotWidget slot ? !slot.getStack()
-                    .isEmpty() : widget instanceof ButtonWidget || widget instanceof RecipeButtonWidget;
+                    .isEmpty()
+                    : widget instanceof ButtonWidget || widget instanceof RecipeButtonWidget || widget.isClickable();
                 Bounds bounds = widget.getBounds();
                 int top = bounds.y() - group.getScroll(widget);
                 // The stick scrolls to the others.
