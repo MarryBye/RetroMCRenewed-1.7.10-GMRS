@@ -34,7 +34,9 @@ public interface IRecipeHandler {
 
     IOverlayHandler getOverlayHandler(GuiContainer gui, int recipe);
 
-    int recipiesPerPage();
+    default int recipiesPerPage() {
+        return 1;
+    }
 
     List<String> handleTooltip(GuiRecipe gui, List<String> currenttip, int recipe);
 

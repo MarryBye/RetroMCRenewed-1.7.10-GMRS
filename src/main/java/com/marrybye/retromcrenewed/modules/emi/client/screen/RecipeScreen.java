@@ -690,7 +690,8 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
             if (!EmiInput.isShiftDown()) for (WidgetGroup group : currentPage) {
                 boolean isOver = new Bounds(group.x(), group.y(), group.getWidth(), group.getHeight())
                     .contains((int) mouseX, (int) mouseY);
-                if (isOver && group.scroll(amount)) return true;
+                if (isOver && (group.scrollWidgets((int) mouseX, (int) mouseY, amount) || group.scroll(amount)))
+                    return true;
             }
             scrollAcc += amount;
             int sa = (int) scrollAcc;

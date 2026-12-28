@@ -325,4 +325,13 @@ public abstract class TemplateRecipeHandler implements ICraftingHandler, IUsageH
             : GuiUsageRecipe.openRecipeGui(rect.outputId, rect.results);
     }
 
+    /** @return whether the plugin did something with the wheel */
+    public boolean mouseScrolled(GuiRecipe gui, int scroll, int recipe) {
+        return false;
+    }
+
+    /** 0 if the plugin does not know it. */
+    public int getRecipeHeight(int recipe) {
+        return 0;
+    }
 }

@@ -196,6 +196,14 @@ public class WidgetGroup implements WidgetHolder {
         }
     }
 
+    /** @return whether the widget at the mouse, given for the whole screen, wanted the wheel */
+    public boolean scrollWidgets(int mouseX, int mouseY, double amount) {
+        int turned = (int) Math.signum(amount);
+        for (Widget widget : widgets) if (isOver(widget, mouseX - x(), mouseY - y())
+            && widget.mouseScrolled(mouseX - x(), mouseY - y() + getScroll(widget), turned)) return true;
+        return false;
+    }
+
     /** Everything that was added up to now can be scrolled, if there is no room for it. */
     public void makeScrollable() {
         int bottom = 0;

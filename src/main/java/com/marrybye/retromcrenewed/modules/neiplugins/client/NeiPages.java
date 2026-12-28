@@ -45,6 +45,19 @@ public final class NeiPages {
         if (stack != null && stack.getItem() != null) STATIONS.add(new Station(stack, handler, name));
     }
 
+    public static void removeStation(ItemStack stack, String name) {
+        STATIONS.removeIf(station -> name.equals(station.name) && ItemStack.areItemStacksEqual(station.stack, stack));
+    }
+
+    /** Either the class or the name of the page can be null. */
+    public static List<ItemStack> getStations(Class<?> handler, String name) {
+        List<ItemStack> found = new ArrayList<>();
+        for (Station station : STATIONS)
+            if (handler != null && station.handler == handler || name != null && name.equals(station.name))
+                found.add(station.stack);
+        return found;
+    }
+
     static NeiPage create(IRecipeHandler handler) {
         NeiPage page = new NeiPage(handler, MODS.getOrDefault(handler.getClass(), "neiplugins"));
         List<String> names = page.getNames();

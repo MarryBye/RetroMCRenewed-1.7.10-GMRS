@@ -26,6 +26,14 @@ public abstract class Widget implements Drawable {
         return false;
     }
 
+    /**
+     * @param amount how far the wheel has turned, more than 0 for up
+     * @return whether the widget did something with it, so that the page stays where it is
+     */
+    public boolean mouseScrolled(int mouseX, int mouseY, int amount) {
+        return false;
+    }
+
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         return false;
     }

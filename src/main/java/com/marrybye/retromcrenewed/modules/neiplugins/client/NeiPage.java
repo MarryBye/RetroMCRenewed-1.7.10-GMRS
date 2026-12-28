@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client;
 
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.BiConsumer;
@@ -11,6 +12,7 @@ import net.minecraft.item.ItemStack;
 import org.apache.logging.log4j.LogManager;
 
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.ItemList;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.HandlerInfo;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.ICraftingHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.IRecipeHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.IUsageHandler;
@@ -23,10 +25,20 @@ final class NeiPage {
     final IRecipeHandler handler;
     final String mod;
     final List<ItemStack> stations = new ArrayList<>();
+    /** What the plugin says about its looks; null if nothing. */
+    final HandlerInfo info;
+    /** What went wrong while it was asked last. */
+    private Throwable problem;
     private long lastTick;
 
     NeiPage(IRecipeHandler handler, String mod) {
         this.handler = handler;
+        String name = handler instanceof TemplateRecipeHandler template ? template.getOverlayIdentifier() : null;
+        HandlerInfo info = name == null ? null : HandlerInfo.INFOS.get(name);
+        this.info = info == null ? HandlerInfo.INFOS.get(
+            handler.getClass()
+                .getName())
+            : info;
         this.mod = mod.toLowerCase(Locale.ROOT)
             .replace(' ', '_');
     }
@@ -52,10 +64,22 @@ final class NeiPage {
     /**
      * Gives every recipe. A page is made to answer what makes one item. Most of them also know a name for all of their
      * recipes, which is the one that the arrow in the picture leads to; the others are asked for every item.
+     *
+     * @param related names of the other pages with the same class. A part of a larger page often only knows that one's.
      */
-    void forEach(BiConsumer<IRecipeHandler, Integer> recipes) {
+    void forEach(Collection<String> related, BiConsumer<IRecipeHandler, Integer> recipes) {
         int found = 0;
         for (String name : this.getNames()) found += give(this.ask(false, name), recipes);
+        if (found == 0) for (String name : related) {
+            found = give(this.ask(false, name), recipes);
+            if (found > 0) break;
+        }
+        // A class with many pages knows their names, so this one is empty.
+        if (!related.isEmpty()) {
+            if (found == 0 && this.problem != null) LogManager.getLogger("RetroMC Renewed")
+                .warn("The page {} of {} could not be read", this.getName(), this.handler.getClass(), this.problem);
+            return;
+        }
         for (int i = 0; i < 2 && found == 0; i++)
             for (ItemStack stack : ItemList.items) found += give(this.ask(i == 1, "item", stack.copy()), recipes);
     }
@@ -69,6 +93,7 @@ final class NeiPage {
             // Many expect an item whatever they are asked for.
             LogManager.getLogger("RetroMC Renewed")
                 .debug("{} does not know {}", this.handler.getClass(), id, e);
+            this.problem = e;
         }
         return null;
     }

@@ -1,11 +1,8 @@
 package com.marrybye.retromcrenewed.core;
 
-import java.io.File;
-import java.io.IOException;
 import java.lang.reflect.Field;
 import java.net.URL;
 import java.util.Set;
-import java.util.zip.ZipFile;
 
 import net.minecraft.launchwrapper.IClassTransformer;
 import net.minecraft.launchwrapper.Launch;
@@ -95,22 +92,7 @@ public class BaublesFallback implements IClassTransformer {
 
     /** Whether Baubles is among the mods. Asked before they are on the class path. */
     static boolean isInstalled() {
-        if (Launch.classLoader.getResource(MAIN_CLASS) != null) return true;
-        File mods = new File(Launch.minecraftHome == null ? new File(".") : Launch.minecraftHome, "mods");
-        return contains(mods) || contains(new File(mods, "1.7.10"));
-    }
-
-    private static boolean contains(File folder) {
-        File[] files = folder.listFiles((parent, name) -> name.endsWith(".jar") || name.endsWith(".zip"));
-        if (files == null) return false;
-        for (File file : files) {
-            try (ZipFile zip = new ZipFile(file)) {
-                if (zip.getEntry(MAIN_CLASS) != null) return true;
-            } catch (IOException e) {
-                // FML complains about broken files itself.
-            }
-        }
-        return false;
+        return ApiFallback.Api.BAUBLES.isInstalled();
     }
 
     /** Mods can require Baubles or ask whether it is loaded. */

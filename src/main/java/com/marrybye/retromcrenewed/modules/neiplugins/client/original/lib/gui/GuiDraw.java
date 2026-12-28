@@ -17,6 +17,14 @@ import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 
 public class GuiDraw {
 
+    /** A line of a tooltip that draws itself. */
+    public interface ITooltipLineHandler {
+
+        Dimension getSize();
+
+        void draw(int x, int y);
+    }
+
     public static class GuiHook extends Gui {
 
         public void setZLevel(float z) {

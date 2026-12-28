@@ -1,7 +1,10 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -56,6 +59,8 @@ final class NeiPlugin implements EmiPlugin {
     private static final int GRID_Y = 6;
 
     private EmiRegistry registry;
+    /** Plugins with one class for many pages, and the names of these. */
+    private final Map<Class<?>, Set<String>> shared = new HashMap<>();
     /** Crafting recipes that EMI has read itself, by what they make. */
     private ListMultimap<Object, EmiCraftingRecipe> known;
 
@@ -74,7 +79,15 @@ final class NeiPlugin implements EmiPlugin {
         this.changeItems();
         List<IRecipeHandler> handlers = new ArrayList<>(GuiCraftingRecipe.craftinghandlers);
         Set<Class<?>> classes = new HashSet<>();
-        for (IRecipeHandler handler : handlers) classes.add(handler.getClass());
+        this.shared.clear();
+        for (IRecipeHandler handler : handlers)
+            if (!classes.add(handler.getClass())) this.shared.put(handler.getClass(), new LinkedHashSet<>());
+        for (IRecipeHandler handler : handlers) {
+            Set<String> names = this.shared.get(handler.getClass());
+            if (names != null) names.addAll(
+                NeiPages.create(handler)
+                    .getNames());
+        }
         for (IRecipeHandler handler : GuiUsageRecipe.usagehandlers)
             if (classes.add(handler.getClass())) handlers.add(handler);
         for (IRecipeHandler handler : handlers) {
@@ -104,6 +117,10 @@ final class NeiPlugin implements EmiPlugin {
     }
 
     private void changeItems() {
+        API.aliases.forEach(
+            (stack, names) -> {
+                for (String name : names) this.registry.addAlias(EmiStack.of(stack), Text.literal(name));
+            });
         for (ItemStack stack : ItemInfo.added) this.registry.addEmiStack(EmiStack.of(stack));
         ItemInfo.replaced.forEach((item, stacks) -> {
             EmiStackList.stacks.removeIf(
@@ -123,19 +140,25 @@ final class NeiPlugin implements EmiPlugin {
             .getName()
             .toLowerCase(Locale.ROOT)
             .replace('$', '.');
+        if (this.shared.containsKey(page.handler.getClass()) && page.handler instanceof TemplateRecipeHandler template
+            && template.getOverlayIdentifier() != null)
+            path += "/" + template.getOverlayIdentifier()
+                .toLowerCase(Locale.ROOT);
+        String place = path;
         // The category wants an icon, which may come from its recipes.
         EmiRecipeCategory[] category = new EmiRecipeCategory[1];
-        page.forEach((handler, number) -> {
-            if (category[0] == null) category[0] = this.createCategory(page, path, handler, number);
-            NeiEmiRecipe draft = new NeiEmiRecipe(category[0], null, page, handler, number);
+        Set<String> related = this.shared.getOrDefault(page.handler.getClass(), Collections.emptySet());
+        page.forEach(related, (handler, number) -> {
+            NeiEmiRecipe draft = new NeiEmiRecipe(null, null, page, handler, number);
             String text = draft.describe();
             if (draft.getInputs()
                 .isEmpty()
                 && draft.getOutputs()
                     .isEmpty()
                 || !seen.add(text)) return;
+            if (category[0] == null) category[0] = this.createCategory(page, place, draft);
             // Favourites remember recipes by this name, so it only depends on what is in them.
-            String id = "/" + path + "/" + Integer.toHexString(text.hashCode()) + "_" + text.length();
+            String id = "/" + place + "/" + Integer.toHexString(text.hashCode()) + "_" + text.length();
             recipes.add(new NeiEmiRecipe(category[0], new ResourceLocation(page.mod, id), page, handler, number));
         });
         if (recipes.isEmpty()) return;
@@ -144,7 +167,7 @@ final class NeiPlugin implements EmiPlugin {
         for (ItemStack station : page.stations) this.registry.addWorkstation(category[0], EmiStack.of(station));
         for (NeiEmiRecipe recipe : recipes) this.registry.addRecipe(recipe);
         LogManager.getLogger("RetroMC Renewed")
-            .info("{} recipes for {} ({})", recipes.size(), page.getName(), path);
+            .info("{} recipes for {} ({})", recipes.size(), page.getName(), place);
     }
 
     private static boolean isEnglishOnly(String name) {
@@ -155,8 +178,10 @@ final class NeiPlugin implements EmiPlugin {
             .startsWith("en_");
     }
 
-    private EmiRecipeCategory createCategory(NeiPage page, String path, IRecipeHandler handler, int number) {
+    private EmiRecipeCategory createCategory(NeiPage page, String path, NeiEmiRecipe first) {
         if (page.stations.isEmpty()) page.stations.addAll(Stations.getListed(path));
+        if (page.stations.isEmpty() && page.info != null && page.info.getItemStack() != null)
+            page.stations.add(page.info.getItemStack());
         ItemStack station = page.stations.isEmpty() ? Stations.find(page.getName(), ItemList.items) : null;
         if (station != null) page.stations.add(station);
         String name = station == null ? page.getName() : station.getDisplayName();
@@ -166,12 +191,14 @@ final class NeiPlugin implements EmiPlugin {
         String title = name;
         EmiStack icon;
         if (page.stations.isEmpty()) {
-            PositionedStack shown = handler.getResultStack(number);
-            if (shown == null) shown = handler.getIngredientStacks(number)
-                .get(0);
-            icon = NeiEmiRecipe.toIngredient(shown)
-                .getEmiStacks()
-                .get(0);
+            icon = first.getOutputs()
+                .isEmpty()
+                    ? first.getInputs()
+                        .get(0)
+                        .getEmiStacks()
+                        .get(0)
+                    : first.getOutputs()
+                        .get(0);
         } else icon = EmiStack.of(page.stations.get(0));
         return new EmiRecipeCategory(
             new ResourceLocation(page.mod, path),
@@ -198,7 +225,7 @@ final class NeiPlugin implements EmiPlugin {
         boolean isShapeless = page.handler instanceof ShapelessRecipeHandler || page.handler.getClass()
             .getSimpleName()
             .contains("Shapeless");
-        page.forEach((handler, number) -> {
+        page.forEach(Collections.emptySet(), (handler, number) -> {
             PositionedStack result = handler.getResultStack(number);
             if (result == null || result.item == null) return;
             List<EmiIngredient> grid = new ArrayList<>();

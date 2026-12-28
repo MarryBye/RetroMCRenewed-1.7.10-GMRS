@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 import net.minecraft.item.Item;
@@ -9,6 +10,9 @@ import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.oredict.OreDictionary;
+
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.guihook.GuiContainerManager;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.Badge;
 
 public class PositionedStack {
 
@@ -70,6 +74,7 @@ public class PositionedStack {
     /** The one that is shown now. */
     public ItemStack item;
     private boolean permutated;
+    protected int chance = 10000;
 
     public PositionedStack(Object object, int x, int y, boolean genPerms) {
         this.items = NEIServerUtils.extractRecipeItems(object);
@@ -142,5 +147,29 @@ public class PositionedStack {
     public boolean contains(Item ingredient) {
         for (ItemStack stack : this.items) if (stack != null && stack.getItem() == ingredient) return true;
         return false;
+    }
+
+    public boolean containsWithNBT(ItemStack ingredient) {
+        for (ItemStack stack : this.items) if (NEIServerUtils.areStacksSameTypeCrafting(stack, ingredient)
+            && ItemStack.areItemStackTagsEqual(stack, ingredient)) return true;
+        return false;
+    }
+
+    /** @param chance of 10000 */
+    public void setChance(int chance) {
+        this.chance = chance;
+    }
+
+    public int getChance() {
+        return this.chance;
+    }
+
+    public List<Badge> getBadges() {
+        return Collections.emptyList();
+    }
+
+    /** EMI draws the items itself, so this is only for plugins that ask for it. */
+    public void draw(int x, int y) {
+        GuiContainerManager.drawItem(x, y, this.item);
     }
 }

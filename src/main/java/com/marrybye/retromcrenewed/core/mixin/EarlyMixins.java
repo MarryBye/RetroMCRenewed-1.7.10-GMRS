@@ -46,6 +46,7 @@ public final class EarlyMixins {
             "EntityOtherPlayerMPMixin EntityRendererMixin GuiContainerCreativeMixin GuiContainerMixin GuiInventoryMixin "
                 + "ItemRendererAccessor ItemRendererMixin MinecraftMixin ModelBipedMixin NetHandlerPlayClientMixin "
                 + "PlayerControllerMPMixin PlayerUseAccessor RenderFishMixin RenderPlayerMixin").clientOnly(),
+        new MixinSet("neiplugins", "FMLModContainerMixin"),
         new MixinSet("carry", "NetHandlerPlayServerMixin"),
         new MixinSet("carry.client", "ItemRendererMixin MinecraftMixin").clientOnly(),
         new MixinSet(
@@ -163,7 +164,8 @@ public final class EarlyMixins {
         new MixinSet(
             "emi.client",
             "GuiContainerAccessor GuiContainerCreativeMixin GuiContainerMixin GuiScreenMixin "
-                + "NetHandlerPlayClientMixin PlayerControllerMPAccessor SlotCraftingMixin").clientOnly(),
+                + "NetHandlerPlayClientMixin PlayerControllerMPAccessor SlotCraftingMixin SoundHandlerMixin")
+                    .clientOnly(),
         new MixinSet(
             "textures.client",
             "GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "

@@ -29,6 +29,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.recipe.Compostables;
 import com.marrybye.retromcrenewed.common.recipe.CuttingRecipes;
+import com.marrybye.retromcrenewed.common.recipe.SmeltingRecipes;
 import com.marrybye.retromcrenewed.common.recipe.SmithingRecipe;
 import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.common.util.DyeColors;
@@ -288,7 +289,6 @@ final class StationSupport {
             }.withNote(Text.translatable("emi.retromcrenewed.map." + work)));
     }
 
-    @SuppressWarnings("unchecked")
     private void addCooking() {
         EmiRecipeCategory smoking = add("minecraft", "smoking", new ItemStack(WorkstationBlocks.smoker));
         EmiRecipeCategory blasting = add("minecraft", "blasting", new ItemStack(WorkstationBlocks.blastFurnace));
@@ -296,9 +296,8 @@ final class StationSupport {
         this.registry.addWorkstation(roasting, EmiStack.of(ModernBlocks.getStack("soul_campfire", 1)));
         this.registry.addWorkstation(FUEL, EmiStack.of(new ItemStack(WorkstationBlocks.smoker)));
         this.registry.addWorkstation(FUEL, EmiStack.of(new ItemStack(WorkstationBlocks.blastFurnace)));
-        ((Map<ItemStack, ItemStack>) FurnaceRecipes.smelting()
-            .getSmeltingList()).forEach((input, result) -> {
-                if (input == null || result == null) return;
+        SmeltingRecipes.getAll()
+            .forEach((input, result) -> {
                 if (TileEntityMachineFurnace.makes(FurnaceKind.SMOKER, input, result))
                     cook(smoking, input, result, TileEntityMachineFurnace.COOK_TIME);
                 if (TileEntityMachineFurnace.makes(FurnaceKind.BLAST_FURNACE, input, result))

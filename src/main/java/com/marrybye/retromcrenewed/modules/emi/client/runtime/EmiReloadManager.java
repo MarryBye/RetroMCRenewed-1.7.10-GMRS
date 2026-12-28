@@ -68,6 +68,11 @@ public class EmiReloadManager {
         }
     }
 
+    /** Whether this is the thread that reads the recipes. */
+    public static boolean isReloadThread() {
+        return Thread.currentThread() == thread;
+    }
+
     public static void clear() {
         synchronized (EmiReloadManager.class) {
             loadedResourcesMask = 0;

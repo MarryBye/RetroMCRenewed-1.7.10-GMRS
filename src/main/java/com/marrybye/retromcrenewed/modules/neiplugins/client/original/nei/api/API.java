@@ -1,27 +1,35 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.api;
 
 import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.block.Block;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.Fluid;
 
 import com.marrybye.retromcrenewed.modules.neiplugins.client.NeiPages;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.OffsetPositioner;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.SearchTokenParser;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.config.Option;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.GuiCraftingRecipe;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.GuiUsageRecipe;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.ICraftingHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.IRecipeHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.IUsageHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.RecipeInfo;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.StackInfo;
 
 public class API {
 
     /** Read by our side. */
     public static final List<INEIGuiHandler> guiHandlers = new ArrayList<>();
+    /** Other names of items in the search, read by our side. */
+    public static final Map<ItemStack, String[]> aliases = new LinkedHashMap<>();
 
     public static void registerRecipeHandler(ICraftingHandler handler) {
         NeiPages.onRegistered(handler);
@@ -105,6 +113,18 @@ public class API {
         for (ItemStack stack : stacks) addRecipeCatalyst(stack, ident);
     }
 
+    public static void removeRecipeCatalyst(ItemStack stack, String ident) {
+        NeiPages.removeStation(stack, ident);
+    }
+
+    public static void setAliases(ItemStack stack, String... names) {
+        if (stack != null && stack.getItem() != null) aliases.put(stack, names);
+    }
+
+    public static void registerStackStringifyHandler(IStackStringifyHandler handler) {
+        StackInfo.stackStringifyHandlers.add(handler);
+    }
+
     // What follows changes only the panels of Not Enough Items, which are not there.
 
     public static void setOverrideName(ItemStack item, String name) {}
@@ -127,4 +147,12 @@ public class API {
     public static void addSubset(String name, ItemFilter filter) {}
 
     public static void addSubset(String name, Iterable<ItemStack> items) {}
+
+    public static void addOption(Option option) {}
+
+    public static void addSearchProvider(SearchTokenParser.ISearchParserProvider provider) {}
+
+    public static void registerFluidRenderer(Fluid fluid, IFluidRenderer renderer) {}
+
+    public static void registerRecipeOutputMatcher(IRecipeOutputMatcher.Provider matcher) {}
 }

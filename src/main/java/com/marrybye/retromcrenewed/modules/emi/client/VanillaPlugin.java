@@ -80,6 +80,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.ListEmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.TagEmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
 import com.marrybye.retromcrenewed.api.emi.widget.GeneratedSlotWidget;
+import com.marrybye.retromcrenewed.common.recipe.SmeltingRecipes;
 import com.marrybye.retromcrenewed.mixins.early.emi.ItemToolAccessor;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.GuiContainerAccessor;
 import com.marrybye.retromcrenewed.modules.emi.client.config.FluidUnit;
@@ -313,8 +314,8 @@ public class VanillaPlugin implements EmiPlugin {
         // Smelting recipes are compressed so things like charcoal don't get split, and they are missing tag support
         // like fuel recipes
 
-        for (Map.Entry<ItemStack, ItemStack> recipe : ((Map<ItemStack, ItemStack>) FurnaceRecipes.smelting()
-            .getSmeltingList()).entrySet()) {
+        for (Map.Entry<ItemStack, ItemStack> recipe : SmeltingRecipes.getAll()
+            .entrySet()) {
             ItemStack in = recipe.getKey();
             ItemStack out = recipe.getValue();
             float xp = FurnaceRecipes.smelting()

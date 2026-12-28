@@ -4,10 +4,12 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
+import java.io.File;
 import java.io.IOException;
 import java.lang.reflect.Field;
 import java.util.Map;
 import java.util.Set;
+import java.util.zip.ZipFile;
 
 import net.minecraft.launchwrapper.IClassTransformer;
 import net.minecraft.launchwrapper.Launch;
@@ -45,6 +47,26 @@ public class ApiFallback implements IClassTransformer {
 
         byte[] relocate(byte[] bytes) throws IOException {
             return ApiFallback.relocate(bytes, this.ours, this.real);
+        }
+
+        /** Whether the other mod is there. Asked before the mods are on the class path. */
+        boolean isInstalled() {
+            if (this.isPresent()) return true;
+            File mods = new File(Launch.minecraftHome == null ? new File(".") : Launch.minecraftHome, "mods");
+            return this.isIn(mods) || this.isIn(new File(mods, "1.7.10"));
+        }
+
+        private boolean isIn(File folder) {
+            File[] files = folder.listFiles((parent, name) -> name.endsWith(".jar") || name.endsWith(".zip"));
+            if (files == null) return false;
+            for (File file : files) {
+                try (ZipFile zip = new ZipFile(file)) {
+                    if (zip.getEntry(this.mainClass) != null) return true;
+                } catch (IOException e) {
+                    // FML complains about broken files itself.
+                }
+            }
+            return false;
         }
 
         /** Whether the other mod is on the class path. */

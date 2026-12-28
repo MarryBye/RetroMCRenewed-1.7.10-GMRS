@@ -1,12 +1,17 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Stream;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.oredict.OreDictionary;
+
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.item.ItemFluidDisplay;
 
 public class NEIServerUtils {
 
@@ -65,8 +70,12 @@ public class NEIServerUtils {
     /** Everything that recipes have as an ingredient. */
     public static ItemStack[] extractRecipeItems(Object object) {
         if (object instanceof ItemStack stack) return new ItemStack[] { stack };
+        if (object instanceof FluidStack fluid) return new ItemStack[] { ItemFluidDisplay.createStack(fluid) };
         if (object instanceof ItemStack[]stacks) return stacks;
-        if (object instanceof List<?>list) return list.toArray(new ItemStack[0]);
+        if (object instanceof Object[]kinds) return extractRecipeItems(Arrays.asList(kinds));
+        if (object instanceof List<?>list) return list.stream()
+            .flatMap(kind -> kind == null ? Stream.empty() : Arrays.stream(extractRecipeItems(kind)))
+            .toArray(ItemStack[]::new);
         if (object instanceof Item item) return new ItemStack[] { new ItemStack(item) };
         if (object instanceof Block block)
             return new ItemStack[] { new ItemStack(block, 1, OreDictionary.WILDCARD_VALUE) };
