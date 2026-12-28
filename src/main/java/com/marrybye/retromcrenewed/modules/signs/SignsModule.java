@@ -12,7 +12,7 @@ import com.marrybye.retromcrenewed.common.shape.ShapeMaterials;
 import com.marrybye.retromcrenewed.common.sign.SignKind;
 import com.marrybye.retromcrenewed.core.Module;
 
-import cpw.mods.fml.common.event.FMLPostInitializationEvent;
+import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
@@ -41,7 +41,8 @@ public class SignsModule extends Module {
     }
 
     @Override
-    public void postInit(FMLPostInitializationEvent event) {
+    public void loadComplete(FMLLoadCompleteEvent event) {
+        // The woods of other mods are only known now.
         ItemStack chain = ModernItems.find("iron_chain", 1);
         if (chain == null) return;
         for (ShapeMaterial material : ShapeMaterials.getAll()) {
