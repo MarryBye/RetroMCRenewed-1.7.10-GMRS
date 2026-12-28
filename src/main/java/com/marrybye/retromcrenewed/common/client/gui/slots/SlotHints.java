@@ -30,14 +30,19 @@ public final class SlotHints {
 
     /** The slot at the mouse, also one of a storage or a panel, or null. */
     public static Slot findSlot(GuiContainer gui) {
+        SlotCell cell = findCell(gui);
+        return cell != null ? cell.slot
+            : ((GuiContainerInvoker) gui).common$findSlot(Cursors.mouseX(), Cursors.mouseY());
+    }
+
+    /** That of a storage or a panel at the mouse, or null. */
+    static SlotCell findCell(GuiContainer gui) {
         SlotPanels.Screen window = (SlotPanels.Screen) gui;
-        int mouseX = Cursors.mouseX();
-        int mouseY = Cursors.mouseY();
-        int x = mouseX - window.common$getLeft();
-        int y = mouseY - window.common$getTop();
+        int x = Cursors.mouseX() - window.common$getLeft();
+        int y = Cursors.mouseY() - window.common$getTop();
         List<SlotCell> cells = SlotPanels.covers(gui, x, y) ? SlotPanels.getCells(gui) : InventoryTabs.getCells(gui);
-        for (SlotCell cell : cells) if (cell.isOver(x, y)) return cell.slot;
-        return ((GuiContainerInvoker) gui).common$findSlot(mouseX, mouseY);
+        for (SlotCell cell : cells) if (cell.isOver(x, y)) return cell;
+        return null;
     }
 
     /** Whether the slot belongs to an item that holds others. */

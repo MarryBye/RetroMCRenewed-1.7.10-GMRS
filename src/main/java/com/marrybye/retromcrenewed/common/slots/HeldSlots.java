@@ -193,6 +193,28 @@ public final class HeldSlots {
         return taken;
     }
 
+    /** What is thrown away out of a place of the item in the slot, or null. */
+    public static ItemStack takeOut(EntityPlayer player, Slot slot, int place, boolean isAll) {
+        ItemStack holder = getHolder(slot);
+        if (holder == null || !SlotKinds.isReal(slot, player) || player.inventory.getItemStack() != null) return null;
+        ItemStack taken = takeOut(holder, place, isAll);
+        if (taken == null) return null;
+        play(player, REMOVE);
+        slot.putStack(holder);
+        return taken;
+    }
+
+    static ItemStack takeOut(ItemStack holder, int place, boolean isAll) {
+        IItemWithSlots item = (IItemWithSlots) holder.getItem();
+        List<ItemStack> contents = item.getContents(holder);
+        ItemStack inside = place < 0 || place >= contents.size() ? null : contents.get(place);
+        if (inside == null) return null;
+        ItemStack taken = inside.splitStack(isAll ? getStack(inside) : 1);
+        if (inside.stackSize <= 0) contents.set(place, null);
+        item.setContents(holder, contents);
+        return taken;
+    }
+
     /** As much of it as fits into a normal slot. */
     private static int getStack(ItemStack inside) {
         return Math.min(inside.stackSize, inside.getMaxStackSize());

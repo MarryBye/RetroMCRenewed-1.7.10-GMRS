@@ -138,6 +138,24 @@ public class HeldSlotsTest {
     }
 
     @Test
+    public void throwsOneOrAllOfAPlaceAway() {
+        ItemStack bag = new ItemStack(BAG);
+        HeldSlots.insertAll(bag, new ItemStack(ARROW, 60));
+        assertEquals(1, HeldSlots.takeOut(bag, 0, false).stackSize);
+        assertEquals(
+            59,
+            BAG.getContents(bag)
+                .get(0).stackSize);
+        assertEquals(59, HeldSlots.takeOut(bag, 0, true).stackSize);
+        assertNull(
+            BAG.getContents(bag)
+                .get(0));
+        assertNull(HeldSlots.takeOut(bag, 0, true));
+        assertNull(HeldSlots.takeOut(bag, 9, true));
+        assertNull(HeldSlots.takeOut(bag, -1, false));
+    }
+
+    @Test
     public void collectsOnlyWhatIsThereAlready() {
         ItemStack bag = new ItemStack(BAG);
         ItemStack arrows = new ItemStack(ARROW, 5);

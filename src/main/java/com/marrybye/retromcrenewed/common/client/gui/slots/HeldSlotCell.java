@@ -10,7 +10,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.IIcon;
 import net.minecraft.util.StatCollector;
 
-import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.IconText;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadButton;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.InputModeManager;
 import com.marrybye.retromcrenewed.common.slots.ClickGoal;
@@ -83,6 +83,10 @@ final class HeldSlotCell extends SlotCell {
         RealSlots.run(gui, HeldSlotAction.click(this.holder, getPlace(), button, goal));
     }
 
+    void drop(GuiContainer gui, boolean isAll) {
+        RealSlots.drop(gui, this.holder, getPlace(), isAll);
+    }
+
     @Override
     protected void drawEmpty() {
         if (this.example != null) SlotOutline.draw(this.example, getX(), getY());
@@ -99,8 +103,7 @@ final class HeldSlotCell extends SlotCell {
         return StatCollector.translateToLocalFormatted(
             "gui.retromcrenewed.slot.kept",
             this.kept.getDisplayName(),
-            InputModeManager.isGamepadMode() ? InputModeManager.activeStyle()
-                .label(GamepadButton.NORTH) : KeyModifier.getKeyName(-99));
+            InputModeManager.isGamepadMode() ? IconText.gamepad(GamepadButton.NORTH) : IconText.mouse(1));
     }
 
     @Override

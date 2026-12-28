@@ -4,6 +4,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.network.simpleimpl.IMessage;
 import cpw.mods.fml.common.network.simpleimpl.IMessageHandler;
@@ -50,6 +51,16 @@ public class HeldSlotAction implements IMessage {
             boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
                 return HeldSlots.putCarried(player, slot, action.button != HeldSlots.LEFT);
             }
+        },
+        /** On the ground, one with the button 0, otherwise as many as a slot can hold. */
+        DROP {
+
+            @Override
+            boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
+                ItemStack dropped = HeldSlots.takeOut(player, slot, action.place, action.button != HeldSlots.LEFT);
+                if (dropped != null) player.dropPlayerItemWithRandomChoice(dropped, true);
+                return dropped != null;
+            }
         };
 
         abstract boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action);
@@ -92,6 +103,10 @@ public class HeldSlotAction implements IMessage {
     /** @param button the right one puts a single item there */
     public static HeldSlotAction put(Slot holder, int button) {
         return new HeldSlotAction(Kind.PUT, holder, 0, button, ClickGoal.MOUSE);
+    }
+
+    public static HeldSlotAction drop(Slot holder, int place, boolean isAll) {
+        return new HeldSlotAction(Kind.DROP, holder, place, isAll ? 1 : HeldSlots.LEFT, ClickGoal.MOUSE);
     }
 
     private static Slot getSlot(Container container, int number) {

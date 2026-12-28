@@ -9,6 +9,7 @@ import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
+import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
@@ -53,6 +54,20 @@ public final class RealSlots {
             if (own.inventory == slot.inventory && own.getSlotIndex() == slot.getSlotIndex()) return own;
         }
         return null;
+    }
+
+    /** Throws what is in a place of the item in this slot on the ground. */
+    static void drop(GuiContainer gui, Slot holder, int place, boolean isAll) {
+        Minecraft mc = Minecraft.getMinecraft();
+        if (!(gui instanceof GuiContainerCreative)) {
+            run(gui, HeldSlotAction.drop(holder, place, isAll));
+            return;
+        }
+        // In creative mode the client tells the server what lies there.
+        ItemStack dropped = HeldSlots.takeOut(mc.thePlayer, holder, place, isAll);
+        if (dropped == null) return;
+        mc.playerController.sendPacketDropItem(dropped);
+        mc.thePlayer.inventoryContainer.detectAndSendChanges();
     }
 
     /** Does something with slots that the server knows, here and there. @return whether something has changed */

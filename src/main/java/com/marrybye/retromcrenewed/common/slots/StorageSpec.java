@@ -24,6 +24,10 @@ public final class StorageSpec {
     }
 
     /** The storage with the highest one gets the items first. */
+    public int getPriority() {
+        return this.priority;
+    }
+
     public StorageSpec priority(int value) {
         this.priority = value;
         return this;

@@ -21,6 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotDrop;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.client.gui.slots.StowKey;
 
@@ -127,6 +128,15 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         int y = mouseY - this.guiTop;
         SlotPanels.drawTooltip(common$self(), x, y);
         InventoryTabs.drawTooltip(common$self(), x, y);
+    }
+
+    /** After the text fields of other modules, which take the letters at the beginning. */
+    @Inject(
+        method = "keyTyped",
+        at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/inventory/GuiContainer;checkHotbarKeys(I)Z"),
+        cancellable = true)
+    private void common$drop(char typed, int key, CallbackInfo ci) {
+        if (SlotDrop.onKey(common$self(), key)) ci.cancel();
     }
 
     @Inject(method = "mouseClicked", at = @At("HEAD"), cancellable = true)

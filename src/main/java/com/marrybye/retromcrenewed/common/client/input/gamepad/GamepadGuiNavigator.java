@@ -23,6 +23,7 @@ import com.marrybye.retromcrenewed.common.client.gui.IScreenInput;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotCell;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotDrop;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
@@ -329,6 +330,8 @@ public final class GamepadGuiNavigator {
     private static void useSlot(GuiContainer gui, GamepadState state) {
         if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.QUICK_MOVE)) moveAway(gui, true);
         if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.MOVE_PAST_BAGS)) moveAway(gui, false);
+        if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.SLOT_DROP)) SlotDrop.drop(gui, false);
+        if (GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.SLOT_DROP_ALL)) SlotDrop.drop(gui, true);
         GuiContainerInvoker slots = (GuiContainerInvoker) gui;
         Slot slot = slots.common$findSlot((int) cursorX, (int) cursorY);
         if (slot == null) return;

@@ -9,6 +9,7 @@ import net.minecraft.util.StatCollector;
 
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.RealSlots;
+import com.marrybye.retromcrenewed.common.client.gui.slots.SlotDrop;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
 import com.marrybye.retromcrenewed.common.client.gui.slots.StowKey;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
@@ -25,6 +26,7 @@ import com.marrybye.retromcrenewed.modules.inventory.InventoryConfig;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 public class InventoryClientModule extends InventoryModule {
@@ -43,12 +45,22 @@ public class InventoryClientModule extends InventoryModule {
         KeyBindingExt.setContext(SORT.getKeyDescription(), KeyConflictContext.GUI);
         ClientRegistry.registerKeyBinding(SORT);
         ClientRegistry.registerKeyBinding(StowKey.KEY);
+        ClientRegistry.registerKeyBinding(BagKey.KEY);
+        FMLCommonHandler.instance()
+            .bus()
+            .register(new BagKey());
         GamepadGuiNavigator.setSlotAction(GamepadAction.SORT, InventoryMouse::sort);
         SlotHints.add(InventoryClientModule::describeMoves);
+        SlotHints.add((gui, slot, hints) -> SlotDrop.describe(slot, hints));
     }
 
     private static void describeMoves(GuiContainer gui, Slot slot, ControlHints hints) {
-        if (RealSlots.isCatalogue(gui)) return;
+        if (RealSlots.isCatalogue(gui)) {
+            if (slot.getStack()
+                .getMaxStackSize() > 1)
+                hints.shiftClick(StatCollector.translateToLocal("retromcrenewed.inventory.hint.stack"));
+            return;
+        }
         if (SlotHints.isInItem(slot)) {
             String inventory = StatCollector.translateToLocal("container.inventory");
             String hotbar = StatCollector.translateToLocal("retromcrenewed.inventory.hint.hotbar");

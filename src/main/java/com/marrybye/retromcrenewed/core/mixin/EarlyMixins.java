@@ -24,7 +24,7 @@ public final class EarlyMixins {
                 + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
-            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerInvoker GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotAccessor GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
+            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerCreativeAccessor GuiContainerInvoker GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotAccessor GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
                 + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
@@ -87,7 +87,10 @@ public final class EarlyMixins {
         new MixinSet(
             "nature",
             "BlockCactusMixin BlockCakeMixin EntityLivingBaseMixin GenLayerBiomeMixin GenLayerEdgeMixin ItemInWorldManagerMixin"),
-        new MixinSet("nature.client", "BlockLeavesMixin EntityRendererMixin PlayerControllerMPMixin").clientOnly(),
+        new MixinSet(
+            "nature.client",
+            "BlockLeavesMixin EntityRendererMixin PlayerControllerMPMixin")
+                .clientOnly(),
         new MixinSet("pale", "GenLayerBiomeMixin"),
         new MixinSet("terrain", "BiomeMixin"),
         new MixinSet("camps.client", "MapInstanceMixin").clientOnly(),

@@ -72,7 +72,12 @@ public enum GamepadAction {
     USES("inventory", "retromcrenewed.gamepad.uses", Use.SLOT,
         GamepadBinding.chord(GamepadModifier.LT, GamepadButton.RT)),
     /** As long as it is held. */
-    COMPARE("inventory", "key.retromcrenewed.compare", Use.SLOT, GamepadBinding.of(GamepadButton.LT));
+    COMPARE("inventory", "key.retromcrenewed.compare", Use.SLOT, GamepadBinding.of(GamepadButton.LT)),
+    SLOT_DROP("inventory", "retromcrenewed.gamepad.slot_drop", Use.SLOT, GamepadBinding.of(GamepadButton.RS)),
+    SLOT_DROP_ALL("inventory", "retromcrenewed.gamepad.slot_drop_all", Use.SLOT,
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.RS)),
+    OPEN_BAG("inventory", "key.retromcrenewed.open_bag", Use.CLICK,
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.NORTH));
 
     enum Use {
         /** Holds the key of this name as long as the button. */

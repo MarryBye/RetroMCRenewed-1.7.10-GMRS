@@ -131,6 +131,8 @@ public final class InventoryTabs {
     private static int firstTab;
     private static int firstRow;
     private static boolean isScrolling;
+    /** The next inventory opens with a storage. */
+    private static boolean startsWithStorage;
     /** By the slot with the storage, null for the main inventory. */
     private static final Map<Slot, PageLight> LIGHTS = new HashMap<>();
 
@@ -165,6 +167,8 @@ public final class InventoryTabs {
         int now = 0;
         for (int i = 1; i < TABS.size(); i++) if (opened != null && TABS.get(i).holder == opened) now = i;
         if (now != active) select(now);
+        if (startsWithStorage) select(findStorage());
+        startsWithStorage = false;
         firstTab = StorageTabsLayout.clampFirstTab(firstTab, TABS.size());
         firstRow = Math.min(firstRow, countHiddenRows());
         updateLights();
@@ -226,6 +230,26 @@ public final class InventoryTabs {
             .isEnabled()) return;
         select(tab);
         playClick();
+    }
+
+    /** The next inventory shows what {@link #openStorage} opens. */
+    public static void openStorageNext() {
+        startsWithStorage = true;
+    }
+
+    /** Opens the worn storage that takes most kinds of items. */
+    public static void openStorage() {
+        open(findStorage());
+    }
+
+    private static int findStorage() {
+        int found = 0;
+        for (int i = 1; i < TABS.size(); i++) {
+            Tab tab = TABS.get(i);
+            if (tab.isEnabled() && (found == 0 || tab.spec.getPriority() < TABS.get(found).spec.getPriority()))
+                found = i;
+        }
+        return found;
     }
 
     /** Opens the next tab that can be opened, or with -1 the one before. */
