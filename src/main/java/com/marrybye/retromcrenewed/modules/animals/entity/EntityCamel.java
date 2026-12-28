@@ -25,6 +25,7 @@ import net.minecraft.potion.Potion;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.util.StatCollector;
 import net.minecraft.util.Vec3;
 import net.minecraft.world.World;
@@ -33,6 +34,7 @@ import net.minecraftforge.common.ForgeHooks;
 import com.marrybye.retromcrenewed.common.entity.EntitySeat;
 import com.marrybye.retromcrenewed.common.entity.ISeatVehicle;
 import com.marrybye.retromcrenewed.common.entity.ISprintingMount;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.common.leash.FourLeashes;
 import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.common.mount.IChestMount;
@@ -724,5 +726,10 @@ public class EntityCamel extends EntityHorse implements ISeatVehicle, ILeashable
     @Override
     protected Item getDropItem() {
         return null;
+    }
+
+    @Override
+    public ItemStack getPickedResult(MovingObjectPosition target) {
+        return SpawnEggs.of(this);
     }
 }

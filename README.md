@@ -64,7 +64,8 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions, faster chunks, no falling while a world loads and other small fixes |
-| `nei` | Recipes of all workstations in Not Enough Items, if it is installed |
+| `emi` | EMI: all items and recipes beside every inventory, with favourites, search, filling in recipes and trees of whole crafting chains |
+| `emisupport` | What EMI knows about this mod: recipes of all stations, heights and biomes of ores, loot and homes of mobs, trades of villagers, chests of structures, what blocks drop, hints for things without a recipe; panels of EMI make room for open bags. Every part can be turned off |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |
 | `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode with its menu and the view of mobs, and the menu of F3 + F4 |
 | `text` | The font of 26.4 for all languages, also in books of other mods; text in input fields is selected with the mouse |
@@ -72,6 +73,8 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `menu` | Backgrounds of the main menu from different versions, the screens for worlds, servers, resource packs and options as in 26.4, also for the settings of Angelica, menus without the limit of 30 frames that react at once, a server list that does not wait for dead servers |
 | `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory |
 | `music` | All music of 26.4 with that of 1.7.10: for the menu, the biomes, caves, under water, the Nether and the End; it gets dull and quieter while the player is under water |
+
+EMI is built in, so Not Enough Items is not needed and has no pages for this mod any more.
 
 Everything can be set up in the game under *Mods → RetroMC Renewed → Config*. Every module has a file of its own in
 `config/retromcrenewed/`.
@@ -91,7 +94,7 @@ Everything can be set up in the game under *Mods → RetroMC Renewed → Config*
 
 ## Other mods
 
-Integrations are optional and are found while the game starts, among them Not Enough Items, Tinkers' Construct,
+Integrations are optional and are found while the game starts, among them Tinkers' Construct,
 Biomes O' Plenty, Thaumcraft, Xaero's Minimap, Angelica and OptiFine. There is no integration with Et Futurum Requiem and
 Neorism at the moment, and the game does not start together with Et Futurum Requiem. With Angelica its own font is used instead of the one of the `text` module.
 

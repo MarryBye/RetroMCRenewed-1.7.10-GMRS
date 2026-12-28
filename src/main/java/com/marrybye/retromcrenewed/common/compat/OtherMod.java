@@ -16,7 +16,6 @@ public enum OtherMod {
     MEKANISM("Mekanism"),
     MORPH("Morph"),
     MOUSE_TWEAKS("MouseTweaks"),
-    NOT_ENOUGH_ITEMS("NotEnoughItems"),
     SOUND_FILTERS("soundfilters"),
     THAUMCRAFT("Thaumcraft"),
     THERMAL_EXPANSION("ThermalExpansion"),

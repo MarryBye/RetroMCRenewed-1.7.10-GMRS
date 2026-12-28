@@ -27,6 +27,7 @@ import net.minecraft.world.WorldServer;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.entity.GameModes;
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.modules.pale.PaleBlocks;
 import com.marrybye.retromcrenewed.modules.pale.block.BlockCreakingHeart;
 import com.marrybye.retromcrenewed.modules.pale.block.TileEntityCreakingHeart;
@@ -467,5 +468,10 @@ public class EntityCreaking extends EntityMob {
         super.readEntityFromNBT(tag);
         int[] home = tag.getIntArray("home_pos");
         if (home.length == 3) this.setHeart(home[0], home[1], home[2]);
+    }
+
+    @Override
+    public ItemStack getPickedResult(MovingObjectPosition target) {
+        return SpawnEggs.of(this);
     }
 }

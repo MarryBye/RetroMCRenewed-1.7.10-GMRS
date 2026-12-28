@@ -50,6 +50,8 @@ public final class GamepadGuiNavigator {
     private static final Map<GamepadAction, BiConsumer<GuiContainer, Slot>> SLOT_ACTIONS = new EnumMap<>(
         GamepadAction.class);
 
+    private static final List<IGamepadArea> AREAS = new ArrayList<>();
+
     private static final String BUTTON = "button:";
 
     private static GuiScreen screen;
@@ -58,6 +60,8 @@ public final class GamepadGuiNavigator {
     private static int heldTicks;
     /** The button of the mouse that is held, or -1. */
     private static int pressed = -1;
+    /** What takes the mouse until the button is released. Null for the screen itself. */
+    private static IGamepadArea pressedArea;
     private static long pressedAt;
     private static float cursorX;
     private static float cursorY;
@@ -74,12 +78,13 @@ public final class GamepadGuiNavigator {
 
     static void reset() {
         if (screen == null) return;
-        if (pressed >= 0 && Minecraft.getMinecraft().currentScreen == screen)
+        if (pressed >= 0 && pressedArea == null && Minecraft.getMinecraft().currentScreen == screen)
             ((GuiScreenAccessor) screen).common$release((int) cursorX, (int) cursorY, pressed);
         screen = null;
         focus = null;
         heldTicks = 0;
         pressed = -1;
+        pressedArea = null;
         chosenRow = -1;
     }
 
@@ -100,7 +105,11 @@ public final class GamepadGuiNavigator {
                 .add(new FocusTarget(BUTTON + i, button.xPosition, button.yPosition, button.width, button.height));
         }
         targets.addAll(ScreenLists.getRows());
-        if (gui instanceof GuiContainer container) addSlots(container, targets);
+        if (gui instanceof IGamepadTargets own) own.addGamepadTargets(targets);
+        if (gui instanceof GuiContainer container) {
+            addSlots(container, targets);
+            for (IGamepadArea area : AREAS) area.addTargets(container, targets);
+        }
         targets.removeIf(
             target -> target.centerX() < 0 || target.centerY() < 0
                 || target.centerX() >= gui.width
@@ -167,12 +176,18 @@ public final class GamepadGuiNavigator {
         if (screen instanceof GuiContainer container) {
             useMouse(state, GamepadButton.NORTH, RIGHT);
             useSlot(container, state);
+        } else if (screen instanceof IGamepadTargets own) {
+            if (own.getGamepadRightPrompt() != null) useMouse(state, GamepadButton.NORTH, RIGHT);
+            if (own.getGamepadQuickPrompt() != null
+                && GamepadGameplayHandler.isActionJustPressed(state, GamepadAction.QUICK_MOVE))
+                own.gamepadQuickAction((int) cursorX, (int) cursorY);
         }
         if (state.justPressed(GamepadButton.EAST)) goBack();
     }
 
     private static void goBack() {
         if (screen instanceof IGamepadNavigable own && own.gamepadBack()) return;
+        if (screen instanceof IGamepadTargets own && own.gamepadBack()) return;
         if (!((IScreenInput) screen).common$handleKey('\0', Keyboard.KEY_ESCAPE))
             ((GuiScreenAccessor) screen).common$type('\0', Keyboard.KEY_ESCAPE);
     }
@@ -204,6 +219,7 @@ public final class GamepadGuiNavigator {
         boolean isEnd = next == from || from.id.startsWith(ScreenLists.ROW) && !next.id.startsWith(ScreenLists.ROW);
         if (isEnd && dy != 0 && scroll(-dy)) return;
         if (next == from) {
+            if (screen instanceof IGamepadTargets own && own.gamepadMove(dx, dy)) return;
             next = focus == null ? FocusTarget.findNearest(from, targets) : focus;
         }
         focus = next;
@@ -263,15 +279,33 @@ public final class GamepadGuiNavigator {
         if (state.justPressed(button) && pressed < 0) {
             pressed = mouseButton;
             pressedAt = Minecraft.getSystemTime();
+            pressedArea = pressArea(x, y, mouseButton);
+            if (pressedArea != null) return;
             if (!((IScreenInput) screen).common$handleClick(x, y, mouseButton)) mouse.common$press(x, y, mouseButton);
             if (mouseButton == LEFT && Minecraft.getMinecraft().currentScreen == screen) chooseRow(x, y);
         } else if (pressed == mouseButton) {
-            if (state.isDown(button)) mouse.common$drag(x, y, mouseButton, Minecraft.getSystemTime() - pressedAt);
+            if (pressedArea != null) {
+                if (state.isDown(button)) return;
+                pressed = -1;
+                pressedArea.release((GuiContainer) screen, x, y, mouseButton);
+                pressedArea = null;
+            } else
+                if (state.isDown(button)) mouse.common$drag(x, y, mouseButton, Minecraft.getSystemTime() - pressedAt);
             else {
                 pressed = -1;
                 mouse.common$release(x, y, mouseButton);
             }
         }
+    }
+
+    private static IGamepadArea pressArea(int x, int y, int button) {
+        if (!(screen instanceof GuiContainer container)) return null;
+        for (IGamepadArea area : AREAS) if (area.press(container, x, y, button)) return area;
+        return null;
+    }
+
+    public static void addArea(IGamepadArea area) {
+        AREAS.add(area);
     }
 
     /** Simple lists look at the real mouse. The second time is like a double click. */
@@ -351,6 +385,9 @@ public final class GamepadGuiNavigator {
         List<FocusTarget> obstacles = new ArrayList<>();
         for (GuiButton button : ((GuiScreenAccessor) gui).retromc$getButtons()) if (button.visible)
             obstacles.add(new FocusTarget("", button.xPosition, button.yPosition, button.width, button.height));
+        if (gui instanceof IGamepadTargets own) own.addGamepadTargets(obstacles);
+        if (gui instanceof GuiContainer container)
+            for (IGamepadArea area : AREAS) area.addTargets(container, obstacles);
         return obstacles;
     }
 
@@ -368,6 +405,15 @@ public final class GamepadGuiNavigator {
                 bar.add("gamepad.prompt.tab", GamepadButton.LB, GamepadButton.RB);
         } else if (gui instanceof IGamepadNavigable own && own.gamepadHasSections())
             bar.add("gamepad.prompt.switch_panel", GamepadButton.LB, GamepadButton.RB);
+        else if (gui instanceof IGamepadTargets own) {
+            if (own.getGamepadRightPrompt() != null) bar.add(own.getGamepadRightPrompt(), GamepadButton.NORTH);
+            if (own.getGamepadQuickPrompt() != null) bar.add(
+                own.getGamepadQuickPrompt(),
+                GamepadConfig.binding(GamepadAction.QUICK_MOVE)
+                    .buttons());
+            if (gui instanceof IGamepadSections sections)
+                bar.add(sections.getGamepadSectionsPrompt(), GamepadButton.LB, GamepadButton.RB);
+        }
         bar.add("gamepad.prompt.back", GamepadButton.EAST)
             .draw(gui.width, gui.height, collectObstacles(gui));
     }

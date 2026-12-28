@@ -20,4 +20,7 @@ public interface EntityLivingAccessor {
 
     @Accessor("navigator")
     void retro$setNavigator(PathNavigate navigator);
+
+    @Accessor("equipmentDropChances")
+    float[] retro$getEquipmentDropChances();
 }

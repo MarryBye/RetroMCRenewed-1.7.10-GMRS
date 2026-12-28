@@ -92,7 +92,7 @@ public class ItemChunk extends Item {
     public void getSubItems(Item item, CreativeTabs tabs, List list) {
         for (int i = 0; i < nameStorage.size(); ++i) {
             // Disabled ores keep their metadata slot but are not part of the game any more, so they stay out of the
-            // creative tab (and out of NEI, which reads the same list).
+            // creative tab (and out of EMI, which reads the same list).
             if (!Ores.oreStorage.get(i)
                 .hasChunk()) continue;
 

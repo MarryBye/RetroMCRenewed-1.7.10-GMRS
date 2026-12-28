@@ -17,6 +17,8 @@ import net.minecraft.world.biome.BiomeGenSnow;
 import net.minecraft.world.biome.BiomeGenTaiga;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.api.info.MobSpawn;
+import com.marrybye.retromcrenewed.api.info.MobSpawns;
 import com.marrybye.retromcrenewed.common.leash.Leashes;
 import com.marrybye.retromcrenewed.common.mount.ContainerMount;
 import com.marrybye.retromcrenewed.common.mount.MountGuis;
@@ -74,6 +76,11 @@ public class AnimalsModule extends Module {
     public void init(FMLInitializationEvent event) {
         AnimalRecipes.init();
         AnimalItems.addDispensing();
+        AnimalEvents.addDrops();
+        MobSpawns.add(
+            MobSpawn.of(EntityBee.class)
+                .group(2, 3)
+                .place("spawn.retromcrenewed.bee_nest"));
         WorldFeatures.add(WorldFeatures.Stage.SURFACE, BeeNests::generate);
     }
 

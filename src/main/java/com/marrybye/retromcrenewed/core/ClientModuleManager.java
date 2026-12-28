@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.bridges.IBridge;
+import com.marrybye.retromcrenewed.bridges.client.EmiSnowBridge;
 import com.marrybye.retromcrenewed.bridges.client.EndNetherClientBridge;
 import com.marrybye.retromcrenewed.bridges.client.TexturesMenuBridge;
 import com.marrybye.retromcrenewed.bridges.mods.client.ClientModBridges;
@@ -26,6 +27,8 @@ import com.marrybye.retromcrenewed.modules.commands.client.CommandsClientModule;
 import com.marrybye.retromcrenewed.modules.copper.client.CopperClientModule;
 import com.marrybye.retromcrenewed.modules.cursor.client.CursorClientModule;
 import com.marrybye.retromcrenewed.modules.depths.client.DepthsClientModule;
+import com.marrybye.retromcrenewed.modules.emi.client.EmiClientModule;
+import com.marrybye.retromcrenewed.modules.emisupport.client.EmiSupportClientModule;
 import com.marrybye.retromcrenewed.modules.end.client.EndClientModule;
 import com.marrybye.retromcrenewed.modules.foliage.client.FoliageClientModule;
 import com.marrybye.retromcrenewed.modules.hud.client.HudClientModule;
@@ -36,7 +39,6 @@ import com.marrybye.retromcrenewed.modules.mobs.client.MobsClientModule;
 import com.marrybye.retromcrenewed.modules.movement.client.MovementClientModule;
 import com.marrybye.retromcrenewed.modules.music.client.MusicClientModule;
 import com.marrybye.retromcrenewed.modules.nature.client.NatureClientModule;
-import com.marrybye.retromcrenewed.modules.nei.client.NeiClientModule;
 import com.marrybye.retromcrenewed.modules.nether.client.NetherClientModule;
 import com.marrybye.retromcrenewed.modules.ocean.client.OceanClientModule;
 import com.marrybye.retromcrenewed.modules.offhand.client.OffhandClientModule;
@@ -77,19 +79,25 @@ public class ClientModuleManager extends ModuleManager {
         add(new HudClientModule());
         add(new MusicClientModule());
         add(new TexturesClientModule());
-        add(new NeiClientModule());
+        add(new EmiSupportClientModule());
     }
 
     @Override
     protected void addBridges(List<IBridge> bridges) {
         super.addBridges(bridges);
         bridges.add(new TexturesMenuBridge());
+        bridges.add(new EmiSnowBridge());
         ClientModBridges.add(bridges);
     }
 
     @Override
     protected IBridge endAndNether() {
         return new EndNetherClientBridge();
+    }
+
+    @Override
+    protected Module emi() {
+        return new EmiClientModule();
     }
 
     @Override

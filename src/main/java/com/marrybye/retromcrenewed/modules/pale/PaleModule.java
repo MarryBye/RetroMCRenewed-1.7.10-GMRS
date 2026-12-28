@@ -3,6 +3,8 @@ package com.marrybye.retromcrenewed.modules.pale;
 import net.minecraft.item.Item;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.api.info.MobSpawn;
+import com.marrybye.retromcrenewed.api.info.MobSpawns;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
@@ -51,6 +53,9 @@ public class PaleModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         PaleRecipes.init();
+        MobSpawns.add(
+            MobSpawn.of(EntityCreaking.class)
+                .place("spawn.retromcrenewed.creaking_heart"));
         Item sapling = Item.getItemFromBlock(PaleBlocks.sapling);
         GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == sapling ? SAPLING_FUEL : 0);
         WorldFeatures.add(WorldFeatures.Stage.SURFACE, PalePlants::generate);

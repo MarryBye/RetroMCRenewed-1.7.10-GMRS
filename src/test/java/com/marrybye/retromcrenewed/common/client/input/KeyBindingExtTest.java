@@ -81,7 +81,9 @@ public class KeyBindingExtTest {
     public void contextInferenceSeparatesGameplayAndGuiKeys() {
         assertEquals(KeyConflictContext.IN_GAME, KeyBindingExt.inferContext("key.forward", "key.categories.movement"));
         assertEquals(KeyConflictContext.IN_GAME, KeyBindingExt.inferContext("key.attack", "key.categories.gameplay"));
-        assertEquals(KeyConflictContext.GUI, KeyBindingExt.inferContext("key.nei.recipe", "nei.controls"));
+        assertEquals(
+            KeyConflictContext.GUI,
+            KeyBindingExt.inferContext("key.emi.view_recipes", "key.category.emi.emi"));
         assertEquals(
             KeyConflictContext.UNIVERSAL,
             KeyBindingExt.inferContext("key.inventory", "key.categories.inventory"));

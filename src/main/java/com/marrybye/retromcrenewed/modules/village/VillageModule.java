@@ -5,6 +5,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.api.village.VillageApi;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.village.entity.RaiderSpawns;
 import com.marrybye.retromcrenewed.modules.village.entity.VillageEntities;
 import com.marrybye.retromcrenewed.modules.village.item.CrossbowEnchantments;
 import com.marrybye.retromcrenewed.modules.village.item.TotemHandler;
@@ -21,6 +22,7 @@ import com.marrybye.retromcrenewed.modules.village.trade.ProfessionTrades;
 import com.marrybye.retromcrenewed.modules.village.trade.WorkstationRegistry;
 import com.marrybye.retromcrenewed.modules.village.world.IllagerStructures;
 import com.marrybye.retromcrenewed.modules.village.world.ModernVillage;
+import com.marrybye.retromcrenewed.modules.village.world.VillageLootSources;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityBell;
 
 import cpw.mods.fml.common.FMLCommonHandler;
@@ -60,6 +62,8 @@ public class VillageModule extends Module {
 
     @Override
     public void init(FMLInitializationEvent event) {
+        RaiderSpawns.describe();
+        VillageLootSources.describe();
         VillagerEventHandler handler = new VillagerEventHandler();
         MinecraftForge.EVENT_BUS.register(handler);
         MinecraftForge.EVENT_BUS.register(new TotemHandler());

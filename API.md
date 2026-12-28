@@ -99,3 +99,47 @@ RepairableItems.set(MyItems.battery, null); // no kit repairs it
 
 `AnvilUpdateEvent` and `AnvilRepairEvent` of Forge work as usual and come before the rules of this mod; the base cost is
 always 0 and there is no limit of 40 levels.
+
+## Recipes in EMI
+
+EMI is part of this mod. Its API is in `api.emi`, with the same names as in modern versions; the classes of Minecraft that
+1.7.10 lacks, such as `Text`, are in `api.emi.shim`. A class with `@EmiEntrypoint` is found by itself:
+
+```java
+@EmiEntrypoint
+public class MyEmiPlugin implements EmiPlugin {
+
+    public static final EmiRecipeCategory CRUSHING = new EmiRecipeCategory(
+        new ResourceLocation("mymod", "crushing"), EmiStack.of(MyBlocks.crusher));
+
+    @Override
+    public void register(EmiRegistry registry) {
+        registry.addCategory(CRUSHING); // its name is emi.category.mymod.crushing
+        registry.addWorkstation(CRUSHING, EmiStack.of(MyBlocks.crusher));
+        for (CrusherRecipe recipe : CrusherRecipes.all()) registry.addRecipe(new CrushingEmiRecipe(recipe));
+        // Fills recipes into the container.
+        registry.addRecipeHandler(ContainerCrusher.class, new CrusherRecipeHandler());
+        // Only for windows that EMI cannot see by itself: slots and buttons beside a screen are found without it.
+        registry.addExclusionArea(GuiCrusher.class, (gui, areas) -> areas.accept(gui.getTankArea()));
+    }
+}
+```
+
+A recipe extends `BasicEmiRecipe`. EMI only loads the class on the client. An id that begins with `/` marks a recipe that the
+game itself does not know.
+
+## Ores, loot and spawns
+
+`api.info` tells players where things come from. It works on both sides, needs no EMI, and is used in `init`:
+
+```java
+OreDeposits.add(OreDeposit.of(MyBlocks.tinOre, 20, 60).veins(8, 6).dimensions(0));
+MobDrops.add(EntityBat.class, MobDrop.of(new ItemStack(MyItems.wing)).count(0, 2).looting(1).chance(0.5F));
+MobSpawns.add(MobSpawn.of(EntityMimic.class).place("spawn.mymod.dungeon").group(1, 1));
+LootSources.add(LootSource.ofChest("mymod.tower", () -> new ItemStack(Blocks.chest), MyLoot::fillTower));
+```
+
+- `MobDrops.add` also drops the items; `MobDrops.describe` only tells about those that something else drops. What the class of a mob drops by itself, what it wears, and the spawn lists of biomes are
+  found without any of this, and so are the chests of `ChestGenHooks` and the trades of villagers.
+- `MobKinds` is for mobs of one class that drop different things.
+- `LootSource` is asked a few thousand times for its chances. Its name is `loot.<id>` in the language files.

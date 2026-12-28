@@ -4,7 +4,6 @@ import java.util.List;
 
 import net.minecraft.entity.ai.EntityAITargetNonTamed;
 import net.minecraft.entity.ai.RandomPositionGenerator;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.passive.EntityHorse;
 import net.minecraft.entity.passive.EntitySheep;
@@ -14,9 +13,10 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.Vec3;
 import net.minecraftforge.event.entity.EntityJoinWorldEvent;
-import net.minecraftforge.event.entity.living.LivingDropsEvent;
 import net.minecraftforge.event.entity.living.LivingEvent;
 
+import com.marrybye.retromcrenewed.api.info.MobDrop;
+import com.marrybye.retromcrenewed.api.info.MobDrops;
 import com.marrybye.retromcrenewed.modules.animals.block.BlockHoney;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityArmadillo;
 import com.marrybye.retromcrenewed.modules.animals.entity.EntityRabbit;
@@ -30,15 +30,20 @@ public final class AnimalEvents {
     private static final double SPIDER_FEAR = 6;
     private static final int SPIDER_LOOK_TICKS = 10;
 
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent event) {
-        if (!AnimalsConfig.dropMutton || !(event.entityLiving instanceof EntitySheep sheep) || sheep.isChild()) return;
-        int count = 1 + sheep.getRNG()
-            .nextInt(2)
-            + sheep.getRNG()
-                .nextInt(event.lootingLevel + 1);
-        ItemStack meat = new ItemStack(sheep.isBurning() ? AnimalItems.cookedMutton : AnimalItems.mutton, count);
-        event.drops.add(new EntityItem(sheep.worldObj, sheep.posX, sheep.posY, sheep.posZ, meat));
+    static void addDrops() {
+        if (!AnimalsConfig.dropMutton) return;
+        addMutton(new ItemStack(AnimalItems.mutton), "raw", false);
+        addMutton(new ItemStack(AnimalItems.cookedMutton), "burning", true);
+    }
+
+    private static void addMutton(ItemStack meat, String condition, boolean isBurning) {
+        MobDrops.add(
+            EntitySheep.class,
+            MobDrop.of(meat)
+                .count(1, 2)
+                .looting(1)
+                .only(sheep -> !sheep.isChild())
+                .when("drop.retromcrenewed." + condition, event -> event.entityLiving.isBurning() == isBurning));
     }
 
     @SubscribeEvent

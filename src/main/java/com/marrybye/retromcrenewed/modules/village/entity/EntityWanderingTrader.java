@@ -19,10 +19,12 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.ChunkCoordinates;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.village.MerchantRecipe;
 import net.minecraft.village.MerchantRecipeList;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.common.leash.ILeashable;
 import com.marrybye.retromcrenewed.modules.village.trade.WanderingTrades;
 
@@ -236,5 +238,10 @@ public class EntityWanderingTrader extends EntityAgeable implements IMerchant, I
     @Override
     protected String getDeathSound() {
         return sound("death");
+    }
+
+    @Override
+    public ItemStack getPickedResult(MovingObjectPosition target) {
+        return SpawnEggs.of(this);
     }
 }

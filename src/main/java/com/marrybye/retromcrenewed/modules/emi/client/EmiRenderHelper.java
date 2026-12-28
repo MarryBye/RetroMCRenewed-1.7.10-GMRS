@@ -1,0 +1,415 @@
+package com.marrybye.retromcrenewed.modules.emi.client;
+
+import java.text.DecimalFormat;
+import java.util.List;
+
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.util.IIcon;
+import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fluids.Fluid;
+
+import com.google.common.collect.Lists;
+import com.marrybye.retromcrenewed.api.emi.EmiApi;
+import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
+import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiCraftContext;
+import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiRecipeHandler;
+import com.marrybye.retromcrenewed.api.emi.recipe.handler.StandardRecipeHandler;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.DrawContext;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.HoveredTooltipPositioner;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TextTooltipComponent;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipPositioner;
+import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.MatrixStack;
+import com.marrybye.retromcrenewed.api.emi.shim.client.util.math.Vec2i;
+import com.marrybye.retromcrenewed.api.emi.shim.render.RenderSystem;
+import com.marrybye.retromcrenewed.api.emi.shim.text.Style;
+import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
+import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
+import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
+import com.marrybye.retromcrenewed.api.emi.widget.Widget;
+import com.marrybye.retromcrenewed.api.emi.widget.WidgetHolder;
+import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeFiller;
+import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
+import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiLog;
+import com.marrybye.retromcrenewed.modules.emi.client.screen.EmiScreenManager;
+
+public class EmiRenderHelper {
+
+    public static final DecimalFormat TEXT_FORMAT = new DecimalFormat("#,###.##");
+    public static final Text EMPTY_TEXT = EmiPort.literal("");
+    public static final Minecraft CLIENT = Minecraft.getMinecraft();
+    public static final ResourceLocation WIDGETS = EmiPort.id("retromcrenewed", "textures/gui/emi/widgets.png");
+    public static final ResourceLocation BUTTONS = EmiPort.id("retromcrenewed", "textures/gui/emi/buttons.png");
+    public static final ResourceLocation BACKGROUND = EmiPort.id("retromcrenewed", "textures/gui/emi/background.png");
+    public static final ResourceLocation GRID = EmiPort.id("retromcrenewed", "textures/gui/emi/grid.png");
+    public static final ResourceLocation DASH = EmiPort.id("retromcrenewed", "textures/gui/emi/dash.png");
+    public static final ResourceLocation CONFIG = EmiPort.id("retromcrenewed", "textures/gui/emi/config.png");
+    public static final ResourceLocation PIECES = EmiPort.id("retromcrenewed", "textures/gui/emi/pieces.png");
+
+    public static void drawNinePatch(EmiDrawContext context, ResourceLocation texture, int x, int y, int w, int h,
+        int u, int v, int cornerLength, int centerLength) {
+        int cor = cornerLength;
+        int cen = centerLength;
+        int corcen = cor + cen;
+        int innerWidth = w - cornerLength * 2;
+        int innerHeight = h - cornerLength * 2;
+        int coriw = cor + innerWidth;
+        int corih = cor + innerHeight;
+        // TL
+        context.drawTexture(texture, x, y, cor, cor, u, v, cor, cor, 256, 256);
+        // T
+        context.drawTexture(texture, x + cor, y, innerWidth, cor, u + cor, v, cen, cor, 256, 256);
+        // TR
+        context.drawTexture(texture, x + coriw, y, cor, cor, u + corcen, v, cor, cor, 256, 256);
+        // L
+        context.drawTexture(texture, x, y + cor, cor, innerHeight, u, v + cor, cor, cen, 256, 256);
+        // C
+        context.drawTexture(texture, x + cor, y + cor, innerWidth, innerHeight, u + cor, v + cor, cen, cen, 256, 256);
+        // R
+        context.drawTexture(texture, x + coriw, y + cor, cor, innerHeight, u + corcen, v + cor, cor, cen, 256, 256);
+        // BL
+        context.drawTexture(texture, x, y + corih, cor, cor, u, v + corcen, cor, cor, 256, 256);
+        // B
+        context.drawTexture(texture, x + cor, y + corih, innerWidth, cor, u + cor, v + corcen, cen, cor, 256, 256);
+        // BR
+        context.drawTexture(texture, x + coriw, y + corih, cor, cor, u + corcen, v + corcen, cor, cor, 256, 256);
+    }
+
+    public static void drawTintedSprite(MatrixStack matrices, IIcon sprite, int color, int x, int y, int xOff, int yOff,
+        int width, int height) {
+        if (sprite == null) {
+            return;
+        }
+        float r = ((color >> 16) & 255) / 256f;
+        float g = ((color >> 8) & 255) / 256f;
+        float b = (color & 255) / 256f;
+        EmiPort.setPositionColorTexShader();
+        RenderSystem.setShaderColor(r, g, b, 1.0f);
+        RenderSystem.enableBlend();
+
+        Tessellator bufferBuilder = Tessellator.instance;
+        bufferBuilder.startDrawingQuads();
+        float xMin = (float) x;
+        float yMin = (float) y;
+        float xMax = xMin + width;
+        float yMax = yMin + height;
+        float uSpan = sprite.getMaxU() - sprite.getMinU();
+        float vSpan = sprite.getMaxV() - sprite.getMinV();
+        float uMin = sprite.getMinU() + uSpan / 16 * xOff;
+        float vMin = sprite.getMinV() + vSpan / 16 * yOff;
+        float uMax = sprite.getMaxU() - uSpan / 16 * (16 - (width + xOff));
+        float vMax = sprite.getMaxV() - vSpan / 16 * (16 - (height + yOff));
+        bufferBuilder.addVertexWithUV(xMin, yMax, 1, uMin, vMax);
+        bufferBuilder.addVertexWithUV(xMax, yMax, 1, uMax, vMax);
+        bufferBuilder.addVertexWithUV(xMax, yMin, 1, uMax, vMin);
+        bufferBuilder.addVertexWithUV(xMin, yMin, 1, uMin, vMin);
+        EmiPort.draw(bufferBuilder);
+        RenderSystem.setShaderColor(1.0f, 1.0f, 1.0f, 1.0f);
+    }
+
+    public static void drawScroll(EmiDrawContext context, int x, int y, int width, int height, int progress, int total,
+        int color) {
+        if (total <= 1) {
+            return;
+        }
+        int start = x + width * progress / total;
+        int end = start + Math.max(width / total, 1);
+        if (progress == total - 1) {
+            end = x + width;
+            start = end - Math.max(width / total, 1);
+        }
+        context.fill(start, y, end - start, height, color);
+    }
+
+    public static Text getEmiText() {
+        return EmiPort.append(
+            EmiPort.append(
+                EmiPort.literal("E", Style.EMPTY.withColor(0xeb7bfc)),
+                EmiPort.literal("M", Style.EMPTY.withColor(0x7bfca2))),
+            EmiPort.literal("I", Style.EMPTY.withColor(0x7bebfc)));
+    }
+
+    public static Text getPageText(int page, int total, int maxWidth) {
+        Text text = EmiPort.translatable("emi.page", page, total);
+        if (CLIENT.fontRenderer.getStringWidth(text.asString()) > maxWidth) {
+            text = EmiPort.translatable("emi.page.short", page, total);
+            if (CLIENT.fontRenderer.getStringWidth(text.asString()) > maxWidth) {
+                text = EmiPort.literal("" + page);
+                if (CLIENT.fontRenderer.getStringWidth(text.asString()) > maxWidth) {
+                    text = EmiPort.literal("");
+                }
+            }
+        }
+        return text;
+    }
+
+    public static void drawLeftTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components,
+        int x, int y) {
+        drawTooltip(
+            screen,
+            context,
+            components,
+            x,
+            y,
+            screen.width / 2 - 16,
+            (screenWidth, screenHeight, mouseX, mouseY, tooltipWidth, tooltipHeight) -> {
+                Vec2i pos = new Vec2i(mouseX, mouseY).add(12, -12);
+                pos.x = Math.max(pos.x - 24 - tooltipWidth, 4);
+                if (pos.y + tooltipHeight + 3 > screenHeight) {
+                    pos.y = screenHeight - tooltipHeight - 3;
+                }
+                return pos;
+            });
+    }
+
+    public static void drawTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components, int x,
+        int y) {
+        drawTooltip(screen, context, components, x, y, screen.width / 2 - 16);
+    }
+
+    public static void drawTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components, int x,
+        int y, int maxWidth) {
+        drawTooltip(screen, context, components, x, y, maxWidth, HoveredTooltipPositioner.INSTANCE);
+    }
+
+    public static void drawTooltip(GuiScreen screen, EmiDrawContext context, List<TooltipComponent> components, int x,
+        int y, int maxWidth, TooltipPositioner positioner) {
+        if (components.isEmpty()) {
+            return;
+        }
+        y = Math.max(16, y);
+        // Some mods assume this list will be mutable, oblige them
+        List<TooltipComponent> mutable = Lists.newArrayList();
+        int wrapWidth = Math.max(
+            components.stream()
+                .map(c -> c instanceof TextTooltipComponent ? 0 : c.getWidth(CLIENT.fontRenderer))
+                .max(Integer::compare)
+                .orElse(0),
+            maxWidth);
+        for (TooltipComponent comp : components) {
+            if (comp instanceof TextTooltipComponent ottc && ottc.getWidth(CLIENT.fontRenderer) > wrapWidth) {
+                try {
+                    for (String line : (List<String>) CLIENT.fontRenderer
+                        .listFormattedStringToWidth(ottc.getText(), wrapWidth)) {
+                        mutable.add(TooltipComponent.of(Text.literal(line)));
+                    }
+                } catch (Exception e) {
+                    EmiLog.error("Error converting text", e);
+                    mutable.add(comp);
+                }
+            } else {
+                mutable.add(comp);
+            }
+        }
+        context.enableDepthTest();
+        RenderSystem.disableLighting();
+        EmiPort.setPositionTexShader();
+        context.resetColor();
+        DrawContext.INSTANCE.drawTooltip(CLIENT.fontRenderer, mutable, x, y, positioner);
+    }
+
+    public static void drawSlotHightlight(EmiDrawContext context, int x, int y, int w, int h, int z) {
+        context.push();
+        context.matrices()
+            .translate(0, 0, z);
+        RenderSystem.colorMask(true, true, true, false);
+        context.fill(x, y, w, h, -2130706433);
+        RenderSystem.colorMask(true, true, true, true);
+        context.pop();
+    }
+
+    public static Text getAmountText(EmiIngredient stack) {
+        return getAmountText(stack, stack.getAmount());
+    }
+
+    public static Text getAmountText(EmiIngredient stack, long amount) {
+        if (stack.isEmpty() || amount == 0) {
+            return EMPTY_TEXT;
+        }
+        if (stack.getEmiStacks()
+            .get(0)
+            .getKey() instanceof Fluid) {
+            return getFluidAmount(amount);
+        }
+        return EmiPort.literal(TEXT_FORMAT.format(amount));
+    }
+
+    public static Text getAmountText(EmiIngredient stack, double amount) {
+        if (stack.isEmpty() || amount == 0) {
+            return EMPTY_TEXT;
+        }
+        if (stack.getEmiStacks()
+            .get(0)
+            .getKey() instanceof Fluid) {
+            return EmiConfig.fluidUnit.translate(amount);
+        }
+        return EmiPort.literal(TEXT_FORMAT.format(amount));
+    }
+
+    public static Text getFluidAmount(long amount) {
+        return EmiConfig.fluidUnit.translate(amount);
+    }
+
+    public static int getAmountOverflow(Text amount) {
+        int width = CLIENT.fontRenderer.getStringWidth(amount.asString());
+        if (width > 14) {
+            return width - 14;
+        } else {
+            return 0;
+        }
+    }
+
+    public static void renderAmount(EmiDrawContext context, int x, int y, Text amount) {
+        context.push();
+        context.matrices()
+            .translate(0, 0, 200);
+        int tx = x + 17 - Math.min(14, CLIENT.fontRenderer.getStringWidth(amount.asString()));
+        context.drawTextWithShadow(amount, tx, y + 9, -1);
+        context.pop();
+    }
+
+    public static void renderIngredient(EmiIngredient ingredient, EmiDrawContext context, int x, int y) {
+        context.enableDepthTest();
+        context.push();
+        context.matrices()
+            .translate(0, 0, 200);
+        RenderSystem.setShaderTexture(0, EmiRenderHelper.WIDGETS);
+        context.drawTexture(WIDGETS, x, y, 8, 252, 4, 4);
+        context.pop();
+    }
+
+    public static void renderTag(EmiIngredient ingredient, EmiDrawContext context, int x, int y) {
+        if (ingredient.getEmiStacks()
+            .size() > 1) {
+            context.enableDepthTest();
+            context.push();
+            context.matrices()
+                .translate(0, 0, 200);
+            context.drawTexture(WIDGETS, x, y + 12, 0, 252, 4, 4);
+            context.pop();
+        }
+    }
+
+    public static void renderRemainder(EmiIngredient ingredient, EmiDrawContext context, int x, int y) {
+        for (EmiStack stack : ingredient.getEmiStacks()) {
+            EmiStack remainder = stack.getRemainder();
+            if (!remainder.isEmpty()) {
+                if (remainder.equals(ingredient)) {
+                    renderCatalyst(ingredient, context, x, y);
+                } else {
+                    context.push();
+                    context.matrices()
+                        .translate(0, 0, 200);
+                    context.enableDepthTest();
+                    context.drawTexture(WIDGETS, x + 12, y, 4, 252, 4, 4);
+                    context.pop();
+                }
+                return;
+            }
+        }
+    }
+
+    public static void renderCatalyst(EmiIngredient ingredient, EmiDrawContext context, int x, int y) {
+        context.enableDepthTest();
+        context.push();
+        context.matrices()
+            .translate(0, 0, 200);
+        context.drawTexture(WIDGETS, x + 12, y, 12, 252, 4, 4);
+        context.pop();
+        return;
+    }
+
+    public static void renderRecipeFavorite(EmiIngredient ingredient, EmiDrawContext context, int x, int y) {
+        context.push();
+        context.matrices()
+            .translate(0, 0, 200);
+        context.enableDepthTest();
+        context.drawTexture(WIDGETS, x + 12, y, 16, 252, 4, 4);
+        context.pop();
+        return;
+    }
+
+    public static void renderRecipeBackground(EmiRecipe recipe, EmiDrawContext context, int x, int y) {
+        context.resetColor();
+        EmiRenderHelper.drawNinePatch(
+            context,
+            BACKGROUND,
+            x,
+            y,
+            recipe.getDisplayWidth() + 8,
+            recipe.getDisplayHeight() + 8,
+            27,
+            0,
+            4,
+            1);
+    }
+
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    public static void renderRecipe(EmiRecipe recipe, EmiDrawContext context, int x, int y, boolean showMissing,
+        int overlayColor) {
+        try {
+            renderRecipeBackground(recipe, context, x, y);
+
+            List<Widget> widgets = Lists.newArrayList();
+            WidgetHolder holder = new WidgetHolder() {
+
+                public int getWidth() {
+                    return recipe.getDisplayWidth();
+                }
+
+                public int getHeight() {
+                    return recipe.getDisplayHeight();
+                }
+
+                public <T extends Widget> T add(T widget) {
+                    widgets.add(widget);
+                    return widget;
+                }
+            };
+
+            context.push();
+            context.translate(x + 4, y + 4);
+
+            recipe.addWidgets(holder);
+            float delta = CLIENT.timer.renderPartialTicks;
+            for (Widget widget : widgets) {
+                widget.render(context.raw(), -1000, -1000, delta);
+            }
+            if (overlayColor != -1) {
+                context.fill(-1, -1, recipe.getDisplayWidth() + 2, recipe.getDisplayHeight() + 2, overlayColor);
+            }
+
+            if (showMissing) {
+                GuiContainer hs = EmiApi.getHandledScreen();
+                EmiRecipeHandler handler = EmiRecipeFiller.getFirstValidHandler(recipe, hs);
+                if (handler != null) {
+                    handler.render(
+                        recipe,
+                        new EmiCraftContext(hs, handler.getInventory(hs), EmiCraftContext.Type.FILL_BUTTON),
+                        widgets,
+                        context.raw());
+                } else if (EmiScreenManager.lastPlayerInventory != null) {
+                    StandardRecipeHandler
+                        .renderMissing(recipe, EmiScreenManager.lastPlayerInventory, widgets, context.raw());
+                }
+            }
+
+            context.pop();
+
+            // Force translucency to match that of the recipe background
+            context.disableBlend();
+            RenderSystem.colorMask(false, false, false, true);
+            context.disableDepthTest();
+            renderRecipeBackground(recipe, context, x, y);
+            context.enableDepthTest();
+            RenderSystem.colorMask(true, true, true, true);
+            // Blend should be off by default
+        } catch (Throwable e) {
+            EmiLog.error("Error rendering recipe", e);
+        }
+    }
+}

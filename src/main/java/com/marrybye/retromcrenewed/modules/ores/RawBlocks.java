@@ -61,13 +61,16 @@ final class RawBlocks {
         for (Ore ore : Ores.oreStorage) {
             if (ore.rawBlock() == null) continue;
             ItemStack content = getContent(ore);
-            // Nine gems are the block of the gem already.
-            if (content != ore.finishedDrop)
-                GameRegistry.addShapedRecipe(ore.rawBlock(), "###", "###", "###", '#', content);
+            if (!isOnlyFound(ore)) GameRegistry.addShapedRecipe(ore.rawBlock(), "###", "###", "###", '#', content);
             ItemStack nine = content.copy();
             nine.stackSize = 9;
             GameRegistry.addShapelessRecipe(nine, ore.rawBlock());
         }
+    }
+
+    /** Nine gems are the block of the gem already, so their raw block is not crafted. */
+    private static boolean isOnlyFound(Ore ore) {
+        return getContent(ore) == ore.finishedDrop;
     }
 
     /** What the block of the ore drops. */

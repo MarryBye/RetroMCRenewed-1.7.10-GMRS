@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.common.client.gui.slots;
 
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -116,6 +117,19 @@ public final class SlotPanels {
 
     public static boolean isOpen(GuiContainer gui) {
         return screen == gui && !OPEN.isEmpty();
+    }
+
+    /** Where the open panels are on the screen. */
+    public static List<Rectangle> getWindows(GuiContainer gui) {
+        if (!isOpen(gui)) return Collections.emptyList();
+        List<Rectangle> windows = new ArrayList<>();
+        for (Panel panel : OPEN) windows.add(
+            new Rectangle(
+                ((Screen) gui).common$getLeft() + panel.left,
+                ((Screen) gui).common$getTop() + panel.top,
+                panel.right - panel.left,
+                panel.bottom - panel.top));
+        return windows;
     }
 
     private static Panel getTop() {

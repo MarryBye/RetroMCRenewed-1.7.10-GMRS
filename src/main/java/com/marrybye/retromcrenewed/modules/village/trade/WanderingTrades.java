@@ -20,9 +20,37 @@ import com.marrybye.retromcrenewed.modules.village.world.VillageLoot;
  */
 public final class WanderingTrades {
 
-    private static final int BUYING = 2;
-    private static final int UNCOMMON = 2;
-    private static final int COMMON = 5;
+    /** One part of the offers. */
+    public enum Pool {
+
+        BUYING(2),
+        UNCOMMON(2),
+        COMMON(5);
+
+        /** How many different offers of it a trader has. */
+        public final int count;
+
+        Pool(int count) {
+            this.count = count;
+        }
+
+        /** Everything that it may be. */
+        public List<MerchantRecipe> getAll(Random random) {
+            switch (this) {
+                case BUYING:
+                    return createBuying();
+                case UNCOMMON: {
+                    List<MerchantRecipe> uncommon = read(UNCOMMON_OFFERS);
+                    uncommon.add(sell(5, new ItemStack(Items.potionitem, 1, LONG_INVISIBILITY), 1));
+                    uncommon.add(createPickaxe(random));
+                    return uncommon;
+                }
+                default:
+                    return read(COMMON_OFFERS);
+            }
+        }
+    }
+
     private static final float MULTIPLIER = 0.05F;
 
     /** Per line: emeralds, number of items, how often, then the items. */
@@ -51,12 +79,7 @@ public final class WanderingTrades {
     @SuppressWarnings("unchecked")
     public static MerchantRecipeList create(Random random) {
         MerchantRecipeList offers = new MerchantRecipeList();
-        offers.addAll(pick(createBuying(), BUYING, random));
-        List<MerchantRecipe> uncommon = read(UNCOMMON_OFFERS);
-        uncommon.add(sell(5, new ItemStack(Items.potionitem, 1, LONG_INVISIBILITY), 1));
-        uncommon.add(createPickaxe(random));
-        offers.addAll(pick(uncommon, UNCOMMON, random));
-        offers.addAll(pick(read(COMMON_OFFERS), COMMON, random));
+        for (Pool pool : Pool.values()) offers.addAll(pick(pool.getAll(random), pool.count, random));
         return offers;
     }
 

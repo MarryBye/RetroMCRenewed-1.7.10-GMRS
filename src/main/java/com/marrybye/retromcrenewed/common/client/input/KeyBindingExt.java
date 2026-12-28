@@ -142,7 +142,7 @@ public final class KeyBindingExt {
             || desc.equals("key.streamstartstop")) {
             return KeyConflictContext.UNIVERSAL;
         }
-        if (cat.contains("gui") || cat.contains("nei")
+        if (cat.contains("gui") || cat.contains("emi")
             || cat.contains("jei")
             || desc.contains(".gui.")
             || desc.contains("sort")) {

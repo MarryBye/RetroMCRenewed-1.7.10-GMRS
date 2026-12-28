@@ -58,7 +58,7 @@ public enum MobTheme {
         return null;
     }
 
-    private static MobTheme of(BiomeGenBase biome) {
+    static MobTheme of(BiomeGenBase biome) {
         if (CaveBiomes.isCold(biome)) return FROST;
         if (isDesert(biome)) return DESERT;
         if (BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.SWAMP)) return SWAMP;

@@ -22,6 +22,9 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 
+import com.marrybye.retromcrenewed.api.info.MobKinds;
+import com.marrybye.retromcrenewed.api.info.MobSpawn;
+import com.marrybye.retromcrenewed.api.info.MobSpawns;
 import com.marrybye.retromcrenewed.common.entity.PlayerAreaSpawner;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
@@ -58,6 +61,72 @@ public final class OceanSpawnHandler extends PlayerAreaSpawner {
     /** Players that wait for a free place under the monster cap, one set for each kind of water monster. */
     private final List<Set<EntityPlayer>> waitingPlayers = Arrays
         .asList(newWaitingSet(), newWaitingSet(), newWaitingSet());
+
+    /** Where the water mobs live, for those who show it. */
+    public static void describe() {
+        MobKinds.setRandom(EntityAquaFish.class);
+        addFish("cod", EntityAquaFish.TYPE_COD);
+        addFish("salmon", EntityAquaFish.TYPE_SALMON);
+        addFish("tropical_fish", EntityAquaFish.TYPE_TROPICAL);
+        addFish("pufferfish", EntityAquaFish.TYPE_PUFFERFISH);
+        MobKinds.add(EntityGuardian.class, "elder", null, mob -> ((EntityGuardian) mob).setElder(true));
+        String water = "spawn.retromcrenewed.water";
+        String monument = "spawn.retromcrenewed.monument";
+        MobSpawns.add(
+            MobSpawn.of(EntityDrowned.class)
+                .biomes(AquaBiomes::isOpenWater)
+                .place("spawn.retromcrenewed.dark_water")
+                .onlyIf(() -> OceanConfig.spawnDrowned));
+        MobSpawns.add(
+            MobSpawn.of(EntityDrowned.class)
+                .place("spawn.retromcrenewed.ocean_ruins"));
+        MobSpawns.add(
+            MobSpawn.of(EntityGuardian.class)
+                .only(mob -> !((EntityGuardian) mob).isElder())
+                .place(monument));
+        MobSpawns.add(
+            MobSpawn.of(EntityGuardian.class)
+                .only(mob -> ((EntityGuardian) mob).isElder())
+                .place(monument));
+        MobSpawns.add(
+            MobSpawn.of(EntityGuardian.class)
+                .only(mob -> !((EntityGuardian) mob).isElder())
+                .biomes(AquaBiomes::isDeep)
+                .place(water)
+                .onlyIf(() -> OceanConfig.spawnGuardians));
+        int[][] schools = { { 3, 6 }, { 1, 5 }, { 8, 8 }, { 1, 3 } };
+        int[] types = { EntityAquaFish.TYPE_COD, EntityAquaFish.TYPE_SALMON, EntityAquaFish.TYPE_TROPICAL,
+            EntityAquaFish.TYPE_PUFFERFISH };
+        for (int i = 0; i < types.length; i++) {
+            int type = types[i];
+            MobSpawns.add(
+                MobSpawn.of(EntityAquaFish.class)
+                    .only(fish -> ((EntityAquaFish) fish).getType() == type)
+                    .biomes(biome -> isHomeOf(type, biome))
+                    .group(schools[i][0], schools[i][1])
+                    .place(water)
+                    .onlyIf(() -> OceanConfig.spawnFish));
+        }
+        MobSpawns.add(
+            MobSpawn.of(EntityTurtle.class)
+                .biomes(AquaBiomes::isBeach)
+                .group(2, 5)
+                .place("spawn.retromcrenewed.sand")
+                .onlyIf(() -> OceanConfig.spawnTurtles));
+    }
+
+    /** {@link EntityAquaFish#pickSpeciesForBiome} without a place in a world. */
+    private static boolean isHomeOf(int type, BiomeGenBase biome) {
+        if (AquaBiomes.isMangroveSwamp(biome)) return type == EntityAquaFish.TYPE_TROPICAL;
+        if (AquaBiomes.isRiver(biome)) return type == EntityAquaFish.TYPE_SALMON;
+        if (!AquaBiomes.isOcean(biome)) return false;
+        if (AquaBiomes.isWarmReef(biome, 0, 0, 0))
+            return type == EntityAquaFish.TYPE_TROPICAL || type == EntityAquaFish.TYPE_PUFFERFISH;
+        if (AquaBiomes.isLukewarm(biome, 0, 0, 0)) return type != EntityAquaFish.TYPE_SALMON;
+        if (AquaBiomes.isFrozen(biome, 0, 0, 0)) return type == EntityAquaFish.TYPE_SALMON;
+        return type == EntityAquaFish.TYPE_COD
+            || type == EntityAquaFish.TYPE_SALMON && AquaBiomes.isCold(biome, 0, 0, 0);
+    }
 
     private static Set<EntityPlayer> newWaitingSet() {
         return Collections.newSetFromMap(new WeakHashMap<>());
@@ -411,5 +480,9 @@ public final class OceanSpawnHandler extends PlayerAreaSpawner {
             default:
                 return 3 + rand.nextInt(4);
         }
+    }
+
+    private static void addFish(String name, int type) {
+        MobKinds.add(EntityAquaFish.class, name, null, mob -> ((EntityAquaFish) mob).setType(type));
     }
 }

@@ -3,9 +3,13 @@ package com.marrybye.retromcrenewed.modules.end;
 import net.minecraft.entity.EntityList;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.api.info.MobSpawn;
+import com.marrybye.retromcrenewed.api.info.MobSpawns;
 import com.marrybye.retromcrenewed.common.block.BeeFlowers;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.registry.ModGuis;
@@ -23,6 +27,7 @@ import com.marrybye.retromcrenewed.modules.end.world.EndCities;
 import com.marrybye.retromcrenewed.modules.end.world.EndFeatures;
 import com.marrybye.retromcrenewed.modules.movement.Gliding;
 import com.marrybye.retromcrenewed.modules.potions.ModernEffects;
+import com.marrybye.retromcrenewed.modules.village.world.VillageLootSources;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -62,6 +67,14 @@ public class EndModule extends Module {
     public void init(FMLInitializationEvent event) {
         EndRecipes.init();
         EndCities.init();
+        MobSpawns.add(
+            MobSpawn.of(EntityShulker.class)
+                .dimension(1)
+                .place("spawn.retromcrenewed.end_city"));
+        MobSpawns.add(
+            MobSpawn.of(EntityEndermite.class)
+                .place("spawn.retromcrenewed.ender_pearl"));
+        VillageLootSources.add("end_city_treasure", new ItemStack(Blocks.chest));
         BeeFlowers.add(EndBlocks.chorusFlower);
         Rockets.init();
         Gliding.setEffects(ModernEffects.levitation, ModernEffects.slowFalling);

@@ -4,6 +4,7 @@ import net.minecraftforge.common.config.Configuration;
 
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.ores.config.OresConfig;
+import com.marrybye.retromcrenewed.modules.ores.world.OreInfo;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -26,6 +27,7 @@ public class OresModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         Ores.init();
+        OreInfo.register();
     }
 
     @Override

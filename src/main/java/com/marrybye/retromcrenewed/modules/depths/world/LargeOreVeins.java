@@ -1,11 +1,17 @@
 package com.marrybye.retromcrenewed.modules.depths.world;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import net.minecraftforge.oredict.OreDictionary;
 
+import com.marrybye.retromcrenewed.api.info.OreDeposit;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
@@ -47,6 +53,30 @@ public final class LargeOreVeins {
     private static NormalNoise[] noises;
 
     private LargeOreVeins() {}
+
+    /** Veins of hundreds of blocks, far from each other. The numbers of the chart are those of the heights only. */
+    public static List<OreDeposit> getDeposits() {
+        if (!DepthsConfig.generateOreVeins) return Collections.emptyList();
+        List<OreDeposit> deposits = new ArrayList<>();
+        deposits.add(describe(Collections.singletonList(new ItemStack(Blocks.iron_ore)), IRON));
+        // Which copper it is belongs to the module that places it.
+        List<ItemStack> copper = OreDictionary.getOres("oreCopper");
+        if (!copper.isEmpty()) deposits.add(describe(copper, COPPER));
+        return deposits;
+    }
+
+    private static OreDeposit describe(List<ItemStack> ore, double[] heights) {
+        return OreDeposit.of(ore, Math.max(1, toGameHeight(heights[0])), toGameHeight(heights[1]))
+            .veins(0, 0)
+            .note("ore.retromcrenewed.large_vein");
+    }
+
+    /** The other way round than {@link #toModernHeight}. */
+    private static int toGameHeight(double height) {
+        int deep = DepthsConfig.deepslateHeight;
+        return deep
+            + (int) Math.round(height < 0 ? height * deep / DEPTH : height * Math.max(1, SEA_LEVEL - deep) / SEA_LEVEL);
+    }
 
     public static void setOres(IOres placer) {
         ores = placer;

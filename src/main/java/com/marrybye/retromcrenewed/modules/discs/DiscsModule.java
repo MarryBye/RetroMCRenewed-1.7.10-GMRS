@@ -12,14 +12,14 @@ import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.WeightedRandomChestContent;
 import net.minecraftforge.common.ChestGenHooks;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
+import com.marrybye.retromcrenewed.api.info.MobDrop;
+import com.marrybye.retromcrenewed.api.info.MobDrops;
 import com.marrybye.retromcrenewed.core.Module;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
 
 /** The music discs that came after 1.7.10. Those of structures that do not exist here are in others. */
@@ -49,7 +49,7 @@ public class DiscsModule extends Module {
         add("lava_chicken", 9);
         add("bounce", 8);
         add("flurry", 7);
-        MinecraftForge.EVENT_BUS.register(this);
+        addDrops();
     }
 
     private static void add(String song, int signal) {
@@ -77,13 +77,23 @@ public class DiscsModule extends Module {
     }
 
     /** loot_table/entities/ghast and zombie of 26.4: a ghast killed with its own fireball, a chicken jockey. */
-    @SubscribeEvent
-    public void onDrops(LivingDropsEvent event) {
-        if (!(event.source.getEntity() instanceof EntityPlayer)) return;
-        if (event.entity instanceof EntityGhast && event.source.getSourceOfDamage() instanceof EntityLargeFireball)
-            event.entity.entityDropItem(new ItemStack(get("tears")), 0);
-        if (event.entity instanceof EntityZombie zombie && zombie.isChild()
-            && zombie.ridingEntity instanceof EntityChicken)
-            event.entity.entityDropItem(new ItemStack(get("lava_chicken")), 0);
+    private static void addDrops() {
+        MobDrops.add(
+            EntityGhast.class,
+            MobDrop.of(new ItemStack(get("tears")))
+                .when(
+                    "drop.retromcrenewed.own_fireball",
+                    event -> isByPlayer(event) && event.source.getSourceOfDamage() instanceof EntityLargeFireball));
+        MobDrops.add(
+            EntityZombie.class,
+            MobDrop.of(new ItemStack(get("lava_chicken")))
+                .when(
+                    "drop.retromcrenewed.chicken_jockey",
+                    event -> isByPlayer(event) && event.entityLiving.isChild()
+                        && event.entity.ridingEntity instanceof EntityChicken));
+    }
+
+    private static boolean isByPlayer(LivingDropsEvent event) {
+        return event.source.getEntity() instanceof EntityPlayer;
     }
 }

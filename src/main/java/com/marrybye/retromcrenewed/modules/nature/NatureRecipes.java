@@ -40,6 +40,7 @@ final class NatureRecipes {
         GameRegistry.addRecipe(get("bamboo_mosaic_slab", 6), "###", '#', mosaic);
         GameRegistry.addRecipe(get("bamboo_mosaic_stairs", 4), "#  ", "## ", "###", '#', mosaic);
 
+        ModernToolHandler.addStripped(WetlandBlocks.mangroveLog, WetlandBlocks.strippedMangroveLog);
         for (String prefix : new String[] { "", "stripped_" }) {
             Block log = prefix.isEmpty() ? WetlandBlocks.mangroveLog : WetlandBlocks.strippedMangroveLog;
             ItemStack wood = get(prefix + "mangrove_wood", 1);

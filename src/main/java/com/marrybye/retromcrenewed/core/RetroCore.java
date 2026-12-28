@@ -55,7 +55,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
     @Override
     public String[] getASMTransformerClass() {
         reachDownloaders();
-        return new String[] { NeiPackage.class.getName() };
+        return null;
     }
 
     @Override

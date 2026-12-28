@@ -278,7 +278,7 @@ public class OresConfig {
             KEY_ORE_DICT_TOOLTIPS,
             false,
             "Add an item's ore dictionary names to its advanced tooltip (F3+H). This is a debugging aid and it applies "
-                + "to every item in the pack, not only this mod's, which is why it is off by default - NEI and most "
+                + "to every item in the pack, not only this mod's, which is why it is off by default - EMI and most "
                 + "inspection mods already show the same information on request. Turn on to see at a glance which "
                 + "names an ore chunk carries.")
             .getBoolean(false);

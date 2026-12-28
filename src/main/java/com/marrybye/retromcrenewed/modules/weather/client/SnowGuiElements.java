@@ -27,7 +27,8 @@ import com.marrybye.retromcrenewed.modules.weather.WeatherConfig;
 
 /**
  * Draws a generated snow cap along the top edge of every detected UI element. Container panels, every button in
- * {@code GuiScreen.buttonList}, every drawn {@code GuiTextField}, container slots, MBUI components and NEI widgets
+ * {@code GuiScreen.buttonList}, every drawn {@code GuiTextField}, container slots, MBUI components and the panels of
+ * EMI
  * are found automatically. Screens that draw their own widgets can call
  * {@link #addCoveredRect(int, int, int, int)} while drawing.
  */

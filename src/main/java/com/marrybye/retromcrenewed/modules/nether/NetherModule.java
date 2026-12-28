@@ -2,10 +2,14 @@ package com.marrybye.retromcrenewed.modules.nether;
 
 import net.minecraft.entity.Entity;
 import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.api.info.LootSource;
+import com.marrybye.retromcrenewed.api.info.LootSources;
+import com.marrybye.retromcrenewed.api.info.OreDeposits;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.world.ChestLoot;
 import com.marrybye.retromcrenewed.core.Module;
@@ -15,10 +19,13 @@ import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglinBrute;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityStrider;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityZoglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.NetherSpawns;
+import com.marrybye.retromcrenewed.modules.nether.entity.PiglinItems;
 import com.marrybye.retromcrenewed.modules.nether.entity.StriderSpawner;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherFeatures;
 import com.marrybye.retromcrenewed.modules.nether.world.structure.NetherStructures;
+import com.marrybye.retromcrenewed.modules.village.world.VillageLootSources;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -73,7 +80,18 @@ public class NetherModule extends Module {
     public void init(FMLInitializationEvent event) {
         NetherRecipes.init();
         GameRegistry.registerWorldGenerator(new NetherFeatures(), 0);
+        OreDeposits.add(NetherFeatures::getDeposits);
         NetherStructures.init();
+        NetherSpawns.describe();
+        for (String chest : new String[] { "bastion_bridge", "bastion_hoglin_stable", "bastion_other",
+            "bastion_treasure", "ruined_portal" }) VillageLootSources.add(chest, new ItemStack(Blocks.chest));
+        LootSources.add(
+            LootSource
+                .of(
+                    "retromcrenewed.piglin_bartering",
+                    () -> new ItemStack(NetherBlocks.gildedBlackstone),
+                    PiglinItems::barter)
+                .price(() -> new ItemStack(Items.gold_ingot)));
         ChestLoot.add(ChestLoot.NETHER_FORTRESS, new ItemStack(Blocks.obsidian), 2, 4, 2 / 78.0D);
     }
 

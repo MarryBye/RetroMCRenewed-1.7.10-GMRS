@@ -29,6 +29,7 @@ import com.marrybye.retromcrenewed.modules.commands.CommandsModule;
 import com.marrybye.retromcrenewed.modules.copper.CopperModule;
 import com.marrybye.retromcrenewed.modules.depths.DepthsModule;
 import com.marrybye.retromcrenewed.modules.discs.DiscsModule;
+import com.marrybye.retromcrenewed.modules.emi.EmiModule;
 import com.marrybye.retromcrenewed.modules.end.EndModule;
 import com.marrybye.retromcrenewed.modules.foliage.FoliageModule;
 import com.marrybye.retromcrenewed.modules.inventory.InventoryModule;
@@ -112,6 +113,7 @@ public class ModuleManager {
         add(chests());
         add(camps());
         add(terrain());
+        add(emi());
     }
 
     protected final void add(Module module) {
@@ -143,6 +145,10 @@ public class ModuleManager {
 
     public final void forEach(Consumer<Module> action) {
         this.modules.forEach(action);
+    }
+
+    protected Module emi() {
+        return new EmiModule();
     }
 
     protected Module offhand() {

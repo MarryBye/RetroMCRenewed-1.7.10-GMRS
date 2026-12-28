@@ -9,6 +9,7 @@ import com.marrybye.retromcrenewed.common.world.ChestLoot;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.camps.item.ExplorerTarget;
 import com.marrybye.retromcrenewed.modules.camps.item.ItemExplorerMap;
+import com.marrybye.retromcrenewed.modules.camps.world.CampMaps;
 import com.marrybye.retromcrenewed.modules.camps.world.Camps;
 
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -35,6 +36,7 @@ public class CampsModule extends Module {
     public void init(FMLInitializationEvent event) {
         MinecraftForge.EVENT_BUS.register(new Camps());
         Camps.init();
+        CampMaps.describe();
         if (CampsConfig.dimensionMaps) addDimensionMaps();
     }
 

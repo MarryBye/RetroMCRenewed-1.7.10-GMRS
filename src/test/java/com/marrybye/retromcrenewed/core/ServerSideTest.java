@@ -55,7 +55,9 @@ public class ServerSideTest {
             String path = CLASSES.relativize(file)
                 .toString()
                 .replace('\\', '/');
-            if (path.contains("/client/") || path.contains("/Client") || path.contains("common/ui/")) continue;
+            if (path.contains("/client/") || path.contains("/Client")
+                || path.contains("common/ui/")
+                || path.contains("/api/emi/")) continue;
             ClassNode owner = read(Files.readAllBytes(file));
             if (isClientOnly(owner.visibleAnnotations)) continue;
             for (MethodNode method : owner.methods) {

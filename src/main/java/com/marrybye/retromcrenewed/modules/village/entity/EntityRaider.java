@@ -10,10 +10,12 @@ import net.minecraft.entity.monster.EntityIronGolem;
 import net.minecraft.entity.monster.EntityMob;
 import net.minecraft.entity.passive.EntityVillager;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.potion.Potion;
 import net.minecraft.potion.PotionEffect;
 import net.minecraft.util.DamageSource;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.api.village.VillagerBiomeType;
@@ -23,6 +25,7 @@ import com.marrybye.retromcrenewed.modules.village.ai.EntityAIRaidCelebrate;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAIRaidMove;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAIRaidSearchVillage;
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAIRaiderHurtByTarget;
+import com.marrybye.retromcrenewed.modules.village.item.ItemIllagerEgg;
 import com.marrybye.retromcrenewed.modules.village.raid.Raid;
 import com.marrybye.retromcrenewed.modules.village.raid.RaidManager;
 import com.marrybye.retromcrenewed.modules.village.world.IllagerStructures;
@@ -282,5 +285,10 @@ public abstract class EntityRaider extends EntityMob {
             this.entityToAttack = null;
         }
         return hurt;
+    }
+
+    @Override
+    public ItemStack getPickedResult(MovingObjectPosition target) {
+        return ItemIllagerEgg.of(this);
     }
 }

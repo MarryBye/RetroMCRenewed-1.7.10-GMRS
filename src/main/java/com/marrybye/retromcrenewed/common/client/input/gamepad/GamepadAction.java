@@ -67,7 +67,10 @@ public enum GamepadAction {
     MOVE_PAST_BAGS("inventory", "retromcrenewed.gamepad.move_past_bags", Use.SLOT,
         GamepadBinding.chord(GamepadModifier.LT, GamepadButton.WEST)),
     SORT("inventory", "key.retromcrenewed.sort", Use.SLOT, GamepadBinding.of(GamepadButton.BACK)),
-    SLOT_OFFHAND("inventory", "retromcrenewed.gamepad.slot_offhand", Use.SLOT, GamepadBinding.of(GamepadButton.LS));
+    SLOT_OFFHAND("inventory", "retromcrenewed.gamepad.slot_offhand", Use.SLOT, GamepadBinding.of(GamepadButton.LS)),
+    RECIPES("inventory", "retromcrenewed.gamepad.recipes", Use.SLOT, GamepadBinding.of(GamepadButton.RT)),
+    USES("inventory", "retromcrenewed.gamepad.uses", Use.SLOT,
+        GamepadBinding.chord(GamepadModifier.LT, GamepadButton.RT));
 
     enum Use {
         /** Holds the key of this name as long as the button. */

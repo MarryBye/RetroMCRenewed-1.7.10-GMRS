@@ -2,12 +2,14 @@ package com.marrybye.retromcrenewed.modules.depths;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.Block.SoundType;
+import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
 import com.marrybye.retromcrenewed.common.block.BlockCubes;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.building.BuildingParts;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.depths.block.BlockDeepslate;
@@ -21,6 +23,7 @@ public final class DepthsBlocks {
 
     static void init() {
         deepslate = ModernBlocks.registerPillar(new BlockDeepslate());
+        ModernItems.add("infested_deepslate", new ItemStack(deepslate, 1, BlockDeepslate.INFESTED));
         SoundType stone = deepslate.stepSound;
         SoundType bricks = new ModernSound("deepslate_bricks");
         SoundType tiles = new ModernSound("deepslate_tiles");

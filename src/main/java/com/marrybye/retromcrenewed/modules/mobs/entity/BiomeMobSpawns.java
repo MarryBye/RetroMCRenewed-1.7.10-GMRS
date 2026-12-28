@@ -11,8 +11,12 @@ import net.minecraft.entity.monster.EntitySlime;
 import net.minecraft.entity.monster.EntitySpider;
 import net.minecraft.entity.monster.EntityZombie;
 import net.minecraft.world.World;
+import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.BiomeGenBase.SpawnListEntry;
+import net.minecraftforge.common.BiomeDictionary;
 
+import com.marrybye.retromcrenewed.api.info.MobSpawn;
+import com.marrybye.retromcrenewed.api.info.MobSpawns;
 import com.marrybye.retromcrenewed.modules.mobs.MobsConfig;
 
 /**
@@ -111,6 +115,34 @@ public final class BiomeMobSpawns {
 
     private static void add(MobTheme theme, Class<?>... mobs) {
         MOBS.put(theme, mobs);
+    }
+
+    /** Who lives where, for those who show it. */
+    public static void describe() {
+        MobSpawns.addChange((mob, biome) -> {
+            int kind = MobsConfig.spawnBiomeMobs ? kind(mob) : -1;
+            MobTheme theme = kind < 0 || !isOverworld(biome) ? null : MobTheme.of(biome);
+            return theme == null ? mob : MOBS.get(theme)[kind];
+        });
+        inCaves(MobTheme.FROST, "ice_caves");
+        inCaves(MobTheme.LUSH, "lush_caves");
+        inCaves(MobTheme.HOT, "hot_caves");
+        inCaves(MobTheme.SULFUR, "sulfur_caves");
+        inCaves(MobTheme.DRIPSTONE, "dripstone_caves");
+    }
+
+    private static boolean isOverworld(BiomeGenBase biome) {
+        return !BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.NETHER)
+            && !BiomeDictionary.isBiomeOfType(biome, BiomeDictionary.Type.END);
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void inCaves(MobTheme theme, String place) {
+        for (Class<?> mob : MOBS.get(theme)) MobSpawns.add(
+            MobSpawn.of((Class<? extends EntityLiving>) mob)
+                .group(1, 4)
+                .place("spawn.retromcrenewed." + place)
+                .onlyIf(() -> MobsConfig.spawnBiomeMobs));
     }
 
     private static int kind(Class<?> mob) {

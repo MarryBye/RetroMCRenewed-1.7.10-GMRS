@@ -239,10 +239,6 @@ final class ModernRecipes {
             GameRegistry.addShapelessRecipe(new ItemStack(Items.dye, 1, RED_DYE), beetroot);
             OreDictionary.registerOre("cropBeetroot", beetroot);
         }
-        ItemStack pickle = ModernBlocks.getStack("sea_pickle", 1);
-        if (pickle != null) {
-            GameRegistry.addSmelting(pickle, new ItemStack(Items.dye, 1, LIME_DYE), 0.1F);
-        }
     }
 
     private static void add(ItemStack output, Object... recipe) {

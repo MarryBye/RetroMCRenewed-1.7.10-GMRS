@@ -62,6 +62,11 @@ public final class GamepadPrompts {
     }
 
     /** What the buttons do, along the bottom of a screen. */
+    /** What the hints take from the bottom of screens that make room for them. */
+    public static int getHeight() {
+        return InputModeManager.isGamepadMode() && GamepadConfig.showPrompts ? PILL_H + 2 * Bar.MARGIN : 0;
+    }
+
     static final class Bar {
 
         private static final int ICON_X = 3;

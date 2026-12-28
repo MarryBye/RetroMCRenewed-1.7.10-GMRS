@@ -40,7 +40,8 @@ public final class MobHeads {
         MORE.put(mob, head);
     }
 
-    private static ItemStack getHead(EntityLivingBase mob) {
+    /** Null for mobs without one. */
+    public static ItemStack getHead(EntityLivingBase mob) {
         if (mob instanceof EntitySkeleton skeleton)
             return new ItemStack(Items.skull, 1, skeleton.getSkeletonType() == 1 ? 1 : 0);
         // Zombies of other kinds are subclasses.

@@ -14,7 +14,6 @@ public final class ClientModBridges {
 
     public static void add(List<IBridge> bridges) {
         ModBridges.add(bridges, OtherMod.ANGELICA, AngelicaBridge::new);
-        ModBridges.add(bridges, OtherMod.NOT_ENOUGH_ITEMS, () -> () -> SnowGuiElements.addSource(NeiSnow::collect));
         ModBridges
             .add(bridges, OtherMod.XAEROS_MINIMAP, () -> () -> SnowGuiElements.addHudSource(XaeroSnow::collectHud));
     }

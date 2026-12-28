@@ -57,7 +57,7 @@ public final class RaiderStyle {
     }
 
     /** The outfit of villagers, and for biomes of other mods whose name tells nothing their dictionary types. */
-    private static VillagerBiomeType of(BiomeGenBase biome) {
+    static VillagerBiomeType of(BiomeGenBase biome) {
         if (biome.getEnableSnow() || biome.temperature <= 0.15F) {
             return VillagerBiomeType.SNOW;
         }

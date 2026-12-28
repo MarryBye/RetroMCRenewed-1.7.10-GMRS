@@ -8,6 +8,8 @@ import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.dispenser.BehaviorDefaultDispenseItem;
 import net.minecraft.dispenser.IBlockSource;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
@@ -47,6 +49,15 @@ public class ItemIllagerEgg extends Item {
         this.setMaxDamage(0);
         this.setUnlocalizedName("monsterPlacer");
         this.setCreativeTab(CreativeTabs.tabMisc);
+    }
+
+    /** The egg of a mob, for the pick block key. */
+    public static ItemStack of(Entity mob) {
+        List<VillageEntities.Egg> eggs = VillageEntities.getEggs();
+        for (int i = 0; i < eggs.size(); i++) if (eggs.get(i)
+            .getEntityId()
+            .equals(EntityList.getEntityString(mob))) return new ItemStack(VillageItems.spawnEgg, 1, i);
+        return null;
     }
 
     private static VillageEntities.Egg getEgg(ItemStack stack) {

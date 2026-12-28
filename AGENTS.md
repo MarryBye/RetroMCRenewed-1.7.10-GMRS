@@ -126,14 +126,14 @@ Modules that are not listed use none.
 | `variants` | `building`; it comes after every module that adds stones or woods |
 | `camps` | `animals`, `building`, `copper`, `nature`, `ocean`, `pale`, `village` |
 | `terrain` | `nature`, `pale`, `wetlands` |
-| `nei` | `accessories`, `banners`, `end`, `potions`, `redstone`, `workstations` |
+| `emisupport` | `accessories`, `animals`, `banners`, `building`, `copper`, `emi`, `end`, `hud`, `potions`, `redstone`, `village`, `workstations` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
 interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.setBlockChangeListener`,
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `menu`, `hud`, `music`, `textures` and `nei` exist only on the client. They have no common class (the limit of book
+`text`, `cursor`, `menu`, `hud`, `music`, `textures` and `emisupport` exist only on the client. They have no common class (the limit of book
 pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
@@ -194,6 +194,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | A hint with the key or button that is set | `client.gui.ControlHint`, `client.gui.slots.SlotHints` |
 | Whether a key is held in a screen, names of mouse buttons | `client.input.KeyBindingExt.isHeld`, `client.input.KeyModifier.getKeyName` |
 | A button of the gamepad for slots, a slider or sections of a screen | `client.input.gamepad.GamepadGuiNavigator.setSlotAction`, `IGamepadSlider`, `IGamepadSections` |
+| Things in a screen that are no buttons, for the gamepad; a part beside every screen | `client.input.gamepad.IGamepadTargets`; `IGamepadArea`, added with `GamepadGuiNavigator.addArea` |
+| Heights of ores, drops, homes and loot for players to read | `api.info`, see below |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
 | Drawing only inside of a part of the screen | `client.gui.Clip` |
@@ -282,9 +284,15 @@ The anvil keeps the container and the class of the screen of the game, because o
 Aspects of Thaumcraft are in `bridges.mods.thaumcraft.MaterialAspects`. Never ask Thaumcraft for aspects before all mods are
 loaded, it keeps the answer.
 
-`modules.nei` shows the recipes of our stations in Not Enough Items. `Stations` lists them; a new station needs a value
-there, a class in `RecipePages` and its icon. The pages are compiled against the signatures in `nei/client/original`, which
-`core/NeiPackage` replaces with those of the real mod while the game loads them.
+`modules.emi` is EMI, the viewer of recipes, with its API in `api.emi`. It knows nothing of our content, and no module knows
+it. `modules.emisupport` tells it everything: one class for each kind of information, each with an option in
+`EmiSupportConfig`, run by `SupportPlugin`. A new station gets its recipes in `StationSupport`; ordinary crafting recipes
+appear by themselves. EMI for other mods goes there as well, never into the module of the content.
+
+Modules declare what cannot be read from the game in `api.info`, which knows nothing of EMI either: `OreDeposits`,
+`MobDrops` (which also drops the items), `MobKinds`, `MobSpawns` and `LootSources`. The generator should read its numbers from
+the same place as the declaration, as `NetherFeatures.Vein` does. What mobs drop by `dropFewItems` and `dropRareDrop`, wear,
+and the spawn lists of biomes are found without it, so prefer these.
 
 Banner patterns are in `modules.banners`: `BannerPattern` lists them, `BannerData` reads and writes them on banners and
 on every item that shows one.

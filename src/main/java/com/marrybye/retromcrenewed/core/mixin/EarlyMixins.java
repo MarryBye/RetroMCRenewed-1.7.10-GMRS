@@ -11,7 +11,6 @@ public final class EarlyMixins {
     /** Not a core mod: RetroCore adds it while Angelica draws the texts. */
     public static final String FONT_OF_ANGELICA = "Angelica font renderer";
     /** Does the same to the spread of grass and mycelium. */
-    private static final String NEI = "codechicken.nei.asm.NEICorePlugin";
     private static final String HODGEPODGE = "com.mitchej123.hodgepodge.core.HodgepodgeCore";
     /** Replaces the movement of dropped items. */
     private static final String[] ITEM_PHYSIC = { "com.creativemd.itemphysic.asm.ItemPhysicEarlyMixins",
@@ -23,7 +22,6 @@ public final class EarlyMixins {
             "AnvilChunkLoaderMixin TileEntityChestAccessor MapGenBaseAccessor MapGenStructureAccessor ClickActionAccessor ContainerMixin EntityArrowMixin EntityFireballMixin EntityThrowableMixin "
                 + "EntityLivingAccessor EntityLivingBaseAccessor EntityLivingBaseMixin EntityMixin EntityTrackerAccessor "
                 + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
-        new MixinSet("common.client", "GuiContainerManagerMixin").with(NEI),
         new MixinSet(
             "common.client",
             "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerInvoker GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotAccessor GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
@@ -160,6 +158,11 @@ public final class EarlyMixins {
             "tweaks.client",
             "MixinEntityClientPlayerMP MixinNetHandlerPlayClient MixinPotion MixinTileEntityChestRenderer")
                 .clientOnly(),
+        new MixinSet("emi", "InventoryCraftingAccessor ItemToolAccessor ShapedOreRecipeAccessor SlotCraftingAccessor"),
+        new MixinSet(
+            "emi.client",
+            "GuiContainerAccessor GuiContainerCreativeMixin GuiContainerMixin GuiScreenMixin "
+                + "NetHandlerPlayClientMixin PlayerControllerMPAccessor SlotCraftingMixin").clientOnly(),
         new MixinSet(
             "textures.client",
             "GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "

@@ -6,6 +6,7 @@ import com.marrybye.retromcrenewed.common.item.SpawnEggs;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.mobs.entity.BiomeMobEvents;
+import com.marrybye.retromcrenewed.modules.mobs.entity.BiomeMobSpawns;
 import com.marrybye.retromcrenewed.modules.mobs.entity.EntityLooks;
 import com.marrybye.retromcrenewed.modules.mobs.entity.GolemRepair;
 import com.marrybye.retromcrenewed.modules.mobs.item.ItemSpawnEgg;
@@ -36,6 +37,7 @@ public class MobsModule extends Module {
         MobItems.register();
         SpawnEggs.setSource(ItemSpawnEgg::of);
         MobEntities.register();
+        BiomeMobSpawns.describe();
         MinecraftForge.EVENT_BUS.register(new BiomeMobEvents());
         MinecraftForge.EVENT_BUS.register(new EntityLooks());
         MinecraftForge.EVENT_BUS.register(new GolemRepair());

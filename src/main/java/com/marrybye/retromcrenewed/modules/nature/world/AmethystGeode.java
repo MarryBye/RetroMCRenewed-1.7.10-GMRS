@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.nature.world;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -10,6 +11,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.api.info.OreDeposit;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.world.NormalNoise;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
@@ -44,6 +46,18 @@ public final class AmethystGeode {
     private static final double NOISE = 0.05D;
 
     private AmethystGeode() {}
+
+    public static List<OreDeposit> getDeposits() {
+        if (!NatureConfig.generateGeodes) return Collections.emptyList();
+        List<OreDeposit> deposits = new ArrayList<>();
+        for (Block block : new Block[] { NatureBlocks.amethystBlock, NatureBlocks.buddingAmethyst, CaveBlocks.calcite,
+            ModernItems.getBlock("smooth_basalt") })
+            deposits.add(
+                OreDeposit.of(block, MIN_Y, MAX_Y)
+                    .veins(1.0D / RARITY, 0)
+                    .note("ore.retromcrenewed.geode"));
+        return deposits;
+    }
 
     public static void generate(World world, Random random, int chunkX, int chunkZ) {
         if (!NatureConfig.generateGeodes || random.nextInt(RARITY) != 0) return;

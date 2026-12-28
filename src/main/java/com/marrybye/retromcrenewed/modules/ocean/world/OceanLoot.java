@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.ocean.world;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.function.BiConsumer;
 
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
@@ -14,6 +15,8 @@ import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.api.info.LootSource;
+import com.marrybye.retromcrenewed.api.info.LootSources;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.ocean.item.ItemTreasureMap;
@@ -26,6 +29,24 @@ public final class OceanLoot {
     }
 
     private OceanLoot() {}
+
+    /** All these chests, for those who want to know what is in them. */
+    public static void describe() {
+        describe("ocean_ruin_big", (chest, random) -> fillRuinChest(chest, random, true));
+        describe("ocean_ruin_small", (chest, random) -> fillRuinChest(chest, random, false));
+        describe("shipwreck_map", OceanLoot::fillShipwreckMap);
+        describe("shipwreck_treasure", OceanLoot::fillShipwreckTreasure);
+        describe("shipwreck_supply", OceanLoot::fillShipwreckSupply);
+        describe("buried_treasure", OceanLoot::fillBuriedTreasure);
+    }
+
+    private static void describe(String name, BiConsumer<TileEntityChest, Random> fill) {
+        LootSources.add(LootSource.of("retromcrenewed." + name, () -> new ItemStack(Blocks.chest), random -> {
+            TileEntityChest chest = new TileEntityChest();
+            fill.accept(chest, random);
+            return LootSource.getContent(chest);
+        }));
+    }
 
     public static void fillRuinChest(TileEntityChest chest, Random random, boolean large) {
         clear(chest);
@@ -194,7 +215,9 @@ public final class OceanLoot {
     }
 
     private static ItemStack createTreasureMap(TileEntityChest chest) {
-        if (chest == null || chest.getWorldObj() == null || OceanItems.treasureMap == null) return null;
+        if (chest == null || OceanItems.treasureMap == null) return null;
+        // Nobody has placed this chest: it is only asked what may be in it.
+        if (chest.getWorldObj() == null) return new ItemStack(OceanItems.treasureMap);
         World world = chest.getWorldObj();
         OceanStructureData structureData = OceanStructureData.get(world);
         int[] target = WorldGenBuriedTreasure

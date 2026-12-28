@@ -6,6 +6,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.api.info.OreDeposits;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.nature.world.AmethystGeode;
@@ -45,6 +46,7 @@ public class NatureModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         NatureRecipes.init();
+        OreDeposits.add(AmethystGeode::getDeposits);
         GameRegistry.registerFuelHandler(fuel -> NatureRecipes.getBurnTime(fuel.getItem()));
         WorldFeatures.add(WorldFeatures.Stage.UNDERGROUND, AmethystGeode::generate);
         WorldFeatures.add(WorldFeatures.Stage.SURFACE, NaturePlants::generate);

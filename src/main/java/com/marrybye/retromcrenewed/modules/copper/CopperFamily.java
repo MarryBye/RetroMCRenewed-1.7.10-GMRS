@@ -1,7 +1,9 @@
 package com.marrybye.retromcrenewed.modules.copper;
 
-import java.util.IdentityHashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
@@ -24,7 +26,7 @@ public final class CopperFamily {
     public static final int WAXED = 4;
     public static final int OXIDIZED = 3;
     private static final String[] AGES = { "", "exposed_", "weathered_", "oxidized_" };
-    private static final Map<Block, CopperFamily> FAMILIES = new IdentityHashMap<>();
+    private static final Map<Block, CopperFamily> FAMILIES = new LinkedHashMap<>();
 
     private final Block[] blocks;
     private final int mask;
@@ -46,6 +48,10 @@ public final class CopperFamily {
     /** Wax is not to be seen. */
     public static String getTexture(String kind, int state) {
         return getName(kind, state & OXIDIZED);
+    }
+
+    public static Set<CopperFamily> all() {
+        return new LinkedHashSet<>(FAMILIES.values());
     }
 
     /** The family of a block, or null when it is not made of copper. */

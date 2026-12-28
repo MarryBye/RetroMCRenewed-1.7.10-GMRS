@@ -1,13 +1,17 @@
 package com.marrybye.retromcrenewed.modules.depths.world;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenHills;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 
+import com.marrybye.retromcrenewed.api.info.OreDeposit;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks.Variant;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
@@ -35,6 +39,27 @@ public final class DeepStones {
     private static final int MARGIN = 3;
 
     private DeepStones() {}
+
+    /** What {@link #generate} does, for those who show it. */
+    public static List<OreDeposit> getDeposits() {
+        List<OreDeposit> deposits = new ArrayList<>();
+        if (!DepthsConfig.generateStones) return deposits;
+        int bottom = DepthsConfig.generateDeepslate ? DepthsConfig.deepslateHeight : 0;
+        for (String name : STONES) {
+            Variant stone = ModernBlocks.find(name);
+            ItemStack stack = new ItemStack(stone.block, 1, stone.meta);
+            deposits.add(
+                OreDeposit.of(stack, bottom, LOWER_TOP)
+                    .veins((double) COUNT * (LOWER_TOP - bottom + 1) / (LOWER_TOP + 1), SIZE));
+            deposits.add(
+                OreDeposit.of(stack, UPPER_BOTTOM, UPPER_TOP)
+                    .veins(1.0D / UPPER_RARITY, SIZE));
+        }
+        if (bottom > 0) deposits.add(
+            OreDeposit.of(CaveBlocks.tuff, 1, bottom)
+                .veins((double) COUNT * bottom / (TUFF_DEPTH + 1), SIZE));
+        return deposits;
+    }
 
     public static void generate(World world, Random random, int chunkX, int chunkZ) {
         if (DepthsConfig.generateDeepslate) infest(world, chunkX * 16 + 8, chunkZ * 16 + 8);

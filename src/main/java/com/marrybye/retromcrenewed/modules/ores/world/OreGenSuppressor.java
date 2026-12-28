@@ -409,6 +409,19 @@ public class OreGenSuppressor {
         return false;
     }
 
+    /** Whether this ore of another generator stays out of the world. */
+    static boolean isSuppressed(Block block, int meta) {
+        if (!blockTableBuilt) buildBlockTable();
+        return isSuppressedBlock(block, meta);
+    }
+
+    /** The ore whose block is there instead of this one, or null. */
+    static Ore getReplacement(Block block, int meta) {
+        if (!blockTableBuilt) buildBlockTable();
+        Ore[] metas = replaceBlocks.get(block);
+        return metas == null || meta < 0 || meta >= metas.length ? null : metas[meta];
+    }
+
     private static boolean isSuppressedBlock(Block block, int meta) {
         boolean[] metas = suppressBlocks.get(block);
         return metas != null && meta >= 0 && meta < metas.length && metas[meta];

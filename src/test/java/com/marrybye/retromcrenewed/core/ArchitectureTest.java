@@ -52,6 +52,8 @@ public class ArchitectureTest {
         "org.spongepowered.asm.",
         "com.llamalad7.mixinextras.",
         "com.gtnewhorizon.gtnhmixins.",
+        // Only for the compiler.
+        "com.github.bsideup.jabel.",
         PACKAGE);
 
     /** The modules that each module may use. A module only uses modules above it, so there are no cycles. */
@@ -108,7 +110,21 @@ public class ArchitectureTest {
         allow("textures");
         allow("camps", "animals", "building", "copper", "nature", "ocean", "pale", "village");
         allow("terrain", "nature", "pale", "wetlands");
-        allow("nei", "accessories", "banners", "end", "potions", "redstone", "workstations");
+        allow("emi");
+        allow(
+            "emisupport",
+            "accessories",
+            "animals",
+            "banners",
+            "building",
+            "copper",
+            "emi",
+            "end",
+            "hud",
+            "potions",
+            "redstone",
+            "village",
+            "workstations");
     }
 
     private static void allow(String module, String... used) {
@@ -203,7 +219,9 @@ public class ArchitectureTest {
             String path = ROOT.relativize(file)
                 .toString()
                 .replace('\\', '/');
-            if (path.contains("client/") || path.contains("/Client") || path.startsWith("common/ui/")) continue;
+            if (path.contains("client/") || path.contains("/Client")
+                || path.startsWith("common/ui/")
+                || path.startsWith("api/emi/")) continue;
             String text = read(file);
             if (text.contains("@SideOnly(Side.CLIENT)")) continue;
             Matcher imported = IMPORT.matcher(text);
@@ -231,6 +249,7 @@ public class ArchitectureTest {
             .toString();
         if (first.equals("mixins") && path.getNameCount() > 3) return path.getName(2)
             .toString();
+        if (path.startsWith(Paths.get("api", "emi"))) return "emi";
         if (first.equals("bridges")) return first;
         return first.equals("core") || first.endsWith(".java") ? "core" : "common";
     }

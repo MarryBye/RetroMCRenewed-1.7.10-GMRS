@@ -19,9 +19,11 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
+import net.minecraft.util.MovingObjectPosition;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.modules.village.ai.EntityAIRaiderHurtByTarget;
+import com.marrybye.retromcrenewed.modules.village.item.ItemIllagerEgg;
 
 /** Flying helper of evokers, port of 26.4 Vex: moves through blocks and starves when its time runs out. */
 public class EntityVex extends EntityMob {
@@ -362,5 +364,10 @@ public class EntityVex extends EntityMob {
             EntityVex.this.setAttackTarget(((EntityLiving) EntityVex.this.evoker).getAttackTarget());
             super.startExecuting();
         }
+    }
+
+    @Override
+    public ItemStack getPickedResult(MovingObjectPosition target) {
+        return ItemIllagerEgg.of(this);
     }
 }

@@ -70,6 +70,19 @@ public class ModernToolHandler {
         EARTH.add(block);
     }
 
+    public static Set<Block> getEarth() {
+        return Collections.unmodifiableSet(EARTH);
+    }
+
+    /** What an axe makes of a log as an item, also of those of other mods. Null if it does nothing. */
+    public static ItemStack getStrippedStack(Block log, int meta) {
+        ShapeMaterial foreign = FOREIGN.getOrDefault(log, Collections.emptyMap())
+            .get(meta);
+        if (foreign != null) return foreign.getStack(Shape.STRIPPED_LOG, 1);
+        ModernBlocks.Variant stripped = getStripped(log, meta);
+        return stripped == null ? null : stripped.toStack(1);
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onInteract(PlayerInteractEvent event) {
         EntityPlayer player = event.entityPlayer;

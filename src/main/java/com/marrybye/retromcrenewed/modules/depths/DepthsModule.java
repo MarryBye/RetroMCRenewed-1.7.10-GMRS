@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.modules.depths;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.terraingen.InitMapGenEvent;
 
+import com.marrybye.retromcrenewed.api.info.OreDeposits;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.depths.world.DeepStones;
@@ -31,6 +32,8 @@ public class DepthsModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         DepthsRecipes.init();
+        OreDeposits.add(DeepStones::getDeposits);
+        OreDeposits.add(LargeOreVeins::getDeposits);
         WorldFeatures.add(WorldFeatures.Stage.UNDERGROUND, LargeOreVeins::generate);
         WorldFeatures.add(WorldFeatures.Stage.UNDERGROUND, DeepStones::generate);
     }

@@ -1,0 +1,33 @@
+package com.marrybye.retromcrenewed.modules.emi.client.search;
+
+import java.util.Set;
+
+import com.google.common.collect.Sets;
+import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
+import com.marrybye.retromcrenewed.modules.emi.client.EmiUtil;
+
+public class ModQuery extends Query {
+
+    private final Set<EmiStack> valid = Sets.newIdentityHashSet();
+    private final String name;
+
+    public ModQuery(String name) {
+        this.name = name.toLowerCase();
+        EmiSearch.mods.findAll(this.name)
+            .forEach(s -> valid.add(s.stack));
+    }
+
+    @Override
+    public boolean matches(EmiStack stack) {
+        return valid.contains(stack);
+    }
+
+    @Override
+    public boolean matchesUnbaked(EmiStack stack) {
+        return EmiUtil.getModName(
+            stack.getId()
+                .getResourceDomain())
+            .toLowerCase()
+            .contains(name);
+    }
+}

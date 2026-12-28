@@ -3,6 +3,8 @@ package com.marrybye.retromcrenewed.modules.caves;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
+import com.marrybye.retromcrenewed.api.info.MobSpawn;
+import com.marrybye.retromcrenewed.api.info.MobSpawns;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
@@ -65,6 +67,11 @@ public class CavesModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         CaveInteractions.init();
+        MobSpawns.add(
+            MobSpawn.of(EntityAxolotl.class)
+                .group(4, 6)
+                .place("spawn.retromcrenewed.lush_caves")
+                .onlyIf(() -> CavesConfig.spawnAxolotls));
     }
 
     /** Client only: a drop or a floating speck of the spore blossom. */

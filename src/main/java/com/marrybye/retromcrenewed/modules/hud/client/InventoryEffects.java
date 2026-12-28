@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.hud.client;
 
+import java.awt.Rectangle;
 import java.util.List;
 
 import net.minecraft.client.Minecraft;
@@ -33,7 +34,7 @@ public final class InventoryEffects {
     public static void render(Gui gui, int right, int top, int mouseX, int mouseY) {
         List<PotionEffect> effects = Effects.sorted();
         if (effects.isEmpty()) return;
-        int columns = Math.max(1, Math.min((right - 1) / (TILE + 1), (effects.size() + ROWS - 1) / ROWS));
+        int columns = countColumns(effects.size(), right);
         int rows = Math.max(ROWS, (effects.size() + columns - 1) / columns);
         // 26.4 has only one column, and the tiles cover each other in it.
         int step = rows > ROWS ? 132 / (rows - 1) : TILE + 1;
@@ -51,6 +52,21 @@ public final class InventoryEffects {
             drawOpen(gui, effects.get(hovered), left(right, hovered / rows) + TILE, top + hovered % rows * step);
         }
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
+    }
+
+    private static int countColumns(int effects, int right) {
+        return Math.max(1, Math.min((right - 1) / (TILE + 1), (effects + ROWS - 1) / ROWS));
+    }
+
+    /** What the tiles cover, or null if there are none. */
+    public static Rectangle getArea(int right, int top) {
+        int effects = Effects.sorted()
+            .size();
+        if (effects == 0) return null;
+        int columns = countColumns(effects, right);
+        int height = Math.min(ROWS, effects) * (TILE + 1);
+        int left = left(right, columns - 1);
+        return new Rectangle(left, top, right - left, height);
     }
 
     private static int left(int right, int column) {

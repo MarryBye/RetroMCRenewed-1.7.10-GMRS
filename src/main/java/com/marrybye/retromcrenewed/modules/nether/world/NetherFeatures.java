@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.nether.world;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 import java.util.function.Supplier;
 
@@ -13,6 +15,7 @@ import net.minecraft.world.gen.feature.WorldGenHellLava;
 import net.minecraft.world.gen.feature.WorldGenMinable;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.api.info.OreDeposit;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherConfig;
 import com.marrybye.retromcrenewed.modules.nether.block.BlockNetherVines;
@@ -29,6 +32,91 @@ public class NetherFeatures implements IWorldGenerator {
 
     private static final int NETHER = -1;
     private static final int TOP = 127;
+
+    /** Veins in netherrack: how many in each chunk, of how many blocks, and where. */
+    private enum Vein {
+
+        MAGMA(4, 33, 27, 36),
+        GRAVEL(2, 33, 5, 41),
+        BLACKSTONE(2, 33, 5, 31),
+        SOUL_SAND(12, 12, 1, 31),
+        DELTA_QUARTZ(16, 14, 10, TOP - 10),
+        GOLD(10, 10, 10, TOP - 10),
+        DELTA_GOLD(20, 10, 10, TOP - 10);
+
+        private final int count;
+        private final int size;
+        private final int min;
+        private final int max;
+
+        Vein(int count, int size, int min, int max) {
+            this.count = count;
+            this.size = size;
+            this.min = min;
+            this.max = max;
+        }
+
+        private Block getBlock() {
+            return switch (this) {
+                case MAGMA -> OceanBlocks.magmaBlock;
+                case GRAVEL -> Blocks.gravel;
+                case BLACKSTONE -> NetherBlocks.blackstone;
+                case SOUL_SAND -> Blocks.soul_sand;
+                case DELTA_QUARTZ -> Blocks.quartz_ore;
+                case GOLD, DELTA_GOLD -> NetherBlocks.netherGoldOre;
+            };
+        }
+
+        private boolean isIn(BiomeGenBase biome) {
+            return switch (this) {
+                case MAGMA -> true;
+                case SOUL_SAND -> biome == NetherBiomes.soulSandValley;
+                case DELTA_QUARTZ, DELTA_GOLD -> biome == NetherBiomes.basaltDeltas;
+                case GRAVEL, BLACKSTONE, GOLD -> biome != NetherBiomes.basaltDeltas;
+            };
+        }
+
+        private boolean isGenerated(boolean modern) {
+            return this == GOLD ? NetherConfig.generateGold
+                : modern && (this != DELTA_GOLD || NetherConfig.generateGold);
+        }
+
+        private void generate(Place place) {
+            WorldGenMinable vein = new WorldGenMinable(this.getBlock(), 0, this.size, Blocks.netherrack);
+            // It adds the 8 blocks that keep it inside of the loaded chunks by itself.
+            for (int i = 0; i < this.count; ++i) vein
+                .generate(place.world, place.random, place.x() - 8, place.between(this.min, this.max), place.z() - 8);
+        }
+    }
+
+    private static final int DEBRIS_MIN = 8;
+    private static final int DEBRIS_MIDDLE = 16;
+    private static final int LARGE_DEBRIS = 3;
+    private static final int SMALL_DEBRIS = 2;
+
+    /** What {@link #generateOres} does, for those who show it. */
+    public static List<OreDeposit> getDeposits() {
+        List<OreDeposit> deposits = new ArrayList<>();
+        for (Vein vein : Vein.values()) {
+            if (!vein.isGenerated(NetherBiomes.areEnabled())) continue;
+            deposits.add(
+                OreDeposit.of(vein.getBlock(), vein.min, vein.max)
+                    .veins(vein.count, vein.size)
+                    .dimensions(NETHER)
+                    .biomes(NetherBiomes.areEnabled() && vein != Vein.MAGMA ? vein::isIn : null));
+        }
+        if (!NetherConfig.generateAncientDebris) return deposits;
+        deposits.add(
+            OreDeposit.of(NetherBlocks.ancientDebris, DEBRIS_MIN, 2 * DEBRIS_MIDDLE - DEBRIS_MIN)
+                .shape(OreDeposit.Shape.PEAK)
+                .veins(1, LARGE_DEBRIS)
+                .dimensions(NETHER));
+        deposits.add(
+            OreDeposit.of(NetherBlocks.ancientDebris, DEBRIS_MIN, TOP - DEBRIS_MIN)
+                .veins(1, SMALL_DEBRIS)
+                .dimensions(NETHER));
+        return deposits;
+    }
 
     /** One chunk while it is populated. */
     private static final class Place {
@@ -146,31 +234,13 @@ public class NetherFeatures implements IWorldGenerator {
     // Ores
 
     private void generateOres(Place place, boolean modern) {
-        BiomeGenBase deltas = modern ? NetherBiomes.basaltDeltas : null;
-        boolean inDeltas = modern && place.biome(place.x + 8, place.z + 8) == deltas;
-        if (modern) {
-            this.vein(place, OceanBlocks.magmaBlock, 4, 33, 27, 36);
-            if (!inDeltas) {
-                this.vein(place, Blocks.gravel, 2, 33, 5, 41);
-                this.vein(place, NetherBlocks.blackstone, 2, 33, 5, 31);
-            } else this.vein(place, Blocks.quartz_ore, 16, 14, 10, TOP - 10);
-            if (place.biome(place.x + 8, place.z + 8) == NetherBiomes.soulSandValley)
-                this.vein(place, Blocks.soul_sand, 12, 12, 1, 31);
-        }
-        if (NetherConfig.generateGold)
-            this.vein(place, NetherBlocks.netherGoldOre, inDeltas ? 20 : 10, 10, 10, TOP - 10);
+        BiomeGenBase biome = modern ? place.biome(place.x + 8, place.z + 8) : BiomeGenBase.hell;
+        for (Vein vein : Vein.values()) if (vein.isGenerated(modern) && vein.isIn(biome)) vein.generate(place);
         if (!NetherConfig.generateAncientDebris) return;
-        // A trapezoid without a plateau from 8 to 24.
-        int large = 8 + place.random.nextInt(9) + place.random.nextInt(9);
-        scatter(place, place.x(), large, place.z(), 3);
-        scatter(place, place.x(), place.between(8, TOP - 8), place.z(), 2);
-    }
-
-    private void vein(Place place, Block ore, int count, int size, int min, int max) {
-        WorldGenMinable vein = new WorldGenMinable(ore, 0, size, Blocks.netherrack);
-        // It adds the 8 blocks that keep it inside of the loaded chunks by itself.
-        for (int i = 0; i < count; ++i)
-            vein.generate(place.world, place.random, place.x() - 8, place.between(min, max), place.z() - 8);
+        int half = DEBRIS_MIDDLE - DEBRIS_MIN + 1;
+        int large = DEBRIS_MIN + place.random.nextInt(half) + place.random.nextInt(half);
+        scatter(place, place.x(), large, place.z(), LARGE_DEBRIS);
+        scatter(place, place.x(), place.between(DEBRIS_MIN, TOP - DEBRIS_MIN), place.z(), SMALL_DEBRIS);
     }
 
     /** ScatteredOreFeature: single blocks near each other, and only where no air touches them. */

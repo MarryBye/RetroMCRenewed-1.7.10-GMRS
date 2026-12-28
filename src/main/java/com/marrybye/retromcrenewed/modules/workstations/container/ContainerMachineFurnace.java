@@ -9,6 +9,7 @@ import net.minecraft.inventory.SlotFurnace;
 import net.minecraft.item.ItemStack;
 import net.minecraft.tileentity.TileEntityFurnace;
 
+import com.marrybye.retromcrenewed.modules.workstations.block.BlockFurnaceMachine;
 import com.marrybye.retromcrenewed.modules.workstations.block.TileEntityMachineFurnace;
 
 public class ContainerMachineFurnace extends Container {
@@ -148,5 +149,9 @@ public class ContainerMachineFurnace extends Container {
             slot.onPickupFromSlot(player, stack);
         }
         return result;
+    }
+
+    public BlockFurnaceMachine.FurnaceKind getKind() {
+        return this.tile.getKind();
     }
 }

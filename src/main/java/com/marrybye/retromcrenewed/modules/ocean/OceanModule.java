@@ -4,9 +4,13 @@ import java.util.function.Predicate;
 
 import net.minecraft.entity.item.EntityBoat;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.EntityEvent;
 
+import com.marrybye.retromcrenewed.api.info.LootSource;
+import com.marrybye.retromcrenewed.api.info.LootSources;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
@@ -29,6 +33,7 @@ import com.marrybye.retromcrenewed.modules.ocean.network.PacketSwimSync;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
 import com.marrybye.retromcrenewed.modules.ocean.world.BiomeWaterFogColors;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanBiomeEvents;
+import com.marrybye.retromcrenewed.modules.ocean.world.OceanLoot;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanStructureEvents;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanWorldGenerator;
 import com.marrybye.retromcrenewed.modules.ocean.world.VanillaSpongeReplacer;
@@ -74,6 +79,7 @@ public class OceanModule extends Module {
         ModEntityRegistry.register(EntityThrownTrident.class, "thrown_trident", 64, 20, false);
         ModEntityRegistry.registerMob(EntityTurtle.class, "turtle");
         AquaBiomes.init();
+        OceanSpawnHandler.describe();
         OceanWorldGenerator.init();
         FluidlogManager.setBlockChangeListener(BlockBubbleColumn::onBlockChanged);
         VanillaSpongeReplacer.init();
@@ -98,6 +104,9 @@ public class OceanModule extends Module {
     public void init(FMLInitializationEvent event) {
         OceanRecipes.register();
         ModernFishing.initLoot();
+        OceanLoot.describe();
+        LootSources
+            .add(LootSource.of("retromcrenewed.fishing", () -> new ItemStack(Items.fishing_rod), ModernFishing::fish));
     }
 
     @Override

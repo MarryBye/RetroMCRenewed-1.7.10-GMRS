@@ -16,6 +16,13 @@ RetroMC Renewed is under the [MIT licence](LICENSE). It contains code of these p
   mod Tectonic Continents, uses its data unchanged; the licence is in
   `assets/retromcrenewed/worldgen/terrain/LICENSE-Tectonic.txt`.
 
+- **[EMI](https://github.com/emilyploszaj/emi)** by Emi, copyright (c) 2022, under the MIT licence. It came to 1.7.10 as retroEMI by
+  Rewind and exaptations, with parts of the port by Bommels05, and to Forge as
+  **[retroEMI-Forge](https://github.com/ysesiq/retroEMI-Forge)** by Xy_Lose, copyright (c) 2025. The `emi` module and the packages
+  `api.emi` and `mixins.early.emi` are retroEMI-Forge, moved to the packages of this mod and changed: without its own
+  dependencies, its layer for Not Enough Items and its chess game. The licence is in
+  `assets/retromcrenewed/emi/LICENSE-EMI.txt`.
+
 It contains **GNU Unifont** in the version that comes with Minecraft 26.4
 (`assets/retromcrenewed/font/unifont.zip`). Its licence is in the archive.
 

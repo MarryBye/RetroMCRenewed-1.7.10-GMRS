@@ -110,7 +110,7 @@ public final class PiglinItems {
     }
 
     /** gameplay/piglin_bartering of 26.4 with its weights. */
-    static List<ItemStack> barter(Random random) {
+    public static List<ItemStack> barter(Random random) {
         List<ItemStack> items = new ArrayList<>();
         int weight = random.nextInt(469);
         if ((weight -= 5) < 0) items.add(enchant(new ItemStack(Items.enchanted_book), random));

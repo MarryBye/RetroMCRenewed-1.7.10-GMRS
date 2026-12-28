@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.ocean.fishing;
 
+import java.util.Collections;
+import java.util.List;
 import java.util.Random;
 
 import net.minecraft.block.Block;
@@ -50,6 +52,12 @@ public final class ModernFishing {
             entry -> entry.func_150708_a(random)
                 .getItem() != lilyPad);
         FishingHooks.addJunk(new WeightedRandomFishable(new ItemStack(Blocks.waterlily), 17));
+    }
+
+    /** One catch in open water without enchantments. */
+    public static List<ItemStack> fish(Random random) {
+        float roll = enabled() ? rollCategory(random, 0, true) : random.nextFloat();
+        return Collections.singletonList(FishingHooks.getRandomFishable(random, roll));
     }
 
     /** 26.4 {@code gameplay/fishing}: junk 10 - 2 * luck, treasure 5 + 2 * luck in open water only, fish 85 - luck. */
