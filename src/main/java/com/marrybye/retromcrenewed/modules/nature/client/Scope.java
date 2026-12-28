@@ -4,9 +4,11 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.ScaledResolution;
 import net.minecraft.client.model.ModelRenderer;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.util.MathHelper;
 import net.minecraft.util.ResourceLocation;
+import net.minecraft.util.StatCollector;
 import net.minecraftforge.client.event.FOVUpdateEvent;
 import net.minecraftforge.client.event.RenderGameOverlayEvent;
 import net.minecraftforge.client.event.RenderHandEvent;
@@ -15,6 +17,8 @@ import net.minecraftforge.client.event.RenderPlayerEvent;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.marrybye.retromcrenewed.common.client.gui.ControlHint;
+import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadAction;
 import com.marrybye.retromcrenewed.modules.nature.item.ItemSpyglass;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -25,19 +29,39 @@ public final class Scope {
 
     private static final ResourceLocation PICTURE = new ResourceLocation(
         "retromcrenewed:textures/misc/spyglass_scope.png");
-    private static final float FIELD_OF_VIEW = 0.1F;
     private static final int BLACK = 0xFF000000;
 
-    private float scale = 0.5F;
+    private static final int HINT_ABOVE_BOTTOM = 76;
+    private static final long HINT_TIME = 4_000_000_000L;
+    private static final ScopeZoom ZOOM = new ScopeZoom();
+
+    private final ScopeFrame frame = new ScopeFrame();
+    private static boolean wasActive;
+    private static long hintSince;
 
     public static boolean isActive() {
         Minecraft mc = Minecraft.getMinecraft();
         return mc.thePlayer != null && mc.gameSettings.thirdPersonView == 0 && ItemSpyglass.isScoping(mc.thePlayer);
     }
 
+    /** @param direction above 0 for nearer */
+    public static void zoom(int direction) {
+        ZOOM.change(Integer.signum(direction));
+        hintSince = System.nanoTime();
+    }
+
+    public static float getFieldOfView() {
+        return ZOOM.getFieldOfView();
+    }
+
+    /** In place of the 8 of the game. */
+    public static float getTurning() {
+        return ZOOM.getTurning();
+    }
+
     @SubscribeEvent(priority = EventPriority.LOW)
     public void onFov(FOVUpdateEvent event) {
-        if (isActive()) event.newfov = FIELD_OF_VIEW;
+        if (isActive()) event.newfov = ZOOM.getFieldOfView();
     }
 
     @SubscribeEvent
@@ -50,22 +74,30 @@ public final class Scope {
     public void onOverlay(RenderGameOverlayEvent.Pre event) {
         if (event.type != RenderGameOverlayEvent.ElementType.HELMET) return;
         if (!isActive()) {
-            this.scale = 0.5F;
+            this.frame.reset();
+            ZOOM.reset();
+            wasActive = false;
             return;
         }
         event.setCanceled(true);
-        this.scale += (1.125F - this.scale) * Math.min(1, 0.5F * getFrameTicks());
+        long now = System.nanoTime();
+        if (!wasActive) hintSince = now;
+        wasActive = true;
+        float scale = this.frame.update(now);
         ScaledResolution screen = event.resolution;
         int width = screen.getScaledWidth();
         int height = screen.getScaledHeight();
-        int size = MathHelper.floor_float(Math.min(width, height) * this.scale);
+        int size = MathHelper.floor_float(Math.min(width, height) * scale);
         int left = (width - size) / 2;
         int top = (height - size) / 2;
         GL11.glEnable(GL11.GL_BLEND);
         GL11.glDisable(GL11.GL_ALPHA_TEST);
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         GL11.glDepthMask(false);
-        GL11.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_FOG);
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        OpenGlHelper.glBlendFunc(GL11.GL_SRC_ALPHA, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ONE, GL11.GL_ZERO);
         GL11.glColor4f(1, 1, 1, 1);
         Minecraft.getMinecraft()
             .getTextureManager()
@@ -81,19 +113,20 @@ public final class Scope {
         Gui.drawRect(0, 0, width, top, BLACK);
         Gui.drawRect(0, top, left, top + size, BLACK);
         Gui.drawRect(left + size, top, width, top + size, BLACK);
+        if (now - hintSince < HINT_TIME) drawHint(width, height);
         GL11.glDepthMask(true);
         GL11.glEnable(GL11.GL_DEPTH_TEST);
         GL11.glEnable(GL11.GL_ALPHA_TEST);
         GL11.glColor4f(1, 1, 1, 1);
     }
 
-    private long lastFrame;
-
-    private float getFrameTicks() {
-        long now = Minecraft.getSystemTime();
-        float ticks = Math.min(1, (now - this.lastFrame) / 50.0F);
-        this.lastFrame = now;
-        return ticks;
+    private static void drawHint(int width, int height) {
+        ControlHint.drawWheel(
+            GamepadAction.HOTBAR_PREV,
+            GamepadAction.HOTBAR_NEXT,
+            StatCollector.translateToLocalFormatted("retromcrenewed.spyglass.zoom", ZOOM.getFactor()),
+            width / 2,
+            height - HINT_ABOVE_BOTTOM);
     }
 
     /** PlayerItemInHandLayer.renderItemHeldToEye. */
