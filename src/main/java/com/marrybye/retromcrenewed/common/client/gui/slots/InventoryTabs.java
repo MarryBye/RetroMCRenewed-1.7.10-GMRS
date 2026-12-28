@@ -1,8 +1,11 @@
 package com.marrybye.retromcrenewed.common.client.gui.slots;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
@@ -11,6 +14,7 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.inventory.GuiInventory;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
@@ -88,6 +92,13 @@ public final class InventoryTabs {
             return this.spec == null ? CHEST : this.spec.getIcon(this.holder == null ? null : this.holder.getStack());
         }
 
+        List<ItemStack> getContents() {
+            if (this.spec != null) return ((IItemWithSlots) this.holder.getStack()
+                .getItem()).getContents(this.holder.getStack());
+            return Arrays.asList(getPlayer().inventory.mainInventory)
+                .subList(InventoryPlayer.getHotbarSize(), getPlayer().inventory.mainInventory.length);
+        }
+
         String getName() {
             if (this.spec == null) return StatCollector.translateToLocal("container.inventory");
             if (this.holder == null) return this.spec.getName() + " ("
@@ -107,7 +118,6 @@ public final class InventoryTabs {
     private static final int GROOVE_WIDTH = 10;
     private static final int GROOVE_HEIGHT = 50;
     private static final int SHORTEST_HANDLE = 12;
-    private static final int LIT_TIME = 100;
     private static final int ACCEPTS = 0xFF55FF55;
     private static final int REJECTS = 0xFFFF5555;
     private static final int DISABLED_ICON = 0x998B8B8B;
@@ -121,9 +131,8 @@ public final class InventoryTabs {
     private static int firstTab;
     private static int firstRow;
     private static boolean isScrolling;
-    /** The slot of the storage that has just got something, and until when that is shown. */
-    private static Slot lit;
-    private static long litUntil;
+    /** By the slot with the storage, null for the main inventory. */
+    private static final Map<Slot, PageLight> LIGHTS = new HashMap<>();
 
     private InventoryTabs() {}
 
@@ -140,7 +149,10 @@ public final class InventoryTabs {
         boolean hasTabs = gui instanceof GuiInventory
             || gui instanceof GuiContainerCreative && !RealSlots.isCatalogue(gui);
         Slot opened = gui == screen && active > 0 ? TABS.get(active).holder : null;
-        if (gui != screen) firstTab = 0;
+        if (gui != screen) {
+            firstTab = 0;
+            LIGHTS.clear();
+        }
         TABS.clear();
         screen = hasTabs ? gui : null;
         if (!hasTabs) {
@@ -155,6 +167,20 @@ public final class InventoryTabs {
         if (now != active) select(now);
         firstTab = StorageTabsLayout.clampFirstTab(firstTab, TABS.size());
         firstRow = Math.min(firstRow, countHiddenRows());
+        updateLights();
+    }
+
+    private static void updateLights() {
+        long now = Minecraft.getSystemTime();
+        LIGHTS.keySet()
+            .removeIf(
+                holder -> TABS.stream()
+                    .noneMatch(tab -> tab.holder == holder));
+        for (int i = 0; i < TABS.size(); i++) {
+            Tab tab = TABS.get(i);
+            if (tab.isEnabled()) LIGHTS.computeIfAbsent(tab.holder, holder -> new PageLight())
+                .update(tab.getContents(), i == active, now);
+        }
     }
 
     private static void addTabs(StorageSpec spec, List<Slot> worn) {
@@ -297,9 +323,7 @@ public final class InventoryTabs {
     public static boolean stow(GuiContainer gui, Slot source) {
         Slot real = source == null || !source.getHasStack() ? null : RealSlots.find(gui, source);
         Slot destination = real == null ? null : HeldSlots.findDestination(getPlayer(), real.getStack());
-        if (destination == null || !RealSlots.run(gui, HeldSlotAction.stow(real))) return false;
-        light(destination);
-        return true;
+        return destination != null && RealSlots.run(gui, HeldSlotAction.stow(real));
     }
 
     /** What is moved quickly goes into the open storage, not into the inventory that it hides. */
@@ -309,11 +333,6 @@ public final class InventoryTabs {
         if (real == null || real.inventory != getPlayer().inventory || isInMain(source)) return false;
         RealSlots.run(gui, HeldSlotAction.transfer(real, holder));
         return true;
-    }
-
-    private static void light(Slot holder) {
-        lit = holder;
-        litUntil = Minecraft.getSystemTime() + LIT_TIME;
     }
 
     private static int countHiddenRows() {
@@ -364,7 +383,7 @@ public final class InventoryTabs {
         }
         Slot holder = TABS.get(over.target).holder;
         if (holder != null && getPlayer().inventory.getItemStack() != null) {
-            if (RealSlots.run(gui, HeldSlotAction.put(holder, button))) light(holder);
+            RealSlots.run(gui, HeldSlotAction.put(holder, button));
         } else if (button == 0) open(over.target);
     }
 
@@ -432,8 +451,8 @@ public final class InventoryTabs {
         if (isOver) Cursors.requestClickable(isUsable);
         Bevel bevel = Bevel.BUTTON;
         if (!button.isEnabled) bevel = Bevel.BUTTON_DISABLED;
-        else if (tab.holder != null && tab.holder == lit && Minecraft.getSystemTime() < litUntil)
-            bevel = Bevel.BUTTON_LIT;
+        else if (LIGHTS.containsKey(tab.holder) && LIGHTS.get(tab.holder)
+            .isLit(Minecraft.getSystemTime())) bevel = Bevel.BUTTON_LIT;
         else if (button.target == active) bevel = Bevel.BUTTON_SELECTED;
         else if (isOver) bevel = Bevel.BUTTON_HOVERED;
         bevel.draw(button.x, button.y, BUTTON, BUTTON);
