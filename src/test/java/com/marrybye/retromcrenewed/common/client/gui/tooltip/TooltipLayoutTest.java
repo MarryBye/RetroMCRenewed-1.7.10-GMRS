@@ -21,6 +21,19 @@ public class TooltipLayoutTest {
     }
 
     @Test
+    public void lettersStaySharpWherePossible() {
+        assertEquals(2 / 3F, TooltipLayout.getSize(62, 3), 0.001F);
+        assertEquals(0.62F, TooltipLayout.getSize(62, 4), 0.001F);
+        assertEquals(1, TooltipLayout.getSize(100, 2), 0);
+    }
+
+    @Test
+    public void lettersAreNeverSmallerThanPixels() {
+        assertEquals(1, TooltipLayout.getSize(62, 1), 0);
+        assertEquals(0.5F, TooltipLayout.getSize(40, 2), 0);
+    }
+
+    @Test
     public void nothingLeavesTheScreenOrCoversTheMouseAnywhere() {
         for (int x = 0; x < WIDTH; x += 7) for (int y = 0; y < HEIGHT; y += 7) {
             TooltipLayout layout = at(x, y, x % 2 == 0);

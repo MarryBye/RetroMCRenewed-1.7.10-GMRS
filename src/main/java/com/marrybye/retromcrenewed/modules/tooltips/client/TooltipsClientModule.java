@@ -25,6 +25,10 @@ public class TooltipsClientModule extends Module {
         MbUiRegistry.register(OptionGroup.INTERFACE, new OptionScreen(TooltipsConfig.FILE, UiIcons.LIST));
         KeyBindingExt.setContext(Tooltips.COMPARE.getKeyDescription(), KeyConflictContext.GUI);
         ClientRegistry.registerKeyBinding(Tooltips.COMPARE);
-        Tooltips.setOptions(() -> TooltipsConfig.modern, () -> TooltipsConfig.hints, () -> TooltipsConfig.compare);
+        Tooltips.setOptions(
+            () -> TooltipsConfig.modern,
+            () -> TooltipsConfig.hints,
+            () -> TooltipsConfig.compare,
+            () -> TooltipsConfig.size);
     }
 }

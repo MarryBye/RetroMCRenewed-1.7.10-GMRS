@@ -17,5 +17,11 @@ public final class TooltipsConfig {
     @Option(comment = "Shows what is worn or held instead of an item beside its tooltip while the key is held.")
     public static boolean compare = true;
 
+    @Option(
+        comment = "Size of all tooltips and of the boxes beside them in percent of the text of screens.",
+        min = 40,
+        max = 100)
+    public static int size = 62;
+
     private TooltipsConfig() {}
 }

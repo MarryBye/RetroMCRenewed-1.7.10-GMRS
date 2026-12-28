@@ -5355,3 +5355,5 @@ config.retromcrenewed.hud.foodWhileRiding=Food While Riding
 config.retromcrenewed.hud.foodWhileRiding.tooltip=Food stays visible in boats, minecarts and on animals; the hearts of the animal are above it. The game itself hides it.
 retromcrenewed.key.mouse.wheel=Wheel
 config.retromcrenewed.inventory.category.general=General
+config.retromcrenewed.tooltips.size=Tooltip Size, %
+config.retromcrenewed.tooltips.size.tooltip=Size of all tooltips and of the control hints beside them. 100 is as large as in the original game.

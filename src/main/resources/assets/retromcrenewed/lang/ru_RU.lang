@@ -5355,3 +5355,5 @@ config.retromcrenewed.hud.foodWhileRiding=Голод при езде
 config.retromcrenewed.hud.foodWhileRiding.tooltip=Голод виден в лодке, вагонетке и верхом на животных, а сердца животного показаны над ним. Сама игра его скрывает.
 retromcrenewed.key.mouse.wheel=Колёсико
 config.retromcrenewed.inventory.category.general=Общие
+config.retromcrenewed.tooltips.size=Размер подсказок, %
+config.retromcrenewed.tooltips.size.tooltip=Размер всех подсказок и плашек управления рядом с ними. 100 — как в обычной игре.

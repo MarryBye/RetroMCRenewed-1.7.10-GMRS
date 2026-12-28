@@ -3002,3 +3002,5 @@ config.retromcrenewed.hud.foodWhileRiding=骑乘时显示饥饿值
 config.retromcrenewed.hud.foodWhileRiding.tooltip=乘坐船、矿车或骑乘动物时仍显示饥饿值，动物的生命值显示在其上方。原版游戏会将其隐藏。
 retromcrenewed.key.mouse.wheel=滚轮
 config.retromcrenewed.inventory.category.general=常规
+config.retromcrenewed.tooltips.size=提示框大小，%
+config.retromcrenewed.tooltips.size.tooltip=所有提示框及其旁边操作提示的大小。100 与原版相同。

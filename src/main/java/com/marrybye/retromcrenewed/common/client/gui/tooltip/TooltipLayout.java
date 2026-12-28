@@ -15,6 +15,9 @@ final class TooltipLayout {
     /** Text is broken at this width even where there is more room, because longer lines are hard to read. */
     private static final int WIDEST = 240;
 
+    /** Letters are sharp if each of their points is a whole number of pixels, so sizes close to that become it. */
+    private static final float NEAR = 0.06F;
+
     private final int width;
     private final int height;
     private final int mouseX;
@@ -30,6 +33,14 @@ final class TooltipLayout {
         this.mouseX = mouseX;
         this.mouseY = mouseY;
         this.prefersLeft = prefersLeft;
+    }
+
+    /** @param guiScale pixels in one unit of the screen */
+    static float getSize(int percent, int guiScale) {
+        // Letters whose points are smaller than a pixel cannot be read.
+        float wanted = Math.max(percent / 100F, 1F / guiScale);
+        float sharp = Math.max(1, Math.round(wanted * guiScale)) / (float) guiScale;
+        return Math.abs(sharp - wanted) <= NEAR ? sharp : wanted;
     }
 
     private int getRoom(boolean left) {

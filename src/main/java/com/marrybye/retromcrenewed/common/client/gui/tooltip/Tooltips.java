@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
+import java.util.function.IntSupplier;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
@@ -72,6 +73,9 @@ public final class Tooltips {
     private static BooleanSupplier replacesOthers = () -> false;
     private static BooleanSupplier hasHints = () -> false;
     private static BooleanSupplier hasComparison = () -> false;
+    private static IntSupplier percent = () -> 100;
+    /** Of the tooltip that is drawn now, whose places are in units of this size. */
+    private static float size = 1;
     /** What the last description that was asked for is about, and its first line. */
     private static ItemStack described;
     private static String describedName;
@@ -83,7 +87,9 @@ public final class Tooltips {
     private Tooltips() {}
 
     /** @param replacesGame whether the tooltips of the game and of other mods are drawn here as well */
-    public static void setOptions(BooleanSupplier replacesGame, BooleanSupplier showsHints, BooleanSupplier compares) {
+    public static void setOptions(BooleanSupplier replacesGame, BooleanSupplier showsHints, BooleanSupplier compares,
+        IntSupplier percentOfSize) {
+        percent = percentOfSize;
         replacesOthers = replacesGame;
         hasHints = showsHints;
         hasComparison = compares;
@@ -167,17 +173,18 @@ public final class Tooltips {
         ControlHints hints) {
         if (parts.isEmpty()) return;
         Minecraft mc = Minecraft.getMinecraft();
-        ScaledResolution size = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+        ScaledResolution window = new ScaledResolution(mc, mc.displayWidth, mc.displayHeight);
+        size = TooltipLayout.getSize(percent.getAsInt(), window.getScaleFactor());
         MATRIX.clear();
         GL11.glGetFloat(GL11.GL_MODELVIEW_MATRIX, MATRIX);
         // Some screens draw relative to their window.
         int shiftX = Math.round(MATRIX.get(12));
         int shiftY = Math.round(MATRIX.get(13));
         TooltipLayout layout = new TooltipLayout(
-            size.getScaledWidth(),
-            size.getScaledHeight(),
-            mouseX + shiftX,
-            mouseY + shiftY,
+            (int) (window.getScaledWidth() / size),
+            (int) (window.getScaledHeight() / size),
+            Math.round((mouseX + shiftX) / size),
+            Math.round((mouseY + shiftY) / size),
             prefersLeft);
         EntityPlayer player = mc.thePlayer;
         List<ItemStack> worn = stack == null || player == null || !hasComparison.getAsBoolean()
@@ -193,6 +200,7 @@ public final class Tooltips {
         GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT);
         GL11.glPushMatrix();
         GL11.glTranslatef(-shiftX, -shiftY, DEPTH);
+        GL11.glScalef(size, size, 1);
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         RenderHelper.disableStandardItemLighting();
         GL11.glDisable(GL11.GL_LIGHTING);
@@ -202,8 +210,8 @@ public final class Tooltips {
         if (hasHints.getAsBoolean() && !hints.isEmpty()) {
             Rectangle place = layout.placeNext(hints.getWidth(), hints.getHeight());
             if (place != null) {
-                hints.draw(place.x, place.y, place.x < mouseX + shiftX);
-                LISTENERS.forEach(listener -> listener.accept(place));
+                hints.draw(place.x, place.y, place.x * size < mouseX + shiftX);
+                tellListeners(place);
             }
         }
         GL11.glPopMatrix();
@@ -255,7 +263,8 @@ public final class Tooltips {
             drawParts(lines, x, y);
             return;
         }
-        Clip.draw(place.x, y, place.width, visible, () -> drawParts(lines, x, y - hidden));
+        Rectangle shown = toScreen(new Rectangle(place.x, y, place.width, visible));
+        Clip.draw(shown.x, shown.y, shown.width, shown.height, () -> drawParts(lines, x, y - hidden));
         int bar = place.x + place.width - SCROLL_BAR;
         int handle = Math.max(8, visible * visible / height);
         int top = y + (visible - handle) * hidden / (height - visible);
@@ -306,7 +315,22 @@ public final class Tooltips {
         int height = place.height + 2 * SPRITE_MARGIN;
         BACKGROUND.draw(x, y, width, height);
         FRAME.draw(x, y, width, height);
-        LISTENERS.forEach(listener -> listener.accept(place));
+        tellListeners(place);
+    }
+
+    private static void tellListeners(Rectangle place) {
+        Rectangle covered = toScreen(place);
+        LISTENERS.forEach(listener -> listener.accept(covered));
+    }
+
+    private static Rectangle toScreen(Rectangle place) {
+        int left = (int) Math.floor(place.x * size);
+        int top = (int) Math.floor(place.y * size);
+        return new Rectangle(
+            left,
+            top,
+            (int) Math.ceil((place.x + place.width) * size) - left,
+            (int) Math.ceil((place.y + place.height) * size) - top);
     }
 
     private static void drawParts(List<ITooltipPart> parts, int x, int y) {
