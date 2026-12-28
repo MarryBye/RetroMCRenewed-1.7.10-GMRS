@@ -22,6 +22,8 @@ public class Chopping {
     private static final int BREAK_EFFECT = 2001;
     /** Every block of a tree with its own sound would be far too loud. */
     private static final int MOST_EFFECTS = 24;
+    /** Some leaves only look for a log the first time. */
+    private static final int DECAY_TICKS = 2;
     private static final float EXHAUSTION = 0.025F;
 
     private final DropCollector collector;
@@ -97,11 +99,13 @@ public class Chopping {
             wood -= stack.stackSize;
             drops.add(stack);
         }
-        drops.addAll(this.collector.collect(world, () -> tree.leaves.forEach(leaf -> dropLeaf(world, leaf))));
         EntityFallingTree falling = TreesConfig.fallingTrees ? new EntityFallingTree(world, tree, player, drops) : null;
         if (falling == null) showBreaking(world, tree);
-        for (ChunkCoordinates leaf : tree.leaves) world.setBlock(leaf.posX, leaf.posY, leaf.posZ, Blocks.air, 0, 3);
         for (ChunkCoordinates log : tree.logs) world.setBlock(log.posX, log.posY, log.posZ, Blocks.air, 0, 3);
+        List<ItemStack> fromLeaves = this.collector
+            .collect(world, () -> tree.leaves.forEach(leaf -> decay(world, leaf)));
+        if (falling == null) drops.addAll(fromLeaves);
+        else falling.addDrops(fromLeaves);
         if (falling == null) {
             // Where the player stands, not up in the crown.
             ChunkCoordinates foot = tree.logs.get(0);
@@ -112,12 +116,26 @@ public class Chopping {
         world.playSoundAtEntity(falling, "mob.zombie.woodbreak", 1, 0.6F);
     }
 
-    /** As if it decayed: leaves of Thaumcraft only have saplings while they are marked for it. */
-    private static void dropLeaf(World world, ChunkCoordinates at) {
-        Block block = world.getBlock(at.posX, at.posY, at.posZ);
-        block.beginLeavesDecay(world, at.posX, at.posY, at.posZ);
-        int meta = world.getBlockMetadata(at.posX, at.posY, at.posZ);
-        block.dropBlockAsItem(world, at.posX, at.posY, at.posZ, meta, 0);
+    /**
+     * The leaves decay by their own code, now that the logs are gone. So they give what their mod wants, wherever it
+     * does that. Those that would stay, because another tree is near, are broken.
+     */
+    private static void decay(World world, ChunkCoordinates at) {
+        int x = at.posX;
+        int y = at.posY;
+        int z = at.posZ;
+        Block leaves = world.getBlock(x, y, z);
+        // One of the leaves before it has taken it along.
+        if (!leaves.isLeaves(world, x, y, z)) return;
+        for (int i = 0; i < DECAY_TICKS && world.getBlock(x, y, z) == leaves; i++) {
+            // Leaves of Thaumcraft only have saplings while they are marked.
+            leaves.beginLeavesDecay(world, x, y, z);
+            leaves.updateTick(world, x, y, z, world.rand);
+        }
+        if (world.getBlock(x, y, z) != leaves) return;
+        leaves.beginLeavesDecay(world, x, y, z);
+        leaves.dropBlockAsItem(world, x, y, z, world.getBlockMetadata(x, y, z), 0);
+        world.setBlock(x, y, z, Blocks.air, 0, 3);
     }
 
     private static void showBreaking(World world, Tree tree) {

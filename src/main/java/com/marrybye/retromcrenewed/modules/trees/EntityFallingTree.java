@@ -96,6 +96,10 @@ public class EntityFallingTree extends Entity implements IEntityAdditionalSpawnD
         this.setPosition(foot.posX + 0.5D, foot.posY, foot.posZ + 0.5D);
     }
 
+    void addDrops(List<ItemStack> more) {
+        this.drops.addAll(more);
+    }
+
     private void addPart(ChunkCoordinates foot, ChunkCoordinates at) {
         int x = at.posX - foot.posX;
         int z = at.posZ - foot.posZ;

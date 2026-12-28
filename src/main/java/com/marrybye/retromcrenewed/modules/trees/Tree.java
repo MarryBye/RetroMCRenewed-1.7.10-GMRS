@@ -13,6 +13,7 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
+import net.minecraftforge.common.IShearable;
 
 /** The logs of a tree that has grown, with its leaves. */
 final class Tree {
@@ -100,8 +101,14 @@ final class Tree {
         if (!this.world.blockExists(at.posX, at.posY, at.posZ)) return false;
         Block block = this.world.getBlock(at.posX, at.posY, at.posZ);
         // Aura nodes and nitor of Thaumcraft say that they are leaves.
-        return block.getMaterial() == Material.leaves && block.isLeaves(this.world, at.posX, at.posY, at.posZ)
-            && (this.world.getBlockMetadata(at.posX, at.posY, at.posZ) & PLACED_LEAVES) == 0;
+        return (block.getMaterial() == Material.leaves || block instanceof IShearable)
+            && block.isLeaves(this.world, at.posX, at.posY, at.posZ)
+            && !isPlaced(block, this.world.getBlockMetadata(at.posX, at.posY, at.posZ));
+    }
+
+    /** Some mods have more than four kinds of leaves in one block, and the bit is a part of the kind there. */
+    static boolean isPlaced(Block leaves, int meta) {
+        return (meta & PLACED_LEAVES) != 0 && leaves.damageDropped(meta) == leaves.damageDropped(meta & ~PLACED_LEAVES);
     }
 
     /** Leaves belong to the tree with the nearest log. */
