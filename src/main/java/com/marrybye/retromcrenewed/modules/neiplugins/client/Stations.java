@@ -1,9 +1,15 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Scanner;
 import java.util.function.Function;
 
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 
 import cpw.mods.fml.common.registry.LanguageRegistry;
@@ -11,7 +17,37 @@ import cpw.mods.fml.common.registry.LanguageRegistry;
 /** Finds the machine whose recipes a page shows. The plugins do not tell it, but both have the same name. */
 final class Stations {
 
+    /** Pages whose name is not the one of their machine: the class of the plugin, then the items. */
+    private static final String LIST = "/assets/retromcrenewed/nei/stations.txt";
+    private static Map<String, List<ItemStack>> listed;
+
     private Stations() {}
+
+    /** @param plugin its class in small letters */
+    static List<ItemStack> getListed(String plugin) {
+        if (listed == null) listed = read();
+        return listed.getOrDefault(plugin, Collections.emptyList());
+    }
+
+    private static Map<String, List<ItemStack>> read() {
+        Map<String, List<ItemStack>> stations = new HashMap<>();
+        try (Scanner lines = new Scanner(Stations.class.getResourceAsStream(LIST), "UTF-8")) {
+            while (lines.hasNextLine()) {
+                String line = lines.nextLine();
+                if (line.isEmpty() || line.startsWith("#")) continue;
+                String[] words = line.split(" ");
+                List<ItemStack> items = new ArrayList<>();
+                for (int i = 1; i < words.length; i++) {
+                    String[] parts = words[i].split("@");
+                    Item item = (Item) Item.itemRegistry.getObject(parts[0]);
+                    if (item != null)
+                        items.add(new ItemStack(item, 1, parts.length > 1 ? Integer.parseInt(parts[1]) : 0));
+                }
+                if (!items.isEmpty()) stations.put(words[0], items);
+            }
+        }
+        return stations;
+    }
 
     /** @return null if nothing has this name */
     static ItemStack find(String page, List<ItemStack> items) {

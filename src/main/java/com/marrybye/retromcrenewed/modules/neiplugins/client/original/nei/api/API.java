@@ -109,6 +109,9 @@ public class API {
 
     public static void setOverrideName(ItemStack item, String name) {}
 
+    public static void registerBookmarkContainerHandler(Class<? extends GuiContainer> gui,
+        IBookmarkContainerHandler handler) {}
+
     public static void addKeyBind(String ident, int defaultKey) {}
 
     public static void addHashBind(String ident, int defaultKey) {}

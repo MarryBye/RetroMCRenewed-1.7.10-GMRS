@@ -1,13 +1,68 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.IFluidTank;
 import net.minecraftforge.oredict.OreDictionary;
 
 public class PositionedStack {
+
+    /** A fluid. It is drawn as high as it fills the tank. */
+    public static class Tank extends PositionedStack {
+
+        public final List<FluidStack> fluids = new ArrayList<>();
+        public int width;
+        public int height;
+        private int capacity;
+
+        public Tank(Object object, int x, int y, int width, int height, int capacity) {
+            super(new ItemStack[0], x, y, false);
+            this.width = width;
+            this.height = height;
+            this.capacity = capacity;
+            if (object instanceof FluidStack fluid) this.fluids.add(fluid);
+            else if (object instanceof IFluidTank tank && tank.getFluid() != null) this.fluids.add(tank.getFluid());
+            else if (object instanceof Iterable<?>all) {
+                for (Object entry : all) if (entry instanceof FluidStack fluid) this.fluids.add(fluid);
+            } else if (object instanceof FluidStack[]all) this.fluids.addAll(Arrays.asList(all));
+        }
+
+        public Tank(Object object, int x, int y, boolean genPerms) {
+            this(object, x, y, 16, 16, 0);
+        }
+
+        public Tank(Object object, int x, int y) {
+            this(object, x, y, true);
+        }
+
+        /** 0 if it is always shown as full. */
+        public int getCapacity() {
+            return this.capacity;
+        }
+
+        public Tank setCapacity(int capacity) {
+            this.capacity = capacity;
+            return this;
+        }
+
+        public Tank setFlowingTexture(boolean flowing) {
+            return this;
+        }
+
+        public Tank setAmountTooltip(boolean shown) {
+            return this;
+        }
+
+        @Override
+        public PositionedStack copy() {
+            return new Tank(this.fluids, this.relx, this.rely, this.width, this.height, this.capacity);
+        }
+    }
 
     public int relx;
     public int rely;
@@ -65,7 +120,7 @@ public class PositionedStack {
     }
 
     public void setPermutationToRender(int index) {
-        if (index >= this.items.length || this.items[index] == null) return;
+        if (index < 0 || index >= this.items.length || this.items[index] == null) return;
         this.item = this.items[index].copy();
         if (this.item.getItemDamage() == OreDictionary.WILDCARD_VALUE) this.item.setItemDamage(0);
     }

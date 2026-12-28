@@ -7,6 +7,7 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.item.Item;
@@ -42,6 +43,7 @@ import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.RecipeInfo;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.ShapedRecipeHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.ShapelessRecipeHandler;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.TemplateRecipeHandler;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.TemplateRecipeHandler.RecipeTransferRect;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.TemplateRecipeHandler.RecipeTransferRectHandler;
 
@@ -78,8 +80,7 @@ final class NeiPlugin implements EmiPlugin {
         for (IRecipeHandler handler : handlers) {
             try {
                 NeiPage page = NeiPages.create(handler);
-                if (handler instanceof ShapedRecipeHandler) this.addCrafting(page);
-                else this.addPage(page);
+                if (!isCrafting(handler) || !this.addCrafting(page)) this.addPage(page);
             } catch (RuntimeException | LinkageError e) {
                 LogManager.getLogger("RetroMC Renewed")
                     .error("The recipes of {} are missing in EMI", handler.getClass(), e);
@@ -146,10 +147,23 @@ final class NeiPlugin implements EmiPlugin {
             .info("{} recipes for {} ({})", recipes.size(), page.getName(), path);
     }
 
+    private static boolean isEnglishOnly(String name) {
+        return name.matches("[\\x00-\\x7f]*") && !Minecraft.getMinecraft()
+            .getLanguageManager()
+            .getCurrentLanguage()
+            .getLanguageCode()
+            .startsWith("en_");
+    }
+
     private EmiRecipeCategory createCategory(NeiPage page, String path, IRecipeHandler handler, int number) {
+        if (page.stations.isEmpty()) page.stations.addAll(Stations.getListed(path));
         ItemStack station = page.stations.isEmpty() ? Stations.find(page.getName(), ItemList.items) : null;
         if (station != null) page.stations.add(station);
         String name = station == null ? page.getName() : station.getDisplayName();
+        // Some plugins are only in English, whatever language the player has.
+        if (station == null && !page.stations.isEmpty() && isEnglishOnly(name)) name = page.stations.get(0)
+            .getDisplayName();
+        String title = name;
         EmiStack icon;
         if (page.stations.isEmpty()) {
             PositionedStack shown = handler.getResultStack(number);
@@ -167,14 +181,23 @@ final class NeiPlugin implements EmiPlugin {
 
             @Override
             public Text getName() {
-                return Text.literal(name);
+                return Text.literal(title);
             }
         };
     }
 
-    private void addCrafting(NeiPage page) {
-        boolean isShapeless = page.handler instanceof ShapelessRecipeHandler;
-        int[] count = new int[1];
+    private static boolean isCrafting(IRecipeHandler handler) {
+        return handler instanceof ShapedRecipeHandler
+            || handler instanceof TemplateRecipeHandler template && "crafting".equals(template.getOverlayIdentifier());
+    }
+
+    /** @return whether all of them fit on a crafting table; if not, the plugin shows them itself */
+    private boolean addCrafting(NeiPage page) {
+        List<EmiCraftingRecipe> recipes = new ArrayList<>();
+        boolean[] isLarger = new boolean[1];
+        boolean isShapeless = page.handler instanceof ShapelessRecipeHandler || page.handler.getClass()
+            .getSimpleName()
+            .contains("Shapeless");
         page.forEach((handler, number) -> {
             PositionedStack result = handler.getResultStack(number);
             if (result == null || result.item == null) return;
@@ -184,7 +207,10 @@ final class NeiPlugin implements EmiPlugin {
                 int x = (stack.relx - GRID_X) / SLOT;
                 int y = (stack.rely - GRID_Y) / SLOT;
                 // Larger than a crafting table, so it is something else.
-                if (x < 0 || y < 0 || x >= GRID || y >= GRID) return;
+                if (x < 0 || y < 0 || x >= GRID || y >= GRID) {
+                    isLarger[0] = true;
+                    return;
+                }
                 grid.set(y * GRID + x, NeiEmiRecipe.toIngredient(stack));
             }
             EmiStack output = EmiStack.of(result.item);
@@ -198,12 +224,14 @@ final class NeiPlugin implements EmiPlugin {
                 isShapeless);
             for (EmiCraftingRecipe other : this.known.get(output.getKey())) if (isSame(recipe, other)) return;
             this.known.put(output.getKey(), recipe);
-            this.registry.addRecipe(recipe);
-            count[0]++;
+            recipes.add(recipe);
         });
+        if (isLarger[0] && !(page.handler instanceof ShapedRecipeHandler)) return false;
+        for (EmiCraftingRecipe recipe : recipes) this.registry.addRecipe(recipe);
         NeiPages.setCategory(page, VanillaEmiRecipeCategories.CRAFTING);
         LogManager.getLogger("RetroMC Renewed")
-            .info("{} crafting recipes of {}", count[0], page.handler.getClass());
+            .info("{} crafting recipes of {}", recipes.size(), page.handler.getClass());
+        return true;
     }
 
     /** Whether both make the same out of the same, wherever it lies. */

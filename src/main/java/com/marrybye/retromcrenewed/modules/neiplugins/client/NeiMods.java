@@ -5,9 +5,12 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.ZipFile;
@@ -28,7 +31,14 @@ final class NeiMods {
     /** The mod whose plugin is running. */
     private static String current = "neiplugins";
 
+    /** Plugins that their mods only start together with Not Enough Items: the name of the mod and what starts it. */
+    private static final Map<String, Callable<?>> STARTED = new LinkedHashMap<>();
+
     private NeiMods() {}
+
+    static void add(String mod, Callable<?> plugin) {
+        STARTED.put(mod, plugin);
+    }
 
     static String getCurrent() {
         return current;
@@ -50,6 +60,15 @@ final class NeiMods {
                 run(name);
             }
         }
+        STARTED.forEach((mod, plugin) -> {
+            current = mod;
+            try {
+                plugin.call();
+            } catch (Exception | LinkageError e) {
+                LogManager.getLogger("RetroMC Renewed")
+                    .warn("The plugin of {} for Not Enough Items does not work without it", mod, e);
+            }
+        });
         current = "neiplugins";
     }
 

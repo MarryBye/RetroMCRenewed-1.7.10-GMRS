@@ -6,6 +6,7 @@ import cpw.mods.fml.common.Loader;
 public enum OtherMod {
 
     ANGELICA("angelica"),
+    APPLIED_ENERGISTICS("appliedenergistics2"),
     BETTER_SPRINTING("bettersprinting"),
     BOGO_SORTER("inventorybogosorter"),
     CARRY_ON("carryon", "CarryOn"),

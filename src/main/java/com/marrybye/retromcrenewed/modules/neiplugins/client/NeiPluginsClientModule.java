@@ -1,5 +1,7 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client;
 
+import java.util.concurrent.Callable;
+
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
@@ -19,6 +21,11 @@ public class NeiPluginsClientModule extends Module {
 
     public NeiPluginsClientModule() {
         super("neiplugins");
+    }
+
+    /** For plugins whose class is not called {@code NEI...Config}. */
+    public static void addPlugin(String mod, Callable<?> plugin) {
+        NeiMods.add(mod, plugin);
     }
 
     @Override

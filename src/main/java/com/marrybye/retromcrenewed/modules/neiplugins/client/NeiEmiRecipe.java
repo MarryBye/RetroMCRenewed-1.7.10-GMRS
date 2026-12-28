@@ -12,6 +12,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiScreen;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
+import net.minecraftforge.fluids.FluidStack;
 
 import org.lwjgl.opengl.GL11;
 
@@ -24,6 +25,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.widget.DrawableWidget;
 import com.marrybye.retromcrenewed.api.emi.widget.SlotWidget;
+import com.marrybye.retromcrenewed.api.emi.widget.TankWidget;
 import com.marrybye.retromcrenewed.api.emi.widget.WidgetHolder;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.lib.gui.GuiDraw;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.PositionedStack;
@@ -34,6 +36,7 @@ import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe
 final class NeiEmiRecipe extends BasicEmiRecipe {
 
     private static final int WIDTH = 166;
+    private static final int MOST_WIDTH = 240;
     /** Of a page of Not Enough Items, which has one or two recipes. */
     private static final int PAGE_HEIGHT = 130;
     private static final int SLOT = 18;
@@ -41,7 +44,10 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
     final NeiPage page;
     final IRecipeHandler handler;
     final int number;
+    private boolean isMeasured;
     private final List<PositionedStack> shown = new ArrayList<>();
+    /** Those that the plugin draws. */
+    private final List<FluidPlace> fluids = new ArrayList<>();
     private final PositionedStack result;
 
     NeiEmiRecipe(EmiRecipeCategory category, ResourceLocation id, NeiPage page, IRecipeHandler handler, int number) {
@@ -63,6 +69,11 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
             if (stack.relx > right) this.outputs.addAll(toIngredient(stack).getEmiStacks());
             else this.catalysts.add(toIngredient(stack));
         }
+        for (FluidPlace fluid : FluidPlace.find(handler, number, right)) {
+            if (fluid.isOutput) this.outputs.add(fluid.fluid);
+            else this.inputs.add(fluid.fluid);
+            if (fluid.place != null) this.fluids.add(fluid);
+        }
         this.shown.addAll(ingredients);
         this.shown.addAll(others);
         for (PositionedStack stack : this.shown) this.height = Math.max(this.height, stack.rely + SLOT);
@@ -77,6 +88,7 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
     }
 
     private static boolean isThere(PositionedStack stack) {
+        if (stack instanceof PositionedStack.Tank tank) return !tank.fluids.isEmpty();
         return stack != null && stack.items != null
             && Arrays.stream(stack.items)
                 .anyMatch(item -> item != null && item.getItem() != null);
@@ -84,6 +96,8 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
 
     static EmiIngredient toIngredient(PositionedStack stack) {
         List<EmiIngredient> kinds = new ArrayList<>();
+        if (stack instanceof PositionedStack.Tank tank)
+            for (FluidStack fluid : tank.fluids) kinds.add(EmiStack.of(fluid));
         for (ItemStack item : stack.items)
             if (item != null && item.getItem() != null) kinds.add(EmiStack.ofPotentialTag(item));
         return kinds.size() == 1 ? kinds.get(0) : EmiIngredient.of(kinds);
@@ -97,10 +111,56 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
     @Override
     public void addWidgets(WidgetHolder widgets) {
         widgets.add(new Picture(true));
-        for (PositionedStack stack : this.shown) widgets.add(new ItemSlot(stack));
-        if (isThere(this.result)) widgets.add(new ItemSlot(this.result))
+        for (PositionedStack stack : this.shown) widgets.add(createSlot(stack));
+        if (isThere(this.result)) widgets.add(this.createSlot(this.result))
             .recipeContext(this);
+        for (FluidPlace fluid : this.fluids) widgets.add(new DrawnTank(fluid))
+            .recipeContext(fluid.isOutput ? this : null);
         widgets.add(new Picture(false));
+    }
+
+    @Override
+    public int getDisplayHeight() {
+        this.measure();
+        return this.height;
+    }
+
+    @Override
+    public int getDisplayWidth() {
+        this.measure();
+        return this.width;
+    }
+
+    /** Plugins do not say how large their pictures are, so they are drawn once without being seen. */
+    private void measure() {
+        if (this.isMeasured || !Minecraft.getMinecraft()
+            .func_152345_ab()) return;
+        this.isMeasured = true;
+        GuiDraw.lowest = 0;
+        GuiDraw.widest = 0;
+        GL11.glPushAttrib(GL11.GL_COLOR_BUFFER_BIT | GL11.GL_DEPTH_BUFFER_BIT);
+        GL11.glColorMask(false, false, false, false);
+        GL11.glDepthMask(false);
+        try {
+            new Picture(true).render(null, -1, -1, 0);
+            new Picture(false).render(null, -1, -1, 0);
+        } finally {
+            GL11.glPopAttrib();
+        }
+        this.height = Math.max(this.height, Math.min(GuiDraw.lowest, PAGE_HEIGHT));
+        this.width = Math.max(this.width, Math.min(GuiDraw.widest, MOST_WIDTH));
+    }
+
+    private SlotWidget createSlot(PositionedStack stack) {
+        if (!(stack instanceof PositionedStack.Tank tank)) return new ItemSlot(stack);
+        EmiIngredient fluid = toIngredient(tank);
+        return new TankWidget(
+            fluid,
+            tank.relx - 1,
+            tank.rely - 1,
+            tank.width + 2,
+            tank.height + 2,
+            tank.getCapacity() > 0 ? tank.getCapacity() : Math.max(1, fluid.getAmount())).drawBack(false);
     }
 
     /** @param mouseX inside of the recipe */
@@ -183,6 +243,18 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
             // What it opens has to follow the screen of EMI, or there is no way back to it.
             return NeiEmiRecipe.this.handler.mouseClicked(getScreen(mouseX, mouseY), button, NeiEmiRecipe.this.number);
         }
+    }
+
+    /** Its plugin draws it and says what is in it; a click opens the recipes of the fluid. */
+    private static final class DrawnTank extends TankWidget {
+
+        private DrawnTank(FluidPlace fluid) {
+            super(fluid.fluid, fluid.place.x - 1, fluid.place.y - 1, fluid.place.width + 2, fluid.place.height + 2, 1);
+            this.drawBack(false);
+        }
+
+        @Override
+        public void drawStack(DrawContext draw, int mouseX, int mouseY, float delta) {}
     }
 
     private final class ItemSlot extends SlotWidget {

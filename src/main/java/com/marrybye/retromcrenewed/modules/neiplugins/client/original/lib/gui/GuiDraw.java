@@ -37,6 +37,9 @@ public class GuiDraw {
         }
     }
 
+    /** Where the lowest thing and the longest text end that were drawn; read by our side. */
+    public static int lowest;
+    public static int widest;
     public static final GuiHook gui = new GuiHook();
     public static FontRenderer fontRenderer = Minecraft.getMinecraft().fontRenderer;
     public static TextureManager renderEngine = Minecraft.getMinecraft().renderEngine;
@@ -50,10 +53,13 @@ public class GuiDraw {
     }
 
     public static void drawTexturedModalRect(int x, int y, int tx, int ty, int w, int h) {
+        lowest = Math.max(lowest, y + h);
         gui.drawTexturedModalRect(x, y, tx, ty, w, h);
     }
 
     public static void drawString(String text, int x, int y, int colour, boolean shadow) {
+        lowest = Math.max(lowest, y + 8);
+        widest = Math.max(widest, x + getStringWidth(text));
         Minecraft.getMinecraft().fontRenderer.drawString(text, x, y, colour, shadow);
     }
 

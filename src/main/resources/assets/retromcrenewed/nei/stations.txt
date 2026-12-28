@@ -1,0 +1,8 @@
+# Machines of recipe pages that plugins for Not Enough Items add, if the page is not called like the machine:
+# the class of the plugin in small letters, then items with their damage value.
+tconstruct.plugins.nei.recipehandlermelting TConstruct:Smeltery TConstruct:SmelteryNether
+tconstruct.plugins.nei.recipehandleralloying TConstruct:Smeltery TConstruct:SmelteryNether
+tconstruct.plugins.nei.recipehandlertoolmaterials TConstruct:ToolStationBlock TConstruct:ToolForgeBlock
+appeng.integration.modules.neihelpers.neigrinderrecipehandler appliedenergistics2:tile.BlockGrinder
+ic2.neiintegration.core.recipehandler.solidcannerrecipehandler IC2:blockMachine2@9 IC2:blockMachine@6
+ic2.neiintegration.core.recipehandler.fluidcannerrecipehandler IC2:blockMachine@6
