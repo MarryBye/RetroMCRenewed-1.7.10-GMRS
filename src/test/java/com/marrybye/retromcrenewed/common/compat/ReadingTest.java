@@ -45,6 +45,7 @@ public class ReadingTest {
     @Test
     public void numbersFitOnlyNumbers() {
         assertTrue(Reading.fits(new Class<?>[] { int.class, Object.class }, 1, null));
+        assertTrue(Reading.fits(new Class<?>[] { boolean.class, double.class }, false, 1.0D));
         assertFalse(Reading.fits(new Class<?>[] { int.class }, "1"));
         assertFalse(Reading.fits(new Class<?>[] { int.class }));
     }

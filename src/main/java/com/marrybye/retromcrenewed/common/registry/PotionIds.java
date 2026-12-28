@@ -6,13 +6,22 @@ import java.util.Arrays;
 
 import net.minecraft.potion.Potion;
 
+import com.marrybye.retromcrenewed.common.compat.OtherMod;
+
 import cpw.mods.fml.common.FMLLog;
 import cpw.mods.fml.relauncher.ReflectionHelper;
 
 /** Ids for new effects. 1.7.10 has room for 32, so the list grows when they are used up. */
 public final class PotionIds {
 
+    /** GregTech stops the game if the id of its radiation is taken, and it may start after us. */
+    private static final int RADIATION = 27;
+
     private PotionIds() {}
+
+    private static boolean isFree(int id) {
+        return Potion.potionTypes[id] == null && !(id == RADIATION && OtherMod.GREGTECH.isLoaded());
+    }
 
     /** The preferred id if it is free, otherwise the next one; -1 if there is none. */
     public static int allocate(String name, int preferred) {
@@ -24,18 +33,18 @@ public final class PotionIds {
                 types = Potion.potionTypes;
             }
             if (preferred < types.length) {
-                if (types[preferred] == null) {
+                if (isFree(preferred)) {
                     return preferred;
                 }
                 FMLLog.warning(
                     "The id %s of the effect %s is taken by %s",
                     preferred,
                     name,
-                    types[preferred] != null ? types[preferred].getName() : "unknown");
+                    types[preferred] != null ? types[preferred].getName() : "GregTech");
             }
         }
         for (int i = 1; i < types.length; ++i) {
-            if (types[i] == null) {
+            if (isFree(i)) {
                 return i;
             }
         }
@@ -43,7 +52,7 @@ public final class PotionIds {
         ensureCapacity(oldLength + 8);
         types = Potion.potionTypes;
         for (int i = oldLength; i < types.length; ++i) {
-            if (types[i] == null) {
+            if (isFree(i)) {
                 return i;
             }
         }

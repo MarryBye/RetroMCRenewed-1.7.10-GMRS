@@ -8,6 +8,7 @@ import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 
+import com.marrybye.retromcrenewed.common.world.ChunkBiomes;
 import com.marrybye.retromcrenewed.modules.weather.WeatherModule;
 import com.marrybye.retromcrenewed.modules.weather.network.OriginalBiomesMessage;
 
@@ -47,9 +48,8 @@ public final class ChangedBiomes {
     public static OriginalBiomesMessage describe(Chunk chunk) {
         if (BIOMES.isEmpty()) return null;
         OriginalBiomesMessage message = new OriginalBiomesMessage(chunk.xPosition, chunk.zPosition);
-        byte[] ids = chunk.getBiomeArray();
-        for (int i = 0; i < ids.length; i++) {
-            BiomeGenBase biome = BiomeGenBase.getBiomeGenArray()[ids[i] & 255];
+        for (int i = 0; i < 256; i++) {
+            BiomeGenBase biome = ChunkBiomes.get(chunk, i);
             if (contains(biome)) message
                 .add(i, generated(chunk.worldObj, chunk.xPosition * 16 + (i & 15), chunk.zPosition * 16 + (i >> 4)));
         }

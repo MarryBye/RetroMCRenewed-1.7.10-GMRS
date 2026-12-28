@@ -29,6 +29,7 @@ import org.apache.logging.log4j.LogManager;
 import com.marrybye.retromcrenewed.api.info.OreDeposit;
 import com.marrybye.retromcrenewed.api.info.OreDeposits;
 import com.marrybye.retromcrenewed.common.config.CacheFiles;
+import com.marrybye.retromcrenewed.common.world.ChunkBiomes;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.ModContainer;
@@ -206,8 +207,11 @@ public final class ChunkSurveyor {
         if (survey.chunks >= DimensionSurvey.MOST_CHUNKS || !survey.seen.add(key)) return;
         Chunk chunk = place.world.getChunkFromChunkCoords(place.x, place.z);
         survey.chunks++;
-        byte[] biomes = chunk.getBiomeArray();
-        for (byte biome : biomes) survey.columns.merge(biome & 255, 1, Integer::sum);
+        int[] biomes = new int[256];
+        for (int i = 0; i < biomes.length; i++) {
+            biomes[i] = ChunkBiomes.get(chunk, i).biomeID;
+            survey.columns.merge(biomes[i], 1, Integer::sum);
+        }
         Set<BlockCount> met = new HashSet<>();
         // The damage values of the items, by block and metadata.
         Map<Integer, BlockCount> known = new HashMap<>();
@@ -234,13 +238,13 @@ public final class ChunkSurveyor {
                         }
                     }
                     if (last == null) continue;
-                    last.add(height, biomes[z << 4 | x] & 255);
+                    last.add(height, biomes[z << 4 | x]);
                     if (met.add(last)) last.chunks++;
                     continue;
                 }
                 int damage = this.ores.getDamage(place.world, block, meta, place.x * 16 + x, height, place.z * 16 + z);
                 survey.getOre(OreBlocks.getUnlit(block), damage)
-                    .add(height, biomes[z << 4 | x] & 255);
+                    .add(height, biomes[z << 4 | x]);
             }
         }
     }

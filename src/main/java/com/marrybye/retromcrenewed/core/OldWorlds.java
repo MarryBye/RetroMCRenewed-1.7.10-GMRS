@@ -62,24 +62,17 @@ public final class OldWorlds {
         Map<Long, NBTTagCompound> tiles = null;
         for (int i = 0; i < sections.tagCount(); i++) {
             NBTTagCompound section = sections.getCompoundTagAt(i);
-            byte[] low = section.getByteArray("Blocks");
-            NibbleArray high = section.hasKey("Add") ? new NibbleArray(section.getByteArray("Add"), 4) : null;
+            SectionIds ids = new SectionIds(section);
             NibbleArray metas = new NibbleArray(section.getByteArray("Data"), 4);
-            for (int index = 0; index < low.length; index++) {
+            for (int index = 0; index < ids.low.length; index++) {
                 int x = index & 15;
                 int y = index >> 8;
                 int z = index >> 4 & 15;
-                int id = low[index] & 255 | (high == null ? 0 : high.get(x, y, z) << 8);
+                int id = ids.get(index);
                 Target target = id == 0 ? null : table.get(id);
                 if (target == null) continue;
                 int meta = metas.get(x, y, z);
-                int newId = Block.getIdFromBlock(target.block);
-                low[index] = (byte) newId;
-                if (high == null && newId > 255) {
-                    high = new NibbleArray(low.length, 4);
-                    section.setByteArray("Add", high.data);
-                }
-                if (high != null) high.set(x, y, z, newId >> 8);
+                ids.set(index, Block.getIdFromBlock(target.block));
                 metas.set(x, y, z, target.getMeta(meta));
                 if (target.getTile() == null) continue;
                 if (tiles == null) tiles = getTiles(level);

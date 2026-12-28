@@ -8,6 +8,7 @@ import net.minecraft.world.chunk.Chunk;
 import net.minecraftforge.event.terraingen.ChunkProviderEvent;
 import net.minecraftforge.event.terraingen.WorldTypeEvent;
 
+import com.marrybye.retromcrenewed.common.world.ChunkBiomes;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 
 import cpw.mods.fml.common.eventhandler.EventPriority;
@@ -50,18 +51,13 @@ public class OceanBiomeEvents {
     static void replaceVanillaBiomes(World world, int chunkX, int chunkZ) {
         if (!isManaged(world)) return;
         Chunk chunk = world.getChunkFromChunkCoords(chunkX, chunkZ);
-        byte[] biomes = chunk.getBiomeArray();
         for (int i = 0; i < 256; i++) {
             int x = i & 15;
             int z = i >> 4;
-            BiomeGenBase modern = AquaBiomes.modernVariant(
-                BiomeGenBase.getBiome(biomes[i] & 255),
-                world.getSeed(),
-                chunkX * 16 + x,
-                chunkZ * 16 + z);
+            BiomeGenBase modern = AquaBiomes
+                .modernVariant(ChunkBiomes.get(chunk, i), world.getSeed(), chunkX * 16 + x, chunkZ * 16 + z);
             if (modern == null) continue;
-            biomes[i] = (byte) modern.biomeID;
-            chunk.isModified = true;
+            ChunkBiomes.set(chunk, i, modern);
             if (modern.topBlock == Blocks.sand) replaceGravelFloor(world, chunk, x, z);
             int surface = OceanBlockPlacer.seaLevel(world) - 1;
             if (world.canBlockFreeze(chunkX * 16 + x, surface, chunkZ * 16 + z, false)) {

@@ -9,7 +9,9 @@ public enum OtherMod {
     APPLIED_ENERGISTICS("appliedenergistics2"),
     BETTER_SPRINTING("bettersprinting"),
     BOGO_SORTER("inventorybogosorter"),
+    BOTANIA("Botania"),
     CARRY_ON("carryon", "CarryOn"),
+    GREGTECH("gregtech"),
     IMMERSIVE_ENGINEERING("ImmersiveEngineering"),
     INDUSTRIAL_CRAFT("IC2"),
     LWJGL3IFY("lwjgl3ify"),
@@ -17,9 +19,11 @@ public enum OtherMod {
     MORPH("Morph"),
     MOUSE_TWEAKS("MouseTweaks"),
     SOUND_FILTERS("soundfilters"),
+    STRUCTURE_LIB("structurelib"),
     THAUMCRAFT("Thaumcraft"),
     THERMAL_EXPANSION("ThermalExpansion"),
     TINKERS_CONSTRUCT("TConstruct"),
+    WITCHERY("witchery"),
     XAEROS_MINIMAP("XaeroMinimap", "xaerominimap");
 
     private final String[] ids;

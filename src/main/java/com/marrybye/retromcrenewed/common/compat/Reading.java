@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.common.compat;
 
+import java.lang.invoke.MethodType;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.HashMap;
@@ -106,8 +107,11 @@ public final class Reading {
         if (types.length != arguments.length) return false;
         for (int i = 0; i < types.length; i++) {
             if (arguments[i] == null) continue;
-            if (types[i] == int.class ? !(arguments[i] instanceof Integer) : !types[i].isInstance(arguments[i]))
-                return false;
+            // Method types know the classes that belong to int and the like.
+            Class<?> type = MethodType.methodType(types[i])
+                .wrap()
+                .returnType();
+            if (!type.isInstance(arguments[i])) return false;
         }
         return true;
     }

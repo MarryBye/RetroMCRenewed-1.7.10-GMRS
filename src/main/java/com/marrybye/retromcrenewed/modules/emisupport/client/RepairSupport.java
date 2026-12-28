@@ -103,6 +103,8 @@ final class RepairSupport {
 
     /** ContainerGrindstone: what is left of both and a twentieth more. */
     private void join(EmiRecipeCategory category, ItemStack stack) {
+        if (!stack.getItem()
+            .isRepairable()) return;
         List<ItemStack> first = new ArrayList<>();
         List<ItemStack> second = new ArrayList<>();
         List<ItemStack> results = new ArrayList<>();

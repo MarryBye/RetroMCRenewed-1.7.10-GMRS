@@ -2,7 +2,6 @@ package com.marrybye.retromcrenewed.modules.ocean.world;
 
 import java.util.Random;
 
-import net.minecraft.block.Block;
 import net.minecraft.init.Blocks;
 import net.minecraft.world.World;
 import net.minecraft.world.chunk.Chunk;
@@ -30,7 +29,6 @@ public final class VanillaSpongeReplacer implements IWorldGenerator {
         IChunkProvider chunkProvider) {
         int startX = chunkX * 16 + 8;
         int startZ = chunkZ * 16 + 8;
-        byte spongeId = (byte) Block.getIdFromBlock(Blocks.sponge);
         for (int part = 0; part < 4; part++) {
             int cx = chunkX + (part & 1);
             int cz = chunkZ + (part >> 1);
@@ -40,10 +38,8 @@ public final class VanillaSpongeReplacer implements IWorldGenerator {
             int minZ = Math.max(startZ, cz << 4) & 15;
             for (ExtendedBlockStorage storage : chunk.getBlockStorageArray()) {
                 if (storage == null || storage.isEmpty()) continue;
-                byte[] ids = storage.getBlockLSBArray();
+                // Not the array of the ids: mods that raise their limit keep them elsewhere.
                 for (int i = 0; i < 4096; i++) {
-                    // The low byte of the id rules out nearly every block without a registry lookup.
-                    if (ids[i] != spongeId) continue;
                     int x = i & 15;
                     int z = i >> 4 & 15;
                     if (x < minX || x >= minX + 8 || z < minZ || z >= minZ + 8) continue;

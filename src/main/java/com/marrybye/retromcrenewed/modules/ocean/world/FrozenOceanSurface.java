@@ -10,6 +10,8 @@ import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.chunk.Chunk;
 import net.minecraft.world.gen.NoiseGeneratorPerlin;
 
+import com.marrybye.retromcrenewed.common.world.ChunkBiomes;
+
 /**
  * The ice peaks of the frozen oceans, after 26.4 {@code SurfaceExtensions.extendFrozenOcean}: three noises raise whole
  * fields of packed ice up to 74 blocks above the water and just as far below it. Depends only on the world seed and
@@ -84,14 +86,13 @@ public final class FrozenOceanSurface {
      */
     static void ensureExtended(final World world, int chunkX, int chunkZ) {
         final Chunk chunk = world.getChunkFromChunkCoords(chunkX, chunkZ);
-        byte[] biomes = chunk.getBiomeArray();
         FrozenOceanSurface surface = null;
         double[] peaks = null;
         int seaLevel = OceanBlockPlacer.seaLevel(world);
         int expected = 0;
         int present = 0;
         for (int i = 0; i < 256; i++) {
-            BiomeGenBase biome = BiomeGenBase.getBiome(biomes[i] & 255);
+            BiomeGenBase biome = ChunkBiomes.get(chunk, i);
             if (biome == null || biome != AquaBiomes.frozenOcean && biome != AquaBiomes.deepFrozenOcean) continue;
             if (surface == null) {
                 surface = get(world);

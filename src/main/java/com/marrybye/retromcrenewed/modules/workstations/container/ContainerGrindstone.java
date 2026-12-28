@@ -133,7 +133,9 @@ public class ContainerGrindstone extends Container {
             totalXp += calculateXp(item0);
             totalXp += calculateXp(item1);
 
-            if (item0.isItemStackDamageable()) {
+            // The damage of electric tools is their charge.
+            if (item0.isItemStackDamageable() && item0.getItem()
+                .isRepairable()) {
                 boolean fullUnenchanted = item0.getItemDamage() == 0 && item1.getItemDamage() == 0
                     && !hasEnchantments(item0)
                     && !hasEnchantments(item1);
