@@ -81,7 +81,7 @@ public final class MultiblockEmiRecipe extends InfoEmiRecipe {
             0,
             0,
             COLOR,
-            note == null ? Collections.emptyList() : Collections.singletonList(Text.translatable(note)));
+            note == null ? Collections.emptyList() : Collections.singletonList(Text.literal(note)));
         StructurePicture picture = new StructurePicture(
             new Bounds(0, TOP, WIDTH - LayerButton.WIDTH - 2, HEIGHT),
             this.structure.getCells());

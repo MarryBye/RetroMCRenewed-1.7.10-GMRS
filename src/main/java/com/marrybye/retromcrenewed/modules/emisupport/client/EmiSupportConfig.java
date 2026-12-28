@@ -51,5 +51,8 @@ public final class EmiSupportConfig {
     @Option(comment = "How to get things that are neither made nor dropped.")
     public static boolean hints = true;
 
+    @Option(comment = "Pages for mods with ways of their own to make things, such as Thaumcraft and its aspects.")
+    public static boolean modPages = true;
+
     private EmiSupportConfig() {}
 }

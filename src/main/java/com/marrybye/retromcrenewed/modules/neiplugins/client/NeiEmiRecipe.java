@@ -39,6 +39,8 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
     private static final int MOST_WIDTH = 240;
     /** Of a page of Not Enough Items, which has one or two recipes. */
     private static final int PAGE_HEIGHT = 130;
+    /** Higher ones than the window can be scrolled. */
+    private static final int MOST_HEIGHT = 300;
     private static final int SLOT = 18;
 
     final NeiPage page;
@@ -147,7 +149,7 @@ final class NeiEmiRecipe extends BasicEmiRecipe {
         } finally {
             GL11.glPopAttrib();
         }
-        this.height = Math.max(this.height, Math.min(GuiDraw.lowest, PAGE_HEIGHT));
+        this.height = Math.max(this.height, Math.min(GuiDraw.lowest, MOST_HEIGHT));
         this.width = Math.max(this.width, Math.min(GuiDraw.widest, MOST_WIDTH));
     }
 

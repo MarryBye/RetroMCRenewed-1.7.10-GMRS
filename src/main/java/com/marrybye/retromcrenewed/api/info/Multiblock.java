@@ -106,6 +106,7 @@ public final class Multiblock {
     private String name;
     private Object[] values = {};
     private String note;
+    private Object[] noteValues = {};
     private int height;
 
     private Multiblock(String id, ItemStack result) {
@@ -132,9 +133,14 @@ public final class Multiblock {
         return this;
     }
 
-    /** The key of a text about how to start it and what it is good for. */
-    public Multiblock note(String key) {
+    /**
+     * The key of a text about how to start it and what it is good for.
+     *
+     * @param values what the text needs
+     */
+    public Multiblock note(String key, Object... values) {
         this.note = key;
+        this.noteValues = values.clone();
         return this;
     }
 
@@ -202,9 +208,9 @@ public final class Multiblock {
             : this.result.getDisplayName();
     }
 
-    /** Null if there is nothing to say. */
+    /** The text; null if there is nothing to say. */
     public String getNote() {
-        return this.note;
+        return this.note == null ? null : StatCollector.translateToLocalFormatted(this.note, this.noteValues);
     }
 
     public List<ItemStack> getMakes() {

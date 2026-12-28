@@ -28,6 +28,11 @@ public class NeiPluginsClientModule extends Module {
         NeiMods.add(mod, plugin);
     }
 
+    /** For a mod that has nothing which EMI does not show already. */
+    public static void skip(String mod) {
+        NeiMods.skip(mod);
+    }
+
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         NeiPluginsConfig.FILE.load(event.getModConfigurationDirectory());

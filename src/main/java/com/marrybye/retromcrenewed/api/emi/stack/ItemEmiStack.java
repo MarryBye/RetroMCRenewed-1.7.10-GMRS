@@ -27,6 +27,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.EmiUtil;
 import com.marrybye.retromcrenewed.modules.emi.client.RetroEMI;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiStackTooltips;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
 import com.marrybye.retromcrenewed.modules.emi.client.screen.StackBatcher.Batchable;
 import com.marrybye.retromcrenewed.modules.emi.client.screen.tooltip.EmiTextTooltipWrapper;
@@ -174,6 +175,7 @@ public class ItemEmiStack extends EmiStack implements Batchable {
                 String mod = EmiUtil.getModName(namespace);
                 list.add(TooltipComponent.of(EmiPort.literal(mod, Formatting.BLUE, Formatting.ITALIC)));
             }
+            if (Thread.currentThread() != EmiSearch.searchThread) list.addAll(EmiStackTooltips.get(this));
             list.addAll(super.getTooltip());
         }
         return list;

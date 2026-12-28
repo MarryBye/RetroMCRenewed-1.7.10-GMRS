@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.emi.client.registry;
 
+import java.util.List;
 import java.util.ListIterator;
 import java.util.function.Consumer;
 import java.util.function.Function;
@@ -20,6 +21,7 @@ import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeCategory;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeDecorator;
 import com.marrybye.retromcrenewed.api.emi.shim.Immutable;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.Comparison;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
@@ -167,6 +169,11 @@ public class EmiRegistryImpl implements EmiRegistry {
     @Override
     public void addRecipeArea(Class<? extends GuiContainer> clazz, Bounds bounds, EmiRecipeCategory category) {
         EmiRecipeAreas.add(clazz, bounds, category);
+    }
+
+    @Override
+    public void addStackTooltip(Function<EmiStack, List<TooltipComponent>> source) {
+        EmiStackTooltips.add(source);
     }
 
     @Override

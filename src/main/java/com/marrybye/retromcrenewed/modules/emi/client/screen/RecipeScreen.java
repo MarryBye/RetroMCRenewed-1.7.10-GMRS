@@ -321,9 +321,7 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
             context.translate(group.x(), group.y());
             EmiPort.applyModelViewMatrix();
             try {
-                for (Widget widget : group.widgets) {
-                    widget.render(context.raw(), mx, my, delta);
-                }
+                group.render(context, mx, my, delta);
             } catch (Throwable e) {
                 EmiLog.error("Error rendering widget", e);
                 group.error(e);
@@ -335,17 +333,21 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                         GuiContainer hs = EmiApi.getHandledScreen();
                         EmiRecipeHandler handler = EmiRecipeFiller.getFirstValidHandler(group.recipe, hs);
                         if (handler != null) {
-                            handler.render(
-                                group.recipe,
-                                new EmiCraftContext(hs, handler.getInventory(hs), EmiCraftContext.Type.FILL_BUTTON),
-                                group.widgets,
-                                context.raw());
+                            group.drawScrolled(
+                                context,
+                                () -> handler.render(
+                                    group.recipe,
+                                    new EmiCraftContext(hs, handler.getInventory(hs), EmiCraftContext.Type.FILL_BUTTON),
+                                    group.widgets,
+                                    context.raw()));
                         } else if (EmiScreenManager.lastPlayerInventory != null) {
-                            StandardRecipeHandler.renderMissing(
-                                group.recipe,
-                                EmiScreenManager.lastPlayerInventory,
-                                group.widgets,
-                                context.raw());
+                            group.drawScrolled(
+                                context,
+                                () -> StandardRecipeHandler.renderMissing(
+                                    group.recipe,
+                                    EmiScreenManager.lastPlayerInventory,
+                                    group.widgets,
+                                    context.raw()));
                         }
                         break;
                     }
@@ -373,10 +375,9 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                 int mx = mouseX - group.x();
                 int my = mouseY - group.y();
                 for (Widget widget : group.widgets) {
-                    if (widget.getBounds()
-                        .contains(mx, my)) {
+                    if (group.isOver(widget, mx, my)) {
                         if (widget.isClickable()) Cursors.requestClickable(true);
-                        List<TooltipComponent> tooltip = widget.getTooltip(mx, my);
+                        List<TooltipComponent> tooltip = widget.getTooltip(mx, my + group.getScroll(widget));
                         if (!tooltip.isEmpty()) {
                             EmiIngredient shown = widget instanceof SlotWidget slot ? slot.getStack() : EmiStack.EMPTY;
                             EmiRecipe made = widget instanceof SlotWidget slot ? slot.getRecipe() : null;
@@ -417,11 +418,14 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                 boolean isUsed = widget instanceof SlotWidget slot ? !slot.getStack()
                     .isEmpty() : widget instanceof ButtonWidget || widget instanceof RecipeButtonWidget;
                 Bounds bounds = widget.getBounds();
+                int top = bounds.y() - group.getScroll(widget);
+                // The stick scrolls to the others.
+                if (group.isScrollable() && !group.isOver(widget, bounds.x(), top + bounds.height() / 2)) continue;
                 if (isUsed) targets.add(
                     new FocusTarget(
                         "recipe:" + i + ":" + w,
                         group.x() + bounds.x(),
-                        group.y() + bounds.y(),
+                        group.y() + top,
                         bounds.width(),
                         bounds.height()));
             }
@@ -593,14 +597,13 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                 boolean groupHovered = new Bounds(group.x(), group.y(), group.getWidth(), group.getHeight())
                     .contains(mx, my);
                 for (Widget widget : group.widgets) {
-                    if (widget.getBounds()
-                        .contains(ox, oy)) {
+                    if (group.isOver(widget, ox, oy)) {
                         if (widget instanceof SlotWidget slot) {
                             if (pressedSlot == null) {
                                 pressedSlot = widget;
                             }
                         } else {
-                            if (widget.mouseClicked(ox, oy, button)) {
+                            if (widget.mouseClicked(ox, oy + group.getScroll(widget), button)) {
                                 return true;
                             }
                         }
@@ -639,9 +642,8 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                 try {
                     int ox = ((int) mouseX) - group.x();
                     int oy = ((int) mouseY) - group.y();
-                    if (slot.getBounds()
-                        .contains(ox, oy)) {
-                        if (slot.mouseClicked(ox, oy, button)) {
+                    if (group.isOver(slot, ox, oy)) {
+                        if (slot.mouseClicked(ox, oy + group.getScroll(slot), button)) {
                             return true;
                         }
                     }
@@ -665,8 +667,7 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
             if (group != null) {
                 int ox = ((int) mouseX) - group.x();
                 int oy = ((int) mouseY) - group.y();
-                if (!slot.getBounds()
-                    .contains(ox, oy) && button == 0) {
+                if (!group.isOver(slot, ox, oy) && button == 0) {
                     EmiIngredient stack = slot.getStack();
                     if (slot.getRecipe() != null) {
                         stack = new EmiFavorite(stack, slot.getRecipe());
@@ -685,6 +686,11 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
         if (EmiScreenManager.mouseScrolled(mouseX, mouseY, amount)) {
             return true;
         } else if (mouseX > x && mouseX < x + backgroundWidth && mouseY < x + backgroundHeight) {
+            if (!EmiInput.isShiftDown()) for (WidgetGroup group : currentPage) {
+                boolean isOver = new Bounds(group.x(), group.y(), group.getWidth(), group.getHeight())
+                    .contains((int) mouseX, (int) mouseY);
+                if (isOver && group.scroll(amount)) return true;
+            }
             scrollAcc += amount;
             int sa = (int) scrollAcc;
             scrollAcc %= 1;
@@ -724,8 +730,7 @@ public class RecipeScreen extends REMIScreen implements IGamepadSections {
                 boolean groupHovered = new Bounds(group.x(), group.y(), group.getWidth(), group.getHeight())
                     .contains(EmiScreenManager.lastMouseX, EmiScreenManager.lastMouseY);
                 for (Widget widget : group.widgets) {
-                    if (widget.getBounds()
-                        .contains(mx, my)) {
+                    if (group.isOver(widget, mx, my)) {
                         if (widget.keyPressed(keyCode, scanCode, modifiers)) {
                             return true;
                         }

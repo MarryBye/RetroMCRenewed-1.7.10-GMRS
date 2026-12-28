@@ -34,7 +34,13 @@ final class NeiMods {
     /** Plugins that their mods only start together with Not Enough Items: the name of the mod and what starts it. */
     private static final Map<String, Callable<?>> STARTED = new LinkedHashMap<>();
 
+    private static final Set<String> SKIPPED = new HashSet<>();
+
     private NeiMods() {}
+
+    static void skip(String mod) {
+        SKIPPED.add(mod);
+    }
 
     static void add(String mod, Callable<?> plugin) {
         STARTED.put(mod, plugin);
@@ -52,7 +58,7 @@ final class NeiMods {
         for (ModContainer mod : Loader.instance()
             .getActiveModList()) {
             if (mod.getModId()
-                .equals(RetroMCRenewed.MODID)) continue;
+                .equals(RetroMCRenewed.MODID) || SKIPPED.contains(mod.getModId())) continue;
             File source = mod.getSource();
             if (source == null || !source.exists() || !seen.add(source)) continue;
             for (String name : find(source)) {

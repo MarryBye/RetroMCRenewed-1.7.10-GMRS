@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.api.emi;
 
+import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -14,6 +15,7 @@ import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeCategory;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeDecorator;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiRecipeHandler;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.stack.Comparison;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
@@ -218,6 +220,9 @@ public interface EmiRegistry {
      * Recipe handlers are responsible for filling recipes automatically.
      */
     <T extends Container> void addRecipeHandler(Class<T> type, EmiRecipeHandler<T> handler);
+
+    /** Adds something to the tooltips of all items that EMI shows. It may give an empty list. */
+    void addStackTooltip(Function<EmiStack, List<TooltipComponent>> source);
 
     /**
      * Adds a recipe decorator for all recipe categories.

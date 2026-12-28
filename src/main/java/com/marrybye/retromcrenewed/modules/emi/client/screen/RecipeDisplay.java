@@ -79,11 +79,12 @@ public class RecipeDisplay {
                         decorator.decorateRecipe(recipe, widgets);
                     }
                 }
+                widgets.makeScrollable();
                 if (EmiConfig.devMode) {
                     widgets.decorateDevMode();
                 }
-                addButtons(widgets, leftButtons, 0 - 4 - 13, -14);
-                addButtons(widgets, rightButtons, width + 5, 14);
+                addButtons(widgets, leftButtons, wHeight, 0 - 4 - 13, -14);
+                addButtons(widgets, rightButtons, wHeight, width + 5, 14);
             } catch (Throwable t) {
                 EmiLog.error("Error constructing recipe widgets", t);
                 widgets = new WidgetGroup(recipe, wx, wy, wWidth, wHeight);
@@ -121,7 +122,7 @@ public class RecipeDisplay {
         return widgets;
     }
 
-    private void addButtons(WidgetGroup widgets, List<ButtonType> types, int x, int xOff) {
+    private void addButtons(WidgetGroup widgets, List<ButtonType> types, int height, int x, int xOff) {
         int space = Math.min(8, height + 8 - (Math.min(rows, types.size()) * 14 - 2));
         int bottom = height + DISPLAY_PADDING / 2 - 12 - space / 2;
         int size = types.size();

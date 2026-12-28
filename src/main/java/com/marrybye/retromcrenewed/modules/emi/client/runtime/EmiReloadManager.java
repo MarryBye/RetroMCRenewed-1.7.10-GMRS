@@ -26,6 +26,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipes;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRegistryImpl;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiStackList;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiStackProviders;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiStackTooltips;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiTags;
 import com.marrybye.retromcrenewed.modules.emi.client.screen.EmiScreenBase;
 import com.marrybye.retromcrenewed.modules.emi.client.screen.EmiScreenManager;
@@ -135,6 +136,7 @@ public class EmiReloadManager {
                     EmiExclusionAreas.clear();
                     EmiDragDropHandlers.clear();
                     EmiStackProviders.clear();
+                    EmiStackTooltips.clear();
                     EmiRecipeFiller.clear();
                     EmiRecipeAreas.clear();
                     EmiHidden.clear();
