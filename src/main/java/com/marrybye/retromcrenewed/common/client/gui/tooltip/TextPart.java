@@ -22,10 +22,10 @@ public final class TextPart implements ITooltipPart {
     /** As many lines as the text needs. */
     @SuppressWarnings("unchecked")
     public static List<ITooltipPart> wrap(String text, FontRenderer font, int width) {
-        if (font.getStringWidth(text) <= width) return Collections.singletonList(new TextPart(text, font));
+        if (IconText.getWidth(text, font) <= width) return Collections.singletonList(new TextPart(text, font));
         List<ITooltipPart> lines = new ArrayList<>();
-        for (String line : (List<String>) font.listFormattedStringToWidth(text, width))
-            lines.add(new TextPart(line, font));
+        for (String line : IconText.hasIcons(text) ? IconText.wrap(text, width, font)
+            : (List<String>) font.listFormattedStringToWidth(text, width)) lines.add(new TextPart(line, font));
         return lines;
     }
 
@@ -39,7 +39,7 @@ public final class TextPart implements ITooltipPart {
 
     @Override
     public int getWidth() {
-        return this.font.getStringWidth(this.text);
+        return IconText.getWidth(this.text, this.font);
     }
 
     @Override
@@ -49,6 +49,6 @@ public final class TextPart implements ITooltipPart {
 
     @Override
     public void draw(int x, int y) {
-        this.font.drawStringWithShadow(this.text, x, y, -1);
+        IconText.draw(this.text, x, y, -1, true, this.font);
     }
 }

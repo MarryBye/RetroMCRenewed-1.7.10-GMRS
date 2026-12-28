@@ -60,7 +60,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `cauldron` | Cauldrons with lava, powder snow and potions, filled by rain and snow; tipped arrows from a cauldron |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
 | `carry` | Chests, barrels and other containers are carried in both hands with what is in them |
-| `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; keys to sort and to put items into worn bags |
+| `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; keys to sort, to put items into worn bags, to open those and to drop items out of them |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions, faster chunks, no falling while a world loads and other small fixes |
@@ -74,7 +74,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `cursor` | The mouse cursor changes over buttons, sliders, text fields, scrollbars and links, in screens of all mods |
 | `tooltips` | Tooltips of all mods stay on the screen, break long lines and can be scrolled; beside them are the keys for the item, and with Shift what is worn instead |
 | `menu` | Backgrounds of the main menu from different versions, the screens for worlds, servers, resource packs and options as in 26.4, also for the settings of Angelica, menus without the limit of 30 frames that react at once, a server list that does not wait for dead servers |
-| `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory |
+| `hud` | Hotbar a little above the edge of the screen, icons of effects with their time, small effect tiles next to the inventory, food while riding |
 | `music` | All music of 26.4 with that of 1.7.10: for the menu, the biomes, caves, under water, the Nether and the End; it gets dull and quieter while the player is under water |
 
 EMI is built in, so Not Enough Items is not needed and has no pages for this mod any more.
@@ -116,8 +116,12 @@ key that is set.
 | Item past the bags | Shift + click | LT + X |
 | Item out of an open bag into the hotbar, or back | Shift + click | LT + X |
 | Sort | Middle button | View |
+| Drop one item of a slot, also of an open bag | Q | Right stick |
+| Drop all of a slot | Ctrl + Q | LT + right stick |
+| Open the worn bag, or close it | B | LT + Y |
 | Crawl | Z | LT + right stick |
 | Worn spyglass | V | LT + D-pad up |
+| Zoom of the spyglass | Wheel | LB, RB |
 
 ## Building
 

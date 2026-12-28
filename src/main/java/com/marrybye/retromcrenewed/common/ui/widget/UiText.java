@@ -6,6 +6,8 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.IconText;
+
 public final class UiText extends UiComponent {
 
     private String text = "";
@@ -55,7 +57,7 @@ public final class UiText extends UiComponent {
 
     /** Whether there is no room for all of it. */
     public boolean isTrimmed() {
-        return trimWidth > 0 && Minecraft.getMinecraft().fontRenderer.getStringWidth(text) > trimWidth;
+        return trimWidth > 0 && IconText.getWidth(text, Minecraft.getMinecraft().fontRenderer) > trimWidth;
     }
 
     public int wrappedHeight() {
@@ -69,7 +71,9 @@ public final class UiText extends UiComponent {
         if (wrapWidth <= 0) {
             return Collections.singletonList(text);
         }
-        return Minecraft.getMinecraft().fontRenderer.listFormattedStringToWidth(text, wrapWidth);
+        FontRenderer font = Minecraft.getMinecraft().fontRenderer;
+        return IconText.hasIcons(text) ? IconText.wrap(text, wrapWidth, font)
+            : font.listFormattedStringToWidth(text, wrapWidth);
     }
 
     @Override
@@ -82,15 +86,15 @@ public final class UiText extends UiComponent {
         UiSprites.enableBlend();
         for (int i = 0; i < lines.size(); i++) {
             String line = lines.get(i);
-            if (trimWidth > 0 && font.getStringWidth(line) > trimWidth) {
-                line = font.trimStringToWidth(line, Math.max(0, trimWidth - 6)) + "...";
+            if (trimWidth > 0 && IconText.getWidth(line, font) > trimWidth) {
+                line = IconText.trim(line, Math.max(0, trimWidth - 6), font) + "...";
             }
             int lineY = y + i * 10;
             if (centered) {
-                int lineX = x + (width - font.getStringWidth(line)) / 2;
-                font.drawString(line, lineX, lineY, color, shadow);
+                int lineX = x + (width - IconText.getWidth(line, font)) / 2;
+                IconText.draw(line, lineX, lineY, color, shadow, font);
             } else {
-                font.drawString(line, x, lineY, color, shadow);
+                IconText.draw(line, x, lineY, color, shadow, font);
             }
         }
     }

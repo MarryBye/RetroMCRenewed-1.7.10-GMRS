@@ -193,6 +193,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | A hint with the key or button that is set | `client.gui.ControlHint`; beside the tooltip of an item `client.gui.slots.SlotHints` |
 | Tooltips, also with pictures; the pictures of keys | `client.gui.tooltip.Tooltips` with `ITooltipPart`; `ControlIcon` |
+| Pictures of mouse buttons, the wheel and buttons of the gamepad inside of a text, never words for them | `client.gui.tooltip.IconText` with `{mouse.right}`; tooltips and screens of options draw them by themselves |
 | Whether a key is held in a screen, names of mouse buttons | `client.input.KeyBindingExt.isHeld`, `client.input.KeyModifier.getKeyName` |
 | A button of the gamepad for slots, a slider or sections of a screen | `client.input.gamepad.GamepadGuiNavigator.setSlotAction`, `IGamepadSlider`, `IGamepadSections` |
 | Things in a screen that are no buttons, for the gamepad; a part beside every screen | `client.input.gamepad.IGamepadTargets`; `IGamepadArea`, added with `GamepadGuiNavigator.addArea` |
@@ -240,6 +241,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Item that holds others: a slot for each opens beside it while the mouse is over it | `slots.IItemWithSlots`, `HeldSlots`; other panels beside slots are `client.gui.slots.SlotPanels` |
 | An item that holds others and cannot be put into another one | `item.IStorageItem` |
 | Grey outline of the item that belongs into an empty slot | `client.gui.slots.SlotOutline` |
+| Throwing away what is below the mouse, out of slots and items that hold others | `client.gui.slots.SlotDrop` |
 | Leashes: what can be leashed, ends that hold others, the rope | `leash.ILeashable`, `leash.Leashes`, `client.render.LeashRenderer` |
 | Mount whose rider can sprint | `entity.ISprintingMount` |
 | Mount with a chest beside its inventory | `mount.IChestMount`, `mount.MountChest`, `mount.MountGuis`; drawn by `client.mount.ChestOnMount` |

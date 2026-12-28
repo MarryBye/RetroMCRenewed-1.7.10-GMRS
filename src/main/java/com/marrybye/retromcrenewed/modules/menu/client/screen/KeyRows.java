@@ -10,6 +10,7 @@ import net.minecraft.util.EnumChatFormatting;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.IconText;
 import com.marrybye.retromcrenewed.common.client.input.KeyBindingExt;
 import com.marrybye.retromcrenewed.common.client.input.KeyModifier;
 
@@ -45,7 +46,7 @@ public final class KeyRows {
 
         boolean collision = collides(key, minecraft.gameSettings.keyBindings);
         boolean chosen = minecraft.currentScreen instanceof GuiControls controls && controls.buttonId == key;
-        String text = KeyBindingExt.displayName(key);
+        String text = IconText.key(key);
         if (chosen) {
             text = EnumChatFormatting.YELLOW + "> "
                 + EnumChatFormatting.WHITE
@@ -62,8 +63,16 @@ public final class KeyRows {
                 + " ]";
         }
         place(change, reset.xPosition - 5 - change.width, y - 2);
-        change.displayString = text;
+        boolean hasIcon = IconText.hasIcons(text);
+        change.displayString = hasIcon ? "" : text;
         change.drawButton(minecraft, mouseX, mouseY);
+        if (hasIcon) IconText.draw(
+            text,
+            change.xPosition + (change.width - IconText.getWidth(text, minecraft.fontRenderer)) / 2,
+            change.yPosition + (change.height - 8) / 2,
+            0xFFFFFF,
+            true,
+            minecraft.fontRenderer);
 
         if (collision && ScreenAddon.isOver(change, mouseX, mouseY)) {
             hoveredConflict = KeyBindFilter.conflictTooltip(key, minecraft.gameSettings.keyBindings);

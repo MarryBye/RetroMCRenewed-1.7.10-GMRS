@@ -3,6 +3,7 @@ package com.marrybye.retromcrenewed.common.ui.widget;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.FontRenderer;
 
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.IconText;
 import com.marrybye.retromcrenewed.common.client.text.ScrollingText;
 
 /**
@@ -51,7 +52,7 @@ public final class UiButton extends UiComponent {
             if (content > 0) {
                 content += 3;
             }
-            content += font.getStringWidth(label);
+            content += IconText.getWidth(label, font);
         }
         return Math.max(20, content + 12);
     }
@@ -74,14 +75,14 @@ public final class UiButton extends UiComponent {
             int contentX = x + 6;
             icon.render(contentX, y + (height - iconSize) / 2, iconSize, iconSize);
             UiSprites.enableBlend();
-            font.drawStringWithShadow(label, contentX + iconSize + 3, textY, color);
+            IconText.draw(label, contentX + iconSize + 3, textY, color, true, font);
         } else if (icon != null) {
             icon.render(x + (width - iconSize) / 2, y + (height - iconSize) / 2, iconSize, iconSize);
         } else if (!label.isEmpty()) {
             UiSprites.enableBlend();
-            int free = width - font.getStringWidth(label);
+            int free = width - IconText.getWidth(label, font);
             if (free < 4) ScrollingText.draw(font, label, x, y, textY, width, height, color);
-            else font.drawStringWithShadow(label, x + free / 2, textY, color);
+            else IconText.draw(label, x + free / 2, textY, color, true, font);
         }
     }
 

@@ -11,6 +11,7 @@ import org.lwjgl.input.Keyboard;
 import com.google.common.collect.Maps;
 import com.marrybye.retromcrenewed.api.emi.shim.input.GLFW;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
+import com.marrybye.retromcrenewed.common.client.gui.tooltip.IconText;
 import com.marrybye.retromcrenewed.modules.emi.client.RetroEMI;
 
 public class InputUtil {
@@ -115,8 +116,10 @@ public class InputUtil {
         }),
         SCANCODE("scancode", (scanCode, translationKey) -> { return Text.translatable(translationKey); }),
         MOUSE("key.mouse",
-            (buttonCode, translationKey) -> RetroEMI.hasTranslation(translationKey) ? Text.translatable(translationKey)
-                : Text.translatable("key.mouseButton", buttonCode + 1));
+            (buttonCode, translationKey) -> buttonCode >= 0 && buttonCode <= 2
+                ? Text.literal(IconText.mouse(buttonCode))
+                : RetroEMI.hasTranslation(translationKey) ? Text.translatable(translationKey)
+                    : Text.translatable("key.mouseButton", buttonCode + 1));
 
         private final Map<Integer, Key> keys = new HashMap<>();
         final String name;

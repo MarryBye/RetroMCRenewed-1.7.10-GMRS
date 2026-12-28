@@ -74,6 +74,28 @@ public abstract class ControlIcon {
         }
     }
 
+    /** The wheel, which is turned and not pressed. */
+    private static final class Wheel extends ControlIcon {
+
+        private static final int ARROWS = 5;
+        private final ControlIcon mouse = new Mouse(2);
+
+        @Override
+        public int getWidth() {
+            return this.mouse.getWidth() + 1 + ARROWS;
+        }
+
+        @Override
+        public void draw(int x, int y) {
+            this.mouse.draw(x, y);
+            int left = x + this.mouse.getWidth() + 1;
+            for (int i = 0; i < 3; i++) {
+                Gui.drawRect(left + 2 - i, y + 2 + i, left + 3 + i, y + 3 + i, PRESSED);
+                Gui.drawRect(left + 2 - i, y + 9 - i, left + 3 + i, y + 10 - i, PRESSED);
+            }
+        }
+    }
+
     private static final class Gamepad extends ControlIcon {
 
         private final GamepadButton button;
@@ -113,6 +135,10 @@ public abstract class ControlIcon {
     /** @param button 0 for the left, 1 for the right and 2 for the middle one */
     public static ControlIcon mouse(int button) {
         return button <= 2 ? new Mouse(button) : new Key(KeyModifier.getKeyName(button - 100));
+    }
+
+    public static ControlIcon wheel() {
+        return new Wheel();
     }
 
     public static ControlIcon gamepad(GamepadButton button) {
