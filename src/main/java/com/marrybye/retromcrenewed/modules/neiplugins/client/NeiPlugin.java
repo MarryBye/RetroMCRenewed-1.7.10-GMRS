@@ -1,0 +1,257 @@
+package com.marrybye.retromcrenewed.modules.neiplugins.client;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Set;
+
+import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
+import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
+import net.minecraft.util.ResourceLocation;
+
+import org.apache.logging.log4j.LogManager;
+
+import com.google.common.collect.ArrayListMultimap;
+import com.google.common.collect.ListMultimap;
+import com.marrybye.retromcrenewed.api.emi.EmiPlugin;
+import com.marrybye.retromcrenewed.api.emi.EmiRegistry;
+import com.marrybye.retromcrenewed.api.emi.recipe.EmiCraftingRecipe;
+import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
+import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeCategory;
+import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeSorting;
+import com.marrybye.retromcrenewed.api.emi.recipe.VanillaEmiRecipeCategories;
+import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
+import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
+import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
+import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeFiller;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipes;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiStackList;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.ItemList;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.PositionedStack;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.api.API;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.api.INEIGuiHandler;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.api.ItemInfo;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.GuiCraftingRecipe;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.GuiUsageRecipe;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.IRecipeHandler;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.RecipeInfo;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.ShapedRecipeHandler;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.ShapelessRecipeHandler;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.TemplateRecipeHandler.RecipeTransferRect;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.recipe.TemplateRecipeHandler.RecipeTransferRectHandler;
+
+/** Tells EMI what the plugins for Not Enough Items know. */
+final class NeiPlugin implements EmiPlugin {
+
+    private static final int GRID = 3;
+    private static final int SLOT = 18;
+    private static final int GRID_X = 25;
+    private static final int GRID_Y = 6;
+
+    private EmiRegistry registry;
+    /** Crafting recipes that EMI has read itself, by what they make. */
+    private ListMultimap<Object, EmiCraftingRecipe> known;
+
+    @Override
+    public void register(EmiRegistry registry) {
+        this.registry = registry;
+        this.known = ArrayListMultimap.create();
+        for (EmiRecipe recipe : EmiRecipes.getAdded()) if (recipe instanceof EmiCraftingRecipe crafting) this.known.put(
+            crafting.getOutputs()
+                .get(0)
+                .getKey(),
+            crafting);
+        listItems();
+        NeiMods.load();
+        NeiPages.clear();
+        this.changeItems();
+        List<IRecipeHandler> handlers = new ArrayList<>(GuiCraftingRecipe.craftinghandlers);
+        Set<Class<?>> classes = new HashSet<>();
+        for (IRecipeHandler handler : handlers) classes.add(handler.getClass());
+        for (IRecipeHandler handler : GuiUsageRecipe.usagehandlers)
+            if (classes.add(handler.getClass())) handlers.add(handler);
+        for (IRecipeHandler handler : handlers) {
+            try {
+                NeiPage page = NeiPages.create(handler);
+                if (handler instanceof ShapedRecipeHandler) this.addCrafting(page);
+                else this.addPage(page);
+            } catch (RuntimeException | LinkageError e) {
+                LogManager.getLogger("RetroMC Renewed")
+                    .error("The recipes of {} are missing in EMI", handler.getClass(), e);
+            }
+        }
+        this.addScreens();
+        this.known = null;
+    }
+
+    private static void listItems() {
+        List<ItemStack> items = new ArrayList<>();
+        ListMultimap<Item, ItemStack> byItem = ArrayListMultimap.create();
+        for (EmiStack stack : EmiStackList.stacks) {
+            ItemStack item = stack.getItemStack();
+            if (item == null || item.getItem() == null) continue;
+            items.add(item);
+            byItem.put(item.getItem(), item);
+        }
+        ItemList.items = items;
+        ItemList.itemMap = byItem;
+    }
+
+    private void changeItems() {
+        for (ItemStack stack : ItemInfo.added) this.registry.addEmiStack(EmiStack.of(stack));
+        ItemInfo.replaced.forEach((item, stacks) -> {
+            EmiStackList.stacks.removeIf(
+                stack -> stack.getKey() == EmiStack.of(item)
+                    .getKey());
+            for (ItemStack stack : stacks) this.registry.addEmiStack(EmiStack.of(stack));
+        });
+        if (!ItemInfo.hidden.isEmpty()) this.registry.removeEmiStacks(
+            stack -> stack.getItemStack() != null && stack.getItemStack()
+                .getItem() != null && ItemInfo.isHidden(stack.getItemStack()));
+    }
+
+    private void addPage(NeiPage page) {
+        List<NeiEmiRecipe> recipes = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        String path = page.handler.getClass()
+            .getName()
+            .toLowerCase(Locale.ROOT)
+            .replace('$', '.');
+        // The category wants an icon, which may come from its recipes.
+        EmiRecipeCategory[] category = new EmiRecipeCategory[1];
+        page.forEach((handler, number) -> {
+            if (category[0] == null) category[0] = this.createCategory(page, path, handler, number);
+            NeiEmiRecipe draft = new NeiEmiRecipe(category[0], null, page, handler, number);
+            String text = draft.describe();
+            if (draft.getInputs()
+                .isEmpty()
+                && draft.getOutputs()
+                    .isEmpty()
+                || !seen.add(text)) return;
+            // Favourites remember recipes by this name, so it only depends on what is in them.
+            String id = "/" + path + "/" + Integer.toHexString(text.hashCode()) + "_" + text.length();
+            recipes.add(new NeiEmiRecipe(category[0], new ResourceLocation(page.mod, id), page, handler, number));
+        });
+        if (recipes.isEmpty()) return;
+        this.registry.addCategory(category[0]);
+        NeiPages.setCategory(page, category[0]);
+        for (ItemStack station : page.stations) this.registry.addWorkstation(category[0], EmiStack.of(station));
+        for (NeiEmiRecipe recipe : recipes) this.registry.addRecipe(recipe);
+        LogManager.getLogger("RetroMC Renewed")
+            .info("{} recipes for {} ({})", recipes.size(), page.getName(), path);
+    }
+
+    private EmiRecipeCategory createCategory(NeiPage page, String path, IRecipeHandler handler, int number) {
+        ItemStack station = page.stations.isEmpty() ? Stations.find(page.getName(), ItemList.items) : null;
+        if (station != null) page.stations.add(station);
+        String name = station == null ? page.getName() : station.getDisplayName();
+        EmiStack icon;
+        if (page.stations.isEmpty()) {
+            PositionedStack shown = handler.getResultStack(number);
+            if (shown == null) shown = handler.getIngredientStacks(number)
+                .get(0);
+            icon = NeiEmiRecipe.toIngredient(shown)
+                .getEmiStacks()
+                .get(0);
+        } else icon = EmiStack.of(page.stations.get(0));
+        return new EmiRecipeCategory(
+            new ResourceLocation(page.mod, path),
+            icon,
+            icon,
+            EmiRecipeSorting.compareOutputThenInput()) {
+
+            @Override
+            public Text getName() {
+                return Text.literal(name);
+            }
+        };
+    }
+
+    private void addCrafting(NeiPage page) {
+        boolean isShapeless = page.handler instanceof ShapelessRecipeHandler;
+        int[] count = new int[1];
+        page.forEach((handler, number) -> {
+            PositionedStack result = handler.getResultStack(number);
+            if (result == null || result.item == null) return;
+            List<EmiIngredient> grid = new ArrayList<>();
+            for (int i = 0; i < GRID * GRID; i++) grid.add(EmiStack.EMPTY);
+            for (PositionedStack stack : handler.getIngredientStacks(number)) {
+                int x = (stack.relx - GRID_X) / SLOT;
+                int y = (stack.rely - GRID_Y) / SLOT;
+                // Larger than a crafting table, so it is something else.
+                if (x < 0 || y < 0 || x >= GRID || y >= GRID) return;
+                grid.set(y * GRID + x, NeiEmiRecipe.toIngredient(stack));
+            }
+            EmiStack output = EmiStack.of(result.item);
+            String text = grid + " > " + output;
+            EmiCraftingRecipe recipe = new EmiCraftingRecipe(
+                grid,
+                output,
+                new ResourceLocation(
+                    page.mod,
+                    "/crafting/" + Integer.toHexString(text.hashCode()) + "_" + text.length()),
+                isShapeless);
+            for (EmiCraftingRecipe other : this.known.get(output.getKey())) if (isSame(recipe, other)) return;
+            this.known.put(output.getKey(), recipe);
+            this.registry.addRecipe(recipe);
+            count[0]++;
+        });
+        NeiPages.setCategory(page, VanillaEmiRecipeCategories.CRAFTING);
+        LogManager.getLogger("RetroMC Renewed")
+            .info("{} crafting recipes of {}", count[0], page.handler.getClass());
+    }
+
+    /** Whether both make the same out of the same, wherever it lies. */
+    static boolean isSame(EmiRecipe first, EmiRecipe second) {
+        if (!first.getOutputs()
+            .equals(second.getOutputs())) return false;
+        List<EmiIngredient> left = new ArrayList<>(second.getInputs());
+        left.removeIf(EmiIngredient::isEmpty);
+        for (EmiIngredient input : first.getInputs()) {
+            if (input.isEmpty()) continue;
+            EmiIngredient same = null;
+            for (EmiIngredient other : left) if (other.getEmiStacks()
+                .stream()
+                .anyMatch(input.getEmiStacks()::contains)) {
+                    same = other;
+                    break;
+                }
+            if (same == null) return false;
+            left.remove(same);
+        }
+        return left.isEmpty();
+    }
+
+    private void addScreens() {
+        for (Map.Entry<Class<? extends GuiContainer>, Set<RecipeTransferRect>> entry : RecipeTransferRectHandler.guiMap
+            .entrySet()) {
+            int[] offset = RecipeInfo.getOffset(entry.getKey());
+            for (RecipeTransferRect rect : entry.getValue()) {
+                EmiRecipeCategory category = NeiPages.getCategory(rect.outputId);
+                if (category != null) this.registry.addRecipeArea(
+                    entry.getKey(),
+                    new Bounds(rect.rect.x + offset[0], rect.rect.y + offset[1], rect.rect.width, rect.rect.height),
+                    category);
+            }
+        }
+        EmiRecipeFiller.extraHandlers = NeiFilling::find;
+        if (API.guiHandlers.isEmpty()) return;
+        this.registry.addGenericDragDropHandler(NeiPlugin::drop);
+        this.registry.addGenericExclusionArea(NeiCoveredArea::find);
+    }
+
+    private static boolean drop(GuiScreen screen, EmiIngredient ingredient, int x, int y) {
+        ItemStack stack = ingredient.getEmiStacks()
+            .get(0)
+            .getItemStack();
+        if (!(screen instanceof GuiContainer window) || stack == null) return false;
+        for (INEIGuiHandler handler : API.guiHandlers)
+            if (handler.handleDragNDrop(window, x, y, stack.copy(), 0)) return true;
+        return false;
+    }
+}

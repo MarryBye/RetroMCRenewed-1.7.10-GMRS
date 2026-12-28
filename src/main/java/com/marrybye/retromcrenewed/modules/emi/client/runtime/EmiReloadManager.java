@@ -20,6 +20,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiExclusionAreas
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiIngredientSerializers;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiInitRegistryImpl;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiPluginContainer;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeAreas;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeFiller;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipes;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRegistryImpl;
@@ -135,6 +136,7 @@ public class EmiReloadManager {
                     EmiDragDropHandlers.clear();
                     EmiStackProviders.clear();
                     EmiRecipeFiller.clear();
+                    EmiRecipeAreas.clear();
                     EmiHidden.clear();
                     EmiTags.ADAPTERS_BY_CLASS.map()
                         .clear();

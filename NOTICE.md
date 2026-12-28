@@ -23,6 +23,9 @@ RetroMC Renewed is under the [MIT licence](LICENSE). It contains code of these p
   dependencies, its layer for Not Enough Items and its chess game. The licence is in
   `assets/retromcrenewed/emi/LICENSE-EMI.txt`.
 
+- The `neiplugins` module has classes with the names and signatures of the API of Not Enough Items by ChickenBones, so that plugins
+  of other mods for it work. The code is our own.
+
 It contains **GNU Unifont** in the version that comes with Minecraft 26.4
 (`assets/retromcrenewed/font/unifont.zip`). Its licence is in the archive.
 

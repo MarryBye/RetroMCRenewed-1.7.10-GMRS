@@ -68,9 +68,10 @@ public final class TradeEmiRecipe extends InfoEmiRecipe {
 
     @Override
     public void addWidgets(WidgetHolder widgets) {
-        String name = this.offer.profession == null ? tr("entity.retromcrenewed.wandering_trader.name")
-            : ProfessionNames.get(this.offer.profession) + ", "
-                + tr("container.villagertrades." + LEVELS[this.offer.level - 1]);
+        String name = this.offer.trader != null ? this.offer.trader.getName()
+            : this.offer.profession == null ? tr("entity.retromcrenewed.wandering_trader.name")
+                : ProfessionNames.get(this.offer.profession) + ", "
+                    + tr("container.villagertrades." + LEVELS[this.offer.level - 1]);
         addLine(widgets, name, 0, 0, COLOR);
         widgets.add(new MobPicture(0, TOP, this::createTrader));
         int x = LEFT;
@@ -134,6 +135,7 @@ public final class TradeEmiRecipe extends InfoEmiRecipe {
     }
 
     private EntityLivingBase createTrader(World world) {
+        if (this.offer.trader != null) return this.offer.trader.create(world);
         if (this.offer.profession == null) return new EntityWanderingTrader(world);
         EntityVillager villager = new EntityVillager(world, this.offer.profession.getVanillaProfession());
         VillagerDataIEEP data = VillagerDataIEEP.get(villager);

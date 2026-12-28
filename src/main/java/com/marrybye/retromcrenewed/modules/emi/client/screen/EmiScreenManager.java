@@ -27,6 +27,7 @@ import com.google.common.collect.Sets;
 import com.marrybye.retromcrenewed.api.emi.EmiApi;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiPlayerInventory;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
+import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeCategory;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiCraftContext;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.EmiRecipeHandler;
 import com.marrybye.retromcrenewed.api.emi.recipe.handler.StandardRecipeHandler;
@@ -46,6 +47,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStackInteraction;
 import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
+import com.marrybye.retromcrenewed.common.client.gui.Cursors;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.GamepadPrompts;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.GuiContainerAccessor;
@@ -71,6 +73,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.input.EmiInput;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiClient;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiDragDropHandlers;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiExclusionAreas;
+import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeAreas;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipeFiller;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiRecipes;
 import com.marrybye.retromcrenewed.modules.emi.client.registry.EmiStackProviders;
@@ -905,6 +908,12 @@ public class EmiScreenManager {
                     }
                     List<TooltipComponent> list = Lists.newArrayList();
                     list.addAll(hov.getTooltip());
+                    if (hov.isEmpty() && getCategoryAt(mouseX, mouseY) != null) {
+                        Cursors.requestClickable(true);
+                        list.add(
+                            TooltipComponent
+                                .of(EmiPort.ordered(EmiPort.translatable("retromcrenewed.emi.all_recipes"))));
+                    }
                     if (EmiApi.getRecipeContext(hov) == null && EmiConfig.showCraft.isHeld()) {
                         EmiRecipe recipe = EmiUtil.getPreferredRecipe(hov, lastPlayerInventory, false);
                         if (recipe != null) {
@@ -1176,8 +1185,20 @@ public class EmiScreenManager {
             if (genericInteraction(bind -> bind.matchesMouse(button))) {
                 return true;
             }
+            EmiRecipeCategory category = getCategoryAt((int) mouseX, (int) mouseY);
+            if (button == 0 && category != null) {
+                EmiPort.playClickSound();
+                EmiApi.displayRecipeCategory(category);
+                return true;
+            }
         }
         return false;
+    }
+
+    /** The recipes that a place in the window leads to, or null. */
+    private static EmiRecipeCategory getCategoryAt(int mouseX, int mouseY) {
+        ItemStack held = client.thePlayer.inventory.getItemStack();
+        return held == null ? EmiRecipeAreas.find(client.currentScreen, mouseX, mouseY) : null;
     }
 
     public static boolean mouseReleased(double mouseX, double mouseY, int button) {

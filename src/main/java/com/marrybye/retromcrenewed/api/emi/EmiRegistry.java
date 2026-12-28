@@ -5,6 +5,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.crafting.CraftingManager;
 import net.minecraft.util.ResourceLocation;
@@ -18,6 +19,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.Comparison;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.stack.serializer.EmiIngredientSerializer;
+import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
 
 public interface EmiRegistry {
 
@@ -222,6 +224,13 @@ public interface EmiRegistry {
      * Recipe decorators can display additional widgets in recipes to indicate information from external mods.
      */
     void addRecipeDecorator(EmiRecipeDecorator decorator);
+
+    /**
+     * A click on this place in a window shows all recipes of the category, like one on the arrow of a furnace.
+     *
+     * @param bounds inside of the window
+     */
+    void addRecipeArea(Class<? extends GuiContainer> clazz, Bounds bounds, EmiRecipeCategory category);
 
     /**
      * Adds a recipe decorator for a specific recipe category.

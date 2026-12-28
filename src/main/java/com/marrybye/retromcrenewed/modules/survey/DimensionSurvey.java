@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.survey;
 
 import java.util.Collection;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -27,6 +28,8 @@ public final class DimensionSurvey {
     final Map<Integer, Integer> columns = new HashMap<>();
     /** By block and metadata. */
     private final Map<Object, OreCount> ores = new LinkedHashMap<>();
+    /** All other blocks that generate, by block and damage value of the item. */
+    private final Map<Object, BlockCount> blocks = new LinkedHashMap<>();
     /** The chunks that are counted already. */
     final Set<Long> seen = new HashSet<>();
 
@@ -42,6 +45,11 @@ public final class DimensionSurvey {
         return this.chunks >= LEAST_CHUNKS;
     }
 
+    /** The numbers of all biomes that were seen. */
+    public Set<Integer> getBiomes() {
+        return Collections.unmodifiableSet(this.columns.keySet());
+    }
+
     public Collection<OreCount> getOres() {
         return this.ores.values();
     }
@@ -54,11 +62,28 @@ public final class DimensionSurvey {
         this.ores.put(java.util.Arrays.asList(count.block, count.meta), count);
     }
 
+    public Collection<BlockCount> getBlocks() {
+        return this.blocks.values();
+    }
+
+    BlockCount getBlock(Block block, int damage) {
+        return this.blocks
+            .computeIfAbsent(java.util.Arrays.asList(block, damage), key -> new BlockCount(block, damage));
+    }
+
+    public Set<Integer> findBiomes(BlockCount count) {
+        return this.findBiomes(count.byBiome);
+    }
+
     /** Biomes where the ores with these counts are, empty if they are everywhere. */
     public Set<Integer> findBiomes(Collection<OreCount> counts) {
         Map<Integer, Integer> found = new HashMap<>();
         for (OreCount count : counts)
             count.byBiome.forEach((biome, number) -> found.merge(biome, number, Integer::sum));
+        return this.findBiomes(found);
+    }
+
+    private Set<Integer> findBiomes(Map<Integer, Integer> found) {
         double richest = 0;
         for (Map.Entry<Integer, Integer> entry : found.entrySet()) {
             int area = this.columns.getOrDefault(entry.getKey(), 0);

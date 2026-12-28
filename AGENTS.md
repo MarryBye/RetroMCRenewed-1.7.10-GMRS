@@ -126,6 +126,7 @@ Modules that are not listed use none.
 | `variants` | `building`; it comes after every module that adds stones or woods |
 | `camps` | `animals`, `building`, `copper`, `nature`, `ocean`, `pale`, `village` |
 | `terrain` | `nature`, `pale`, `wetlands` |
+| `neiplugins` | `emi` |
 | `emisupport` | `accessories`, `animals`, `banners`, `building`, `copper`, `emi`, `end`, `hud`, `potions`, `redstone`, `survey`, `village`, `workstations` |
 
 There are no cycles. When a lower module has to react to a higher one, turn the dependency around: a listener or an
@@ -133,7 +134,7 @@ interface in the lower module (`TileEntityBell.setListener`, `FluidlogManager.se
 `IDrowningZombie`) or a registry in `common`. Extend the table here **and** in `ArchitectureTest` only when a module
 really builds upon the content of another.
 
-`text`, `cursor`, `tooltips`, `menu`, `hud`, `music`, `textures` and `emisupport` exist only on the client. They have no common class (the limit of book
+`text`, `cursor`, `tooltips`, `menu`, `hud`, `music`, `textures`, `emisupport` and `neiplugins` exist only on the client. They have no common class (the limit of book
 pages is a common mixin of `text`), and only
 `ClientModuleManager` adds them.
 
@@ -291,10 +292,18 @@ it. `modules.emisupport` tells it everything: one class for each kind of informa
 `EmiSupportConfig`, run by `SupportPlugin`. A new station gets its recipes in `StationSupport`; ordinary crafting recipes
 appear by themselves. EMI for other mods goes there as well, never into the module of the content.
 
+`modules.neiplugins` runs the plugins that other mods have for Not Enough Items while that mod is not installed, and shows their
+recipes in EMI. `core/ApiFallback` gives our own version of its API, `modules.neiplugins.client.original`, the package
+`codechicken`; only names and signatures come from there. So look at what such a plugin already shows before writing anything
+for a mod. A class that is missing in the API is added there. Recipes of a class that nobody knows are read by
+`EmiReadRecipe`, which checks its guess with `matches`. A place of a screen that opens recipes is
+`EmiRegistry.addRecipeArea`.
+
 Modules declare what cannot be read from the game in `api.info`, which knows nothing of EMI either: `OreDeposits`,
-`MobDrops` (which also drops the items), `MobKinds`, `MobSpawns` and `LootSources`. The generator should read its numbers from
+`MobDrops` (which also drops the items), `MobKinds`, `MobSpawns`, `LootSources` and `Multiblocks`: whatever is built out of
+several blocks gets a `Multiblock` there, and EMI shows it in three dimensions. The generator should read its numbers from
 the same place as the declaration, as `NetherFeatures.Vein` does. Ores need no declaration to be found: `modules.survey`
-counts them in the chunks of the server, whatever mod they are from, and `OreDeposits` is only shown until it has counted
+counts them in the chunks of the server, whatever mod they are from (and remembers the biomes of all other blocks), and `OreDeposits` is only shown until it has counted
 enough and for the size of veins. What mobs drop by `dropFewItems` and `dropRareDrop`, wear,
 and the spawn lists of biomes are found without it, so prefer these.
 

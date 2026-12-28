@@ -1,10 +1,15 @@
 package com.marrybye.retromcrenewed.modules.caves;
 
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.api.info.MobSpawn;
 import com.marrybye.retromcrenewed.api.info.MobSpawns;
+import com.marrybye.retromcrenewed.api.info.Multiblock;
+import com.marrybye.retromcrenewed.api.info.Multiblocks;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
@@ -67,11 +72,42 @@ public class CavesModule extends Module {
     @Override
     public void init(FMLInitializationEvent event) {
         CaveInteractions.init();
+        addStructures();
         MobSpawns.add(
             MobSpawn.of(EntityAxolotl.class)
                 .group(4, 6)
                 .place("spawn.retromcrenewed.lush_caves")
                 .onlyIf(() -> CavesConfig.spawnAxolotls));
+    }
+
+    private static void addStructures() {
+        Multiblocks.add(
+            Multiblock.of("retromcrenewed.geyser", new ItemStack(CaveBlocks.potentSulfur))
+                .name("multiblock.retromcrenewed.geyser")
+                .note("multiblock.retromcrenewed.geyser.note")
+                .where('L', Blocks.lava, 0)
+                .where('S', CaveBlocks.potentSulfur, 0)
+                .where('W', Blocks.water, 0)
+                .layer("L")
+                .layer("S")
+                .layer("W"));
+        for (boolean isLava : new boolean[] { true, false }) {
+            String name = isLava ? "dripping_lava" : "dripping_water";
+            ItemStack bucket = new ItemStack(isLava ? Items.lava_bucket : Items.water_bucket);
+            Multiblocks.add(
+                Multiblock.of("retromcrenewed." + name, new ItemStack(CaveBlocks.pointedDripstone))
+                    .name("multiblock.retromcrenewed." + name)
+                    .note("multiblock.retromcrenewed." + name + ".note")
+                    .makes(bucket)
+                    .where('C', new Multiblock.State(Blocks.cauldron, 0, new ItemStack(Items.cauldron)))
+                    .where('D', CaveBlocks.pointedDripstone, BlockSpeleothem.TIP)
+                    .where('S', Blocks.stone, 0)
+                    .where('L', isLava ? Blocks.lava : Blocks.water, 0)
+                    .layer("C")
+                    .layer("D")
+                    .layer("S")
+                    .layer("L"));
+        }
     }
 
     /** Client only: a drop or a floating speck of the spore blossom. */

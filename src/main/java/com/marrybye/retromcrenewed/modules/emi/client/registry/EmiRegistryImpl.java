@@ -6,6 +6,7 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 
 import net.minecraft.client.gui.GuiScreen;
+import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.inventory.Container;
 import net.minecraft.item.crafting.CraftingManager;
 
@@ -24,6 +25,7 @@ import com.marrybye.retromcrenewed.api.emi.stack.Comparison;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiIngredient;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
 import com.marrybye.retromcrenewed.api.emi.stack.serializer.EmiIngredientSerializer;
+import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
 import com.marrybye.retromcrenewed.modules.emi.client.data.EmiAlias;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiHidden;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiReloadLog;
@@ -160,6 +162,11 @@ public class EmiRegistryImpl implements EmiRegistry {
     @Override
     public void addAlias(EmiIngredient stack, Text text) {
         EmiStackList.registryAliases.add(new EmiAlias.Baked(Immutable.listOf(stack), Immutable.listOf(text)));
+    }
+
+    @Override
+    public void addRecipeArea(Class<? extends GuiContainer> clazz, Bounds bounds, EmiRecipeCategory category) {
+        EmiRecipeAreas.add(clazz, bounds, category);
     }
 
     @Override

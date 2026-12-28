@@ -9,6 +9,7 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.monster.IMob;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -21,6 +22,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.api.info.Multiblock;
 import com.marrybye.retromcrenewed.modules.ocean.OceanBlocks;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.waterlogging.WaterHelper;
@@ -75,13 +77,7 @@ public class TileEntityConduit extends TileEntity {
         for (int ox = -2; ox <= 2; ox++) {
             for (int oy = -2; oy <= 2; oy++) {
                 for (int oz = -2; oz <= 2; oz++) {
-                    int ax = Math.abs(ox);
-                    int ay = Math.abs(oy);
-                    int az = Math.abs(oz);
-                    boolean shell = (ax > 1 || ay > 1 || az > 1)
-                        && ((ox == 0 && (ay == 2 || az == 2)) || (oy == 0 && (ax == 2 || az == 2))
-                            || (oz == 0 && (ax == 2 || ay == 2)));
-                    if (!shell) continue;
+                    if (!isShell(ox, oy, oz)) continue;
                     if (isConduitFrame(world.getBlock(x + ox, y + oy, z + oz))) {
                         out.add(new int[] { ox, oy, oz });
                     }
@@ -89,6 +85,34 @@ public class TileEntityConduit extends TileEntity {
             }
         }
         return out.size() >= MIN_ACTIVE_SIZE;
+    }
+
+    private static boolean isShell(int x, int y, int z) {
+        int ax = Math.abs(x);
+        int ay = Math.abs(y);
+        int az = Math.abs(z);
+        return x == 0 && (ay == 2 || az == 2) || y == 0 && (ax == 2 || az == 2) || z == 0 && (ax == 2 || ay == 2);
+    }
+
+    /** The smallest frame and the full one, for players to read. */
+    public static List<Multiblock> describe() {
+        List<Multiblock> frames = new ArrayList<>();
+        if (!OceanConfig.enableConduit) return frames;
+        Multiblock.State[] frame = { new Multiblock.State(OceanBlocks.prismarine, 0),
+            new Multiblock.State(OceanBlocks.prismarine, 1), new Multiblock.State(OceanBlocks.prismarine, 2),
+            new Multiblock.State(OceanBlocks.seaLantern, 0) };
+        for (boolean isFull : new boolean[] { false, true }) {
+            String name = isFull ? "conduit_full" : "conduit";
+            Multiblock conduit = Multiblock.of("retromcrenewed." + name, new ItemStack(OceanBlocks.conduit))
+                .name("multiblock.retromcrenewed." + name)
+                .note("multiblock.retromcrenewed." + name + ".note")
+                .put(0, 0, 0, new Multiblock.State(OceanBlocks.conduit, 0));
+            // One ring is enough to start it.
+            for (int x = -2; x <= 2; x++) for (int y = -2; y <= 2; y++)
+                for (int z = -2; z <= 2; z++) if (isShell(x, y, z) && (isFull || y == 0)) conduit.put(x, y, z, frame);
+            frames.add(conduit);
+        }
+        return frames;
     }
 
     private boolean refreshShape() {

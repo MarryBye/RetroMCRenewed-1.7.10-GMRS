@@ -19,7 +19,12 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiRepair;
+import net.minecraft.client.gui.inventory.GuiBrewingStand;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
+import net.minecraft.client.gui.inventory.GuiCrafting;
+import net.minecraft.client.gui.inventory.GuiFurnace;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentData;
@@ -85,6 +90,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiAnvilRecipe;
 import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiCookingRecipe;
 import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiFuelRecipe;
+import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiReadRecipe;
 import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiShapedRecipe;
 import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiShapelessRecipe;
 import com.marrybye.retromcrenewed.modules.emi.client.recipe.EmiTagRecipe;
@@ -202,6 +208,12 @@ public class VanillaPlugin implements EmiPlugin {
         registry.addRecipeHandler(ContainerWorkbench.class, new CraftingRecipeHandler());
         registry.addRecipeHandler(ContainerFurnace.class, new CookingRecipeHandler<>(SMELTING));
 
+        registry.addRecipeArea(GuiCrafting.class, new Bounds(90, 35, 22, 15), CRAFTING);
+        registry.addRecipeArea(GuiFurnace.class, new Bounds(79, 34, 24, 17), SMELTING);
+        registry.addRecipeArea(GuiFurnace.class, new Bounds(56, 36, 14, 14), FUEL);
+        registry.addRecipeArea(GuiBrewingStand.class, new Bounds(97, 16, 9, 28), BREWING);
+        registry.addRecipeArea(GuiRepair.class, new Bounds(102, 48, 22, 15), ANVIL_REPAIRING);
+
         registry.addExclusionArea(GuiContainerCreative.class, (screen, consumer) -> {
             int left = ((GuiContainerAccessor) screen).getGuiLeft();
             int top = ((GuiContainerAccessor) screen).getGuiTop();
@@ -292,6 +304,9 @@ public class VanillaPlugin implements EmiPlugin {
                     recipe);
             } else if (recipe instanceof RecipesMapCloning map) {
                 addRecipeSafe(registry, () -> new EmiMapCloningRecipe(EmiPort.id("minecraft", "map_cloning")), recipe);
+            } else {
+                EmiCraftingRecipe read = EmiReadRecipe.read(recipe, Minecraft.getMinecraft().theWorld);
+                if (read != null) registry.addRecipe(read);
             }
         }
 

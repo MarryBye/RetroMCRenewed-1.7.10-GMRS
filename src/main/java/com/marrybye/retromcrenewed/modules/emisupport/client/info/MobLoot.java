@@ -5,11 +5,16 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import net.minecraft.entity.EntityLiving;
 import net.minecraft.entity.item.EntityItem;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
+import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
+import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.event.entity.living.LivingDropsEvent;
 
 import org.apache.logging.log4j.LogManager;
 
@@ -78,6 +83,7 @@ public final class MobLoot {
     /** Nothing that happens in the game changes them. */
     private static List<Table> tables;
     private static SampleWorld world;
+    private static EntityPlayer player;
 
     private static final int TRIES = 1000;
     private static final int FEW_TRIES = 200;
@@ -86,6 +92,7 @@ public final class MobLoot {
     /** {@code EntityLivingBase.onDeath}: 5 of 200, and one more for each level of Looting. */
     private static final double RARE_CHANCE = 0.025D;
     private static final double RARE_LOOTING = 0.005D;
+    private static final int RARE_ROLL = 200;
     /** Armour that only a few zombies wear would hide everything else. */
     private static final double LEAST_ARMOR = 0.01D;
     private static final String BY_PLAYER = "drop.retromcrenewed.player";
@@ -105,6 +112,11 @@ public final class MobLoot {
     public static synchronized World getWorld() {
         if (world == null) world = new SampleWorld();
         return world;
+    }
+
+    static synchronized EntityPlayer getPlayer() {
+        if (player == null) player = new SamplePlayer(getWorld());
+        return player;
     }
 
     /** Of all mobs that can be made. */
@@ -132,6 +144,7 @@ public final class MobLoot {
         loot.addRare(mob);
         loot.addEquipment();
         loot.addDeclared(mob);
+        loot.addForeign(mob);
         loot.drops.sort(
             Comparator.comparingDouble((Drop drop) -> drop.chance)
                 .reversed());
@@ -238,6 +251,44 @@ public final class MobLoot {
             drop.conditions.add(BY_PLAYER);
             this.drops.add(drop);
         });
+    }
+
+    /** Things that other mods let fall from mobs that are not theirs. */
+    private void addForeign(EntityLiving mob) {
+        LootTally tally = new LootTally();
+        DamageSource killer = DamageSource.causePlayerDamage(getPlayer());
+        try {
+            for (int i = 0; i < FEW_TRIES; i++) {
+                ArrayList<EntityItem> items = new ArrayList<>();
+                MinecraftForge.EVENT_BUS.post(
+                    new LivingDropsEvent(
+                        mob,
+                        killer,
+                        items,
+                        0,
+                        true,
+                        mob.getRNG()
+                            .nextInt(RARE_ROLL)));
+                tally.add(
+                    items.stream()
+                        .map(EntityItem::getEntityItem)
+                        .collect(Collectors.toList()));
+            }
+        } catch (RuntimeException | LinkageError e) {
+            LogManager.getLogger("RetroMC Renewed")
+                .debug("A mod does not tell what it adds to the drops of {}", this.sample.getId(), e);
+        }
+        for (LootTally.Line line : tally.getLines()) {
+            Object kind = LootTally.kindOf(line.getItem());
+            if (this.drops.stream()
+                .anyMatch(
+                    drop -> LootTally.kindOf(drop.item)
+                        .equals(kind)))
+                continue;
+            Drop drop = new Drop(line.getItem(), tally.getChance(line), line.getMin(), line.getMax());
+            drop.conditions.add(BY_PLAYER);
+            this.drops.add(drop);
+        }
     }
 
     private void addDeclared(EntityLiving mob) {

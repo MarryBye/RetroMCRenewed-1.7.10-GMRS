@@ -28,7 +28,8 @@ final class TradeSupport {
         Map<VillagerProfession, List<ItemStack>> stations = findStations();
         Map<String, Integer> numbers = new HashMap<>();
         for (TradeTable.Offer offer : TradeTable.getAll()) {
-            String name = offer.profession == null ? "wandering" : offer.profession.name();
+            String name = offer.trader != null ? offer.trader.getId()
+                : offer.profession == null ? "wandering" : offer.profession.name();
             String id = name + "/" + offer.level;
             registry.addRecipe(
                 new TradeEmiRecipe(

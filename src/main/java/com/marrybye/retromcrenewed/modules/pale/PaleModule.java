@@ -1,10 +1,13 @@
 package com.marrybye.retromcrenewed.modules.pale;
 
 import net.minecraft.item.Item;
+import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.api.info.MobSpawn;
 import com.marrybye.retromcrenewed.api.info.MobSpawns;
+import com.marrybye.retromcrenewed.api.info.Multiblock;
+import com.marrybye.retromcrenewed.api.info.Multiblocks;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.world.WorldFeatures;
 import com.marrybye.retromcrenewed.core.Module;
@@ -56,6 +59,14 @@ public class PaleModule extends Module {
         MobSpawns.add(
             MobSpawn.of(EntityCreaking.class)
                 .place("spawn.retromcrenewed.creaking_heart"));
+        Multiblocks.add(
+            Multiblock.of("retromcrenewed.creaking_heart", new ItemStack(PaleBlocks.creakingHeart))
+                .note("multiblock.retromcrenewed.creaking_heart.note")
+                .where('L', PaleBlocks.log, 0)
+                .where('H', PaleBlocks.creakingHeart, 0)
+                .layer("L")
+                .layer("H")
+                .layer("L"));
         Item sapling = Item.getItemFromBlock(PaleBlocks.sapling);
         GameRegistry.registerFuelHandler(fuel -> fuel.getItem() == sapling ? SAPLING_FUEL : 0);
         WorldFeatures.add(WorldFeatures.Stage.SURFACE, PalePlants::generate);

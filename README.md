@@ -66,7 +66,8 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `tweaks` | Chests next to chests, floating beds, mob caps, sleep percentage, infinite potions, faster chunks, no falling while a world loads and other small fixes |
 | `survey` | The server counts the ores of all mods in the chunks it makes, so that players see the best heights in EMI |
 | `emi` | EMI: all items and recipes beside every inventory, with favourites, search, filling in recipes and trees of whole crafting chains |
-| `emisupport` | What EMI knows about this mod: recipes of all stations, heights and biomes of ores, loot and homes of mobs, trades of villagers, chests of structures, what blocks drop, hints for things without a recipe; panels of EMI make room for open bags. Every part can be turned off |
+| `emisupport` | What EMI knows about this mod: recipes of all stations, heights and biomes of ores, loot and homes of mobs, trades of villagers and of mobs of other mods, chests of structures, what blocks drop and where they are found, structures of several blocks from portals to conduits, hints for things without a recipe; panels of EMI make room for open bags. Every part can be turned off |
+| `neiplugins` | Recipes that other mods have for Not Enough Items appear in EMI, without that mod |
 | `textures` | The blocks, items, armour and screens of 1.7.10 with the textures of 26.4; can be turned off |
 | `commands` | The commands of 26.4 with their suggestions, arguments, colours and NBT hints in the chat, `/locate`, clickable coordinates, spectator mode with its menu and the view of mobs, and the menu of F3 + F4 |
 | `text` | The font of 26.4 for all languages, also in books of other mods; text in input fields is selected with the mouse |

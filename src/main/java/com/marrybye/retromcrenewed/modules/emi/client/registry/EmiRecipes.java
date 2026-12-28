@@ -118,6 +118,11 @@ public class EmiRecipes {
             .add(workstation);
     }
 
+    /** Those that have been added up to now, while EMI is loading. */
+    public static List<EmiRecipe> getAdded() {
+        return Collections.unmodifiableList(recipes);
+    }
+
     public static void addRecipe(EmiRecipe recipe) {
         recipes.add(recipe);
     }

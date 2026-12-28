@@ -17,8 +17,10 @@ final class SupportPlugin implements EmiPlugin {
         run(EmiSupportConfig.specialCrafting, registry, CraftingSupport::register);
         run(EmiSupportConfig.repairs, registry, RepairSupport::register);
         run(EmiSupportConfig.worldInteractions, registry, WorldSupport::register);
+        run(EmiSupportConfig.multiblocks, registry, MultiblockSupport::register);
         run(EmiSupportConfig.areas, registry, AreaSupport::register);
         run(EmiSupportConfig.ores, registry, OreSupport::register);
+        run(EmiSupportConfig.blockPlaces, registry, BlockPlaceSupport::register);
         run(EmiSupportConfig.mobLoot, registry, MobSupport::registerLoot);
         run(EmiSupportConfig.mobSpawns, registry, MobSupport::registerSpawns);
         run(EmiSupportConfig.blockDrops, registry, BlockDropSupport::register);

@@ -49,6 +49,18 @@ public final class SurveyData {
                 ores.appendTag(ore);
             }
             tag.setTag("ores", ores);
+            NBTTagList blocks = new NBTTagList();
+            for (BlockCount count : survey.getBlocks()) {
+                String name = Block.blockRegistry.getNameForObject(count.block);
+                // Players only need to know what is really there.
+                if (name == null || !withSeen && !count.isNatural()) continue;
+                NBTTagCompound block = new NBTTagCompound();
+                block.setString("block", name);
+                block.setIntArray("numbers", new int[] { count.damage, count.chunks, count.minY, count.maxY });
+                block.setIntArray("biomes", flatten(count.byBiome));
+                blocks.appendTag(block);
+            }
+            tag.setTag("blocks", blocks);
             if (withSeen) {
                 int[] seen = new int[survey.seen.size() * 2];
                 int i = 0;
@@ -84,6 +96,18 @@ public final class SurveyData {
                     ore.getIntArray("heights"));
                 unflatten(ore.getIntArray("biomes"), count.byBiome);
                 survey.put(count);
+            }
+            NBTTagList blocks = tag.getTagList("blocks", Constants.NBT.TAG_COMPOUND);
+            for (int k = 0; k < blocks.tagCount(); k++) {
+                NBTTagCompound block = blocks.getCompoundTagAt(k);
+                int[] numbers = block.getIntArray("numbers");
+                if (numbers.length < 4 || !Block.blockRegistry.containsKey(block.getString("block"))) continue;
+                BlockCount count = survey
+                    .getBlock((Block) Block.blockRegistry.getObject(block.getString("block")), numbers[0]);
+                count.chunks = numbers[1];
+                count.minY = numbers[2];
+                count.maxY = numbers[3];
+                unflatten(block.getIntArray("biomes"), count.byBiome);
             }
             int[] seen = tag.getIntArray("seen");
             for (int k = 0; k + 1 < seen.length; k += 2)

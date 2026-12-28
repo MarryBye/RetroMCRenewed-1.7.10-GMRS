@@ -1,0 +1,32 @@
+package com.marrybye.retromcrenewed.modules.neiplugins.client;
+
+import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
+import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
+import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
+import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.core.Module;
+import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
+
+import cpw.mods.fml.common.Loader;
+import cpw.mods.fml.common.event.FMLPreInitializationEvent;
+
+/**
+ * Nearly every mod of 1.7.10 with machines has a plugin for Not Enough Items. EMI shows what these plugins tell, so
+ * that
+ * no mod needs to be supported by itself.
+ */
+public class NeiPluginsClientModule extends Module {
+
+    public NeiPluginsClientModule() {
+        super("neiplugins");
+    }
+
+    @Override
+    public void preInit(FMLPreInitializationEvent event) {
+        NeiPluginsConfig.FILE.load(event.getModConfigurationDirectory());
+        MbUiRegistry.register(OptionGroup.INTERFACE, new OptionScreen(NeiPluginsConfig.FILE, UiIcons.BUILD));
+        if (!NeiPluginsConfig.enabled || Loader.isModLoaded("NotEnoughItems")) return;
+        EmiAgnos.addPlugin(new NeiPlugin(), "neiplugins");
+        NeiTooltips.register();
+    }
+}

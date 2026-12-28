@@ -113,6 +113,7 @@ public class ArchitectureTest {
         allow("terrain", "nature", "pale", "wetlands");
         allow("survey");
         allow("emi");
+        allow("neiplugins", "emi");
         allow(
             "emisupport",
             "accessories",

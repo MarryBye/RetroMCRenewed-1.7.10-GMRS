@@ -1,7 +1,11 @@
 package com.marrybye.retromcrenewed.modules.emisupport.client.info;
 
 import java.util.List;
+import java.util.Random;
+import java.util.Set;
+import java.util.TreeSet;
 
+import net.minecraft.entity.EntityList;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.boss.EntityDragon;
 import net.minecraft.entity.boss.EntityWither;
@@ -20,6 +24,7 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraft.world.biome.BiomeGenHills;
 import net.minecraft.world.gen.structure.MapGenNetherBridge;
+import net.minecraftforge.common.DungeonHooks;
 
 import com.marrybye.retromcrenewed.api.info.MobDrop;
 import com.marrybye.retromcrenewed.api.info.MobDrops;
@@ -34,11 +39,13 @@ public final class VanillaInfo {
 
     private static final int WITHER_SKELETON = 1;
     private static final int DISCS = 12;
+    private static final int DUNGEONS = 2000;
 
     private VanillaInfo() {}
 
     public static void describe() {
         addOres();
+        VanillaStructures.describe();
         MobKinds.add(
             EntitySkeleton.class,
             "wither",
@@ -67,6 +74,18 @@ public final class VanillaInfo {
             MobSpawn.of(mob)
                 .dimension(dimension)
                 .place("spawn.retromcrenewed." + place));
+    }
+
+    /** Also mobs that other mods put into the spawners. */
+    public static void describeDungeons() {
+        Random random = new Random(0);
+        Set<String> mobs = new TreeSet<>();
+        for (int i = 0; i < DUNGEONS; i++) mobs.add(DungeonHooks.getRandomDungeonMob(random));
+        for (String mob : mobs) {
+            Class<?> type = (Class<?>) EntityList.stringToClassMapping.get(mob);
+            if (type != null && EntityLivingBase.class.isAssignableFrom(type))
+                add(type.asSubclass(EntityLivingBase.class), 0, "dungeon");
+        }
     }
 
     private static void addFortress() {

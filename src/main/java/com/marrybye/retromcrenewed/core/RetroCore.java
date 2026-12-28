@@ -26,6 +26,7 @@ public class RetroCore implements IFMLLoadingPlugin, IEarlyMixinLoader {
      * transformers again, so {@link #getASMTransformerClass} repeats this when all core mods are known.
      */
     public RetroCore() {
+        Launch.classLoader.registerTransformer(ApiFallback.class.getName());
         Launch.classLoader.registerTransformer(BaublesFallback.class.getName());
         reachDownloaders();
         ModOptions.prepare();

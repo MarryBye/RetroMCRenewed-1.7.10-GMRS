@@ -42,6 +42,12 @@ public final class EmiSupportConfig {
     @Option(comment = "What blocks drop if they do not drop themselves.")
     public static boolean blockDrops = true;
 
+    @Option(comment = "How structures of several blocks are built: portals, golems, altars and machines.")
+    public static boolean multiblocks = true;
+
+    @Option(comment = "In which dimensions and biomes the server found flowers, trees, stones and other blocks.")
+    public static boolean blockPlaces = true;
+
     @Option(comment = "How to get things that are neither made nor dropped.")
     public static boolean hints = true;
 

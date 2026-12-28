@@ -33,6 +33,14 @@ public class BaublesFallbackTest {
         assertFalse(constants.contains(BRIDGE + "original"));
     }
 
+    @Test
+    public void pluginsForNotEnoughItemsFindItsApi() throws IOException {
+        String name = "com/marrybye/retromcrenewed/modules/neiplugins/client/original/nei/recipe/TemplateRecipeHandler";
+        ClassReader handler = new ClassReader(ApiFallback.Api.NEI.relocate(read(name)));
+        assertEquals("codechicken/nei/recipe/TemplateRecipeHandler", handler.getClassName());
+        assertFalse(new String(handler.b, StandardCharsets.ISO_8859_1).contains("neiplugins/client/original"));
+    }
+
     /** Stands for the downloader in Thaumcraft. */
     public static class Downloader {
 
@@ -50,7 +58,7 @@ public class BaublesFallbackTest {
     }
 
     private static ClassReader relocate(String name) throws IOException {
-        return new ClassReader(BaublesFallback.relocate(read(BRIDGE + name)));
+        return new ClassReader(ApiFallback.Api.BAUBLES.relocate(read(BRIDGE + name)));
     }
 
     private static byte[] read(String name) throws IOException {

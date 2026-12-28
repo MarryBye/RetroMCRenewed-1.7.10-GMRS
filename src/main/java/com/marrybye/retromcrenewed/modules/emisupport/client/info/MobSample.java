@@ -85,6 +85,11 @@ public final class MobSample {
         slime.readEntityFromNBT(tag);
     }
 
+    public String getName() {
+        EntityLiving mob = this.create(MobLoot.getWorld());
+        return mob == null ? this.entity : this.getName(mob);
+    }
+
     public String getName(EntityLiving mob) {
         return this.kind == null || this.kind.getNameKey() == null ? mob.getCommandSenderName()
             : StatCollector.translateToLocal(this.kind.getNameKey());

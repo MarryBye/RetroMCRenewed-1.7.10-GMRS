@@ -2,7 +2,9 @@ package com.marrybye.retromcrenewed.modules.emisupport.client;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
@@ -31,7 +33,10 @@ final class BlockDropSupport {
         EmiRecipeCategory category = Emi.pages("block_drops", new ItemStack(Items.iron_pickaxe));
         registry.addCategory(category);
         World world = MobLoot.getWorld();
+        Set<Object> done = new HashSet<>();
         for (ItemStack stack : KnownItems.find(stack -> stack.getItem() instanceof ItemBlock)) {
+            // The same machine empty and full.
+            if (!done.add(LootTally.kindOf(stack))) continue;
             Block block = Block.getBlockFromItem(stack.getItem());
             int meta = stack.getItem()
                 .getMetadata(stack.getItemDamage());

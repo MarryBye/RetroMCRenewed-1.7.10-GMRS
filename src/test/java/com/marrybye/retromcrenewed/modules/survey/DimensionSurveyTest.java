@@ -54,6 +54,20 @@ public class DimensionSurveyTest {
     }
 
     @Test
+    public void aBlockInFewChunksCanBeAHouse() {
+        DimensionSurvey survey = survey();
+        BlockCount count = survey.getBlock(null, 1);
+        count.add(70, HILLS);
+        count.add(64, HILLS);
+        count.chunks = 1;
+        assertFalse(count.isNatural());
+        count.chunks = 3;
+        assertTrue(count.isNatural());
+        assertEquals(64, count.getMinY());
+        assertEquals(70, count.getMaxY());
+    }
+
+    @Test
     public void onlyNamesOfOresCount() {
         assertTrue(OreBlocks.isOreName("oreIron"));
         assertFalse(OreBlocks.isOreName("oreberry"));

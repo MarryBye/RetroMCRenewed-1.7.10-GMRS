@@ -6,12 +6,15 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Deque;
+import java.util.HashMap;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.material.Material;
 import net.minecraft.entity.player.EntityPlayerMP;
+import net.minecraft.init.Blocks;
+import net.minecraft.item.Item;
 import net.minecraft.nbt.CompressedStreamTools;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.World;
@@ -35,7 +38,7 @@ import cpw.mods.fml.common.gameevent.TickEvent;
 
 /**
  * Counts the ores of chunks that the server has made. So the heights of all ores are known, whatever mod they belong to
- * and however it generates them.
+ * and however it generates them. For all other blocks it remembers in which biomes they are.
  */
 public final class ChunkSurveyor {
 
@@ -72,7 +75,7 @@ public final class ChunkSurveyor {
 
     void start(MinecraftServer server) {
         this.ores = new OreBlocks();
-        this.file = CacheFiles.get("ores/" + getSignature(server.worldServers[0]) + ".dat");
+        this.file = CacheFiles.get("survey/" + getSignature(server.worldServers[0]) + ".dat");
         this.data = load(this.file);
         this.sentChunks = this.savedChunks = this.data.getChunks();
     }
@@ -187,6 +190,17 @@ public final class ChunkSurveyor {
         return true;
     }
 
+    /** Null for blocks that have no item or are different in every place. */
+    private static BlockCount getCount(DimensionSurvey survey, Waiting place, Block block, int x, int y, int z) {
+        if (Item.getItemFromBlock(block) == null) return null;
+        try {
+            int damage = block.getDamageValue(place.world, place.x * 16 + x, y, place.z * 16 + z);
+            return survey.getBlock(block, damage);
+        } catch (RuntimeException e) {
+            return null;
+        }
+    }
+
     private void count(Waiting place, long key) {
         DimensionSurvey survey = this.data.get(place.world.provider.dimensionId);
         if (survey.chunks >= DimensionSurvey.MOST_CHUNKS || !survey.seen.add(key)) return;
@@ -194,23 +208,36 @@ public final class ChunkSurveyor {
         survey.chunks++;
         byte[] biomes = chunk.getBiomeArray();
         for (byte biome : biomes) survey.columns.merge(biome & 255, 1, Integer::sum);
+        Set<BlockCount> met = new HashSet<>();
+        // The damage values of the items, by block and metadata.
+        Map<Integer, BlockCount> known = new HashMap<>();
         for (ExtendedBlockStorage part : chunk.getBlockStorageArray()) {
             if (part == null || part.isEmpty()) continue;
-            Block last = null;
-            boolean isRock = false;
+            BlockCount last = null;
+            int lastKind = -1;
             for (int i = 0; i < 4096; i++) {
                 int x = i & 15;
                 int y = i >> 8;
                 int z = i >> 4 & 15;
                 Block block = part.getBlockByExtId(x, y, z);
-                if (block != last) {
-                    last = block;
-                    isRock = block.getMaterial() == Material.rock;
-                }
-                if (!isRock) continue;
+                if (block == Blocks.air || block == Blocks.stone || block == Blocks.bedrock) continue;
                 int meta = part.getExtBlockMetadata(x, y, z);
-                if (!this.ores.isOre(block, meta)) continue;
                 int height = part.getYLocation() + y;
+                if (!this.ores.isOre(block, meta)) {
+                    int kind = Block.getIdFromBlock(block) << 4 | meta;
+                    if (kind != lastKind) {
+                        lastKind = kind;
+                        last = known.get(kind);
+                        if (last == null && !known.containsKey(kind)) {
+                            last = getCount(survey, place, block, x, height, z);
+                            known.put(kind, last);
+                        }
+                    }
+                    if (last == null) continue;
+                    last.add(height, biomes[z << 4 | x] & 255);
+                    if (met.add(last)) last.chunks++;
+                    continue;
+                }
                 int damage = this.ores.getDamage(place.world, block, meta, place.x * 16 + x, height, place.z * 16 + z);
                 survey.getOre(OreBlocks.getUnlit(block), damage)
                     .add(height, biomes[z << 4 | x] & 255);

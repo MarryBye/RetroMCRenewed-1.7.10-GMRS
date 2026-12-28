@@ -11,6 +11,7 @@ import net.minecraftforge.event.entity.EntityEvent;
 
 import com.marrybye.retromcrenewed.api.info.LootSource;
 import com.marrybye.retromcrenewed.api.info.LootSources;
+import com.marrybye.retromcrenewed.api.info.Multiblocks;
 import com.marrybye.retromcrenewed.common.registry.ModEntityRegistry;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.core.Module;
@@ -105,6 +106,7 @@ public class OceanModule extends Module {
         OceanRecipes.register();
         ModernFishing.initLoot();
         OceanLoot.describe();
+        Multiblocks.add(TileEntityConduit::describe);
         LootSources
             .add(LootSource.of("retromcrenewed.fishing", () -> new ItemStack(Items.fishing_rod), ModernFishing::fish));
     }

@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.emisupport.client;
 
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.Set;
 
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
@@ -10,10 +11,12 @@ import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiReloadManager;
+import com.marrybye.retromcrenewed.modules.emisupport.client.info.BlockPlace;
 import com.marrybye.retromcrenewed.modules.emisupport.client.info.OrePlace;
 import com.marrybye.retromcrenewed.modules.emisupport.client.info.VanillaInfo;
 import com.marrybye.retromcrenewed.modules.survey.KnownOres;
 
+import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 
 /**
@@ -22,7 +25,7 @@ import cpw.mods.fml.common.event.FMLPreInitializationEvent;
  */
 public class EmiSupportClientModule extends Module {
 
-    private Set<String> ores = Collections.emptySet();
+    private Set<String> known = Collections.emptySet();
 
     public EmiSupportClientModule() {
         super("emisupport");
@@ -40,11 +43,19 @@ public class EmiSupportClientModule extends Module {
         EmiAgnos.addPlugin(new SupportPlugin(), "retromcrenewed");
     }
 
+    /** When all mods have added their mobs to the spawners. */
+    @Override
+    public void postInit(FMLPostInitializationEvent event) {
+        VanillaInfo.describeDungeons();
+    }
+
     /** Lines grow by themselves, but new pages need a reload. */
     private void onOresCounted() {
-        Set<String> names = OrePlace.getKnownNames();
-        if (names.equals(this.ores)) return;
-        this.ores = names;
-        if (EmiSupportConfig.ores && EmiReloadManager.isLoaded()) EmiReloadManager.reload();
+        Set<String> names = new HashSet<>();
+        if (EmiSupportConfig.ores) names.addAll(OrePlace.getKnownNames());
+        if (EmiSupportConfig.blockPlaces) names.addAll(BlockPlace.getKnownNames());
+        if (names.equals(this.known)) return;
+        this.known = names;
+        if (EmiReloadManager.isLoaded()) EmiReloadManager.reload();
     }
 }

@@ -40,7 +40,7 @@ public final class MobHome {
     public static Map<Class<?>, List<MobHome>> findNatural() {
         Map<String, MobHome> homes = new LinkedHashMap<>();
         Map<Class<?>, List<MobHome>> byMob = new LinkedHashMap<>();
-        for (int dimension : new int[] { 0, Places.NETHER, Places.END }) {
+        for (int dimension : Places.getDimensions()) {
             for (BiomeGenBase biome : Places.getBiomes(dimension, biome -> true)) {
                 for (EnumCreatureType sort : EnumCreatureType.values()) {
                     List<?> list = biome.getSpawnableList(sort);
@@ -75,7 +75,7 @@ public final class MobHome {
 
     private static String getPlace(EnumCreatureType sort, int dimension, Class<?> mob) {
         String place = switch (sort) {
-            case monster -> dimension == 0 ? "dark" : "anywhere";
+            case monster -> dimension == Places.NETHER || dimension == Places.END ? "anywhere" : "dark";
             case creature -> "grass";
             case ambient -> "caves";
             case waterCreature -> "water";
