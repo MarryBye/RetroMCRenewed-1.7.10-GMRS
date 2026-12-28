@@ -16,11 +16,11 @@ import net.minecraftforge.oredict.ShapedOreRecipe;
 
 import com.marrybye.retromcrenewed.api.combat.ICombatPlayer;
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
+import com.marrybye.retromcrenewed.common.item.Materials;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.recipe.SmithingRecipes;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.combat.CombatManager;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 
 import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
@@ -76,7 +76,7 @@ public class SpearsModule extends Module {
             new SpearStats(0.75F, 0.82F, 0.7F, 4.5F, 13, 9, 5.1F, 13.75F, 4.6F));
         copper = register(
             "copper_spear",
-            MaterialItems.COPPER_TOOLS,
+            Materials.COPPER_TOOLS,
             "ingotCopper",
             new SpearStats(0.85F, 0.82F, 0.65F, 4, 12, 8.25F, 5.1F, 12.5F, 4.6F));
         iron = register(
@@ -96,7 +96,7 @@ public class SpearsModule extends Module {
             new SpearStats(1.05F, 1.075F, 0.5F, 3, 10, 6.5F, 5.1F, 10, 4.6F));
         netherite = register(
             "netherite_spear",
-            MaterialItems.NETHERITE_TOOLS,
+            Materials.NETHERITE_TOOLS,
             "ingotNetherite",
             new SpearStats(1.15F, 1.2F, 0.4F, 2.5F, 9, 5.5F, 5.1F, 8.75F, 4.6F));
         FireproofItems.add(netherite);

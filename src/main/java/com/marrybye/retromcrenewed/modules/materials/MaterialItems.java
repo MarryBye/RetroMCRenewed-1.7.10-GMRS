@@ -5,31 +5,22 @@ import net.minecraft.item.Item;
 import net.minecraft.item.Item.ToolMaterial;
 import net.minecraft.item.ItemArmor.ArmorMaterial;
 import net.minecraft.item.ItemStack;
-import net.minecraftforge.common.util.EnumHelper;
 import net.minecraftforge.oredict.OreDictionary;
 
 import com.marrybye.retromcrenewed.common.item.FireproofItems;
 import com.marrybye.retromcrenewed.common.item.ItemSimple;
 import com.marrybye.retromcrenewed.common.item.ItemSmithingTemplate;
+import com.marrybye.retromcrenewed.common.item.Materials;
 import com.marrybye.retromcrenewed.modules.materials.item.ItemMaterialArmor;
 import com.marrybye.retromcrenewed.modules.materials.item.ItemModernDye;
 import com.marrybye.retromcrenewed.modules.materials.item.MaterialTools;
 
 import cpw.mods.fml.common.registry.GameRegistry;
 
-/** The numbers are those of ToolMaterial and ArmorMaterials in 26.4. */
 public final class MaterialItems {
 
     private static final String COPPER_INGOT = "ingotCopper";
     private static final String NETHERITE_INGOT = "ingotNetherite";
-    /** Copper mines what stone does; netherite is above diamond, as other mods of 1.7.10 count. */
-    public static final ToolMaterial COPPER_TOOLS = EnumHelper.addToolMaterial("RETROMC_COPPER", 1, 190, 5, 1, 13);
-    public static final ToolMaterial NETHERITE_TOOLS = EnumHelper
-        .addToolMaterial("RETROMC_NETHERITE", 4, 2031, 9, 4, 15);
-    public static final ArmorMaterial COPPER_ARMOR = EnumHelper
-        .addArmorMaterial("RETROMC_COPPER", 11, new int[] { 2, 4, 3, 1 }, 8);
-    public static final ArmorMaterial NETHERITE_ARMOR = EnumHelper
-        .addArmorMaterial("RETROMC_NETHERITE", 37, new int[] { 3, 8, 6, 3 }, 15);
 
     public static Item ironNugget;
     public static Item copperIngot;
@@ -90,8 +81,8 @@ public final class MaterialItems {
                     "spear" },
                 new String[] { "ingot" }),
             CreativeTabs.tabMaterials);
-        copper = new Set("copper", COPPER_TOOLS, COPPER_ARMOR, 0, COPPER_INGOT);
-        netherite = new Set("netherite", NETHERITE_TOOLS, NETHERITE_ARMOR, 0.1F, NETHERITE_INGOT);
+        copper = new Set("copper", Materials.COPPER_TOOLS, Materials.COPPER_ARMOR, 0, COPPER_INGOT);
+        netherite = new Set("netherite", Materials.NETHERITE_TOOLS, Materials.NETHERITE_ARMOR, 0.1F, NETHERITE_INGOT);
         copperHorseArmor = register("copper_horse_armor", new Item().setMaxStackSize(1), CreativeTabs.tabMisc);
         netheriteHorseArmor = register("netherite_horse_armor", new Item().setMaxStackSize(1), CreativeTabs.tabMisc);
         FireproofItems.add(netheriteScrap, netheriteIngot, netheriteHorseArmor);

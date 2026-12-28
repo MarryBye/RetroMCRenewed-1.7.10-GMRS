@@ -1,4 +1,4 @@
-package com.marrybye.retromcrenewed.modules.tweaks.chest;
+package com.marrybye.retromcrenewed.common.chest;
 
 /**
  * Implemented by the transformed {@code TileEntityChest} to carry partner data that was loaded from NBT or received

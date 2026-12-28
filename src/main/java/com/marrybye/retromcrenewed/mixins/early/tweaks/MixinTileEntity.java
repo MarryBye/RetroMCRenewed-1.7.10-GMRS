@@ -13,8 +13,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestPartnerData;
-import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
+import com.marrybye.retromcrenewed.common.chest.ChestPartnerData;
+import com.marrybye.retromcrenewed.common.chest.ChestRules;
 
 /**
  * Provides the description-packet sync for chest partners. TileEntityChest does not override the vanilla

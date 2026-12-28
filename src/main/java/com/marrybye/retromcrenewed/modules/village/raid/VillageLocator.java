@@ -12,7 +12,7 @@ import net.minecraft.village.Village;
 import net.minecraft.village.VillageDoorInfo;
 import net.minecraft.world.World;
 
-import com.marrybye.retromcrenewed.modules.building.block.BlockStrawBed;
+import com.marrybye.retromcrenewed.common.block.ITemporaryBed;
 import com.marrybye.retromcrenewed.modules.village.poi.PoiEntry;
 import com.marrybye.retromcrenewed.modules.village.poi.WorkstationPoiData;
 import com.marrybye.retromcrenewed.modules.village.trade.VillagerDataIEEP;
@@ -163,7 +163,7 @@ public final class VillageLocator {
                 }
                 for (int dy = -6; dy <= 6; ++dy) {
                     if (world.getBlock(x + dx, y + dy, z + dz) instanceof BlockBed bed
-                        && !(bed instanceof BlockStrawBed)) {
+                        && !(bed instanceof ITemporaryBed)) {
                         return true;
                     }
                 }

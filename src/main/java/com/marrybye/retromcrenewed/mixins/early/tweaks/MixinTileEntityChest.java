@@ -10,8 +10,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestPartnerData;
-import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
+import com.marrybye.retromcrenewed.common.chest.ChestPartnerData;
+import com.marrybye.retromcrenewed.common.chest.ChestRules;
 
 /**
  * Keeps the explicit chest pair in tile entity state: persists the partner side in NBT, sends it to clients

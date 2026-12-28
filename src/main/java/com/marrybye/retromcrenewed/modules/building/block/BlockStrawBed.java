@@ -16,6 +16,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.RetroMCRenewed;
+import com.marrybye.retromcrenewed.common.block.ITemporaryBed;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
@@ -28,7 +29,7 @@ import cpw.mods.fml.relauncher.SideOnly;
  * StrawBedBlock of 26.4: a bed for one night. It falls apart when its player leaves it and does not become the place to
  * respawn, see EntityPlayerMixin. In other dimensions it falls apart without an explosion.
  */
-public class BlockStrawBed extends BlockBed implements IModelBlock {
+public class BlockStrawBed extends BlockBed implements IModelBlock, ITemporaryBed {
 
     /** Of the straw, on which one lies; the pillow is higher. */
     public static final float HEIGHT = 0.25F;

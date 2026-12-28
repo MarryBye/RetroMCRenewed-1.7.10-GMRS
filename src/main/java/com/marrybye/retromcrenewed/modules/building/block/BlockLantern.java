@@ -11,6 +11,7 @@ import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.ILantern;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
 import com.marrybye.retromcrenewed.common.client.model.IModelBlock;
@@ -19,7 +20,7 @@ import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 
 /** Lantern that stands or hangs. */
-public class BlockLantern extends Block implements IModelBlock {
+public class BlockLantern extends Block implements IModelBlock, ILantern {
 
     private final int hanging;
     private final String name;

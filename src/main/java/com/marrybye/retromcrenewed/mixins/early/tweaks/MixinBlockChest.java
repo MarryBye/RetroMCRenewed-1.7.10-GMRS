@@ -18,8 +18,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import com.marrybye.retromcrenewed.common.chest.ChestRules;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
-import com.marrybye.retromcrenewed.modules.tweaks.chest.ChestRules;
 
 /**
  * Lets two chests sit next to each other without forcing a large chest. Pairing is explicit: two chests merge only when

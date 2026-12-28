@@ -6,9 +6,9 @@ import net.minecraft.item.ItemArmor.ArmorMaterial;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 
+import com.marrybye.retromcrenewed.common.item.Materials;
 import com.marrybye.retromcrenewed.common.item.ModernItems;
 import com.marrybye.retromcrenewed.common.item.OreNames;
-import com.marrybye.retromcrenewed.modules.materials.MaterialItems;
 
 /** The materials of 26.4. The colours of their names are the nearest that 1.7.10 has. */
 public enum TrimMaterial {
@@ -64,11 +64,11 @@ public enum TrimMaterial {
     /** trim_overrides: a trim of the metal of the armour is darker, or it could not be seen. */
     public boolean isDarkerOn(ArmorMaterial armor) {
         return switch (this) {
-            case COPPER -> armor == MaterialItems.COPPER_ARMOR;
+            case COPPER -> armor == Materials.COPPER_ARMOR;
             case DIAMOND -> armor == ArmorMaterial.DIAMOND;
             case GOLD -> armor == ArmorMaterial.GOLD;
             case IRON -> armor == ArmorMaterial.IRON;
-            case NETHERITE -> armor == MaterialItems.NETHERITE_ARMOR;
+            case NETHERITE -> armor == Materials.NETHERITE_ARMOR;
             default -> false;
         };
     }

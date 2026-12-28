@@ -108,17 +108,16 @@ Modules that are not listed use none. `variants` comes after every module that a
 | `mobs` | `caves`, `ocean`, `wetlands` |
 | `workstations` | `armorstand`, `banners` |
 | `animals` | `potions` |
-| `copper` | `building`, `tweaks` |
+| `copper` | `building` |
 | `combat` | `banners` |
-| `spears` | `combat`, `materials` |
-| `trims` | `materials` |
-| `village` | `animals`, `banners`, `building`, `ocean`, `potions`, `workstations` |
+| `spears` | `combat` |
+| `village` | `animals`, `banners`, `ocean`, `potions`, `workstations` |
 | `nether` | `building`, `ocean`, `spears`, `village`, `waterlogging` |
 | `nature` | `animals`, `building`, `caves`, `waterlogging`, `wetlands` |
 | `pale` | `animals`, `building`, `nature` |
-| `accessories` | `building`, `nature`, `potions` |
+| `accessories` | `nature`, `potions` |
 | `end` | `building`, `movement`, `potions`, `village` |
-| `chests` | `copper`, `end`, `tweaks` |
+| `chests` | `copper`, `end` |
 | `weather` | `waterlogging` |
 | `cauldron` | `potions` |
 | `depths` | `building`, `caves` |
@@ -227,7 +226,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
 | A weapon with its own left click, or one that is used without slowing down | `modules.combat.IPiercingWeapon`, `item.IFreeUse` |
 | Both hands taken by something else than items | `entity.Offhand.addTaken` |
-| What tools are made of | `item.Materials` |
+| What tools are made of, copper and netherite as a material | `item.Materials` |
+| Pairs of chests | `chest.ChestRules`, `chest.IPairedChest` |
 | Seats for several riders on one entity | `entity.EntitySeat`, `entity.ISeatVehicle` |
 | Items that fire does not destroy | `item.FireproofItems` |
 | Whether an item has an ore dictionary name | `item.OreNames` |
@@ -263,8 +263,7 @@ Look here before writing something new. If two modules need the same thing, it m
 Biomes that another mod puts over a few blocks, like the nodes of Thaumcraft, keep the weather of the land around them:
 `modules.weather.world.ChangedBiomes`. A bridge adds them there.
 
-What animals follow is `modules.animals.Temptation`. Chests that form pairs only with some neighbours are a
-`modules.tweaks.chest.IPairedChest`.
+What animals follow is `modules.animals.Temptation`.
 
 Doors get their sounds from
 `modules.building.DoorSounds`, falling leaves with pictures of their own from `NatureClientModule.addLeaf`, copper of all ages is a `modules.copper.CopperFamily`.

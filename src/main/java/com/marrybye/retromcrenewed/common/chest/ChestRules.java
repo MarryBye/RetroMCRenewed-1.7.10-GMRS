@@ -1,6 +1,7 @@
-package com.marrybye.retromcrenewed.modules.tweaks.chest;
+package com.marrybye.retromcrenewed.common.chest;
 
 import java.util.List;
+import java.util.function.BooleanSupplier;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockChest;
@@ -12,8 +13,6 @@ import net.minecraft.tileentity.TileEntityChest;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
-
-import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 /**
  * Explicit large chest pairing for 1.7.10. Vanilla pairs a chest with every adjacent chest of the same block, which is
@@ -31,11 +30,18 @@ public final class ChestRules {
     private static final int SIDE_Z_POS = 4;
     public static final String PARTNER_TAG = "EasyTweaksPartnerSide";
 
+    private static BooleanSupplier isForAll = () -> false;
+
     private ChestRules() {}
+
+    /** Whether the chests of 1.7.10 and of other mods follow these rules as well. */
+    public static void setForAll(BooleanSupplier isEnabled) {
+        isForAll = isEnabled;
+    }
 
     /** @param chest a block or a tile entity */
     public static boolean isActive(Object chest) {
-        return chest instanceof IPairedChest || TweaksConfig.isEnabled() && TweaksConfig.isChestsAllowAdjacent();
+        return chest instanceof IPairedChest || isForAll.getAsBoolean();
     }
 
     private static boolean isRefused(TileEntityChest chest, TileEntity other) {
@@ -357,14 +363,6 @@ public final class ChestRules {
         chest.adjacentChestChecked = true;
         partner.adjacentChestChecked = true;
         if (changed) {
-            TweaksConfig.debug(
-                "Linked chest at ({}, {}, {}) with ({}, {}, {})",
-                chest.xCoord,
-                chest.yCoord,
-                chest.zCoord,
-                partner.xCoord,
-                partner.yCoord,
-                partner.zCoord);
             World world = chest.getWorldObj();
             if (world != null && !world.isRemote) {
                 world.markBlockForUpdate(chest.xCoord, chest.yCoord, chest.zCoord);

@@ -7,6 +7,7 @@ import net.minecraft.item.ItemStack;
 
 import com.marrybye.retromcrenewed.common.entity.GameModes;
 import com.marrybye.retromcrenewed.common.item.IWearable;
+import com.marrybye.retromcrenewed.common.item.Materials;
 
 /** The sound of putting on armour, LivingEntity.onEquipItem of 26.4. */
 public final class ArmorSounds {
@@ -25,8 +26,8 @@ public final class ArmorSounds {
 
     private static String getName(ItemArmor armor) {
         ArmorMaterial material = armor.getArmorMaterial();
-        if (material == MaterialItems.COPPER_ARMOR) return "copper";
-        if (material == MaterialItems.NETHERITE_ARMOR) return "netherite";
+        if (material == Materials.COPPER_ARMOR) return "copper";
+        if (material == Materials.NETHERITE_ARMOR) return "netherite";
         return switch (material) {
             case CLOTH -> "leather";
             case CHAIN -> "chain";

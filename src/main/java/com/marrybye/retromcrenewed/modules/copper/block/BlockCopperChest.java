@@ -17,10 +17,10 @@ import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
+import com.marrybye.retromcrenewed.common.chest.ChestRules;
 import com.marrybye.retromcrenewed.common.inventory.ContainerWideChest;
 import com.marrybye.retromcrenewed.modules.copper.CopperBlocks;
 import com.marrybye.retromcrenewed.modules.copper.CopperFamily;
-import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -75,7 +75,7 @@ public class BlockCopperChest extends BlockChest {
     @Override
     public boolean canPlaceBlockAt(World world, int x, int y, int z) {
         if (!super.canPlaceBlockAt(world, x, y, z)) return false;
-        if (TweaksConfig.isEnabled() && TweaksConfig.isChestsAllowAdjacent()) return true;
+        if (ChestRules.isActive(this)) return true;
         int neighbors = countNeighbors(world, x, y, z);
         if (neighbors == 0) return true;
         if (neighbors > 1) return false;
