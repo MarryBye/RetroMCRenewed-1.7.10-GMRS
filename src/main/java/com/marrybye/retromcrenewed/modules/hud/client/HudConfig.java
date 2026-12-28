@@ -27,6 +27,10 @@ public final class HudConfig {
     @Option(comment = "Screenshots are copied to the clipboard as well.")
     public static boolean copyScreenshots = true;
 
+    @Option(
+        comment = "Food stays visible in boats, minecarts and on animals. The hearts of the animal are above it. The game hides it.")
+    public static boolean foodWhileRiding = true;
+
     public enum EffectIcons {
         LEFT,
         RIGHT,
