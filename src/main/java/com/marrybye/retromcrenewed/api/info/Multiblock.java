@@ -9,6 +9,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 import net.minecraft.block.Block;
 import net.minecraft.item.Item;
@@ -64,7 +65,9 @@ public final class Multiblock {
 
         @Override
         public boolean equals(Object other) {
-            return other instanceof State && ((State) other).block == this.block && ((State) other).meta == this.meta;
+            return other instanceof State && ((State) other).block == this.block && ((State) other).meta == this.meta
+            // Machines are often the same block, and only their tile entity and their item differ.
+                && (this.item == ((State) other).item || ItemStack.areItemStacksEqual(this.item, ((State) other).item));
         }
 
         @Override
@@ -105,8 +108,7 @@ public final class Multiblock {
     private final List<ItemStack> tools = new ArrayList<>();
     private String name;
     private Object[] values = {};
-    private String note;
-    private Object[] noteValues = {};
+    private Supplier<String> note;
     private int height;
 
     private Multiblock(String id, ItemStack result) {
@@ -139,8 +141,12 @@ public final class Multiblock {
      * @param values what the text needs
      */
     public Multiblock note(String key, Object... values) {
-        this.note = key;
-        this.noteValues = values.clone();
+        return this.note(() -> StatCollector.translateToLocalFormatted(key, values));
+    }
+
+    /** A text that comes from elsewhere. It is asked for whenever it is shown and can have several lines. */
+    public Multiblock note(Supplier<String> text) {
+        this.note = text;
         return this;
     }
 
@@ -210,7 +216,7 @@ public final class Multiblock {
 
     /** The text; null if there is nothing to say. */
     public String getNote() {
-        return this.note == null ? null : StatCollector.translateToLocalFormatted(this.note, this.noteValues);
+        return this.note == null ? null : this.note.get();
     }
 
     public List<ItemStack> getMakes() {

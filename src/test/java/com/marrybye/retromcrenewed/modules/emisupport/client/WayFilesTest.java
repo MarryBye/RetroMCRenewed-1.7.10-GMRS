@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.emisupport.client;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.io.IOException;
@@ -50,12 +51,17 @@ public class WayFilesTest {
                     id,
                     !ModFiles.toTexts(way.get("out"))
                         .isEmpty());
-                boolean isRecipe = used > 0 && needed > 0 || used == 0 && needed > 1;
-                boolean isText = used + needed == 0;
-                assertTrue(id, isRecipe || isText);
-                if (isText) assertTrue(id, texts.contains("\nway." + id + "="));
+                boolean isRecipe = used + needed > 1;
+                if (!isRecipe) assertTrue(id, way.has("text") || texts.contains("\nway." + id + "="));
             }
         }
+    }
+
+    @Test
+    public void marksOfOtherBooksDisappear() {
+        assertEquals("A\nB c", WaySupport.clean("A{r|| B §ac"));
+        assertEquals("A\nB", WaySupport.clean("A<BR> B"));
+        assertEquals("1 < 2", WaySupport.clean("1 < 2"));
     }
 
     private static String read(Path file) throws IOException {

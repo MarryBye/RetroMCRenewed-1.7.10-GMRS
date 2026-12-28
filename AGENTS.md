@@ -162,6 +162,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Task | Use |
 | --- | --- |
 | Stairs, slab, wall, fence, door, sign... of any material | `shape.ShapeMaterials`, `shape.ShapeMaterial.add`; in recipes and structures `ModernBlocks.find` |
+| All recipes of the furnace, each once | `recipe.SmeltingRecipes` |
 | Recipes of the stonecutter and the sawmill | `recipe.CuttingRecipes`; shapes and patterns are there by themselves, see `modules.variants` |
 | Bricks, tiles and other patterns of a material | `shape.ShapePattern`, painted by `client.shape.ShapeTexture` |
 | Decorative full block | `block.BlockCubes` |
@@ -209,6 +210,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | An icon that is painted from others | `client.render.PaintedSprite` |
 | World generation in the overworld | `world.WorldFeatures.add(stage, feature)` |
 | Biome ids | `world.BiomeIds` |
+| Biome of a column of a chunk, also with more than 256 ids | `world.ChunkBiomes` |
 | The noise of 26.4 | `world.NormalNoise` |
 | Commands: parsing, trees, suggestions | `brigadier`, a copy of Mojang's library |
 | Structures that `/locate` finds | `world.StructurePlaces`; subclasses of `MapGenStructure` are found without it |
@@ -292,7 +294,7 @@ it. `modules.emisupport` tells it everything: one class for each kind of informa
 appear by themselves. EMI for other mods goes there as well, never into the module of the content.
 
 `modules.neiplugins` runs the plugins that other mods have for Not Enough Items while that mod is not installed, and shows their
-recipes in EMI. `core/ApiFallback` gives our own version of its API, `modules.neiplugins.client.original`, the package
+recipes in EMI. Mods that demand Not Enough Items start without it (`FMLModContainerMixin`). `core/ApiFallback` gives our own version of its API, `modules.neiplugins.client.original`, the package
 `codechicken`; only names and signatures come from there. So look at what such a plugin already shows before writing anything
 for a mod. A class that is missing in the API is added there. Recipes of a class that nobody knows are read by
 `EmiReadRecipe`, which checks its guess with `matches`. A place of a screen that opens recipes is
@@ -302,7 +304,9 @@ What EMI cannot read from another mod and what needs no code is a file for this 
 resource packs can add more. `multiblocks/<mod>.json` has its structures, `ways/<mod>.json` the ways to get something that are no
 recipe: `in` is used up, `with` is only needed, `out` is the result, and `way.<mod>.<name>` in the language files says more.
 Look into the classes of the mod for every way, never guess. What still has no page gets one from `UnknownSupport` that says so.
-Pages that need code are bridges: `bridges.mods.client.thaumcraft`, `TinkersPages`. They read the classes of the mod with
+If the mod has a text about it itself, `text` is its key.
+Machines that are built with StructureLib, as those of GregTech, need no file: `bridges.mods.client.structurelib` lets each of them build itself
+in an empty world. Pages that need code are bridges: `bridges.mods.client.thaumcraft`, `TinkersPages`, `BotaniaPages`, `WitcheryPages`. They read the classes of the mod with
 `compat.Reading`. Text below the name of any item in EMI comes from `EmiRegistry.addStackTooltip`. Recipes that are higher than
 the window are scrolled by themselves.
 

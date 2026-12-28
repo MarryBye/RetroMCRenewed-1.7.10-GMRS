@@ -1,0 +1,72 @@
+{
+  "altar": {
+    "icon": "witchery:altar",
+    "blocks": {"A":"witchery:altar"},
+    "layers": [
+      [
+        "AAA",
+        "AAA"
+      ]
+    ]
+  },
+  "circle_small": {
+    "icon": "witchery:circle",
+    "blocks": {"H":"witchery:circle","G":"witchery:circleglyphritual"},
+    "layers": [
+      [
+        "  GGG  ",
+        " G   G ",
+        "G     G",
+        "G  H  G",
+        "G     G",
+        " G   G ",
+        "  GGG  "
+      ]
+    ],
+    "with": ["witchery:chalkheart","witchery:chalkritual"]
+  },
+  "circle_medium": {
+    "icon": "witchery:circle",
+    "blocks": {"H":"witchery:circle","G":"witchery:circleglyphritual"},
+    "layers": [
+      [
+        "   GGGGG   ",
+        "  G     G  ",
+        " G       G ",
+        "G         G",
+        "G         G",
+        "G    H    G",
+        "G         G",
+        "G         G",
+        " G       G ",
+        "  G     G  ",
+        "   GGGGG   "
+      ]
+    ],
+    "with": ["witchery:chalkheart","witchery:chalkritual"]
+  },
+  "circle_large": {
+    "icon": "witchery:circle",
+    "blocks": {"H":"witchery:circle","G":"witchery:circleglyphritual"},
+    "layers": [
+      [
+        "    GGGGGGG    ",
+        "   G       G   ",
+        "  G         G  ",
+        " G           G ",
+        "G             G",
+        "G             G",
+        "G             G",
+        "G      H      G",
+        "G             G",
+        "G             G",
+        "G             G",
+        " G           G ",
+        "  G         G  ",
+        "   G       G   ",
+        "    GGGGGGG    "
+      ]
+    ],
+    "with": ["witchery:chalkheart","witchery:chalkritual"]
+  }
+}

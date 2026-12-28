@@ -1,0 +1,8 @@
+{
+  "aura_core": {
+    "in": "gadomancy:ItemAuraCore",
+    "with": "Thaumcraft:WandCasting",
+    "out": ["gadomancy:ItemAuraCore@1", "gadomancy:ItemAuraCore@2", "gadomancy:ItemAuraCore@3", "gadomancy:ItemAuraCore@4", "gadomancy:ItemAuraCore@5", "gadomancy:ItemAuraCore@6"],
+    "text": "gadomancy.research_page.AURA_CORE.3"
+  }
+}

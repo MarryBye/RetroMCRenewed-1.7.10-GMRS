@@ -8,10 +8,13 @@ import java.util.Set;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockCrops;
+import net.minecraft.block.IGrowable;
 import net.minecraft.init.Items;
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
+import net.minecraftforge.common.IPlantable;
 
 import com.marrybye.retromcrenewed.api.emi.EmiRegistry;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipeCategory;
@@ -25,6 +28,7 @@ import com.marrybye.retromcrenewed.modules.emisupport.client.recipe.BlockDropsEm
 final class BlockDropSupport {
 
     private static final int TRIES = 300;
+    private static final int FEW_TRIES = 20;
     private static final int RIPE = 7;
 
     private BlockDropSupport() {}
@@ -43,11 +47,30 @@ final class BlockDropSupport {
             add(registry, category, stack, roll(world, block, meta, stack));
         }
         for (Object entry : Block.blockRegistry) {
-            if (!(entry instanceof BlockCrops crops)) continue;
+            Block plant = (Block) entry;
+            if (!isCrop(plant)) continue;
             // What a young plant drops is its seed.
-            List<ItemStack> seeds = drop(world, crops, 0);
-            if (!seeds.isEmpty()) add(registry, category, seeds.get(0), roll(world, crops, RIPE, null));
+            List<ItemStack> seeds = drop(world, plant, 0);
+            if (seeds.isEmpty()) continue;
+            int ripe = plant instanceof BlockCrops ? RIPE : findRipe(world, plant, seeds.get(0));
+            LootTally drops = ripe == 0 ? new LootTally() : roll(world, plant, ripe, null);
+            add(registry, category, seeds.get(0), drops);
         }
+    }
+
+    /** Flowers and grass have several kinds in the metadata instead of an age. */
+    private static boolean isCrop(Block block) {
+        if (block instanceof BlockCrops) return true;
+        Item item = Item.getItemFromBlock(block);
+        return (block instanceof IGrowable || block instanceof IPlantable) && (item == null || !item.getHasSubtypes());
+    }
+
+    /** The age at which something else than the seed falls down first; 0 if it never does. */
+    private static int findRipe(World world, Block plant, ItemStack seed) {
+        for (int age = 1; age < 16; age++) for (int i = 0; i < FEW_TRIES; i++) {
+            for (ItemStack stack : drop(world, plant, age)) if (!stack.isItemEqual(seed)) return age;
+        }
+        return 0;
     }
 
     private static void add(EmiRegistry registry, EmiRecipeCategory category, ItemStack source, LootTally drops) {

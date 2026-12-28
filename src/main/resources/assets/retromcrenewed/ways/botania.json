@@ -1,0 +1,14 @@
+{
+  "relics": {
+    "out": ["Botania:infiniteFruit", "Botania:kingKey", "Botania:flugelEye", "Botania:thorRing", "Botania:odinRing", "Botania:lokiRing"]
+  },
+  "aesir_ring": { "in": ["Botania:thorRing", "Botania:odinRing", "Botania:lokiRing"], "out": "Botania:aesirRing" },
+  "gaia_records": { "out": ["Botania:recordGaia1", "Botania:recordGaia2"] },
+  "gaia_head": { "out": "Botania:gaiaHead" },
+  "dry_grass": { "in": "minecraft:grass", "with": "Botania:grassSeeds@3", "out": "Botania:altGrass" },
+  "golden_grass": { "in": "minecraft:grass", "with": "Botania:grassSeeds@4", "out": "Botania:altGrass@1" },
+  "vivid_grass": { "in": "minecraft:grass", "with": "Botania:grassSeeds@5", "out": "Botania:altGrass@2" },
+  "scorched_grass": { "in": "minecraft:grass", "with": "Botania:grassSeeds@6", "out": "Botania:altGrass@3" },
+  "infused_grass": { "in": "minecraft:grass", "with": "Botania:grassSeeds@7", "out": "Botania:altGrass@4" },
+  "mutated_grass": { "in": "minecraft:grass", "with": "Botania:grassSeeds@8", "out": "Botania:altGrass@5" }
+}

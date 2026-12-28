@@ -9,6 +9,7 @@ import net.minecraft.client.gui.Gui;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
 import net.minecraft.util.StatCollector;
+import net.minecraftforge.oredict.OreDictionary;
 
 import org.lwjgl.opengl.GL11;
 
@@ -78,6 +79,8 @@ final class ResearchEmiRecipe extends BasicEmiRecipe {
         if (widgets != null) {
             ItemStack icon = Reading.get(this.research, "icon_item");
             ResourceLocation picture = Reading.get(this.research, "icon_resource");
+            if (icon != null && icon.getItemDamage() == OreDictionary.WILDCARD_VALUE)
+                icon = new ItemStack(icon.getItem());
             if (icon != null) widgets.addSlot(EmiStack.of(icon), 0, 0)
                 .drawBack(false);
             else if (picture != null) widgets.addDrawable(1, 1, 16, 16, (draw, mouseX, mouseY, delta) -> {

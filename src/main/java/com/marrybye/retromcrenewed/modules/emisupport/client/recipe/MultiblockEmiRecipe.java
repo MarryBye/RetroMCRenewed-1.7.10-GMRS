@@ -1,9 +1,11 @@
 package com.marrybye.retromcrenewed.modules.emisupport.client.recipe;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
@@ -81,7 +83,10 @@ public final class MultiblockEmiRecipe extends InfoEmiRecipe {
             0,
             0,
             COLOR,
-            note == null ? Collections.emptyList() : Collections.singletonList(Text.literal(note)));
+            note == null ? Collections.emptyList()
+                : Arrays.stream(note.split("\n"))
+                    .map(Text::literal)
+                    .collect(Collectors.toList()));
         StructurePicture picture = new StructurePicture(
             new Bounds(0, TOP, WIDTH - LayerButton.WIDTH - 2, HEIGHT),
             this.structure.getCells());

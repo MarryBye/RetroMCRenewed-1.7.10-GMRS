@@ -1,0 +1,14 @@
+{
+  "bloody_cloth": { "in": "Thaumcraft:ItemResource@7", "with": "thaumicbases:spike@1", "out": "thaumicbases:resource@8", "text": "tb.rec.spikeIron.page.0" },
+  "aurelia_petal": { "out": "thaumicbases:aureliaPetal", "text": "tb.rec.aurelia.page.1" },
+  "blaze_powder": { "in": "thaumicbases:pyrofluid", "out": "minecraft:blaze_powder", "text": "tb.rec.pyrofluid.page.0" },
+  "pyrofluid": { "in": "thaumicbases:pyroBucket", "out": "thaumicbases:pyrofluid" },
+  "fragment_0": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@0", "out": "thaumicbases:knoseFragment@0", "text": "tb.rec.knose.page.1" },
+  "fragment_1": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@1", "out": "thaumicbases:knoseFragment@1" },
+  "fragment_2": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@2", "out": "thaumicbases:knoseFragment@2" },
+  "fragment_3": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@3", "out": "thaumicbases:knoseFragment@3" },
+  "fragment_4": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@4", "out": "thaumicbases:knoseFragment@4" },
+  "fragment_5": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@5", "out": "thaumicbases:knoseFragment@5" },
+  "fragment_6": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@6", "out": "thaumicbases:knoseFragment@6" },
+  "fragment_7": { "in": "thaumicbases:knoseSeed", "with": "thaumicbases:crystalBlock@7", "out": "thaumicbases:knoseFragment@7" }
+}

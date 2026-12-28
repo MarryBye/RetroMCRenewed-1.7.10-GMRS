@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.api.info;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertTrue;
 
 import net.minecraft.block.Block;
@@ -64,5 +65,12 @@ public class MultiblockTest {
     public void anUnknownLetterIsAMistake() {
         Multiblock.of("altar", null)
             .layer("X");
+    }
+
+    @Test
+    public void statesOfTheSameBlockDifferByTheirMeta() {
+        assertEquals(new Multiblock.State(this.stone, 1), new Multiblock.State(this.stone, 1));
+        assertNotEquals(new Multiblock.State(this.stone, 1), new Multiblock.State(this.stone, 2));
+        assertNotEquals(new Multiblock.State(this.stone, 1), Multiblock.State.appearing(this.stone, 1));
     }
 }

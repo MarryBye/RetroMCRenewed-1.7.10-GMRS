@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.emisupport.client.recipe;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -34,7 +35,8 @@ abstract class InfoEmiRecipe extends BasicEmiRecipe {
         String shown = text;
         if (font.getStringWidth(text) > space) {
             shown = font.trimStringToWidth(text, space - font.getStringWidth("...")) + "...";
-            if (tooltip.isEmpty()) tooltip = Collections.singletonList(Text.literal(text));
+            tooltip = new ArrayList<>(tooltip);
+            tooltip.add(0, Text.literal(text));
         }
         // Dark letters are not readable with a shadow.
         widgets.addText(Text.literal(shown), x, y, color, color == COLOR);

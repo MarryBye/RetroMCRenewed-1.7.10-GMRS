@@ -20,11 +20,11 @@ import net.minecraft.world.chunk.IChunkProvider;
  * An empty place where mobs can be asked what they drop. It says that it is a server, because mobs drop nothing on a
  * client, and nothing that appears in it stays.
  */
-class SampleWorld extends World {
+public class SampleWorld extends World {
 
     private final Chunk nothing;
 
-    SampleWorld() {
+    protected SampleWorld() {
         super(
             null,
             "samples",
