@@ -11,6 +11,7 @@ import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.block.CenterSupport;
 import com.marrybye.retromcrenewed.common.block.IWaterloggable;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
@@ -82,8 +83,7 @@ public class BlockCandle extends BlockCandleBase implements IVariantNames, IWate
 
     @Override
     public boolean canBlockStay(World world, int x, int y, int z) {
-        return world.getBlock(x, y - 1, z)
-            .canPlaceTorchOnTop(world, x, y - 1, z);
+        return CenterSupport.canStandAt(world, x, y, z);
     }
 
     @Override

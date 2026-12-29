@@ -174,6 +174,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Front of a block in two bits of the metadata, the place on it that was clicked | `block.HorizontalFacing` |
 | What a cauldron holds, and filling it | `block.Cauldrons` |
 | A container that must not be sorted | `inventory.IFixedOrder` |
+| Whether something small can hang below a block or stand on it: the middle of its face is enough | `block.CenterSupport` |
 | A block that notices arrows and other projectiles | `block.IProjectileTarget` |
 | A block that throws back what falls on it | `block.IBouncyBlock` |
 | Pose of a player or another biped | `client.animation.BipedAnimation`, registered in `BipedAnimations` with an `Order` |

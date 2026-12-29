@@ -1,16 +1,14 @@
 package com.marrybye.retromcrenewed.modules.building.block;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockFence;
-import net.minecraft.block.BlockWall;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.CenterSupport;
 import com.marrybye.retromcrenewed.common.block.ILantern;
 import com.marrybye.retromcrenewed.common.block.ModernBlocks;
 import com.marrybye.retromcrenewed.common.client.model.BlockModels;
@@ -62,12 +60,8 @@ public class BlockLantern extends Block implements IModelBlock, ILantern {
     }
 
     private boolean hasSupport(World world, int x, int y, int z, int meta) {
-        boolean hanging = this.isHanging(meta);
-        int supportY = hanging ? y + 1 : y - 1;
-        Block support = world.getBlock(x, supportY, z);
-        return support instanceof BlockFence || support instanceof BlockWall
-            || support.isSideSolid(world, x, supportY, z, hanging ? ForgeDirection.DOWN : ForgeDirection.UP)
-            || !hanging && support.canPlaceTorchOnTop(world, x, supportY, z);
+        return this.isHanging(meta) ? CenterSupport.canHangAt(world, x, y, z)
+            : CenterSupport.canStandAt(world, x, y, z);
     }
 
     @Override

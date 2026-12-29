@@ -1,14 +1,13 @@
 package com.marrybye.retromcrenewed.common.shape.block;
 
 import net.minecraft.block.Block;
-import net.minecraft.block.BlockFence;
-import net.minecraft.block.BlockWall;
 import net.minecraft.item.Item;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 
+import com.marrybye.retromcrenewed.common.block.CenterSupport;
 import com.marrybye.retromcrenewed.common.block.ModernSound;
 import com.marrybye.retromcrenewed.common.shape.Shape;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
@@ -61,17 +60,7 @@ public class BlockShapeHangingSign extends BlockShapeSign {
 
     /** SupportType.CENTER: also under fences, chains and other signs. */
     public static boolean canHangAt(World world, int x, int y, int z) {
-        Block above = world.getBlock(x, y + 1, z);
-        if (isHangingSign(above) || above instanceof BlockFence
-            || above instanceof BlockWall
-            || world.isSideSolid(x, y + 1, z, ForgeDirection.DOWN)) return true;
-        if (above.isLeaves(world, x, y + 1, z) || above.getCollisionBoundingBoxFromPool(world, x, y + 1, z) == null)
-            return false;
-        above.setBlockBoundsBasedOnState(world, x, y + 1, z);
-        return above.getBlockBoundsMinY() <= 0 && above.getBlockBoundsMinX() <= 7.0D / 16
-            && above.getBlockBoundsMaxX() >= 9.0D / 16
-            && above.getBlockBoundsMinZ() <= 7.0D / 16
-            && above.getBlockBoundsMaxZ() >= 9.0D / 16;
+        return isHangingSign(world.getBlock(x, y + 1, z)) || CenterSupport.canHangAt(world, x, y, z);
     }
 
     /** WallHangingSignBlock.canPlace: one end of the plank needs a block or another sign like this. */

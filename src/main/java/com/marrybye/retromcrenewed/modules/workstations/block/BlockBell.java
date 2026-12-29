@@ -2,8 +2,6 @@ package com.marrybye.retromcrenewed.modules.workstations.block;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockContainer;
-import net.minecraft.block.BlockFence;
-import net.minecraft.block.BlockWall;
 import net.minecraft.block.material.Material;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.creativetab.CreativeTabs;
@@ -18,6 +16,8 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+
+import com.marrybye.retromcrenewed.common.block.CenterSupport;
 
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -84,17 +84,17 @@ public class BlockBell extends BlockContainer {
     // --- Placement ---
 
     /** Whether the block next to the bell in this direction can carry it. */
-    private static boolean isSupported(IBlockAccess world, int x, int y, int z, ForgeDirection direction) {
+    private static boolean isSupported(World world, int x, int y, int z, ForgeDirection direction) {
+        if (direction == ForgeDirection.UP) return CenterSupport.canHangAt(world, x, y, z);
         int supportX = x + direction.offsetX;
         int supportY = y + direction.offsetY;
         int supportZ = z + direction.offsetZ;
         Block support = world.getBlock(supportX, supportY, supportZ);
-        return support.isSideSolid(world, supportX, supportY, supportZ, direction.getOpposite())
-            || direction == ForgeDirection.UP && (support instanceof BlockFence || support instanceof BlockWall);
+        return support.isSideSolid(world, supportX, supportY, supportZ, direction.getOpposite());
     }
 
     /** @return metadata for a bell placed against a side of its neighbour, or -1 where it cannot hang or stand */
-    private static int getPlacedMeta(IBlockAccess world, int x, int y, int z, int side) {
+    private static int getPlacedMeta(World world, int x, int y, int z, int side) {
         ForgeDirection clicked = ForgeDirection.getOrientation(side);
         if (clicked == ForgeDirection.UP) {
             return isSupported(world, x, y, z, ForgeDirection.DOWN) ? getMeta(FLOOR, ForgeDirection.NORTH) : -1;

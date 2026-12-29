@@ -6,9 +6,9 @@ import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
-import net.minecraftforge.common.util.ForgeDirection;
 
 import com.marrybye.retromcrenewed.common.block.BlockPlacedModel;
+import com.marrybye.retromcrenewed.common.block.CenterSupport;
 import com.marrybye.retromcrenewed.modules.caves.CavesModule;
 
 import cpw.mods.fml.relauncher.Side;
@@ -38,8 +38,7 @@ public class BlockSporeBlossom extends BlockPlacedModel {
 
     @Override
     public boolean canBlockStay(World world, int x, int y, int z) {
-        return world.getBlock(x, y + 1, z)
-            .isSideSolid(world, x, y + 1, z, ForgeDirection.DOWN);
+        return CenterSupport.canHangAt(world, x, y, z);
     }
 
     @Override
