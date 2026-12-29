@@ -4,12 +4,17 @@ import java.util.ArrayDeque;
 import java.util.HashSet;
 import java.util.Queue;
 import java.util.Set;
+import java.util.function.IntUnaryOperator;
 
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockLeavesBase;
 import net.minecraft.util.ChunkCoordinates;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import net.minecraftforge.event.world.BlockEvent;
+
+import cpw.mods.fml.common.eventhandler.EventPriority;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /** Modern leaf decay: a leaf lives while a chain of leaves leads to a log, 26.4 {@code LeavesBlock}. */
 public final class LeafDecay {
@@ -22,7 +27,27 @@ public final class LeafDecay {
     /** Bit of leaves that wait for a check. */
     private static final int CHECK_DECAY = 8;
 
-    private LeafDecay() {}
+    /**
+     * Leaves that somebody placed stay. In 1.7.10 only ItemLeaves takes care of that, and some mods register their
+     * leaves
+     * without it.
+     */
+    @SubscribeEvent(priority = EventPriority.LOWEST)
+    public void onPlace(BlockEvent.PlaceEvent event) {
+        World world = event.world;
+        if (world.isRemote || !TweaksConfig.isEnabled() || !TweaksConfig.isLeavesModernDecay()) return;
+        Block block = world.getBlock(event.x, event.y, event.z);
+        if (!(block instanceof BlockLeavesBase)) return;
+        int meta = world.getBlockMetadata(event.x, event.y, event.z);
+        int marked = markPlaced(meta, block::damageDropped);
+        if (marked != meta) world.setBlockMetadataWithNotify(event.x, event.y, event.z, marked, 2);
+    }
+
+    /** @param kinds what a metadata drops, since some mods have other leaves behind this bit */
+    static int markPlaced(int meta, IntUnaryOperator kinds) {
+        int marked = meta | PERSISTENT;
+        return kinds.applyAsInt(marked) == kinds.applyAsInt(meta) ? marked : meta;
+    }
 
     /**
      * Whether the block is a leaf that waits for the check of the game, which only knows four blocks, but is close

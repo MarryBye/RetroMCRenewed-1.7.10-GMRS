@@ -2,6 +2,7 @@ package com.marrybye.retromcrenewed.modules.tweaks;
 
 import net.minecraft.entity.player.EntityPlayerMP;
 import net.minecraft.server.MinecraftServer;
+import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.chest.ChestRules;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
@@ -30,6 +31,7 @@ public class TweaksModule extends Module {
     public void preInit(FMLPreInitializationEvent event) {
         TweaksConfig.synchronizeConfiguration(configFile(event, "easytweaks"));
         ChestRules.setForAll(() -> TweaksConfig.isEnabled() && TweaksConfig.isChestsAllowAdjacent());
+        MinecraftForge.EVENT_BUS.register(new LeafDecay());
         TweaksNetwork.init();
         FMLCommonHandler.instance()
             .bus()
