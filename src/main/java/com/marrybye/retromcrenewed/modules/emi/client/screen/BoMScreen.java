@@ -212,7 +212,7 @@ public class BoMScreen extends REMIScreen implements IGamepadSections {
     @Override
     public void render(DrawContext raw, int mouseX, int mouseY, float delta) {
         EmiDrawContext context = EmiDrawContext.wrap(raw);
-        this.renderBackgroundTexture(context.raw());
+        this.renderBackground(context.raw());
         boolean skipTree = false;
         if (frame < 2 && BoM.tree != null) {
             if (frame == 0) {

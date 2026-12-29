@@ -11,12 +11,14 @@ import net.minecraft.entity.monster.EntitySkeleton;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.common.BiomeDictionary;
 
+import com.marrybye.retromcrenewed.common.spawn.SpawnRules;
 import com.marrybye.retromcrenewed.common.util.ModuleLogger;
 import com.marrybye.retromcrenewed.common.world.BiomeIds;
 import com.marrybye.retromcrenewed.modules.nether.NetherBlocks;
 import com.marrybye.retromcrenewed.modules.nether.NetherConfig;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityHoglin;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityPiglin;
+import com.marrybye.retromcrenewed.modules.nether.entity.EntityStrider;
 
 import cpw.mods.fml.common.registry.EntityRegistry;
 
@@ -64,6 +66,7 @@ public final class NetherBiomes {
         // The nether wastes, also without the other biomes.
         EntityRegistry.addSpawn(EntityPiglin.class, 15, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
         EntityRegistry.addSpawn(EntityEnderman.class, 1, 4, 4, EnumCreatureType.monster, BiomeGenBase.hell);
+        addStriders(BiomeGenBase.hell);
         int[] ids = BiomeIds.allocate(
             LOG,
             NetherConfig.soulSandValleyId,
@@ -92,13 +95,23 @@ public final class NetherBiomes {
         basaltDeltas = new Biome(ids[3], "Basalt Deltas", 0x403636, NetherBlocks.basalt)
             .monster(EntityGhast.class, 40, 1, 1)
             .monster(EntityMagmaCube.class, 100, 2, 5);
+        SpawnRules.addCost(soulSandValley, EntitySkeleton.class, 0.7, 0.15);
+        SpawnRules.addCost(soulSandValley, EntityGhast.class, 0.7, 0.15);
+        SpawnRules.addCost(soulSandValley, EntityEnderman.class, 0.7, 0.15);
+        SpawnRules.addCost(soulSandValley, EntityStrider.class, 0.7, 0.15);
+        SpawnRules.addCost(warpedForest, EntityEnderman.class, 1, 0.12);
         for (BiomeGenBase biome : all()) {
+            addStriders(biome);
             BiomeDictionary.registerBiomeType(
                 biome,
                 BiomeDictionary.Type.NETHER,
                 BiomeDictionary.Type.HOT,
                 BiomeDictionary.Type.DRY);
         }
+    }
+
+    private static void addStriders(BiomeGenBase biome) {
+        EntityRegistry.addSpawn(EntityStrider.class, 60, 1, 2, EnumCreatureType.creature, biome);
     }
 
     private static BiomeGenBase[] all() {

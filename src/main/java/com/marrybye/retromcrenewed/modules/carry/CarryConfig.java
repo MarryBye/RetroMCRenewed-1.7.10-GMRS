@@ -11,6 +11,10 @@ public final class CarryConfig {
     public static boolean carryChests = true;
 
     @Option(
+        comment = "Furnaces, blast furnaces, smokers, dispensers, droppers, hoppers and brewing stands can be carried as well. The server decides.")
+    public static boolean carryMachines = true;
+
+    @Option(
         comment = "How fast a player walks who carries something, compared to others. The server decides.",
         min = 0.2D,
         max = 1.0D,

@@ -38,6 +38,11 @@ public final class SlotPanels {
         int common$getLeft();
 
         int common$getTop();
+
+        int common$getWidth();
+
+        /** Its place on the screen. */
+        Rectangle common$getWindow();
     }
 
     /** Knows which slots have a panel. */

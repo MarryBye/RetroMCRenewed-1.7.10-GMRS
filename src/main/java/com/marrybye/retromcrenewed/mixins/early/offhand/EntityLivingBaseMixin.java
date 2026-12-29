@@ -26,7 +26,6 @@ public class EntityLivingBaseMixin {
             ((Offhand.User) player).offhand$setSwinging(Offhand.isActive(player));
     }
 
-    /** 3 is the swing of the second hand in 26.4, too. */
     @ModifyArg(
         method = "swingItem",
         at = @At(
@@ -34,6 +33,7 @@ public class EntityLivingBaseMixin {
             target = "Lnet/minecraft/network/play/server/S0BPacketAnimation;<init>(Lnet/minecraft/entity/Entity;I)V"),
         index = 1)
     private int offhand$sendSwing(int type) {
-        return (Object) this instanceof EntityPlayer player && Offhand.isActive(player) ? 3 : type;
+        return (Object) this instanceof EntityPlayer player && Offhand.isActive(player) ? Offhand.SWING_ANIMATION
+            : type;
     }
 }

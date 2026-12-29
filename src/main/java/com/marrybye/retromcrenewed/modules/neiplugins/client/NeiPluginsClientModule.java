@@ -8,6 +8,7 @@ import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
 import com.marrybye.retromcrenewed.core.Module;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.guihook.GuiContainerManager;
 
 import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -40,5 +41,6 @@ public class NeiPluginsClientModule extends Module {
         if (!NeiPluginsConfig.enabled || Loader.isModLoaded("NotEnoughItems")) return;
         EmiAgnos.addPlugin(new NeiPlugin(), "neiplugins");
         NeiTooltips.register();
+        GuiContainerManager.addDrawHandler(new NeiPanels());
     }
 }

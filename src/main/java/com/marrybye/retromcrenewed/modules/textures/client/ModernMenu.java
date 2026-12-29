@@ -11,6 +11,7 @@ import net.minecraft.util.ResourceLocation;
 
 import org.lwjgl.opengl.GL11;
 
+import com.marrybye.retromcrenewed.common.client.gui.IWindowScreen;
 import com.marrybye.retromcrenewed.common.client.gui.MenuTextures;
 import com.marrybye.retromcrenewed.common.client.gui.ModernGui;
 
@@ -48,7 +49,13 @@ public final class ModernMenu {
     public static boolean isInGame(GuiScreen screen) {
         return screen instanceof GuiContainer || screen instanceof GuiScreenBook
             || screen instanceof GuiEditSign
-            || screen instanceof GuiCommandBlock;
+            || screen instanceof GuiCommandBlock
+            || screen instanceof IWindowScreen;
+    }
+
+    /** Before the world gets darker behind a window. */
+    public static void drawBehindWindow() {
+        if (TexturesConfig.blurBehindWindows) MenuBlur.apply();
     }
 
     public static void drawBackground(int width, int height) {

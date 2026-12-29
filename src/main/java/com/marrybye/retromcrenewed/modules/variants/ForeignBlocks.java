@@ -38,9 +38,9 @@ final class ForeignBlocks {
     /** Names of blocks that are stone, for the many mods that do not use the ore dictionary for them. */
     private static final Pattern STONE = Pattern.compile(
         "stone|marble|granite|diorite|andesite|slate|basalt|limestone|gneiss|schist|shale|rhyolite|dacite|gabbro|"
-            + "komatiite|chalk|travertine|quartzite|migmatite|siltstone|chert|dolomite");
+            + "komatiite|chalk|travertine|quartz|brick|rock|migmatite|siltstone|chert|dolomite");
     private static final Pattern NO_STONE = Pattern.compile(
-        "redstone|glowstone|lodestone|brimstone|soulstone|whetstone|moonstone|sunstone|bloodstone|keystone|gemstone|"
+        "redstone|glowstone|bedrock|rocket|lodestone|brimstone|soulstone|whetstone|moonstone|sunstone|bloodstone|keystone|gemstone|"
             + "grindstone|millstone|headstone|gravestone|tombstone|waystone|stonecutter|furnace|machine|casing|infused|"
             + "button|plate|lamp|torch|altar|door|slab|stair|wall|fence|(^|[^a-z])ore([^a-z]|$)");
     /** Those that are a pattern already only get shapes. */
@@ -93,10 +93,10 @@ final class ForeignBlocks {
             Block block = (Block) entry;
             if (block.getMaterial() != Material.rock) continue;
             for (int meta : getVariants(block)) {
-                if (STONE.matcher(describe(block, meta))
-                    .find()) add(block, meta, false);
+                if (isStone(describe(block, meta))) add(block, meta, false);
             }
         }
+        this.addPlanks();
         int kept = new ForeignParts(this).search();
         if (VariantsConfig.woods) addLogs();
         if (this.stones + this.woods > 0) {
@@ -108,6 +108,27 @@ final class ForeignBlocks {
                     + kept
                     + " that these mods have themselves");
         }
+    }
+
+    /** Some mods forget the ore dictionary for their planks. */
+    private void addPlanks() {
+        for (Object entry : Block.blockRegistry) {
+            Block block = (Block) entry;
+            if (block.getMaterial() != Material.wood) continue;
+            for (int meta : getVariants(block)) if (isPlanks(describe(block, meta))) add(block, meta, false);
+        }
+    }
+
+    static boolean isStone(String name) {
+        return STONE.matcher(name)
+            .find()
+            && !NO_STONE.matcher(name)
+                .find();
+    }
+
+    static boolean isPlanks(String name) {
+        return name.contains("plank") && !NO_STONE.matcher(name)
+            .find();
     }
 
     private void addKnown(String... names) {

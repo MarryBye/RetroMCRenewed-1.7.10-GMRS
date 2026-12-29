@@ -5,6 +5,7 @@ import java.util.List;
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntityWaterMob;
 import net.minecraft.entity.player.EntityPlayer;
@@ -346,8 +347,6 @@ public class EntityAquaFish extends EntityWaterMob implements SwimSync.Swimmer {
         int y = MathHelper.floor_double(posY);
         int z = MathHelper.floor_double(posZ);
         if (!OceanConfig.spawnFish) return false;
-        if (worldObj.getEntitiesWithinAABB(EntityAquaFish.class, boundingBox.expand(16.0D, 16.0D, 16.0D))
-            .size() >= 8) return false;
         int seaLevel = OceanBlockPlacer.seaLevel(worldObj);
         BiomeGenBase spawnBiome = worldObj.getBiomeGenForCoords(x, z);
         if (y >= (AquaBiomes.isMangroveSwamp(spawnBiome) ? seaLevel : seaLevel - 1)) return false;
@@ -360,6 +359,26 @@ public class EntityAquaFish extends EntityWaterMob implements SwimSync.Swimmer {
             pickSpeciesForBiome(worldObj.getBiomeGenForCoords(x, z), x, z);
         }
         return canSpawn;
+    }
+
+    /** AbstractSchoolingFish.finalizeSpawn: the others of a group follow the first one and look like it. */
+    @Override
+    public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
+        data = super.onSpawnWithEgg(data);
+        if (!(data instanceof School school)) return new School(this);
+        this.setColour(school.leader.getColour());
+        this.setPattern(school.leader.getPatternByte());
+        this.startFollowing(school.leader);
+        return data;
+    }
+
+    private static final class School implements IEntityLivingData {
+
+        private final EntityAquaFish leader;
+
+        private School(EntityAquaFish leader) {
+            this.leader = leader;
+        }
     }
 
     /**

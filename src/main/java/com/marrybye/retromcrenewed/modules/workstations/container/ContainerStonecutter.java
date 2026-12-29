@@ -14,16 +14,22 @@ import com.marrybye.retromcrenewed.modules.workstations.block.BlockStonecutter;
 
 public class ContainerStonecutter extends AbstractContainerStation implements ISelectableStation {
 
+    private final boolean isSawmill;
     private final CuttingRecipes recipes;
     private int selectedRecipeIndex = 0;
 
     public ContainerStonecutter(InventoryPlayer playerInv, World world, int x, int y, int z) {
+        this(playerInv, world, x, y, z, BlockStonecutter.isSawmill(world.getBlockMetadata(x, y, z)));
+    }
+
+    protected ContainerStonecutter(InventoryPlayer playerInv, World world, int x, int y, int z, boolean isSawmill) {
         super(playerInv, world, x, y, z);
-        this.recipes = isSawmill() ? CuttingRecipes.SAWMILL : CuttingRecipes.STONECUTTER;
+        this.isSawmill = isSawmill;
+        this.recipes = isSawmill ? CuttingRecipes.SAWMILL : CuttingRecipes.STONECUTTER;
     }
 
     public final boolean isSawmill() {
-        return BlockStonecutter.isSawmill(this.worldObj.getBlockMetadata(this.xCoord, this.yCoord, this.zCoord));
+        return this.isSawmill;
     }
 
     @Override

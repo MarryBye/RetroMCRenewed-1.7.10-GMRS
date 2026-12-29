@@ -1956,12 +1956,11 @@ public class EmiScreenManager {
                 int cy = ty + y * ENTRY_SIZE;
                 outer: for (int x = 0; x < tw; x++) {
                     int cx = tx + (rtl ? (tw - 1 - x) : x) * ENTRY_SIZE;
-                    int rx = cx + ENTRY_SIZE - 1;
-                    int ry = cy + ENTRY_SIZE - 1;
                     for (Bounds rect : exclusion) {
-                        if (rect.contains(cx, cy) || rect.contains(rx, cy)
-                            || rect.contains(cx, ry)
-                            || rect.contains(rx, ry)) {
+                        // Not only the corners: a small button fits between them.
+                        if (rect.x() < cx + ENTRY_SIZE && cx < rect.right()
+                            && rect.y() < cy + ENTRY_SIZE
+                            && cy < rect.bottom()) {
                             break outer;
                         }
                     }

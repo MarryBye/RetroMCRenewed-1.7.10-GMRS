@@ -1,7 +1,9 @@
 package com.marrybye.retromcrenewed.modules.menu.client;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.renderer.OpenGlHelper;
 import net.minecraft.client.renderer.Tessellator;
+import net.minecraft.client.renderer.texture.ITextureObject;
 import net.minecraft.client.renderer.texture.SimpleTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.util.ResourceLocation;
@@ -40,6 +42,12 @@ public final class PanoramaRenderer {
     public static void render() {
         Minecraft minecraft = Minecraft.getMinecraft();
         TextureManager textures = minecraft.getTextureManager();
+        // A world or a mod may have left any state behind, and without textures the cube is white.
+        OpenGlHelper.setActiveTexture(OpenGlHelper.defaultTexUnit);
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        GL11.glDisable(GL11.GL_FOG);
+        GL11.glDisable(GL11.GL_ALPHA_TEST);
         load(textures);
 
         GL11.glMatrixMode(GL11.GL_PROJECTION);
@@ -78,6 +86,7 @@ public final class PanoramaRenderer {
             GL11.glPopMatrix();
         }
         GL11.glDepthMask(true);
+        GL11.glEnable(GL11.GL_ALPHA_TEST);
         GL11.glEnable(GL11.GL_CULL_FACE);
         GL11.glEnable(GL11.GL_DEPTH_TEST);
         GL11.glMatrixMode(GL11.GL_PROJECTION);
@@ -88,13 +97,22 @@ public final class PanoramaRenderer {
 
     /** Only the pictures of one version are kept, they are large. */
     private static void load(TextureManager textures) {
-        if (loaded == MenuConfig.background) return;
+        if (loaded == MenuConfig.background && isThere(textures)) return;
         boolean first = loaded == null;
         loaded = MenuConfig.background;
         for (int face = 0; face < FACES; face++) {
             if (!first) textures.deleteTexture(TEXTURES[face]);
             textures.loadTexture(TEXTURES[face], new SimpleTexture(picture(face)));
         }
+    }
+
+    /** Somebody else may have deleted one of them. */
+    private static boolean isThere(TextureManager textures) {
+        for (ResourceLocation texture : TEXTURES) {
+            ITextureObject picture = textures.getTexture(texture);
+            if (picture == null || !GL11.glIsTexture(picture.getGlTextureId())) return false;
+        }
+        return true;
     }
 
     private static ResourceLocation picture(int face) {

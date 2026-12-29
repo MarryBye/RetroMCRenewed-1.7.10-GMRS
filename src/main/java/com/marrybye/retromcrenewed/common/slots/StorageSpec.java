@@ -1,5 +1,8 @@
 package com.marrybye.retromcrenewed.common.slots;
 
+import java.util.Collections;
+import java.util.List;
+import java.util.function.Function;
 import java.util.function.Predicate;
 
 import net.minecraft.item.Item;
@@ -16,6 +19,7 @@ public final class StorageSpec {
     private int priority;
     private ItemStack icon;
     private Predicate<ItemStack> favourite = stack -> false;
+    private Function<ItemStack, List<StorageAction>> actions = stack -> Collections.emptyList();
     private boolean collects;
     private boolean hasChosenKinds;
 
@@ -55,6 +59,16 @@ public final class StorageSpec {
     public StorageSpec collects() {
         this.collects = true;
         return this;
+    }
+
+    /** Buttons beside the inventory while it is worn. */
+    public StorageSpec actions(Function<ItemStack, List<StorageAction>> source) {
+        this.actions = source;
+        return this;
+    }
+
+    public List<StorageAction> getActions(ItemStack holder) {
+        return this.actions.apply(holder);
     }
 
     public boolean matches(ItemStack holder) {

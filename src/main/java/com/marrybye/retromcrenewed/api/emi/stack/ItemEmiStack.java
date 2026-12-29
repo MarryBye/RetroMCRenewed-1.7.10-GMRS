@@ -11,6 +11,7 @@ import net.minecraft.util.ResourceLocation;
 
 import com.google.common.collect.Lists;
 import com.marrybye.retromcrenewed.api.emi.render.EmiRender;
+import com.marrybye.retromcrenewed.api.emi.render.EmiTooltipComponents;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.DrawContext;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.OrderedTextTooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
@@ -20,10 +21,8 @@ import com.marrybye.retromcrenewed.api.emi.shim.client.renderer.GlStateManager;
 import com.marrybye.retromcrenewed.api.emi.shim.item.ItemStacks;
 import com.marrybye.retromcrenewed.api.emi.shim.registry.tag.ItemKey;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
-import com.marrybye.retromcrenewed.api.emi.shim.util.Formatting;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiRenderHelper;
-import com.marrybye.retromcrenewed.modules.emi.client.EmiUtil;
 import com.marrybye.retromcrenewed.modules.emi.client.RetroEMI;
 import com.marrybye.retromcrenewed.modules.emi.client.config.EmiConfig;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
@@ -166,14 +165,12 @@ public class ItemEmiStack extends EmiStack implements Batchable {
             if (!list.isEmpty() && list.get(0) instanceof OrderedTextTooltipComponent ottc) {
                 list.set(0, new EmiTextTooltipWrapper(this, ottc));
             }
-            if (EmiConfig.appendItemModId && EmiConfig.appendModId
-                && Thread.currentThread() != EmiSearch.searchThread) {
+            if (EmiConfig.appendItemModId && Thread.currentThread() != EmiSearch.searchThread) {
                 String namespace = EmiPort.id(
                     EmiPort.getItemRegistry()
                         .getNameForObject(stack.getItem()))
                     .getResourceDomain();
-                String mod = EmiUtil.getModName(namespace);
-                list.add(TooltipComponent.of(EmiPort.literal(mod, Formatting.BLUE, Formatting.ITALIC)));
+                EmiTooltipComponents.appendModName(list, namespace);
             }
             if (Thread.currentThread() != EmiSearch.searchThread) list.addAll(EmiStackTooltips.get(this));
             list.addAll(super.getTooltip());

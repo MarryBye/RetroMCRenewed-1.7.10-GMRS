@@ -12,5 +12,6 @@ public final class AccessoriesNetwork {
         INSTANCE.toClient(WornItems.Handler.class, WornItems.class);
         INSTANCE.toServer(HidePlace.Handler.class, HidePlace.class);
         INSTANCE.toServer(UseSpyglass.Handler.class, UseSpyglass.class);
+        INSTANCE.toServer(OpenSatchelStation.Handler.class, OpenSatchelStation.class);
     }
 }

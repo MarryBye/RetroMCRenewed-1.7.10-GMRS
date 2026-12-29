@@ -192,6 +192,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Whether a mob is jumping, and other hidden things of `EntityLivingBase` | `mixins.early.common.EntityLivingAccessor` |
 | Parts of screens that 1.7.10 has no texture for | `client.gui.ModernGui`, if `hasWidgets()` |
 | A hint with the key or button that is set | `client.gui.ControlHint`; beside the tooltip of an item `client.gui.slots.SlotHints` |
+| What the use key does with the thing in front of the player, above the hotbar | `client.gui.UseHints`; blocks and mobs, also those of other mods, are lines in `interactions.json` of the assets |
 | Tooltips, also with pictures; the pictures of keys | `client.gui.tooltip.Tooltips` with `ITooltipPart`; `ControlIcon` |
 | Pictures of mouse buttons, the wheel and buttons of the gamepad inside of a text, never words for them | `client.gui.tooltip.IconText` with `{mouse.right}`; tooltips and screens of options draw them by themselves |
 | Whether a key is held in a screen, names of mouse buttons | `client.input.KeyBindingExt.isHeld`, `client.input.KeyModifier.getKeyName` |
@@ -200,6 +201,10 @@ Look here before writing something new. If two modules need the same thing, it m
 | Heights of ores, drops, homes and loot for players to read | `api.info`, see below |
 | Whether a button is a slider, and is dragged | `client.gui.Sliders` |
 | Mouse cursor over something in a screen | `client.gui.Cursors.request` while it is drawn; buttons and fields already do it |
+| What a screen really draws: parts outside of its window, buttons and tanks inside | `client.gui.DrawnAreas`; EMI and the buttons of the bags make room for them |
+| Screens whose mod draws and clicks everything itself (ModularUI) | `client.gui.SelfDrawnScreens`; whatever is beside every container has to be a `Guest` there as well |
+| Background behind a screen | `client.gui.IWindowScreen` for windows; never darken it in the screen itself |
+| Items of other mods whose renderer fails or leaves the state of OpenGL changed | `client.render.ItemGuard` |
 | Drawing only inside of a part of the screen | `client.gui.Clip` |
 | How far the mouse wheel has turned, also with lwjgl3ify, and lists that it scrolls | `client.gui.Wheel` |
 | Lines above and below the list of a screen | `client.gui.MenuTextures` |
@@ -223,7 +228,7 @@ Look here before writing something new. If two modules need the same thing, it m
 | Texts with the keys of 26.4, the click action that copies | `chat.Texts`, `chat.ClickActions` |
 | The second hand of players: its item, whether it is used, doing something with it, an item from elsewhere that takes its place | `entity.Offhand`; drawing it: `client.render.HandMirror` |
 | Spectator mode | `entity.GameModes` |
-| Mobs that the vanilla spawner cannot place | `entity.PlayerAreaSpawner` |
+| Mobs of water and lava, places and caps of 26.4 for mobs that appear by themselves | `spawn.SpawnRules`, run by `spawn.NaturalSpawner`; the lists stay those of the biomes |
 | Looks of a mob that are saved and synchronised | `entity.EntityLook` |
 | Entities, GUIs, spawn eggs | `registry.ModEntityRegistry`, `registry.ModGuis`, `item.SpawnEggs` |
 | Icon of a spawn egg from 26.4 | `item.SpawnEggIcons` |
@@ -239,6 +244,8 @@ Look here before writing something new. If two modules need the same thing, it m
 | An item in the hand or on the head of an entity that is no mob | `client.render.HeldItemLayer`, `HeadItemLayer` |
 | Bed as an item | `client.render.BedItemRenderer` |
 | Item that holds others: a slot for each opens beside it while the mouse is over it | `slots.IItemWithSlots`, `HeldSlots`; other panels beside slots are `client.gui.slots.SlotPanels` |
+| The slots of the inventory of the player in any container, also of other mods | `slots.PlayerSlots` |
+| Buttons of a worn item that open something else, like the stations in the satchel | `slots.StorageSpec.actions` with `StorageAction` |
 | An item that holds others and cannot be put into another one | `item.IStorageItem` |
 | Grey outline of the item that belongs into an empty slot | `client.gui.slots.SlotOutline` |
 | Throwing away what is below the mouse, out of slots and items that hold others | `client.gui.slots.SlotDrop` |
@@ -277,6 +284,11 @@ Accessories of other mods use the API of Baubles. Our own version of it is in `m
 `core/BaublesFallback` gives its classes the package `baubles` while the game loads them, and only if Baubles itself is not
 installed. Its public names and signatures must stay as they are there. A place for one more item of ours is a value at the
 end of `WornSlot`.
+
+The buttons of worn bags are in every container, whatever mod it is from: `InventoryTabs` finds the inventory of the player and a free place above
+it, otherwise beside the window. Nothing has to be registered for a new screen.
+
+`PocketStation` opens a station without a block; what may be built into the satchel is said by `bridges.SatchelStationsBridge`.
 
 Items that hold others can remember their kinds: `StorageSpec.chosenKinds` and `IItemWithSlots.getKept`. Worn things that drop
 at death remember their owner and place in a tag of their own (`modules.accessories.LostItems`).

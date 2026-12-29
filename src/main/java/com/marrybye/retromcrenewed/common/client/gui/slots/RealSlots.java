@@ -35,7 +35,7 @@ public final class RealSlots {
         return slot.xDisplayPosition > NOWHERE && slot.yDisplayPosition > NOWHERE && slot.func_111238_b();
     }
 
-    private static Container getContainer(GuiContainer gui) {
+    static Container getContainer(GuiContainer gui) {
         return gui instanceof GuiContainerCreative ? Minecraft.getMinecraft().thePlayer.inventoryContainer
             : gui.inventorySlots;
     }
@@ -73,9 +73,10 @@ public final class RealSlots {
     /** Does something with slots that the server knows, here and there. @return whether something has changed */
     public static boolean run(GuiContainer gui, HeldSlotAction action) {
         EntityPlayer player = Minecraft.getMinecraft().thePlayer;
-        boolean isDone = action.run(player, getContainer(gui));
+        boolean isDone = action.in(getContainer(gui))
+            .run(player, getContainer(gui));
         if (gui instanceof GuiContainerCreative) player.inventoryContainer.detectAndSendChanges();
-        else HeldSlots.send(action.in(gui.inventorySlots));
+        else HeldSlots.send(action);
         return isDone;
     }
 }

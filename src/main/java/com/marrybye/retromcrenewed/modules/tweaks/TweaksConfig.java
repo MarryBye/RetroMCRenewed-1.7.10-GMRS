@@ -38,9 +38,7 @@ public final class TweaksConfig {
     private static final String BEDS_SUPPORT_COMMENT = "Require a solid block below both bed halves. Off matches modern floating beds.";
     private static final String BOATS_COMMENT = "Boats stop on landing instead of breaking into planks and sticks.";
     private static final String MINECART_COMMENT = "Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.";
-    private static final String MOB_CAP_COMMENT = "Natural spawning checks the mob cap around the players for every chunk, like modern Minecraft, instead of once per pass. Applies to every mob type. Spawner blocks and raids are not affected.";
-
-    private static final String FAIR_SHARE_COMMENT = "One kind of mob takes at most twice the part of the mob cap that its spawn weight gives it, so mobs of one mod cannot crowd out all others. Needs modernMobCap. Spawner blocks, raids and zombie sieges are not affected.";
+    private static final String SPAWNING_COMMENT = "Mobs appear by the rules of modern Minecraft: the mob cap counts around every player, heights are picked below the top block of a column, and mobs only appear where they also move and vanish. Off runs the spawner of 1.7.10. Spawner blocks and raids are not affected.";
 
     private static final String SOFTER_THAUMCRAFT_COMMENT = "Champions of Thaumcraft get 10 extra health instead of 30 and up to twice the damage instead of 3 to 12 times. The furious zombie of dark nodes has half its health and less than half its damage. Bosses and mobs that never despawn keep their strength.";
 
@@ -118,10 +116,8 @@ public final class TweaksConfig {
      * Breaking a minecart with chest drops one chest minecart with its contents, not a minecart plus a separate chest.
      */
     public static boolean minecartChestNoExtraChest = true;
-    /** Natural spawning checks the mob cap around the players for every chunk instead of once per pass. */
-    public static boolean modernMobCap = true;
-    /** One kind of mob cannot take the whole mob cap. Needs modernMobCap. */
-    public static boolean fairMobShare = true;
+    /** The natural spawner of 26.4 in place of that of 1.7.10. */
+    public static boolean modernSpawning = true;
     /** Champions and furious zombies of Thaumcraft are closer to ordinary mobs. */
     public static boolean softerThaumcraftMobs = true;
     /** Very long potion effects never run out and show the infinity sign. */
@@ -197,15 +193,11 @@ public final class TweaksConfig {
     }
 
     /** Runs only on the server that owns the world, so the value is not synced. */
-    public static boolean isModernMobCap() {
-        return enabled && modernMobCap;
+    public static boolean isModernSpawning() {
+        return enabled && modernSpawning;
     }
 
     /** Runs only on the server that owns the world, so the value is not synced. */
-    public static boolean isFairMobShare() {
-        return isModernMobCap() && fairMobShare;
-    }
-
     /** Runs only on the server that owns the world, so the value is not synced. */
     public static boolean isSofterThaumcraftMobs() {
         return enabled && softerThaumcraftMobs;
@@ -285,8 +277,7 @@ public final class TweaksConfig {
         boatsDontCrash = configuration.getBoolean("boatsDontCrash", ENTITIES, boatsDontCrash, BOATS_COMMENT);
         minecartChestNoExtraChest = configuration
             .getBoolean("minecartChestNoExtraChest", ENTITIES, minecartChestNoExtraChest, MINECART_COMMENT);
-        modernMobCap = configuration.getBoolean("modernMobCap", ENTITIES, modernMobCap, MOB_CAP_COMMENT);
-        fairMobShare = configuration.getBoolean("fairMobShare", ENTITIES, fairMobShare, FAIR_SHARE_COMMENT);
+        modernSpawning = configuration.getBoolean("modernSpawning", ENTITIES, modernSpawning, SPAWNING_COMMENT);
         softerThaumcraftMobs = configuration
             .getBoolean("softerThaumcraftMobs", ENTITIES, softerThaumcraftMobs, SOFTER_THAUMCRAFT_COMMENT);
         infinitePotions = configuration
@@ -342,10 +333,8 @@ public final class TweaksConfig {
             .set(boatsDontCrash);
         configuration.get(ENTITIES, "minecartChestNoExtraChest", true, MINECART_COMMENT)
             .set(minecartChestNoExtraChest);
-        configuration.get(ENTITIES, "modernMobCap", true, MOB_CAP_COMMENT)
-            .set(modernMobCap);
-        configuration.get(ENTITIES, "fairMobShare", true, FAIR_SHARE_COMMENT)
-            .set(fairMobShare);
+        configuration.get(ENTITIES, "modernSpawning", true, SPAWNING_COMMENT)
+            .set(modernSpawning);
         configuration.get(ENTITIES, "softerThaumcraftMobs", true, SOFTER_THAUMCRAFT_COMMENT)
             .set(softerThaumcraftMobs);
         configuration.get(ENTITIES, "infinitePotions", true, INFINITE_POTIONS_COMMENT)

@@ -12,6 +12,8 @@ import net.minecraft.inventory.Slot;
 
 import com.marrybye.retromcrenewed.api.emi.EmiRegistry;
 import com.marrybye.retromcrenewed.api.emi.widget.Bounds;
+import com.marrybye.retromcrenewed.common.client.gui.DrawnAreas;
+import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
 import com.marrybye.retromcrenewed.mixins.early.common.client.GuiScreenAccessor;
 import com.marrybye.retromcrenewed.mixins.early.emi.client.GuiContainerAccessor;
@@ -20,7 +22,7 @@ import com.marrybye.retromcrenewed.modules.hud.client.InventoryEffects;
 
 /**
  * Everything that sticks out of the window of a screen, so that EMI makes room for it, and only as long as it is there:
- * slots and buttons of any screen, also of other mods, open bags and the effects beside the inventory.
+ * slots, buttons and pictures of any screen, also of other mods, open bags and the effects beside the inventory.
  */
 final class AreaSupport {
 
@@ -50,6 +52,10 @@ final class AreaSupport {
             addSlots(gui, inside, outside);
             addButtons(gui, outside);
             SlotPanels.getWindows(gui)
+                .forEach(outside);
+            for (InventoryTabs.Button button : InventoryTabs.getButtons(gui)) outside
+                .accept(new Rectangle(inside.x + button.x, inside.y + button.y, button.width, InventoryTabs.BUTTON));
+            DrawnAreas.get(gui)
                 .forEach(outside);
             if (gui instanceof InventoryEffectRenderer) addEffects(inside, outside);
         });

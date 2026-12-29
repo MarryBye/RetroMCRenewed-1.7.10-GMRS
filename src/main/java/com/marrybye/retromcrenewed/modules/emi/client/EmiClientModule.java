@@ -8,6 +8,7 @@ import net.minecraftforge.common.MinecraftForge;
 import com.marrybye.retromcrenewed.api.emi.EmiApi;
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
 import com.marrybye.retromcrenewed.api.emi.stack.EmiStack;
+import com.marrybye.retromcrenewed.common.client.gui.SelfDrawnScreens;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotHints;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
@@ -46,6 +47,7 @@ public class EmiClientModule extends EmiModule {
         ((IReloadableResourceManager) Minecraft.getMinecraft()
             .getResourceManager()).registerReloadListener(EmiResourceManager.instance);
         EmiEvents events = new EmiEvents();
+        SelfDrawnScreens.add(events);
         MinecraftForge.EVENT_BUS.register(events);
         FMLCommonHandler.instance()
             .bus()

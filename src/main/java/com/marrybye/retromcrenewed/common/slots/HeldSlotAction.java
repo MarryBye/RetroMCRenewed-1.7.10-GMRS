@@ -24,7 +24,7 @@ public class HeldSlotAction implements IMessage {
 
             @Override
             boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
-                return HeldSlots.click(player, slot, action.place, action.button, action.goal);
+                return HeldSlots.click(player, container, slot, action.place, action.button, action.goal);
             }
         },
         /** From the slot into the worn storages. */
@@ -40,7 +40,7 @@ public class HeldSlotAction implements IMessage {
 
             @Override
             boolean run(EntityPlayer player, Container container, Slot slot, HeldSlotAction action) {
-                Slot holder = getSlot(container, action.place);
+                Slot holder = getSlot(player, container, action.place);
                 return holder != null && HeldSlots.transfer(player, slot, holder);
             }
         },
@@ -73,6 +73,9 @@ public class HeldSlotAction implements IMessage {
     /** The server may have opened another one in the meantime, in which the slot is something else. */
     private int window;
     private int slot;
+    /** The same ones here, until the message is sent. */
+    private Slot first;
+    private Slot second;
     private int place;
     private int button;
     private ClickGoal goal = ClickGoal.MOUSE;
@@ -81,7 +84,7 @@ public class HeldSlotAction implements IMessage {
 
     private HeldSlotAction(Kind kind, Slot slot, int place, int button, ClickGoal goal) {
         this.kind = kind;
-        this.slot = slot.slotNumber;
+        this.first = slot;
         this.place = place;
         this.button = button;
         this.goal = goal;
@@ -97,7 +100,9 @@ public class HeldSlotAction implements IMessage {
     }
 
     public static HeldSlotAction transfer(Slot source, Slot holder) {
-        return new HeldSlotAction(Kind.TRANSFER, source, holder.slotNumber, 0, ClickGoal.MOUSE);
+        HeldSlotAction action = new HeldSlotAction(Kind.TRANSFER, source, 0, 0, ClickGoal.MOUSE);
+        action.second = holder;
+        return action;
     }
 
     /** @param button the right one puts a single item there */
@@ -109,12 +114,23 @@ public class HeldSlotAction implements IMessage {
         return new HeldSlotAction(Kind.DROP, holder, place, isAll ? 1 : HeldSlots.LEFT, ClickGoal.MOUSE);
     }
 
-    private static Slot getSlot(Container container, int number) {
-        return number >= 0 && number < container.inventorySlots.size() ? container.getSlot(number) : null;
+    /** Worn storages are only in the inventory of the player, not in the container that is open: numbers below 0. */
+    private static int getNumber(Container container, Slot slot) {
+        int number = slot.slotNumber;
+        boolean isHere = number < container.inventorySlots.size() && container.getSlot(number) == slot;
+        return isHere ? number : -1 - number;
+    }
+
+    private static Slot getSlot(EntityPlayer player, Container container, int number) {
+        Container home = number < 0 ? player.inventoryContainer : container;
+        int index = number < 0 ? -1 - number : number;
+        return index < home.inventorySlots.size() ? home.getSlot(index) : null;
     }
 
     public HeldSlotAction in(Container container) {
         this.window = container.windowId;
+        this.slot = getNumber(container, this.first);
+        if (this.second != null) this.place = getNumber(container, this.second);
         return this;
     }
 
@@ -124,7 +140,7 @@ public class HeldSlotAction implements IMessage {
 
     /** @return whether something has changed */
     public boolean run(EntityPlayer player, Container container) {
-        Slot slot = getSlot(container, this.slot);
+        Slot slot = getSlot(player, container, this.slot);
         return this.kind != null && slot != null && this.kind.run(player, container, slot, this);
     }
 

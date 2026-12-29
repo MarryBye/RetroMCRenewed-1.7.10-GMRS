@@ -23,8 +23,12 @@ public abstract class GuiScreenMixin {
 
     @Inject(method = "drawWorldBackground", at = @At("HEAD"), cancellable = true)
     private void textures$drawInWorld(int tint, CallbackInfo ci) {
-        if (this.mc.theWorld == null || !ModernMenu.isActive()) return;
-        if (ModernMenu.isInGame((GuiScreen) (Object) this)) return;
+        if (this.mc.theWorld == null) return;
+        if (ModernMenu.isInGame((GuiScreen) (Object) this)) {
+            ModernMenu.drawBehindWindow();
+            return;
+        }
+        if (!ModernMenu.isActive()) return;
         ModernMenu.drawBackground(this.width, this.height);
         ci.cancel();
     }

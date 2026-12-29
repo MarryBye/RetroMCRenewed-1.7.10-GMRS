@@ -243,7 +243,7 @@ public class HeldSlotsTest {
     @Test
     public void messagesWithWrongSlotsDoNothing() {
         Container empty = container();
-        for (int kind : new int[] { 0, 1, 2, 3, 200 }) for (int slot : new int[] { -1, 0, 9999 }) {
+        for (int kind : new int[] { 0, 1, 2, 3, 200 }) for (int slot : new int[] { 0, 300, 9999 }) {
             ByteBuf buffer = Unpooled.buffer();
             buffer.writeByte(kind)
                 .writeInt(0)

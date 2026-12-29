@@ -96,6 +96,10 @@ public class EmiRecipeFiller {
                     }
                 }
             }
+            // A container that extends a known one works as that one does.
+            for (Class<?> known = type; known != null; known = known.getSuperclass()) {
+                if (handlers.containsKey(known)) return (List<EmiRecipeHandler<T>>) (List<?>) handlers.get(known);
+            }
         }
         return Immutable.listOf();
     }

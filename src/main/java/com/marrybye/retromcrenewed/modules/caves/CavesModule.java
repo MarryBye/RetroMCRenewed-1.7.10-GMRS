@@ -18,7 +18,7 @@ import com.marrybye.retromcrenewed.modules.caves.block.BlockSpeleothem;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveBlocks;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveInteractions;
 import com.marrybye.retromcrenewed.modules.caves.block.TileEntityPotentSulfur;
-import com.marrybye.retromcrenewed.modules.caves.entity.AxolotlSpawner;
+import com.marrybye.retromcrenewed.modules.caves.entity.AxolotlSpawns;
 import com.marrybye.retromcrenewed.modules.caves.entity.EntityAxolotl;
 import com.marrybye.retromcrenewed.modules.caves.entity.EntityFallingStalactite;
 import com.marrybye.retromcrenewed.modules.caves.world.CaveEvents;
@@ -26,7 +26,6 @@ import com.marrybye.retromcrenewed.modules.caves.world.CaveFeatures;
 import com.marrybye.retromcrenewed.modules.ocean.world.ModernStructureTemplate;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanBlockPlacer;
 
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
 import cpw.mods.fml.common.registry.GameRegistry;
@@ -64,9 +63,7 @@ public class CavesModule extends Module {
         ModEntityRegistry.register(EntityAxolotl.class, "axolotl", 160, 3, true);
         MinecraftForge.EVENT_BUS.register(new CaveInteractions());
         MinecraftForge.TERRAIN_GEN_BUS.register(new CaveEvents());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new AxolotlSpawner());
+        AxolotlSpawns.init();
     }
 
     @Override

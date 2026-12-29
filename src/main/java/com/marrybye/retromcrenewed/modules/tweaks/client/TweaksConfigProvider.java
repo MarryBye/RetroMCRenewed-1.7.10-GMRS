@@ -159,17 +159,10 @@ public class TweaksConfigProvider implements MbConfigScreenProvider {
             true);
         builder.bool(
             entities,
-            "config.retromcrenewed.tweaks.modernMobCap",
-            "config.retromcrenewed.tweaks.modernMobCap.tooltip",
-            () -> TweaksConfig.modernMobCap,
-            value -> TweaksConfig.modernMobCap = value,
-            true);
-        builder.bool(
-            entities,
-            "config.retromcrenewed.tweaks.fairMobShare",
-            "config.retromcrenewed.tweaks.fairMobShare.tooltip",
-            () -> TweaksConfig.fairMobShare,
-            value -> TweaksConfig.fairMobShare = value,
+            "config.retromcrenewed.tweaks.modernSpawning",
+            "config.retromcrenewed.tweaks.modernSpawning.tooltip",
+            () -> TweaksConfig.modernSpawning,
+            value -> TweaksConfig.modernSpawning = value,
             true);
         builder.bool(
             entities,

@@ -124,7 +124,7 @@ public final class WorldGenMonument {
 
     /**
      * Returns the bounding box of a monument whose center is within {@code maxDistBlocks} horizontally of
-     * {@code (blockX, blockZ)}, or {@code null} if none is nearby. Used by {@code OceanSpawnHandler} for ongoing
+     * {@code (blockX, blockZ)}, or {@code null} if none is nearby. Used by {@code OceanSpawns} for ongoing
      * monument guardian respawning without extra world save bloat.
      */
     public static OceanMonumentPieces.BBox findNearbyMonument(World world, int blockX, int blockZ, int maxDistBlocks) {

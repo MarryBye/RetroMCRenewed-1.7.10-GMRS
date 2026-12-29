@@ -1,15 +1,19 @@
 package com.marrybye.retromcrenewed.common.client.gui.slots;
 
+import java.awt.Rectangle;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.function.BooleanSupplier;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiButton;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.gui.inventory.GuiContainerCreative;
 import net.minecraft.client.gui.inventory.GuiInventory;
@@ -26,13 +30,17 @@ import org.lwjgl.opengl.GL11;
 import com.marrybye.retromcrenewed.common.client.gui.Bevel;
 import com.marrybye.retromcrenewed.common.client.gui.CursorType;
 import com.marrybye.retromcrenewed.common.client.gui.Cursors;
+import com.marrybye.retromcrenewed.common.client.gui.DrawnAreas;
 import com.marrybye.retromcrenewed.common.client.gui.ItemIcon;
 import com.marrybye.retromcrenewed.common.slots.ClickGoal;
 import com.marrybye.retromcrenewed.common.slots.HeldSlotAction;
 import com.marrybye.retromcrenewed.common.slots.HeldSlots;
 import com.marrybye.retromcrenewed.common.slots.IItemWithSlots;
+import com.marrybye.retromcrenewed.common.slots.PlayerSlots;
+import com.marrybye.retromcrenewed.common.slots.StorageAction;
 import com.marrybye.retromcrenewed.common.slots.StorageSpec;
 import com.marrybye.retromcrenewed.common.slots.StorageTrinkets;
+import com.marrybye.retromcrenewed.mixins.early.common.client.GuiScreenAccessor;
 
 /**
  * Tabs above the main inventory, one for every kind of storage in {@link StorageTrinkets}. While one is open, its slots
@@ -46,18 +54,26 @@ public final class InventoryTabs {
         public final int x;
         public final int y;
         public final int width;
-        /** Of the tab, or the first tab after a click on an arrow. */
-        public final int target;
+        /** The number of the tab or action, or the first tab after a click on an arrow. */
+        final int target;
         public final boolean isEnabled;
         private final String arrow;
+        /** A button of the storage that opens something else, or null. */
+        private final StorageAction action;
 
-        private Button(int x, int y, int width, int target, boolean isEnabled, String arrow) {
+        private Button(int x, int y, int width, int target, boolean isEnabled, String arrow, StorageAction action) {
             this.x = x;
             this.y = y;
             this.width = width;
             this.target = target;
             this.isEnabled = isEnabled;
             this.arrow = arrow;
+            this.action = action;
+        }
+
+        /** The same for as long as the button does the same. */
+        public String getId() {
+            return (this.action != null ? "action:" : isArrow() ? "arrow:" : "tab:") + this.target;
         }
 
         public boolean isArrow() {
@@ -127,6 +143,10 @@ public final class InventoryTabs {
 
     private static final List<Tab> TABS = new ArrayList<>();
     private static GuiContainer screen;
+    /** Those of the screen that show the inventory of the player. */
+    private static Set<Slot> own = Collections.emptySet();
+    private static StorageTabsLayout layout;
+    private static BooleanSupplier isInAllScreens = () -> true;
     private static int active;
     private static int firstTab;
     private static int firstRow;
@@ -142,28 +162,65 @@ public final class InventoryTabs {
         return Minecraft.getMinecraft().thePlayer;
     }
 
-    private static StorageTabsLayout getLayout() {
-        return screen instanceof GuiContainerCreative ? StorageTabsLayout.CREATIVE : StorageTabsLayout.SURVIVAL;
+    /** By the slots that the screen shows, so it needs to know nothing of the screens of other mods. */
+    private static StorageTabsLayout findLayout(GuiContainer gui) {
+        if (gui instanceof GuiContainerCreative) return RealSlots.isCatalogue(gui) ? null : StorageTabsLayout.CREATIVE;
+        if (!isInAllScreens.getAsBoolean() && !(gui instanceof GuiInventory)) return null;
+        List<int[]> main = new ArrayList<>();
+        List<int[]> taken = new ArrayList<>();
+        for (Slot slot : (List<Slot>) gui.inventorySlots.inventorySlots) {
+            if (!RealSlots.isShown(slot)) continue;
+            if (isInMain(gui, slot)) main.add(new int[] { slot.xDisplayPosition, slot.yDisplayPosition });
+            else taken
+                .add(new int[] { slot.xDisplayPosition - 1, slot.yDisplayPosition - 1, SlotCell.SIZE, SlotCell.SIZE });
+        }
+        if (main.isEmpty()) return null;
+        SlotPanels.Screen window = (SlotPanels.Screen) gui;
+        for (GuiButton button : ((GuiScreenAccessor) gui).retromc$getButtons()) {
+            if (button.visible) taken.add(
+                new int[] { button.xPosition - window.common$getLeft(), button.yPosition - window.common$getTop(),
+                    button.width, button.height });
+        }
+        // Tanks, buttons and texts of mods are no slots, but have to stay visible as well.
+        for (Rectangle area : DrawnAreas.getWidgets(gui)) taken.add(
+            new int[] { area.x - window.common$getLeft(), area.y - window.common$getTop(), area.width, area.height });
+        return StorageTabsLayout.find(main, taken, getBarWidth(), window.common$getWidth());
+    }
+
+    private static int getBarWidth() {
+        int shown = StorageTabsLayout.countShownTabs(TABS.size());
+        return shown * (BUTTON + GAP) - GAP + (shown < TABS.size() ? 2 * (ARROW + GAP) : 0);
+    }
+
+    /** Whether also chests, machines and all other screens with the inventory of the player have the tabs. */
+    public static void setInAllScreens(BooleanSupplier inAllScreens) {
+        isInAllScreens = inAllScreens;
+    }
+
+    /** Whether something else than the inventory of the player is open, into which items can be moved. */
+    private static boolean isContainer(GuiContainer gui) {
+        return !(gui instanceof GuiInventory) && !(gui instanceof GuiContainerCreative);
     }
 
     /** Before each frame. */
     public static void update(GuiContainer gui) {
-        boolean hasTabs = gui instanceof GuiInventory
-            || gui instanceof GuiContainerCreative && !RealSlots.isCatalogue(gui);
         Slot opened = gui == screen && active > 0 ? TABS.get(active).holder : null;
         if (gui != screen) {
             firstTab = 0;
             LIGHTS.clear();
         }
         TABS.clear();
-        screen = hasTabs ? gui : null;
-        if (!hasTabs) {
-            select(0);
-            return;
-        }
         TABS.add(MAIN);
         List<Slot> worn = HeldSlots.getWorn(getPlayer());
         for (StorageSpec spec : StorageTrinkets.all()) addTabs(spec, worn);
+        own = PlayerSlots.find(getPlayer(), RealSlots.getContainer(gui));
+        layout = findLayout(gui);
+        screen = layout == null ? null : gui;
+        if (layout == null) {
+            TABS.clear();
+            select(0);
+            return;
+        }
         int now = 0;
         for (int i = 1; i < TABS.size(); i++) if (opened != null && TABS.get(i).holder == opened) now = i;
         if (now != active) select(now);
@@ -265,23 +322,20 @@ public final class InventoryTabs {
 
     /** Whether the main inventory is below the slots of a storage. */
     public static boolean hides(GuiContainer gui, Slot slot) {
-        return isStorageOpen(gui) && isInMain(slot);
+        return isStorageOpen(gui) && isInMain(gui, slot);
     }
 
-    private static boolean isInMain(Slot slot) {
-        Slot real = RealSlots.find(screen, slot);
-        return real != null && real.inventory == getPlayer().inventory
-            && real.getSlotIndex() >= 9
-            && real.getSlotIndex() < 36;
+    private static boolean isInMain(GuiContainer gui, Slot slot) {
+        Slot real = RealSlots.find(gui, slot);
+        return real != null && own.contains(real) && PlayerSlots.isAboveHotbar(real);
     }
 
     /** The buttons from left to right. */
     public static List<Button> getButtons(GuiContainer gui) {
         if (!hasTabs(gui)) return Collections.emptyList();
-        StorageTabsLayout layout = getLayout();
         int shown = StorageTabsLayout.countShownTabs(TABS.size());
         boolean hasArrows = shown < TABS.size();
-        int x = layout.barRight - shown * (BUTTON + GAP) + GAP - (hasArrows ? ARROW + GAP : 0);
+        int x = layout.barRight - getBarWidth() + (hasArrows ? ARROW + GAP : 0);
         List<Button> buttons = new ArrayList<>();
         if (hasArrows) buttons.add(createArrow(x - ARROW - GAP, firstTab - 1, "<"));
         for (int tab = firstTab; tab < firstTab + shown; tab++) {
@@ -293,16 +347,31 @@ public final class InventoryTabs {
                     tab,
                     TABS.get(tab)
                         .isEnabled(),
+                    null,
                     null));
             x += BUTTON + GAP;
         }
         if (hasArrows) buttons.add(createArrow(x, firstTab + 1, ">"));
+        addActions(buttons);
         return buttons;
+    }
+
+    /** Beside the window, because the room above the inventory is only enough for the tabs. */
+    private static void addActions(List<Button> buttons) {
+        int y = layout.top;
+        int number = 0;
+        for (Tab tab : TABS) {
+            if (tab.holder == null || !tab.holder.getHasStack()) continue;
+            for (StorageAction action : tab.spec.getActions(tab.holder.getStack())) {
+                buttons.add(new Button(-BUTTON - GAP, y, BUTTON, number++, true, null, action));
+                y += BUTTON + GAP;
+            }
+        }
     }
 
     private static Button createArrow(int x, int target, String arrow) {
         boolean isEnabled = StorageTabsLayout.clampFirstTab(target, TABS.size()) == target;
-        return new Button(x, getLayout().barTop, ARROW, target, isEnabled, arrow);
+        return new Button(x, layout.barTop, ARROW, target, isEnabled, arrow, null);
     }
 
     private static Button findButton(GuiContainer gui, int x, int y) {
@@ -318,8 +387,7 @@ public final class InventoryTabs {
         int count = Math.min(most, countSlots(holder));
         int columns = ((IItemWithSlots) holder.getStack()
             .getItem()).getColumns(holder.getStack());
-        return HeldSlotCell
-            .create(holder, firstRow * StorageTabsLayout.COLUMNS, most, getLayout().center(count, columns));
+        return HeldSlotCell.create(holder, firstRow * StorageTabsLayout.COLUMNS, most, layout.center(count, columns));
     }
 
     private static int countSlots(Slot holder) {
@@ -340,7 +408,12 @@ public final class InventoryTabs {
 
     public static void clickPlace(GuiContainer gui, int place, int button, ClickGoal goal) {
         Slot holder = getOpen(gui);
-        if (holder != null) RealSlots.run(gui, HeldSlotAction.click(holder, place, button, goal));
+        if (holder != null) RealSlots.run(gui, HeldSlotAction.click(holder, place, button, getGoal(gui, goal)));
+    }
+
+    /** Where a chest is open, things go there out of a bag instead of into the hotbar. */
+    static ClickGoal getGoal(GuiContainer gui, ClickGoal goal) {
+        return goal == ClickGoal.HOTBAR && isContainer(gui) ? ClickGoal.CONTAINER : goal;
     }
 
     /** Puts what is in the slot of any screen into the best of the worn storages. */
@@ -354,7 +427,9 @@ public final class InventoryTabs {
     public static boolean quickMove(GuiContainer gui, Slot source) {
         Slot holder = getOpen(gui);
         Slot real = holder == null || source == null || !source.getHasStack() ? null : RealSlots.find(gui, source);
-        if (real == null || real.inventory != getPlayer().inventory || isInMain(source)) return false;
+        if (real == null || isInMain(gui, source)) return false;
+        // Out of a chest into the bag; what is in the hotbar goes into the chest as always.
+        if (isContainer(gui) == own.contains(real)) return false;
         RealSlots.run(gui, HeldSlotAction.transfer(real, holder));
         return true;
     }
@@ -365,13 +440,11 @@ public final class InventoryTabs {
     }
 
     private static boolean isOverScrollBar(int x, int y) {
-        StorageTabsLayout layout = getLayout();
         return countHiddenRows() > 0
             && SlotCell.contains(layout.scrollLeft, layout.scrollTop, SCROLL_WIDTH, SCROLL_HEIGHT, x, y);
     }
 
     private static boolean isOverSlots(GuiContainer gui, int x, int y) {
-        StorageTabsLayout layout = getLayout();
         return isStorageOpen(gui) && SlotCell.contains(layout.left, layout.top, layout.width, layout.height, x, y);
     }
 
@@ -400,6 +473,13 @@ public final class InventoryTabs {
 
     private static void press(GuiContainer gui, Button over, int button) {
         if (!over.isEnabled || button > 1) return;
+        if (over.action != null) {
+            // Another window throws away what the mouse holds.
+            if (getPlayer().inventory.getItemStack() != null) return;
+            over.action.run();
+            playClick();
+            return;
+        }
         if (over.isArrow()) {
             firstTab = over.target;
             playClick();
@@ -413,7 +493,7 @@ public final class InventoryTabs {
 
     public static boolean drag(GuiContainer gui, int y) {
         if (!isScrolling || !hasTabs(gui)) return false;
-        float part = (y - getLayout().scrollTop - 4) / (float) GROOVE_HEIGHT;
+        float part = (y - layout.scrollTop - 4) / (float) GROOVE_HEIGHT;
         firstRow = Math.round(Math.max(0, Math.min(1, part)) * countHiddenRows());
         return true;
     }
@@ -442,17 +522,17 @@ public final class InventoryTabs {
         GL11.glColor4f(1, 1, 1, 1);
         for (Button button : getButtons(gui)) {
             if (button.isArrow()) drawArrow(button, x, y);
+            else if (button.action != null) drawAction(button, x, y);
             else drawTab(button, TABS.get(button.target), x, y);
         }
         if (isStorageOpen(gui)) {
-            StorageTabsLayout layout = getLayout();
             GL11.glColor4f(1, 1, 1, 1);
             WindowPanel.drawSurface(layout.left, layout.top, layout.width, layout.height);
             List<SlotCell> cells = getCells(gui);
             for (SlotCell cell : cells) WindowPanel.drawSlot(gui, cell.getX() - 1, cell.getY() - 1);
             for (SlotCell cell : cells)
                 SlotPanels.drawCell((SlotPanels.Screen) gui, cell, !SlotPanels.isOpen(gui), x, y);
-            if (countHiddenRows() > 0) drawScrollBar(gui, layout, x, y);
+            if (countHiddenRows() > 0) drawScrollBar(gui, x, y);
         }
         GL11.glPopAttrib();
         GL11.glColor4f(1, 1, 1, 1);
@@ -464,6 +544,13 @@ public final class InventoryTabs {
         (isOver && button.isEnabled ? Bevel.BUTTON_HOVERED : Bevel.BUTTON).draw(button.x, button.y, ARROW, BUTTON);
         Minecraft.getMinecraft().fontRenderer
             .drawString(button.arrow, button.x + 1, button.y + 2, button.isEnabled ? 0x202020 : 0x6E6E6E);
+    }
+
+    private static void drawAction(Button button, int x, int y) {
+        boolean isOver = button.isOver(x, y);
+        if (isOver) Cursors.requestClickable(getPlayer().inventory.getItemStack() == null);
+        (isOver ? Bevel.BUTTON_HOVERED : Bevel.BUTTON).draw(button.x, button.y, BUTTON, BUTTON);
+        drawIcon(button.action.getIcon(), button.x + 1.5F, button.y + 1.5F);
     }
 
     private static void drawTab(Button button, Tab tab, int x, int y) {
@@ -495,7 +582,7 @@ public final class InventoryTabs {
         GL11.glPopMatrix();
     }
 
-    private static void drawScrollBar(GuiContainer gui, StorageTabsLayout layout, int mouseX, int mouseY) {
+    private static void drawScrollBar(GuiContainer gui, int mouseX, int mouseY) {
         if (isScrolling) Cursors.request(CursorType.RESIZE_NS);
         else if (isOverScrollBar(mouseX, mouseY)) Cursors.requestClickable(true);
         WindowPanel.drawRight(gui, layout.scrollLeft, layout.scrollTop, SCROLL_WIDTH, SCROLL_HEIGHT);
@@ -517,8 +604,10 @@ public final class InventoryTabs {
         Button button = findButton(gui, x, y);
         SlotCell cell = findCell(gui, x, y);
         if (button != null && !button.isArrow()) draws.common$drawTextTooltip(
-            TABS.get(button.target)
-                .getName(),
+            button.action != null ? button.action.getIcon()
+                .getDisplayName()
+                : TABS.get(button.target)
+                    .getName(),
             screenX,
             screenY);
         else if (cell != null && cell.getTooltip(x, y) != null)

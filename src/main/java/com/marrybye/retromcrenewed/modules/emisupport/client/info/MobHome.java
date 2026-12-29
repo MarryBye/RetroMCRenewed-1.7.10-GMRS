@@ -74,6 +74,8 @@ public final class MobHome {
     }
 
     private static String getPlace(EnumCreatureType sort, int dimension, Class<?> mob) {
+        String known = MobSpawns.getPlace(mob);
+        if (known != null) return known;
         String place = switch (sort) {
             case monster -> dimension == Places.NETHER || dimension == Places.END ? "anywhere" : "dark";
             case creature -> "grass";

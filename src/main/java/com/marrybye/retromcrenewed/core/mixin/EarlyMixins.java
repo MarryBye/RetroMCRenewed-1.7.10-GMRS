@@ -24,8 +24,8 @@ public final class EarlyMixins {
                 + "ItemBlockMixin ItemMonsterPlacerMixin ItemStackMixin NetherFortressMixin ShapeBlockMixin TileEntitySignMixin"),
         new MixinSet(
             "common.client",
-            "CreativeTabsMixin EntityDiggingFXMixin GuiButtonMixin GuiContainerCreativeAccessor GuiContainerInvoker GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotAccessor GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
-                + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor "
+            "CreativeTabsMixin DrawScreenEventAccessor EntityDiggingFXMixin GuiButtonMixin GuiContainerCreativeAccessor GuiContainerInvoker GuiContainerMixin GuiScreenAccessor GuiScreenMixin GuiScrollingListMixin GuiSlotAccessor GuiSlotMixin ItemShapePartMixin KeyBindingMixin MinecraftAccessor ModelBipedMixin MovementInputMixin "
+                + "PlayerControllerMPMixin RenderGlobalMixin RendererLivingEntityMixin ShapeBlockMixin ShapeItemMixin TessellatorAccessor TessellatorMixin "
                 + "TileEntitySignRendererMixin").clientOnly(),
         new MixinSet(
             "movement",
@@ -59,7 +59,7 @@ public final class EarlyMixins {
         new MixinSet(
             "ocean",
             "BiomeMixin BlockLiquidMixin BlockSpongeMixin ChunkMixin EntityBoatMixin EntityFishHookMixin "
-                + "EntityItemFrameMixin EntitySquidMixin EntityTrackerEntryMixin EntityZombieMixin MapDataMixin SpawnerAnimalsMixin "
+                + "EntityItemFrameMixin EntitySquidMixin EntityTrackerEntryMixin EntityZombieMixin MapDataMixin "
                 + "WorldChunkManagerMixin WorldGenLiquidsMixin"),
         new MixinSet("ocean", "BlockGrassMixin BlockMyceliumMixin").without(HODGEPODGE),
         new MixinSet("ocean", "EntityItemMixin").without(ITEM_PHYSIC),
@@ -157,7 +157,7 @@ public final class EarlyMixins {
             "tweaks",
             "BlockBoundsAccessor MixinBlock MixinBlockCactus MixinBlockChest MixinBlockReed "
                 + "MixinBlockTrapDoor MixinEnchantment MixinEntityBoat MixinEntityMinecart MixinEntityMinecartChest MixinEntityPlayerMP "
-                + "MixinItemBed MixinItemDoor MixinPotionEffect MixinSpawnerAnimals MixinTileEntity "
+                + "MixinItemBed MixinItemDoor MixinPotionEffect MixinTileEntity "
                 + "MixinTileEntityChest MixinWorldServer WorldServerInvoker"),
         new MixinSet(
             "tweaks.client",
@@ -171,7 +171,7 @@ public final class EarlyMixins {
                     .clientOnly(),
         new MixinSet(
             "textures.client",
-            "GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "
+            "TextureManagerMixin GuiButtonExtMixin GuiButtonMixin GuiContainerMixin GuiMixin GuiScreenMixin GuiScrollingListMixin "
                 + "GuiSlotMixin GuiTextFieldMixin ItemMonsterPlacerMixin LoadingScreenRendererMixin").clientOnly(),
         new MixinSet(
             "cursor.client",

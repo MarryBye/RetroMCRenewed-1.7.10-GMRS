@@ -37,7 +37,7 @@ public class NetHandlerPlayClientMixin {
 
     @Inject(method = "handleAnimation", at = @At("RETURN"))
     private void offhand$swing(S0BPacketAnimation packet, CallbackInfo ci) {
-        if (packet.func_148977_d() == 3
+        if (packet.func_148977_d() == Offhand.SWING_ANIMATION
             && this.clientWorldController.getEntityByID(packet.func_148978_c()) instanceof EntityPlayer player)
             Offhand.run(player, player::swingItem);
     }

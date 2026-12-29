@@ -11,6 +11,7 @@ import net.minecraft.inventory.Slot;
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraftforge.oredict.OreDictionary;
 
 import com.marrybye.retromcrenewed.modules.neiplugins.client.NeiPages;
 import com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.OffsetPositioner;
@@ -65,6 +66,12 @@ public class API {
 
     public static void registerNEIGuiHandler(INEIGuiHandler handler) {
         guiHandlers.add(handler);
+    }
+
+    /** Hides the items with a certain name, like {@code Baubles:Ring}. */
+    public static void hideItem(String name) {
+        if (Item.itemRegistry.getObject(name) instanceof Item item)
+            hideItem(new ItemStack(item, 1, OreDictionary.WILDCARD_VALUE));
     }
 
     public static void hideItem(ItemStack item) {

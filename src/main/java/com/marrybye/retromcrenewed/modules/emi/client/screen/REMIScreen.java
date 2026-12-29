@@ -17,6 +17,7 @@ import com.marrybye.retromcrenewed.api.emi.shim.client.gui.widget.ClickableWidge
 import com.marrybye.retromcrenewed.api.emi.shim.client.renderer.GlStateManager;
 import com.marrybye.retromcrenewed.api.emi.shim.input.GLFW;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
+import com.marrybye.retromcrenewed.common.client.gui.IWindowScreen;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.FocusTarget;
 import com.marrybye.retromcrenewed.common.client.input.gamepad.IGamepadTargets;
 import com.marrybye.retromcrenewed.modules.emi.client.input.EmiGamepad;
@@ -24,7 +25,7 @@ import com.marrybye.retromcrenewed.modules.emi.client.input.EmiInput;
 import com.marrybye.retromcrenewed.modules.emi.client.platform.EmiAgnos;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
 
-public class REMIScreen extends GuiScreen implements ParentElement, IGamepadTargets {
+public class REMIScreen extends GuiScreen implements ParentElement, IGamepadTargets, IWindowScreen {
 
     protected final Minecraft client = Minecraft.getMinecraft();
     private int mouseDown = -1;
@@ -156,10 +157,6 @@ public class REMIScreen extends GuiScreen implements ParentElement, IGamepadTarg
             drawable.render(raw, mouseX, mouseY, delta);
             context.pop();
         }
-    }
-
-    protected void renderBackgroundTexture(DrawContext ctx) {
-        drawBackground(0);
     }
 
     protected void renderBackground(DrawContext ctx) {

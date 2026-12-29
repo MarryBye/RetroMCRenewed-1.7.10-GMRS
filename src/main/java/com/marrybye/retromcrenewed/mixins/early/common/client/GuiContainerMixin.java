@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.mixins.early.common.client;
 
+import java.awt.Rectangle;
 import java.util.Collections;
 
 import net.minecraft.client.Minecraft;
@@ -19,7 +20,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.marrybye.retromcrenewed.common.client.gui.DrawnAreas;
+import com.marrybye.retromcrenewed.common.client.gui.SelfDrawnScreens;
 import com.marrybye.retromcrenewed.common.client.gui.slots.InventoryTabs;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotDrop;
 import com.marrybye.retromcrenewed.common.client.gui.slots.SlotPanels;
@@ -33,6 +38,10 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
     protected int guiLeft;
     @Shadow
     protected int guiTop;
+    @Shadow
+    protected int xSize;
+    @Shadow
+    protected int ySize;
 
     /** The panel has done something with the click of this button, so its release does nothing either. */
     @Unique
@@ -71,6 +80,11 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         return this.guiTop;
     }
 
+    @Override
+    public int common$getWidth() {
+        return this.xSize;
+    }
+
     @Unique
     private GuiContainer common$self() {
         return (GuiContainer) (Object) this;
@@ -78,8 +92,34 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
 
     @Inject(method = "drawScreen", at = @At("HEAD"))
     private void common$updatePanels(int mouseX, int mouseY, float partialTicks, CallbackInfo ci) {
+        SelfDrawnScreens.onOrdinaryDrawing();
         InventoryTabs.update(common$self());
         SlotPanels.update(common$self(), mouseX - this.guiLeft, mouseY - this.guiTop);
+    }
+
+    /** For everything of the screen that sticks out of its window, see {@link DrawnAreas}. */
+    @WrapOperation(
+        method = "drawScreen",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/inventory/GuiContainer;drawGuiContainerBackgroundLayer(FII)V"))
+    private void common$recordBackground(GuiContainer gui, float partialTicks, int mouseX, int mouseY,
+        Operation<Void> original) {
+        DrawnAreas.record(gui, common$getWindow(), () -> original.call(gui, partialTicks, mouseX, mouseY));
+    }
+
+    @WrapOperation(
+        method = "drawScreen",
+        at = @At(
+            value = "INVOKE",
+            target = "Lnet/minecraft/client/gui/inventory/GuiContainer;drawGuiContainerForegroundLayer(II)V"))
+    private void common$recordForeground(GuiContainer gui, int mouseX, int mouseY, Operation<Void> original) {
+        DrawnAreas.record(gui, common$getWindow(), () -> original.call(gui, mouseX, mouseY));
+    }
+
+    @Override
+    public Rectangle common$getWindow() {
+        return new Rectangle(this.guiLeft, this.guiTop, this.xSize, this.ySize);
     }
 
     @Inject(method = "isMouseOverSlot", at = @At("HEAD"), cancellable = true)
@@ -128,6 +168,7 @@ public abstract class GuiContainerMixin extends GuiScreen implements SlotPanels.
         int y = mouseY - this.guiTop;
         SlotPanels.drawTooltip(common$self(), x, y);
         InventoryTabs.drawTooltip(common$self(), x, y);
+        DrawnAreas.finish(common$self());
     }
 
     /** After the text fields of other modules, which take the letters at the beginning. */

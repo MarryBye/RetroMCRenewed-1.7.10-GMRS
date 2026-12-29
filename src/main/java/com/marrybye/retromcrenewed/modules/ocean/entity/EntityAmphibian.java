@@ -4,8 +4,6 @@ import java.util.List;
 
 import net.minecraft.block.material.Material;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.EnumCreatureType;
-import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.item.EntityXPOrb;
 import net.minecraft.entity.passive.EntityAnimal;
@@ -23,8 +21,6 @@ import com.marrybye.retromcrenewed.common.item.SpawnEggs;
  * water, so it moves in straight lines to one goal at a time. What it wants is decided in {@link #think()}.
  */
 public abstract class EntityAmphibian extends EntityAnimal implements SwimSync.Swimmer {
-
-    private static final double DESPAWN_DISTANCE = 128.0D;
 
     private final SwimSync swimSync = new SwimSync(this);
     private double slowX;
@@ -89,29 +85,6 @@ public abstract class EntityAmphibian extends EntityAnimal implements SwimSync.S
         think();
         followGoal();
         this.worldObj.theProfiler.endSection();
-    }
-
-    /** Whether it lives on in the world like a land animal instead of vanishing out of sight. */
-    protected boolean staysNearby() {
-        return true;
-    }
-
-    /** Wild ones only vanish where nobody can see them, or the shores would fill up while players travel. */
-    @Override
-    protected void despawnEntity() {
-        if (!staysNearby()) {
-            super.despawnEntity();
-            return;
-        }
-        if (isNoDespawnRequired() || hasCustomNameTag() || getLeashed()) return;
-        EntityPlayer player = this.worldObj.getClosestPlayerToEntity(this, -1.0D);
-        if (player != null && getDistanceSqToEntity(player) > DESPAWN_DISTANCE * DESPAWN_DISTANCE) setDead();
-    }
-
-    @Override
-    public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
-        if (staysNearby()) func_110163_bv();
-        return super.onSpawnWithEgg(data);
     }
 
     /** Fed animals belong to somebody. */
@@ -408,12 +381,6 @@ public abstract class EntityAmphibian extends EntityAnimal implements SwimSync.S
 
     protected static float turn(float from, float to, float limit) {
         return from + MathHelper.clamp_float(MathHelper.wrapAngleTo180_float(to - from), -limit, limit);
-    }
-
-    /** They have caps of their own in {@link OceanSpawnHandler} and must not take the places of land animals. */
-    @Override
-    public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
-        return !forSpawnCount && super.isCreatureType(type, false);
     }
 
     protected boolean seekPartner() {

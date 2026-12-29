@@ -26,5 +26,8 @@ public final class InventoryConfig {
     @Option(comment = "The middle button sorts the inventory below the mouse.")
     public static boolean sort = true;
 
+    @Option(comment = "The tabs of worn bags are above the inventory in all screens, also of other mods.")
+    public static boolean bagsInAllScreens = true;
+
     private InventoryConfig() {}
 }

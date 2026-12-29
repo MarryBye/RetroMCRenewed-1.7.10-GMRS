@@ -30,6 +30,7 @@ import com.marrybye.retromcrenewed.common.client.gui.tooltip.ControlHints;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.ITooltipPart;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.TextPart;
 import com.marrybye.retromcrenewed.common.client.gui.tooltip.Tooltips;
+import com.marrybye.retromcrenewed.common.client.render.ItemGuard;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
 import com.marrybye.retromcrenewed.modules.emi.client.RetroEMI;
 
@@ -351,8 +352,12 @@ public class DrawContext extends Gui {
 
     public void drawItem(ItemStack stack, int x, int y) {
         if (stack == null) return;
-        RetroEMI.instance.itemRenderer
-            .renderItemAndEffectIntoGUI(client.fontRenderer, client.getTextureManager(), stack, x, y);
+        ItemGuard.draw(
+            stack,
+            x,
+            y,
+            () -> RetroEMI.instance.itemRenderer
+                .renderItemAndEffectIntoGUI(client.fontRenderer, client.getTextureManager(), stack, x, y));
         RenderSystem.defaultBlendFunc();
     }
 

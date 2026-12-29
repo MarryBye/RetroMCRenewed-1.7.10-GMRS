@@ -26,13 +26,12 @@ import net.minecraft.util.MathHelper;
 import net.minecraft.util.StatCollector;
 import net.minecraft.world.EnumDifficulty;
 import net.minecraft.world.World;
-import net.minecraft.world.biome.BiomeGenBase;
 
 import com.marrybye.retromcrenewed.common.item.SpawnEggs;
+import com.marrybye.retromcrenewed.common.spawn.SpawnRules;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
 import com.marrybye.retromcrenewed.modules.ocean.entity.ai.EntityAIDrownedTridentAttack;
-import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
 import com.marrybye.retromcrenewed.modules.ocean.world.OceanBlockPlacer;
 import com.marrybye.retromcrenewed.modules.waterlogging.LineOfSightHelper;
 
@@ -514,6 +513,7 @@ public class EntityDrowned extends EntityMob implements SwimSync.Swimmer {
         }
     }
 
+    /** For blocks that spawn mobs. By itself it appears where {@link OceanSpawns} says. */
     @Override
     public boolean getCanSpawnHere() {
         if (!OceanConfig.spawnDrowned) return false;
@@ -525,17 +525,8 @@ public class EntityDrowned extends EntityMob implements SwimSync.Swimmer {
             .getMaterial() != Material.water) return false;
         if (this.worldObj.getBlock(x, y - 1, z)
             .getMaterial() != Material.water) return false;
-        BiomeGenBase biome = this.worldObj.getBiomeGenForCoords(x, z);
-        boolean isRiver = AquaBiomes.isRiver(biome);
-        boolean isOcean = AquaBiomes.isOcean(biome);
-        if (!isOcean && !isRiver) return false;
-        if (isOcean && !isRiver && y > OceanBlockPlacer.seaLevel(this.worldObj) - 6) return false;
-        if (OceanSpawnHandler.getSpawnLight(this.worldObj, x, y, z) > 7) return false;
-        if (this.worldObj.getEntitiesWithinAABB(EntityDrowned.class, this.boundingBox.expand(20.0D, 20.0D, 20.0D))
-            .size() >= 3) {
-            return false;
-        }
-        return this.worldObj.checkNoEntityCollision(this.boundingBox);
+        return SpawnRules.isDark(this.worldObj, x, y, z, this.rand)
+            && this.worldObj.checkNoEntityCollision(this.boundingBox);
     }
 
     @Override

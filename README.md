@@ -41,7 +41,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `pale` | The pale garden: pale oak, pale moss, eyeblossoms, resin, creaking hearts and the creaking |
 | `redstone` | Observers, targets, crafters, slime blocks and the pistons that move with them |
 | `storage` | Shelves, chiseled bookshelves, decorated pots |
-| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and with bundles that keep supplies and refill the hand, quiver, satchel that becomes larger at the smithing table, and everything made for Baubles |
+| `accessories` | Cosmetic armour and accessories in the inventory: spyglass, clock, belt with a lantern and with bundles that keep supplies and refill the hand, quiver, satchel that becomes larger at the smithing table and takes a crafting table, a sawmill and a stonecutter; their buttons are in the screens of all mods, and everything made for Baubles |
 | `end` | Blocks, chorus and end rods, outer islands with cities and ships, the dragon fight of 1.9, shulkers and their boxes, elytra, flashes in the sky |
 | `building` | Building blocks of modern villages: wood, stone, terracotta, lanterns, campfires and more |
 | `animals` | Rabbits, bees with their nests, hives and honey, camels, armadillos, armor for wolves, saddlebags for horses and camels, mutton, the leashes of 26.4 |
@@ -59,7 +59,7 @@ There are no other dependencies. Both the server and its clients need the mod.
 | `weather` | Snow that piles up, snow on fences and other blocks, powder snow, absolute winter, snow in the menus |
 | `cauldron` | Cauldrons with lava, powder snow and potions, filled by rain and snow; tipped arrows from a cauldron |
 | `offhand` | The second hand with its slot in the inventory and beside the hotbar, the key F, using items with both hands |
-| `carry` | Chests, barrels and other containers are carried in both hands with what is in them |
+| `carry` | Chests, barrels, furnaces, brewing stands and other containers are carried in both hands with what is in them |
 | `inventory` | Moving items by dragging and with the wheel in all screens, also those of other mods, as Mouse Tweaks does; keys to sort, to put items into worn bags, to open those and to drop items out of them |
 | `skins` | Skins on servers with `online-mode=false`, the modern player model with a second layer and slim arms |
 | `ores` | Ore generation, raw ores and blocks of them for every ore, ore blocks that look like the rock around them |

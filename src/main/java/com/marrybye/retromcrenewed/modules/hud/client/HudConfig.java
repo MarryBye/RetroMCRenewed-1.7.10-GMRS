@@ -31,6 +31,10 @@ public final class HudConfig {
         comment = "Food stays visible in boats, minecarts and on animals. The hearts of the animal are above it. The game hides it.")
     public static boolean foodWhileRiding = true;
 
+    @Option(
+        comment = "Shows above the hotbar what a click with the use key does with the block or entity in front of you.")
+    public static boolean useHints = true;
+
     public enum EffectIcons {
         LEFT,
         RIGHT,

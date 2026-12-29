@@ -71,7 +71,7 @@ public final class Carrying {
         if (world.getBlock(x, y, z) != block || world.getTileEntity(x, y, z) != tile) return Result.IGNORED;
 
         int meta = world.getBlockMetadata(x, y, z);
-        ItemStack item = getItem(world, block, x, y, z);
+        ItemStack item = getItem(world, block, meta, x, y, z);
         if (item == null) return Result.IGNORED;
         NBTTagCompound tag = new NBTTagCompound();
         tile.writeToNBT(tag);
@@ -89,9 +89,14 @@ public final class Carrying {
     }
 
     /** Block.getPickBlock fails on dedicated servers. */
-    private static ItemStack getItem(World world, Block block, int x, int y, int z) {
+    private static ItemStack getItem(World world, Block block, int meta, int x, int y, int z) {
         Item item = Item.getItemFromBlock(block);
-        return item == null ? null : new ItemStack(item, 1, block.getDamageValue(world, x, y, z));
+        // A brewing stand has an item of its own, and a burning furnace becomes one that is out.
+        if (item == null || block == Blocks.lit_furnace) {
+            item = block.getItemDropped(meta, world.rand, 0);
+            return item == null ? null : new ItemStack(item, 1, block.damageDropped(meta));
+        }
+        return new ItemStack(item, 1, block.getDamageValue(world, x, y, z));
     }
 
     private static boolean isProtected(EntityPlayerMP player, int x, int y, int z) {
@@ -145,7 +150,8 @@ public final class Carrying {
         if (!world.canPlaceEntityOnSide(carried.block, x, y, z, false, side, null, carried.item)) return Result.NO_ROOM;
 
         BlockSnapshot before = BlockSnapshot.getBlockSnapshot(world, x, y, z);
-        if (!world.setBlock(x, y, z, carried.block, carried.meta, 3) || world.getBlock(x, y, z) != carried.block) {
+        if (!world.setBlock(x, y, z, carried.block, getMeta(world, x, y, z, side, carried), 3)
+            || world.getBlock(x, y, z) != carried.block) {
             before.restore(true, false);
             return Result.NO_ROOM;
         }
@@ -170,6 +176,11 @@ public final class Carrying {
         world.func_147453_f(x, y, z, carried.block);
         playSound(world, carried.block, x, y, z, carried.block.stepSound.func_150496_b());
         return Result.DONE;
+    }
+
+    /** As ItemBlock does it: a hopper points to the block that was clicked. */
+    private static int getMeta(World world, int x, int y, int z, int side, CarriedBlock carried) {
+        return carried.block.onBlockPlaced(world, x, y, z, side, 0.5F, 0.5F, 0.5F, carried.meta);
     }
 
     /** Mods look at the held item to know what was placed. */

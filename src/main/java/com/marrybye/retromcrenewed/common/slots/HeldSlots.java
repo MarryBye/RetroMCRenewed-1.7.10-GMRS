@@ -6,6 +6,7 @@ import java.util.List;
 
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.entity.player.InventoryPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
 
@@ -230,7 +231,7 @@ public final class HeldSlots {
      * @param slot  that with the item
      * @param place the number of the slot in the item
      */
-    static boolean click(EntityPlayer player, Slot slot, int place, int button, ClickGoal goal) {
+    static boolean click(EntityPlayer player, Container container, Slot slot, int place, int button, ClickGoal goal) {
         ItemStack holder = getHolder(slot);
         if (holder == null || !SlotKinds.isReal(slot, player)) return false;
         IItemWithSlots item = (IItemWithSlots) holder.getItem();
@@ -242,7 +243,8 @@ public final class HeldSlots {
         if (goal != ClickGoal.MOUSE) {
             if (inside == null) return false;
             ItemStack part = inside.splitStack(getStack(inside));
-            boolean isMoved = moveToInventory(player.inventory, part, goal);
+            boolean isMoved = goal == ClickGoal.CONTAINER ? moveToContainer(player, container, part)
+                : moveToInventory(player.inventory, part, goal);
             inside.stackSize += part.stackSize;
             if (!isMoved) return false;
             contents.set(place, inside.stackSize <= 0 ? null : inside);
@@ -290,6 +292,26 @@ public final class HeldSlots {
         item.setContents(holder, contents);
         inventory.setItemStack(inside);
         return true;
+    }
+
+    /**
+     * As a click with Shift on a slot of the player: every container has its own rules for it. The stack lies in such a
+     * slot for that moment.
+     */
+    static boolean moveToContainer(EntityPlayer player, Container container, ItemStack stack) {
+        int before = stack.stackSize;
+        for (Slot slot : PlayerSlots.find(player, container)) {
+            if (!PlayerSlots.isAboveHotbar(slot) || !SlotKinds.isReal(slot, player)) continue;
+            int place = slot.getSlotIndex();
+            ItemStack[] slots = player.inventory.mainInventory;
+            ItemStack other = slots[place];
+            slots[place] = stack.copy();
+            container.transferStackInSlot(player, slot.slotNumber);
+            stack.stackSize = slots[place] == null ? 0 : slots[place].stackSize;
+            slots[place] = other;
+            break;
+        }
+        return stack.stackSize < before;
     }
 
     /**

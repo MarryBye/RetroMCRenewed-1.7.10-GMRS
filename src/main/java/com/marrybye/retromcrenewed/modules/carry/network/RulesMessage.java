@@ -21,12 +21,13 @@ public class RulesMessage implements IMessage {
 
     @Override
     public void fromBytes(ByteBuf buffer) {
-        this.rules = new CarryRules(buffer.readBoolean(), readNames(buffer), readNames(buffer));
+        this.rules = new CarryRules(buffer.readBoolean(), buffer.readBoolean(), readNames(buffer), readNames(buffer));
     }
 
     @Override
     public void toBytes(ByteBuf buffer) {
         buffer.writeBoolean(this.rules.isEnabled);
+        buffer.writeBoolean(this.rules.machines);
         writeNames(buffer, this.rules.others);
         writeNames(buffer, this.rules.forbidden);
     }

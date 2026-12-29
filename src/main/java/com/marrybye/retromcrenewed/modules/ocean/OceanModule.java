@@ -22,9 +22,8 @@ import com.marrybye.retromcrenewed.modules.ocean.entity.EntityGuardian;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityThrownTrident;
 import com.marrybye.retromcrenewed.modules.ocean.entity.EntityTurtle;
 import com.marrybye.retromcrenewed.modules.ocean.entity.IRockableBoat;
-import com.marrybye.retromcrenewed.modules.ocean.entity.OceanSpawnHandler;
+import com.marrybye.retromcrenewed.modules.ocean.entity.OceanSpawns;
 import com.marrybye.retromcrenewed.modules.ocean.entity.SquidSpawnRules;
-import com.marrybye.retromcrenewed.modules.ocean.entity.TurtleSpawner;
 import com.marrybye.retromcrenewed.modules.ocean.fishing.ModernFishing;
 import com.marrybye.retromcrenewed.modules.ocean.network.OceanNetwork;
 import com.marrybye.retromcrenewed.modules.ocean.network.PacketSwimSync;
@@ -37,7 +36,6 @@ import com.marrybye.retromcrenewed.modules.ocean.world.OceanWorldGenerator;
 import com.marrybye.retromcrenewed.modules.ocean.world.VanillaSpongeReplacer;
 import com.marrybye.retromcrenewed.modules.waterlogging.FluidlogManager;
 
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLLoadCompleteEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
@@ -75,7 +73,7 @@ public class OceanModule extends Module {
         ModEntityRegistry.register(EntityThrownTrident.class, "thrown_trident", 64, 20, false);
         ModEntityRegistry.registerMob(EntityTurtle.class, "turtle");
         AquaBiomes.init();
-        OceanSpawnHandler.describe();
+        OceanSpawns.init();
         OceanWorldGenerator.init();
         FluidlogManager.setBlockChangeListener(BlockBubbleColumn::onBlockChanged);
         VanillaSpongeReplacer.init();
@@ -85,15 +83,10 @@ public class OceanModule extends Module {
         MinecraftForge.EVENT_BUS.register(biomeEvents);
         MinecraftForge.EVENT_BUS.register(this);
         MinecraftForge.EVENT_BUS.register(new OceanBonemealHandler());
+        MinecraftForge.EVENT_BUS.register(new OceanSpawns());
         MinecraftForge.EVENT_BUS.register(new SquidSpawnRules());
         MinecraftForge.EVENT_BUS.register(new OceanStructureEvents());
         MinecraftForge.EVENT_BUS.register(new TridentHandler());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new OceanSpawnHandler());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new TurtleSpawner());
     }
 
     @Override
@@ -116,6 +109,7 @@ public class OceanModule extends Module {
     public void loadComplete(FMLLoadCompleteEvent event) {
         AquaBiomes.listReplacedOceans();
         AquaBiomes.inheritSpawns();
+        OceanSpawns.addToBiomes();
     }
 
     @SubscribeEvent

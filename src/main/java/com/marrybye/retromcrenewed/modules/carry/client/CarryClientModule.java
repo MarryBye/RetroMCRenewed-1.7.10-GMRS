@@ -7,6 +7,7 @@ import net.minecraft.entity.player.EntityPlayer;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
+import com.marrybye.retromcrenewed.common.client.gui.UseHints;
 import com.marrybye.retromcrenewed.common.entity.Offhand;
 import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
@@ -29,7 +30,7 @@ public class CarryClientModule extends CarryModule {
         BipedAnimations.register(BipedAnimations.Order.MODEL, new CarryPose());
         Offhand.addTaken((player, isOffhand) -> Carrier.isCarrying(player));
         MinecraftForge.EVENT_BUS.register(new CarriedBlockRenderer());
-        MinecraftForge.EVENT_BUS.register(new CarryHints());
+        UseHints.addFirst(CarryHints::find);
         CarryControls controls = new CarryControls();
         MinecraftForge.EVENT_BUS.register(controls);
         FMLCommonHandler.instance()

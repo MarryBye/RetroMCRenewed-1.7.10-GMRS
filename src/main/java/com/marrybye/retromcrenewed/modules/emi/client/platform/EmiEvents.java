@@ -7,7 +7,11 @@ import net.minecraftforge.client.event.GuiScreenEvent;
 
 import org.lwjgl.input.Mouse;
 
+import com.marrybye.retromcrenewed.api.emi.EmiApi;
+import com.marrybye.retromcrenewed.common.client.gui.DrawnAreas;
+import com.marrybye.retromcrenewed.common.client.gui.SelfDrawnScreens;
 import com.marrybye.retromcrenewed.modules.emi.client.EmiPort;
+import com.marrybye.retromcrenewed.modules.emi.client.RetroEMI;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiDrawContext;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiLog;
 import com.marrybye.retromcrenewed.modules.emi.client.runtime.EmiReloadManager;
@@ -17,10 +21,30 @@ import com.marrybye.retromcrenewed.modules.emi.client.screen.EmiScreenManager;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.network.FMLNetworkEvent;
 
-public class EmiEvents {
+public class EmiEvents implements SelfDrawnScreens.Guest {
+
+    @Override
+    public void draw(int mouseX, int mouseY, float partialTicks) {
+        render(mouseX, mouseY, partialTicks);
+    }
+
+    @Override
+    public boolean onMouse() {
+        return RetroEMI.handleMouseInput();
+    }
+
+    @Override
+    public boolean isTyping() {
+        return EmiApi.isSearchFocused();
+    }
+
+    @Override
+    public boolean onKey() {
+        return RetroEMI.handleKeyboardInput();
+    }
 
     /** Below the slots of a container. */
-    public static void draw(int mouseX, int mouseY, float partialTicks) {
+    public static void render(int mouseX, int mouseY, float partialTicks) {
         EmiDrawContext context = EmiDrawContext.instance();
         context.push();
         EmiPort.setPositionTexShader();
@@ -37,7 +61,7 @@ public class EmiEvents {
         Minecraft client = Minecraft.getMinecraft();
         int mouseX = Mouse.getX() * screen.width / client.displayWidth;
         int mouseY = screen.height - Mouse.getY() * screen.height / client.displayHeight - 1;
-        EmiScreenManager.drawBackground(EmiDrawContext.instance(), mouseX, mouseY, 0);
+        DrawnAreas.pause(() -> EmiScreenManager.drawBackground(EmiDrawContext.instance(), mouseX, mouseY, 0));
     }
 
     @SubscribeEvent
@@ -51,7 +75,8 @@ public class EmiEvents {
         if (base != null) {
             context.push();
             EmiPort.setPositionTexShader();
-            EmiScreenManager.drawBackground(context, event.mouseX, event.mouseY, event.renderPartialTicks);
+            DrawnAreas.pause(
+                () -> EmiScreenManager.drawBackground(context, event.mouseX, event.mouseY, event.renderPartialTicks));
             context.pop();
         }
     }

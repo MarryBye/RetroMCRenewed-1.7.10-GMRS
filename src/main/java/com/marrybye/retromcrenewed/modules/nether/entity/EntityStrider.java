@@ -296,7 +296,7 @@ public class EntityStrider extends EntityAnimal implements ILeashable {
         rider.mountEntity(this);
     }
 
-    /** {@link StriderSpawner} looks for the lava. */
+    /** {@link NetherSpawns} looks for the lava. */
     @Override
     public boolean getCanSpawnHere() {
         return this.worldObj.checkNoEntityCollision(this.boundingBox);

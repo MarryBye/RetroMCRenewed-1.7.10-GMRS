@@ -2,7 +2,10 @@ package com.marrybye.retromcrenewed.api.emi.render;
 
 import java.util.List;
 
+import net.minecraft.util.EnumChatFormatting;
+
 import com.marrybye.retromcrenewed.api.emi.recipe.EmiRecipe;
+import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TextTooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.client.gui.tooltip.TooltipComponent;
 import com.marrybye.retromcrenewed.api.emi.shim.text.Text;
 import com.marrybye.retromcrenewed.api.emi.shim.util.Formatting;
@@ -72,7 +75,17 @@ public class EmiTooltipComponents {
     public static void appendModName(List<TooltipComponent> components, String namespace) {
         if (EmiConfig.appendModId) {
             String mod = EmiUtil.getModName(namespace);
+            // Other mods add this line to the tooltips of all items as well.
+            for (TooltipComponent component : components) {
+                if (component instanceof TextTooltipComponent line && isModName(line.getText(), mod)) return;
+            }
             components.add(of(EmiPort.literal(mod, Formatting.BLUE, Formatting.ITALIC)));
         }
+    }
+
+    static boolean isModName(String line, String mod) {
+        String text = EnumChatFormatting.getTextWithoutFormattingCodes(line)
+            .trim();
+        return text.equalsIgnoreCase(mod) || text.equalsIgnoreCase("[" + mod + "]");
     }
 }

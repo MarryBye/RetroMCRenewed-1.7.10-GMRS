@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.workstations;
 
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.inventory.Container;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
@@ -14,6 +15,8 @@ import com.marrybye.retromcrenewed.modules.workstations.container.ContainerFletc
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerLoom;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerMachineFurnace;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerPocketStonecutter;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerPocketWorkbench;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerSmithingTable;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerStonecutter;
 
@@ -32,9 +35,19 @@ public class WorkstationGuis implements IGuiHandler {
     /** The numbers between belong to other modules, see {@code ModGuis}. */
     public static final int GUI_FLETCHING_TABLE = 12;
     public static final int GUI_ENCHANTING_TABLE = 13;
+    /** One for each {@link PocketStation}. */
+    public static final int GUI_POCKET = 14;
+    static final int GUI_LAST_POCKET = GUI_POCKET + 2;
+
+    public static Container createPocket(int id, EntityPlayer player, int x, int y, int z) {
+        PocketStation station = PocketStation.ofGui(id);
+        return station == PocketStation.CRAFTING_TABLE ? new ContainerPocketWorkbench(player)
+            : new ContainerPocketStonecutter(player, station, x, y, z);
+    }
 
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
+        if (id >= GUI_POCKET) return createPocket(id, player, x, y, z);
         if (id == GUI_GRINDSTONE) {
             if (WorkstationBlocks.grindstone == null || world.getBlock(x, y, z) != WorkstationBlocks.grindstone) {
                 return null;

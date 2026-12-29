@@ -40,6 +40,7 @@ import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiFletchingT
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiGrindstone;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiLoom;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiMachineFurnace;
+import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiPocketWorkbench;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiSmithingTable;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStationContainer;
 import com.marrybye.retromcrenewed.modules.workstations.client.gui.GuiStonecutter;
@@ -58,6 +59,7 @@ import com.marrybye.retromcrenewed.modules.workstations.container.ContainerCarto
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerEnchantingTable;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerFletchingTable;
 import com.marrybye.retromcrenewed.modules.workstations.container.ContainerSmithingTable;
+import com.marrybye.retromcrenewed.modules.workstations.container.ContainerStonecutter;
 import com.marrybye.retromcrenewed.modules.workstations.network.PacketGlow;
 
 import cpw.mods.fml.client.registry.ClientRegistry;
@@ -141,7 +143,7 @@ public class WorkstationsClientModule extends WorkstationsModule {
                 return tile instanceof TileEntityBarrel barrel ? new GuiBarrel(player.inventory, barrel, x, y, z)
                     : null;
             case WorkstationGuis.GUI_STONECUTTER:
-                return new GuiStonecutter(player.inventory, world, x, y, z);
+                return new GuiStonecutter(new ContainerStonecutter(player.inventory, world, x, y, z));
             case WorkstationGuis.GUI_CARTOGRAPHY_TABLE:
                 return station(
                     new ContainerCartographyTable(player.inventory, world, x, y, z),
@@ -155,6 +157,11 @@ public class WorkstationsClientModule extends WorkstationsModule {
                 return new GuiFletchingTable(new ContainerFletchingTable(player.inventory, world, x, y, z));
             case WorkstationGuis.GUI_ENCHANTING_TABLE:
                 return new GuiEnchantingTable(new ContainerEnchantingTable(player.inventory, world, x, y, z));
+            case WorkstationGuis.GUI_POCKET:
+                return new GuiPocketWorkbench(player);
+            case WorkstationGuis.GUI_POCKET + 1:
+            case WorkstationGuis.GUI_POCKET + 2:
+                return new GuiStonecutter((ContainerStonecutter) WorkstationGuis.createPocket(id, player, x, y, z));
             default:
                 return null;
         }

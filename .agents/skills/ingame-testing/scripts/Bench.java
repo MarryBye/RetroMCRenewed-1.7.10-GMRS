@@ -44,6 +44,8 @@ public class Bench {
         lastShared = new File(DIR, "in.js").lastModified();
         lastUser = new File(DIR, "in_" + user + ".js").lastModified();
         engine = new ScriptEngineManager(null).getEngineByName("nashorn");
+        // Java 15 and later have none; the library is org.openjdk.nashorn:nashorn-core.
+        if (engine == null) engine = new ScriptEngineManager(Bench.class.getClassLoader()).getEngineByName("nashorn");
         if (engine == null) {
             Tools.out("ERROR Nashorn script engine not found");
             return;

@@ -1,0 +1,24 @@
+{
+  "open": [
+    "minecraft:chest", "minecraft:trapped_chest", "minecraft:ender_chest", "minecraft:crafting_table",
+    "minecraft:furnace", "minecraft:lit_furnace", "minecraft:dispenser", "minecraft:dropper", "minecraft:hopper",
+    "minecraft:brewing_stand", "minecraft:enchanting_table", "minecraft:anvil", "minecraft:beacon",
+    "retromcrenewed:barrel", "retromcrenewed:blast_furnace", "retromcrenewed:smoker", "retromcrenewed:grindstone",
+    "retromcrenewed:stonecutter", "retromcrenewed:cartography_table", "retromcrenewed:loom",
+    "retromcrenewed:smithing_table", "retromcrenewed:fletching_table", "retromcrenewed:crafter",
+    "retromcrenewed:shulker_box", "retromcrenewed:copper_chest", "retromcrenewed:metal_chest"
+  ],
+  "harvest": [
+    "retromcrenewed:sweet_berry_bush@2", "retromcrenewed:sweet_berry_bush@3", "retromcrenewed:composter@8"
+  ],
+  "press": ["minecraft:lever"],
+  "tune": ["minecraft:noteblock"],
+  "adjust": [
+    "minecraft:unpowered_repeater", "minecraft:powered_repeater", "minecraft:unpowered_comparator",
+    "minecraft:powered_comparator"
+  ],
+  "take_record": ["minecraft:jukebox@1"],
+  "eat": ["minecraft:cake"],
+  "ring": ["retromcrenewed:bell"],
+  "use": ["retromcrenewed:chiseled_bookshelf", "retromcrenewed:shelf", "retromcrenewed:decorated_pot"]
+}

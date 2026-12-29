@@ -1,5 +1,6 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei.guihook;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -9,12 +10,16 @@ import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.renderer.entity.RenderItem;
 import net.minecraft.inventory.Slot;
 import net.minecraft.item.ItemStack;
+import net.minecraftforge.fluids.FluidStack;
 
 import com.marrybye.retromcrenewed.common.client.gui.ItemIcon;
+import com.marrybye.retromcrenewed.common.client.gui.SelfDrawnScreens;
+import com.marrybye.retromcrenewed.modules.neiplugins.client.original.lib.gui.GuiDraw;
 
 public class GuiContainerManager {
 
     public GuiContainer window;
+    public List<IContainerTooltipHandler> instanceTooltipHandlers = new ArrayList<>();
     public static RenderItem drawItems = new RenderItem();
     public static final LinkedList<IContainerTooltipHandler> tooltipHandlers = new LinkedList<>();
     public static final LinkedList<IContainerInputHandler> inputHandlers = new LinkedList<>();
@@ -69,6 +74,37 @@ public class GuiContainerManager {
 
     public static String itemDisplayNameShort(ItemStack stack) {
         return stack.getRarity().rarityColor + stack.getDisplayName();
+    }
+
+    /** Screens that draw everything themselves, as those of ModularUI, leave the tooltips of their slots to this. */
+    public void renderToolTips(int mouseX, int mouseY) {
+        List<String> lines = new ArrayList<>();
+        if (shouldShowTooltip(this.window) && !SelfDrawnScreens.covers(this.window, mouseX, mouseY)) {
+            for (IContainerTooltipHandler handler : tooltipHandlers)
+                lines = handler.handleTooltip(this.window, mouseX, mouseY, lines);
+            ItemStack stack = lines.isEmpty() ? getStackMouseOver(this.window) : null;
+            if (stack != null) lines = itemDisplayNameMultiline(stack, this.window, true);
+        }
+        drawPagedTooltip(getFontRenderer(null), mouseX, mouseY, lines);
+    }
+
+    public static boolean shouldShowTooltip(GuiContainer window) {
+        return Minecraft.getMinecraft().thePlayer.inventory.getItemStack() == null;
+    }
+
+    public static void drawPagedTooltip(FontRenderer font, int x, int y, List<String> lines) {
+        GuiDraw.drawMultilineTip(font, x, y, lines);
+    }
+
+    /** Not Enough Items says here how many stacks a large amount is. */
+    public static void applyItemCountDetails(List<String> lines, ItemStack stack) {}
+
+    public static String fluidAmountDetails(FluidStack fluid) {
+        return null;
+    }
+
+    public boolean lastKeyTyped(int key, char letter) {
+        return false;
     }
 
     public static ItemStack getStackMouseOver(GuiContainer window) {

@@ -41,6 +41,7 @@ public class InventoryClientModule extends InventoryModule {
     @Override
     public void preInit(FMLPreInitializationEvent event) {
         super.preInit(event);
+        InventoryTabs.setInAllScreens(() -> InventoryConfig.bagsInAllScreens);
         MbUiRegistry.register(OptionGroup.GENERAL, new OptionScreen(InventoryConfig.FILE, UiIcons.LIST));
         KeyBindingExt.setContext(SORT.getKeyDescription(), KeyConflictContext.GUI);
         ClientRegistry.registerKeyBinding(SORT);

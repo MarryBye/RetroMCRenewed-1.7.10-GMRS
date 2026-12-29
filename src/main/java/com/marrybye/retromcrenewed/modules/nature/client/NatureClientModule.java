@@ -12,12 +12,15 @@ import net.minecraft.entity.Entity;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.Item;
 import net.minecraft.util.IIcon;
+import net.minecraft.util.MovingObjectPosition;
+import net.minecraft.util.StatCollector;
 import net.minecraft.world.IBlockAccess;
 import net.minecraft.world.World;
 import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.common.MinecraftForge;
 
 import com.marrybye.retromcrenewed.common.client.animation.BipedAnimations;
+import com.marrybye.retromcrenewed.common.client.gui.UseHints;
 import com.marrybye.retromcrenewed.common.client.model.PlacedModels;
 import com.marrybye.retromcrenewed.common.client.particle.FlameParticle;
 import com.marrybye.retromcrenewed.common.client.particle.ParticleSprite;
@@ -28,6 +31,7 @@ import com.marrybye.retromcrenewed.common.ui.config.MbUiRegistry;
 import com.marrybye.retromcrenewed.common.ui.config.OptionGroup;
 import com.marrybye.retromcrenewed.common.ui.config.OptionScreen;
 import com.marrybye.retromcrenewed.common.ui.widget.UiIcons;
+import com.marrybye.retromcrenewed.modules.nature.Harvest;
 import com.marrybye.retromcrenewed.modules.nature.NatureBlocks;
 import com.marrybye.retromcrenewed.modules.nature.NatureConfig;
 import com.marrybye.retromcrenewed.modules.nature.NatureItems;
@@ -101,6 +105,7 @@ public class NatureClientModule extends NatureModule {
                 PlacedModels.add(name, name + "_lit");
             }
         }
+        UseHints.add(NatureClientModule::findHarvest);
         MinecraftForge.EVENT_BUS.register(new Scope());
         BipedAnimations.register(BipedAnimations.Order.HOLD_ITEM, new SpyglassAnimation());
         Offhand.addTaken(ItemSpyglass::isWornInHand);
@@ -114,6 +119,15 @@ public class NatureClientModule extends NatureModule {
 
     public static void addLeaf(Block leaves, IIcon[][] pictures) {
         OWN_LEAVES.put(leaves, pictures);
+    }
+
+    private static String findHarvest(Minecraft mc, MovingObjectPosition target) {
+        if (target == null || target.entityHit != null) return null;
+        // With something in the hand a sneaking player uses that.
+        if (mc.thePlayer.isSneaking() && mc.thePlayer.getHeldItem() != null) return null;
+        return Harvest.canHarvest(mc.theWorld, target.blockX, target.blockY, target.blockZ, mc.thePlayer)
+            ? StatCollector.translateToLocal("retromcrenewed.use.harvest")
+            : null;
     }
 
     @Override

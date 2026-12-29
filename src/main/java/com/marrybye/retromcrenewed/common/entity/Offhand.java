@@ -22,6 +22,8 @@ public final class Offhand {
     /** The number of the slot for {@code Entity.setCurrentItemOrArmor} and its packet, after the armour. */
     public static final int EQUIPMENT_SLOT = 5;
 
+    /** Of S0BPacketAnimation. In 26.4 it is 3, but the server of 1.7.10 tells with 3 that a player begins to eat. */
+    public static final int SWING_ANIMATION = 6;
     /** Types of the packets for a swing and for exchanging the hands. The second one is the same in 26.4. */
     public static final int SWING = 2;
     public static final int EXCHANGE = 6;

@@ -1,9 +1,12 @@
 package com.marrybye.retromcrenewed.modules.nether.entity;
 
+import net.minecraft.block.material.Material;
 import net.minecraft.entity.EntityLiving;
+import net.minecraft.world.World;
 
 import com.marrybye.retromcrenewed.api.info.MobSpawn;
 import com.marrybye.retromcrenewed.api.info.MobSpawns;
+import com.marrybye.retromcrenewed.common.spawn.SpawnRules;
 
 /** Where the mobs of the Nether live besides the lists of the biomes. */
 public final class NetherSpawns {
@@ -12,12 +15,21 @@ public final class NetherSpawns {
 
     private NetherSpawns() {}
 
+    /** Strider.checkStriderSpawnRules: anywhere in lava that has air above it. */
+    public static void init() {
+        MobSpawns.setPlace(EntityStrider.class, "spawn.retromcrenewed.lava");
+        SpawnRules.add(EntityStrider.class, SpawnRules.Place.LAVA, (world, x, y, z, random) -> {
+            do y++; while (isLava(world, x, y, z));
+            return world.isAirBlock(x, y, z);
+        });
+    }
+
+    private static boolean isLava(World world, int x, int y, int z) {
+        return world.getBlock(x, y, z)
+            .getMaterial() == Material.lava;
+    }
+
     public static void describe() {
-        MobSpawns.add(
-            MobSpawn.of(EntityStrider.class)
-                .dimension(NETHER)
-                .group(1, 2)
-                .place("spawn.retromcrenewed.lava"));
         inBastion(EntityPiglin.class);
         inBastion(EntityPiglinBrute.class);
         inBastion(EntityHoglin.class);

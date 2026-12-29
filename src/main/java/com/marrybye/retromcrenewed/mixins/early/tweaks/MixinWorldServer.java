@@ -9,6 +9,7 @@ import net.minecraft.world.WorldServer;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -16,6 +17,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.marrybye.retromcrenewed.common.spawn.NaturalSpawner;
 import com.marrybye.retromcrenewed.modules.tweaks.LeafDecay;
 import com.marrybye.retromcrenewed.modules.tweaks.SleepPercentage;
 import com.marrybye.retromcrenewed.modules.tweaks.TweaksConfig;
@@ -43,13 +45,24 @@ public abstract class MixinWorldServer {
             target = "Lnet/minecraft/world/SpawnerAnimals;findChunksForSpawning(Lnet/minecraft/world/WorldServer;ZZZ)I"))
     private int tweaks$repeatSpawning(SpawnerAnimals spawner, WorldServer world, boolean hostile, boolean peaceful,
         boolean animals, Operation<Integer> original) {
-        int result = original.call(spawner, world, hostile, peaceful, animals);
+        int result = tweaks$spawn(spawner, world, hostile, peaceful, animals, original);
         int factor = DebugSpeed.getSpawns();
         if (factor > 1 && !world.playerEntities.isEmpty()) {
-            DebugSpeed
-                .repeat(factor - 1, () -> original.call(spawner, world, hostile, peaceful, DebugSpeed.isAnimalTurn()));
+            DebugSpeed.repeat(
+                factor - 1,
+                () -> tweaks$spawn(spawner, world, hostile, peaceful, DebugSpeed.isAnimalTurn(), original));
         }
         return result;
+    }
+
+    /** The spawner of the game knows nothing of mobs in water and lava, so ours runs for them in any case. */
+    @Unique
+    private static int tweaks$spawn(SpawnerAnimals spawner, WorldServer world, boolean hostile, boolean peaceful,
+        boolean animals, Operation<Integer> original) {
+        boolean isModern = TweaksConfig.isModernSpawning();
+        int result = NaturalSpawner.run(world, hostile, peaceful, animals, !isModern);
+        return isModern ? result
+            : result + NaturalSpawner.runOther(() -> original.call(spawner, world, hostile, peaceful, animals));
     }
 
     /** Mods copy the search for logs into their leaves, so it is easier to change what comes before it. */

@@ -16,7 +16,7 @@ public final class WetlandsConfig {
         legacy = "ocean.generateMangroveSwamps")
     public static boolean generateMangroveSwamps = true;
 
-    @Option(comment = "Spawn frogs and tadpoles in swamps and mangrove swamps.", legacy = "ocean.spawnFrogs")
+    @Option(comment = "Spawn frogs in swamps and mangrove swamps.", legacy = "ocean.spawnFrogs")
     public static boolean spawnFrogs = true;
 
     @Option(

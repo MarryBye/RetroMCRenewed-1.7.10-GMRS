@@ -32,6 +32,14 @@ public class NEIClientConfig {
         return NeiSearch.getText();
     }
 
+    public static boolean ignorePotionOverlap() {
+        return false;
+    }
+
+    public static boolean isBookmarkPanelHidden() {
+        return false;
+    }
+
     public static String getKeyName(String name) {
         return "";
     }

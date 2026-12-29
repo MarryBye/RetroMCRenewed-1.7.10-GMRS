@@ -1,17 +1,24 @@
 package com.marrybye.retromcrenewed.modules.carry.client;
 
+import net.minecraft.block.Block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.AbstractClientPlayer;
 import net.minecraft.client.entity.EntityClientPlayerMP;
 import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.renderer.OpenGlHelper;
+import net.minecraft.client.renderer.RenderBlocks;
 import net.minecraft.client.renderer.RenderHelper;
+import net.minecraft.client.renderer.Tessellator;
 import net.minecraft.client.renderer.entity.RenderManager;
 import net.minecraft.client.renderer.entity.RenderPlayer;
+import net.minecraft.client.renderer.texture.TextureMap;
 import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.init.Blocks;
+import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.MathHelper;
 import net.minecraftforge.client.IItemRenderer;
+import net.minecraftforge.client.MinecraftForgeClient;
 import net.minecraftforge.client.event.RenderPlayerEvent;
 
 import org.lwjgl.opengl.GL11;
@@ -34,9 +41,39 @@ public final class CarriedBlockRenderer {
     private static void drawBlock(EntityPlayer player, ItemStack stack) {
         GL11.glEnable(GL12.GL_RESCALE_NORMAL);
         GL11.glColor4f(1, 1, 1, 1);
-        RenderManager.instance.itemRenderer.renderItem(player, stack, 0, IItemRenderer.ItemRenderType.EQUIPPED);
+        Block flat = getFlat(stack);
+        if (flat != null) drawAsPlaced(player, flat);
+        else RenderManager.instance.itemRenderer.renderItem(player, stack, 0, IItemRenderer.ItemRenderType.EQUIPPED);
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);
         GL11.glColor4f(1, 1, 1, 1);
+    }
+
+    /** The block of an item that is only a picture: a hopper or a brewing stand. */
+    private static Block getFlat(ItemStack stack) {
+        if (stack.getItem() == Items.brewing_stand) return Blocks.brewing_stand;
+        Block block = Block.getBlockFromItem(stack.getItem());
+        return block == Blocks.air || block.hasTileEntity(0) && block.getRenderType() == -1
+            || RenderBlocks.renderItemIn3d(block.getRenderType())
+            || MinecraftForgeClient.getItemRenderer(stack, IItemRenderer.ItemRenderType.EQUIPPED) != null ? null
+                : block;
+    }
+
+    /** As it stands in the world, with its middle where that of an ordinary block would be. */
+    private static void drawAsPlaced(EntityPlayer player, Block block) {
+        int x = MathHelper.floor_double(player.posX);
+        int y = MathHelper.floor_double(player.posY);
+        int z = MathHelper.floor_double(player.posZ);
+        Minecraft.getMinecraft()
+            .getTextureManager()
+            .bindTexture(TextureMap.locationBlocksTexture);
+        GL11.glDisable(GL11.GL_LIGHTING);
+        Tessellator tessellator = Tessellator.instance;
+        tessellator.startDrawingQuads();
+        tessellator.setTranslation(-x - 0.5D, -y - 0.5D, -z - 0.5D);
+        new RenderBlocks(new SingleBlock(player.worldObj, block, x, y, z)).renderBlockByRenderType(block, x, y, z);
+        tessellator.setTranslation(0, 0, 0);
+        tessellator.draw();
+        GL11.glEnable(GL11.GL_LIGHTING);
     }
 
     /** At the shoulders of the model, whose y axis points down. */

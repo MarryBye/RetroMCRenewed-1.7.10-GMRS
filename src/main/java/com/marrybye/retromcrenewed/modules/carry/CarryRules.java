@@ -3,7 +3,11 @@ package com.marrybye.retromcrenewed.modules.carry;
 import java.util.Arrays;
 
 import net.minecraft.block.Block;
+import net.minecraft.block.BlockBrewingStand;
 import net.minecraft.block.BlockChest;
+import net.minecraft.block.BlockDispenser;
+import net.minecraft.block.BlockFurnace;
+import net.minecraft.block.BlockHopper;
 
 import com.marrybye.retromcrenewed.api.carry.CarriableBlocks;
 
@@ -15,11 +19,14 @@ public final class CarryRules {
     private static boolean isTurnedOff;
 
     public final boolean isEnabled;
+    /** Furnaces, dispensers, hoppers and brewing stands as well. */
+    public final boolean machines;
     public final String[] others;
     public final String[] forbidden;
 
-    public CarryRules(boolean isEnabled, String[] others, String[] forbidden) {
+    public CarryRules(boolean isEnabled, boolean machines, String[] others, String[] forbidden) {
         this.isEnabled = isEnabled;
+        this.machines = machines;
         this.others = others;
         this.forbidden = forbidden;
     }
@@ -28,6 +35,7 @@ public final class CarryRules {
     public static CarryRules own() {
         return new CarryRules(
             CarryConfig.carryChests && !isTurnedOff,
+            CarryConfig.carryMachines,
             CarryConfig.otherBlocks,
             CarryConfig.forbiddenBlocks);
     }
@@ -48,7 +56,16 @@ public final class CarryRules {
 
     public boolean allows(Block block, String name) {
         if (!this.isEnabled || contains(this.forbidden, name)) return false;
-        return block instanceof BlockChest || CarriableBlocks.contains(block) || contains(this.others, name);
+        return block instanceof BlockChest || this.machines && isMachine(block)
+            || CarriableBlocks.contains(block)
+            || contains(this.others, name);
+    }
+
+    /** Those of the game with things in them. Whatever mods derive from these works alike. */
+    private static boolean isMachine(Block block) {
+        return block instanceof BlockFurnace || block instanceof BlockDispenser
+            || block instanceof BlockHopper
+            || block instanceof BlockBrewingStand;
     }
 
     private static boolean contains(String[] names, String name) {

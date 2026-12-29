@@ -1,10 +1,13 @@
 package com.marrybye.retromcrenewed.api.info;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.function.BiFunction;
 import java.util.stream.Collectors;
 
+import net.minecraft.entity.EntityLiving;
 import net.minecraft.world.biome.BiomeGenBase;
 
 /**
@@ -12,6 +15,17 @@ import net.minecraft.world.biome.BiomeGenBase;
  * or by a spawner of a mod.
  */
 public final class MobSpawns {
+
+    private static final Map<Class<?>, String> PLACES = new HashMap<>();
+
+    /** Text for the place where a mob of the lists of biomes appears, if it is not that of its category. */
+    public static void setPlace(Class<? extends EntityLiving> mob, String place) {
+        PLACES.put(mob, place);
+    }
+
+    public static String getPlace(Class<?> mob) {
+        return PLACES.get(mob);
+    }
 
     private static final List<MobSpawn> SPAWNS = new ArrayList<>();
 

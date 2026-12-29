@@ -10,6 +10,7 @@ import com.marrybye.retromcrenewed.bridges.AnimalsBuildingBridge;
 import com.marrybye.retromcrenewed.bridges.DepthsOresBridge;
 import com.marrybye.retromcrenewed.bridges.EndNetherBridge;
 import com.marrybye.retromcrenewed.bridges.IBridge;
+import com.marrybye.retromcrenewed.bridges.SatchelStationsBridge;
 import com.marrybye.retromcrenewed.bridges.TrimsOceanBridge;
 import com.marrybye.retromcrenewed.bridges.mods.ModBridges;
 import com.marrybye.retromcrenewed.common.shape.ShapeBlocks;
@@ -127,6 +128,7 @@ public class ModuleManager {
         bridges.add(new AnimalsBuildingBridge());
         bridges.add(new DepthsOresBridge());
         bridges.add(endAndNether());
+        bridges.add(new SatchelStationsBridge());
         bridges.add(new TrimsOceanBridge());
         ModBridges.add(bridges);
     }

@@ -21,13 +21,11 @@ import com.marrybye.retromcrenewed.modules.nether.entity.EntityStrider;
 import com.marrybye.retromcrenewed.modules.nether.entity.EntityZoglin;
 import com.marrybye.retromcrenewed.modules.nether.entity.NetherSpawns;
 import com.marrybye.retromcrenewed.modules.nether.entity.PiglinItems;
-import com.marrybye.retromcrenewed.modules.nether.entity.StriderSpawner;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherBiomes;
 import com.marrybye.retromcrenewed.modules.nether.world.NetherFeatures;
 import com.marrybye.retromcrenewed.modules.nether.world.structure.NetherStructures;
 import com.marrybye.retromcrenewed.modules.village.world.VillageLootSources;
 
-import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.event.FMLInitializationEvent;
 import cpw.mods.fml.common.event.FMLPostInitializationEvent;
 import cpw.mods.fml.common.event.FMLPreInitializationEvent;
@@ -60,14 +58,12 @@ public class NetherModule extends Module {
         ModEntityRegistry.register(EntityHappyGhast.class, "happy_ghast", 160, 3, true);
         // The game looks for entities only this far from their feet, and the ghast is 4 blocks high.
         World.MAX_ENTITY_RADIUS = Math.max(World.MAX_ENTITY_RADIUS, 4);
+        NetherSpawns.init();
         NetherBiomes.init();
         VanillaSounds.init();
         MinecraftForge.EVENT_BUS.register(new AnchorRespawn());
         MinecraftForge.EVENT_BUS.register(new PiglinAnger());
         MinecraftForge.EVENT_BUS.register(new SoulSpeed());
-        FMLCommonHandler.instance()
-            .bus()
-            .register(new StriderSpawner());
         MinecraftForge.EVENT_BUS.register(new NetherrackBonemeal());
     }
 

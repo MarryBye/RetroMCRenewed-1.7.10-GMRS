@@ -195,9 +195,6 @@ public final class AquaBiomes {
         types[0] = BiomeDictionary.Type.OCEAN;
         System.arraycopy(extraTypes, 0, types, 1, extraTypes.length);
         BiomeDictionary.registerBiomeType(biome, types);
-        // Drowned and fish spawn via OceanSpawnHandler (respecting underwater light/depth/cap rules and
-        // doMobSpawning). Fish are deliberately NOT added to EnumCreatureType.waterCreature: that global cap of 5
-        // is shared with squids and would block vanilla squid spawning.
     }
 
     private static void registerRiver(BiomeGenBase biome, BiomeDictionary.Type... extraTypes) {

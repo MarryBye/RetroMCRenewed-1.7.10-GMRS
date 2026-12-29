@@ -40,7 +40,7 @@ public class WorkstationsModule extends Module {
         repairKit = new ItemRepairKit();
         WorkstationGuis guis = new WorkstationGuis();
         ModGuis.register(WorkstationGuis.GUI_GRINDSTONE, WorkstationGuis.GUI_SMITHING_TABLE, guis);
-        ModGuis.register(WorkstationGuis.GUI_FLETCHING_TABLE, WorkstationGuis.GUI_ENCHANTING_TABLE, guis);
+        ModGuis.register(WorkstationGuis.GUI_FLETCHING_TABLE, WorkstationGuis.GUI_LAST_POCKET, guis);
     }
 
     @Override

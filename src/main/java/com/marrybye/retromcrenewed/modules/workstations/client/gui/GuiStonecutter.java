@@ -3,10 +3,8 @@ package com.marrybye.retromcrenewed.modules.workstations.client.gui;
 import net.minecraft.client.audio.PositionedSoundRecord;
 import net.minecraft.client.gui.inventory.GuiContainer;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.entity.player.InventoryPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.ResourceLocation;
-import net.minecraft.world.World;
 
 import org.lwjgl.input.Mouse;
 import org.lwjgl.opengl.GL11;
@@ -26,8 +24,8 @@ public class GuiStonecutter extends GuiContainer {
     private final UiRecipeGrid grid = new UiRecipeGrid(this::selectRecipe);
     private ItemStack lastInput;
 
-    public GuiStonecutter(InventoryPlayer playerInv, World world, int x, int y, int z) {
-        super(new ContainerStonecutter(playerInv, world, x, y, z));
+    public GuiStonecutter(ContainerStonecutter container) {
+        super(container);
         this.stonecutter = (ContainerStonecutter) this.inventorySlots;
     }
 

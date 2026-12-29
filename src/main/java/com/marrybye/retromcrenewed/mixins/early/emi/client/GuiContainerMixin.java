@@ -33,6 +33,6 @@ public abstract class GuiContainerMixin extends GuiScreen {
             target = "Lnet/minecraft/client/gui/GuiScreen;drawScreen(IIF)V",
             shift = At.Shift.AFTER))
     private void emi$draw(int mouseX, int mouseY, float partialTicks, CallbackInfo info) {
-        EmiEvents.draw(mouseX, mouseY, partialTicks);
+        EmiEvents.render(mouseX, mouseY, partialTicks);
     }
 }

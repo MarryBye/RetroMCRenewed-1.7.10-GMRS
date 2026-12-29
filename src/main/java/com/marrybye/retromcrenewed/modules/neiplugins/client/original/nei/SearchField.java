@@ -1,6 +1,7 @@
 package com.marrybye.retromcrenewed.modules.neiplugins.client.original.nei;
 
 import java.util.function.Function;
+import java.util.regex.Pattern;
 
 import net.minecraft.util.EnumChatFormatting;
 
@@ -45,6 +46,35 @@ public class SearchField {
         public SearchTokenParser.SearchMode getSearchMode() {
             return SearchTokenParser.SearchMode.PREFIX;
         }
+    }
+
+    /** The field of EMI gets its keys and its focus from its own screen. */
+    public boolean handleKeyPress(int key, char letter) {
+        return false;
+    }
+
+    public void setFocus(boolean focus) {
+        if (!focus) NeiSearch.unfocus();
+    }
+
+    public boolean focused() {
+        return NeiSearch.isFocused();
+    }
+
+    public void setText(String text) {
+        NeiSearch.setText(text);
+    }
+
+    public static ItemFilter getFilter(String text) {
+        return searchParser.getFilter(text);
+    }
+
+    public static String getEscapedSearchText(String text) {
+        return text;
+    }
+
+    public static Pattern getPattern(String text) {
+        return Pattern.compile(Pattern.quote(text), Pattern.CASE_INSENSITIVE);
     }
 
     public String text() {

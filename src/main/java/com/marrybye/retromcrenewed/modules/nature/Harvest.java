@@ -54,12 +54,17 @@ public final class Harvest {
         return meta >= (block instanceof BlockNetherWart ? WART_AGE : CROP_AGE);
     }
 
+    public static boolean canHarvest(World world, int x, int y, int z, EntityPlayer player) {
+        return NatureConfig.harvestByClick
+            && isGrown(world, x, y, z, world.getBlock(x, y, z), world.getBlockMetadata(x, y, z))
+            && player.isCurrentToolAdventureModeExempt(x, y, z);
+    }
+
     /** @return whether there was something to harvest, on both sides alike */
     public static boolean harvest(World world, int x, int y, int z, EntityPlayer player) {
-        if (!NatureConfig.harvestByClick) return false;
+        if (!canHarvest(world, x, y, z, player)) return false;
         Block block = world.getBlock(x, y, z);
         int meta = world.getBlockMetadata(x, y, z);
-        if (!isGrown(world, x, y, z, block, meta) || !player.isCurrentToolAdventureModeExempt(x, y, z)) return false;
         if (!(player instanceof EntityPlayerMP user)) return true;
         BlockEvent.BreakEvent event = ForgeHooks
             .onBlockBreakEvent(world, user.theItemInWorldManager.getGameType(), user, x, y, z);

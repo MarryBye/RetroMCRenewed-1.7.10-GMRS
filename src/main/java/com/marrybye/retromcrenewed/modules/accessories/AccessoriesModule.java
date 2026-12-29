@@ -72,6 +72,7 @@ public class AccessoriesModule extends Module {
                 .collects());
         StorageTrinkets.register(
             new StorageSpec(AccessoryItems.satchel).priority(10)
+                .actions(SatchelStations::getActions)
                 .collects());
     }
 
@@ -129,6 +130,11 @@ public class AccessoriesModule extends Module {
         RecipeSorter.register(
             "retromcrenewed:dye_bundle",
             RecipeDyeBundle.class,
+            RecipeSorter.Category.SHAPELESS,
+            "after:minecraft:shapeless");
+        RecipeSorter.register(
+            "retromcrenewed:satchel_station",
+            SatchelStationRecipe.class,
             RecipeSorter.Category.SHAPELESS,
             "after:minecraft:shapeless");
     }

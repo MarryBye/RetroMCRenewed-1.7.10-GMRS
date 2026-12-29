@@ -9,6 +9,8 @@ import net.minecraft.item.ItemStack;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
 
+import com.marrybye.retromcrenewed.common.client.render.ItemGuard;
+
 /** Draws items in screens and on the screen of the game with the same light as in slots. */
 public final class ItemIcon {
 
@@ -27,7 +29,11 @@ public final class ItemIcon {
         OpenGlHelper.setLightmapTextureCoords(OpenGlHelper.lightmapTexUnit, 240.0F, 240.0F);
         RenderHelper.enableGUIStandardItemLighting();
         ITEMS.zLevel = 100.0F;
-        ITEMS.renderItemAndEffectIntoGUI(mc.fontRenderer, mc.getTextureManager(), stack, x, y);
+        ItemGuard.draw(
+            stack,
+            x,
+            y,
+            () -> ITEMS.renderItemAndEffectIntoGUI(mc.fontRenderer, mc.getTextureManager(), stack, x, y));
         ITEMS.zLevel = 0.0F;
         RenderHelper.disableStandardItemLighting();
         GL11.glDisable(GL12.GL_RESCALE_NORMAL);

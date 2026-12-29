@@ -7,5 +7,7 @@ public enum ClickGoal {
     MOUSE,
     /** Only the part above the hotbar. */
     INVENTORY,
-    HOTBAR
+    HOTBAR,
+    /** Into the chest or machine that is open, as a click with Shift does. */
+    CONTAINER
 }

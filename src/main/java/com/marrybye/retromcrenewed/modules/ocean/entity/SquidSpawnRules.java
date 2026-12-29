@@ -1,36 +1,27 @@
 package com.marrybye.retromcrenewed.modules.ocean.entity;
 
-import net.minecraft.block.material.Material;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 import net.minecraft.world.biome.BiomeGenBase;
 import net.minecraftforge.event.entity.living.LivingSpawnEvent;
 
+import com.marrybye.retromcrenewed.common.spawn.NaturalSpawner;
 import com.marrybye.retromcrenewed.modules.ocean.OceanConfig;
 import com.marrybye.retromcrenewed.modules.ocean.world.AquaBiomes;
-import com.marrybye.retromcrenewed.modules.ocean.world.OceanBlockPlacer;
 
 import cpw.mods.fml.common.eventhandler.Event;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 
 /**
  * 26.4 natural spawn places of squid: only oceans and rivers, at most 13 blocks below sea level. Mob spawner blocks and
- * spawn eggs are not affected. How many squid may gather is up to the mob cap, which the tweaks module repairs for all
- * mobs.
+ * spawn eggs are not affected.
  */
 public final class SquidSpawnRules {
 
-    private static boolean naturalPass;
-
-    /** Called around one pass of the vanilla natural spawner. */
-    public static void setNaturalPass(boolean active) {
-        naturalPass = active;
-    }
-
     @SubscribeEvent
     public void onCheckSpawn(LivingSpawnEvent.CheckSpawn event) {
-        if (naturalPass && OceanConfig.modernSquidSpawning
+        if (NaturalSpawner.isRunning() && OceanConfig.modernSquidSpawning
             && event.getResult() == Event.Result.DEFAULT
             && event.entityLiving.getClass() == EntitySquid.class
             && !isSquidWater(event.world, event.x, event.y, event.z)) {
@@ -46,11 +37,6 @@ public final class SquidSpawnRules {
         int z = MathHelper.floor_float(posZ);
         BiomeGenBase biome = world.getBiomeGenForCoords(x, z);
         if (!AquaBiomes.isOpenWater(biome)) return false;
-        int seaLevel = OceanBlockPlacer.seaLevel(world);
-        return y >= seaLevel - 13 && y <= seaLevel
-            && world.getBlock(x, y - 1, z)
-                .getMaterial() == Material.water
-            && world.getBlock(x, y + 1, z)
-                .getMaterial() == Material.water;
+        return OceanSpawns.isSurfaceWater(world, x, y, z);
     }
 }

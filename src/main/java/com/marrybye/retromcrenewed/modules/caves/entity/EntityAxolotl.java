@@ -5,6 +5,8 @@ import java.util.Random;
 
 import net.minecraft.entity.EntityAgeable;
 import net.minecraft.entity.EntityLivingBase;
+import net.minecraft.entity.EnumCreatureType;
+import net.minecraft.entity.IEntityLivingData;
 import net.minecraft.entity.SharedMonsterAttributes;
 import net.minecraft.entity.passive.EntitySquid;
 import net.minecraft.entity.player.EntityPlayer;
@@ -17,6 +19,7 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
 import net.minecraft.world.World;
 
+import com.marrybye.retromcrenewed.common.spawn.NaturalSpawner;
 import com.marrybye.retromcrenewed.modules.caves.block.CaveDamage;
 import com.marrybye.retromcrenewed.modules.caves.item.ItemAxolotlBucket;
 import com.marrybye.retromcrenewed.modules.ocean.OceanItems;
@@ -155,6 +158,33 @@ public class EntityAxolotl extends EntityAmphibian {
 
     // --- spawning ----------------------------------------------------------------------------------------------------
 
+    /** They have a category of their own, see {@link AxolotlSpawns}. */
+    @Override
+    public boolean isCreatureType(EnumCreatureType type, boolean forSpawnCount) {
+        return !forSpawnCount && super.isCreatureType(type, false);
+    }
+
+    /** Axolotl.finalizeSpawn: a group has two variants, and all but the first two are young. */
+    @Override
+    public IEntityLivingData onSpawnWithEgg(IEntityLivingData data) {
+        data = super.onSpawnWithEgg(data);
+        if (!NaturalSpawner.isRunning()) return data;
+        Group group = data instanceof Group known ? known : new Group(this.rand);
+        setVariant(group.variants[this.rand.nextInt(2)]);
+        if (group.size++ >= 2) setGrowingAge(-24000);
+        return group;
+    }
+
+    private static final class Group implements IEntityLivingData {
+
+        private final int[] variants;
+        private int size;
+
+        private Group(Random random) {
+            this.variants = new int[] { randomCommonVariant(random), randomCommonVariant(random) };
+        }
+    }
+
     @Override
     public boolean canDespawn() {
         return !isFromBucket() && !hasCustomNameTag() && !getLeashed();
@@ -206,11 +236,6 @@ public class EntityAxolotl extends EntityAmphibian {
 
     private float huntingSpeed() {
         return isInWater() ? 0.6F : landSpeed();
-    }
-
-    @Override
-    protected boolean staysNearby() {
-        return false;
     }
 
     @Override

@@ -87,6 +87,7 @@ public class WorkstationBlocks {
         if (WorkstationsConfig.enableBlastFurnace) {
             blastFurnace = new BlockBlastFurnace();
             GameRegistry.registerBlock(blastFurnace, "blast_furnace");
+            CarriableBlocks.add(blastFurnace);
             GameRegistry.addRecipe(
                 new ShapedOreRecipe(
                     new ItemStack(blastFurnace),
@@ -104,6 +105,7 @@ public class WorkstationBlocks {
         if (WorkstationsConfig.enableSmoker) {
             smoker = new BlockSmoker();
             GameRegistry.registerBlock(smoker, "smoker");
+            CarriableBlocks.add(smoker);
             GameRegistry.addRecipe(
                 new ShapedOreRecipe(new ItemStack(smoker), " # ", "#X#", " # ", '#', "logWood", 'X', Blocks.furnace));
         }

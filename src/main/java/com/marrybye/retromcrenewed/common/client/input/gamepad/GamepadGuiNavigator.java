@@ -131,13 +131,8 @@ public final class GamepadGuiNavigator {
             if (!RealSlots.isShown(slot) || InventoryTabs.hides(gui, slot)) continue;
             targets.add(slot("slot:" + i, left + slot.xDisplayPosition, top + slot.yDisplayPosition));
         }
-        for (InventoryTabs.Button button : InventoryTabs.getButtons(gui)) if (button.isEnabled) targets.add(
-            new FocusTarget(
-                (button.isArrow() ? "arrow:" : "tab:") + button.target,
-                left + button.x,
-                top + button.y,
-                button.width,
-                InventoryTabs.BUTTON));
+        for (InventoryTabs.Button button : InventoryTabs.getButtons(gui)) if (button.isEnabled) targets
+            .add(new FocusTarget(button.getId(), left + button.x, top + button.y, button.width, InventoryTabs.BUTTON));
         for (SlotCell cell : InventoryTabs.getCells(gui))
             targets.add(slot("storage:" + cell.slot.getSlotIndex(), left + cell.getX(), top + cell.getY()));
         // What a panel covers cannot be reached until it closes.

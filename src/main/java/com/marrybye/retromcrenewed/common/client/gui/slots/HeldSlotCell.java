@@ -80,7 +80,7 @@ final class HeldSlotCell extends SlotCell {
     }
 
     void click(GuiContainer gui, int button, ClickGoal goal) {
-        RealSlots.run(gui, HeldSlotAction.click(this.holder, getPlace(), button, goal));
+        RealSlots.run(gui, HeldSlotAction.click(this.holder, getPlace(), button, InventoryTabs.getGoal(gui, goal)));
     }
 
     void drop(GuiContainer gui, boolean isAll) {

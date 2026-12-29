@@ -44,7 +44,7 @@ public class CarryTest {
     }
 
     private static CarryRules rules(boolean isEnabled, String others, String forbidden) {
-        return new CarryRules(isEnabled, new String[] { others }, new String[] { forbidden });
+        return new CarryRules(isEnabled, false, new String[] { others }, new String[] { forbidden });
     }
 
     @Test
@@ -72,12 +72,13 @@ public class CarryTest {
     @Test
     public void theClientGetsTheRulesOfTheServer() {
         RulesMessage sent = new RulesMessage(
-            new CarryRules(true, new String[] { "a:b", "c:d" }, new String[] { "e:f" }));
+            new CarryRules(true, true, new String[] { "a:b", "c:d" }, new String[] { "e:f" }));
         ByteBuf buffer = Unpooled.buffer();
         sent.toBytes(buffer);
         RulesMessage received = new RulesMessage();
         received.fromBytes(buffer);
         assertTrue(received.getRules().isEnabled);
+        assertTrue(received.getRules().machines);
         assertArrayEquals(new String[] { "a:b", "c:d" }, received.getRules().others);
         assertArrayEquals(new String[] { "e:f" }, received.getRules().forbidden);
     }
